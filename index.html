@@ -575,7 +575,59 @@
         <button id="btnMissYou" type="button" class="q-btn" style="background:linear-gradient(135deg,#f43f5e,#ec4899);border-color:rgba(251,113,133,0.5)">💌 Nhớ bạn</button>
         <button id="btnCapsule" type="button" class="q-btn">⏳ Thư hẹn</button>
         <button id="btnTarot" type="button" class="q-btn">🔮 Bói vui</button>
-        <button id="btnWish" type="button" class="q-btn" style="grid-column:span 4;background:linear-gradient(135deg,#4f46e5,#0ea5e9);border-color:rgba(125,211,252,0.5)">🌠 Gửi ước nguyện sao băng (Đồng bộ 2 máy)</button>
+        <button id="btnWish" type="button" class="q-btn" style="grid-column:span 2;background:linear-gradient(135deg,#4f46e5,#0ea5e9);border-color:rgba(125,211,252,0.5)">🌠 Sao băng</button>
+        <button id="btnProHub" type="button" class="q-btn" style="grid-column:span 2;background:linear-gradient(135deg,#a855f7,#ec4899);border-color:rgba(244,114,182,0.5)">✨ 12 Tính năng</button>
+      </div>
+      <div id="proHub" class="hidden" style="margin-top:6px;padding:10px;border-radius:12px;background:rgba(15,12,28,0.92);border:1px solid rgba(255,255,255,0.2);font-size:11.5px;color:#fff;display:flex;flex-direction:column;gap:8px">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:6px">
+          <b>✨ Trung tâm 42 Tính năng Đôi</b>
+          <button id="btnClosePro" type="button" class="btn-sm">✕</button>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:5px">
+          <button type="button" class="q-btn" data-pro="mood">1. Cảm xúc</button>
+          <button type="button" class="q-btn" data-pro="dailyq">2. Hỏi đáp</button>
+          <button type="button" class="q-btn" data-pro="bucket">3. 100 điều</button>
+          <button type="button" class="q-btn" data-pro="hug">4. Ôm/Hôn</button>
+          <button type="button" class="q-btn" data-pro="story">5. Thiệp 9:16</button>
+          <button type="button" class="q-btn" data-pro="quiz">6. Quiz đôi</button>
+          <button type="button" class="q-btn" data-pro="star">7. Bắt sao</button>
+          <button type="button" class="q-btn" data-pro="draw">8. Vẽ neon</button>
+          <button type="button" class="q-btn" data-pro="asmr">9. ASMR mưa</button>
+          <button type="button" class="q-btn" data-pro="holiday">10. Lễ VN</button>
+          <button type="button" class="q-btn" data-pro="theme">11. Màu cảnh</button>
+          <button type="button" class="q-btn" data-pro="preset">12. Lưu đồ</button>
+          <button type="button" class="q-btn" data-pro="aurora">13. Cực quang</button>
+          <button type="button" class="q-btn" data-pro="lantern">14. Đèn trời</button>
+          <button type="button" class="q-btn" data-pro="polaroid">15. Phim cổ</button>
+          <button type="button" class="q-btn" data-pro="countdown">16. Đếm ngược</button>
+          <button type="button" class="q-btn" data-pro="realtime">17. Theo giờ</button>
+          <button type="button" class="q-btn" data-pro="poem">18. Thơ tình</button>
+          <button type="button" class="q-btn" data-pro="voucher">19. Hộp quà</button>
+          <button type="button" class="q-btn" data-pro="stickers">20. Sticker</button>
+          <button type="button" class="q-btn" data-pro="sleep">21. Hẹn ngủ</button>
+          <button type="button" class="q-btn" data-pro="ticket">22. Vé gặp</button>
+          <button type="button" class="q-btn" data-pro="timelapse">23. Tua 4 mùa</button>
+          <button type="button" class="q-btn" data-pro="skysign">24. Tên trời</button>
+          <button type="button" class="q-btn" data-pro="piano">25. Piano</button>
+          <button type="button" class="q-btn" data-pro="bday">26. Sinh nhật</button>
+          <button type="button" class="q-btn" data-pro="ripples">27. Gợn mưa</button>
+          <button type="button" class="q-btn" data-pro="planner">28. Lịch hẹn</button>
+          <button type="button" class="q-btn" data-pro="firefly">29. Đom đóm</button>
+          <button type="button" class="q-btn" data-pro="swap">30. Đổi chỗ</button>
+          <button type="button" class="q-btn" data-pro="spin">31. Vòng quay</button>
+          <button type="button" class="q-btn" data-pro="tod">32. Thật/Thách</button>
+          <button type="button" class="q-btn" data-pro="rps">33. Oẳn tù tì</button>
+          <button type="button" class="q-btn" data-pro="match">34. Độ hợp</button>
+          <button type="button" class="q-btn" data-pro="rainbow">35. Cầu vồng</button>
+          <button type="button" class="q-btn" data-pro="bubbles">36. Bong bóng</button>
+          <button type="button" class="q-btn" data-pro="campfire">37. Lửa trại</button>
+          <button type="button" class="q-btn" data-pro="sparkle">38. Lấp lánh</button>
+          <button type="button" class="q-btn" data-pro="jar">39. Hũ khen</button>
+          <button type="button" class="q-btn" data-pro="pomo">40. Pomodoro</button>
+          <button type="button" class="q-btn" data-pro="evcount">41. Sự kiện</button>
+          <button type="button" class="q-btn" data-pro="polacard">42. Polaroid</button>
+        </div>
+        <div id="proBody" style="padding:12px;border-radius:12px;background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.14);font-size:13px;line-height:1.6">Chọn 1 trong 42 tính năng phía trên để mở!</div>
       </div>
       <div id="extraBox" class="hidden" style="padding:8px 10px;border-radius:10px;background:rgba(0,0,0,0.42);border:1px solid rgba(255,255,255,0.16);font-size:11.5px;line-height:1.5;color:#f8fafc"></div>
       <div class="row-chat">
@@ -591,13 +643,25 @@
       <div id="musicResults" class="hidden" style="max-height:130px;overflow-y:auto;display:flex;flex-direction:column;gap:4px;padding:4px 0"></div>
       <div class="row-chat">
         <input id="roomCode" type="text" class="chat-in" maxlength="20" placeholder="🔑 Mã phòng (vd: 1234)" value="yeu" />
+        <button id="btnCreateRoom" type="button" class="btn-sm btn-amber">➕ Tạo phòng</button>
+        <button id="btnInviteRoom" type="button" class="btn-sm">🔗 Mời bạn</button>
         <button id="btnSyncRoom" type="button" class="btn-sm">🌐 Kết nối chat</button>
         <span id="roomStatus" style="font-size:10.5px;color:#fde68a;white-space:nowrap">Chưa nối</span>
       </div>
       <div class="row-chat">
+        <input id="inMemberName" type="text" class="chat-in" maxlength="24" placeholder="👤 Thêm tên người vào phòng..." />
+        <button id="btnAddMember" type="button" class="btn-sm btn-amber">Thêm người</button>
+        <span id="roomMembers" style="font-size:10.5px;color:#cbd5e1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Trong phòng: —</span>
+      </div>
+      <div class="row-chat">
         <input id="chatF" type="text" class="chat-in" maxlength="60" placeholder="💬 Lời bạn nữ..." />
         <input id="chatM" type="text" class="chat-in" maxlength="60" placeholder="💬 Lời bạn nam..." />
+        <button id="btnVoice" type="button" class="btn-sm" title="Nhấn để ghi âm / dừng và gửi giọng nói">🎤 Ghi âm</button>
         <button id="btnSendChat" type="button" class="btn-sm btn-amber">Gửi</button>
+      </div>
+      <div id="voicePlayerWrap" class="hidden" style="display:flex;align-items:center;gap:6px;padding:4px 8px;border-radius:8px;background:rgba(255,255,255,0.08);font-size:11px;color:#fde68a">
+        <span id="voiceLabel">🔊 Tin nhắn thoại</span>
+        <audio id="voiceAudio" controls style="height:28px;flex:1;min-width:140px"></audio>
       </div>
     </div>
   </div>
@@ -787,7 +851,7 @@
         musicResults.classList.remove('hidden');
         musicResults.innerHTML = '<div style="font-size:11px;color:#fde68a;padding:4px">Đang tìm...</div>';
         try {
-          const res = await fetch(`https://itunes.apple.com/search?term=${encodeURIComponent(q)}&media=music&limit=8`);
+          const res = await fetch(`https://itunes.apple.com/search?term=${encodeURIComponent(q)}&country=VN&media=music&entity=song&limit=8`);
           const data = await res.json();
           const items = (data.results || []).filter(t => t.previewUrl);
           if (!items.length) {
@@ -922,6 +986,8 @@
         msgF: '', msgM: '', msgTimerF: 0, msgTimerM: 0,
         lastTsF: 0, lastTsM: 0, roomConnected: false, roomId: 'yeu', fbBaseUrl: 'https://thudi-8e8d2-default-rtdb.firebaseio.com',
         shootingStars: [], wishText: '', wishTimer: 0,
+        auroraOn: false, skySignText: '', lanterns: [], stickers: [], poemText: '', poemTimer: 0, polaroidOn: false, sleepDim: false, timelapseOn: false,
+        bdayOn: false, ripplesOn: false, fireflyOn: false, swapSides: false, ptrX: -1, ptrY: -1,
         liveInfo: '', seasonMode: 'auto', isNightLive: false,
         walkPhase: 0, worldOffset: 0, lastTime: performance.now(),
         breathTimerMale: 0.2, breathTimerFemale: 1.1, fireworkTimer: 0.15,
@@ -1128,7 +1194,68 @@
             state.lastWishTs = data.wishTs;
             launchShootingStar(data.wishText || '');
           }
+          const memEl = $('roomMembers');
+          if (memEl) {
+            const list = data.members ? Object.values(data.members).filter(Boolean) : [];
+            memEl.textContent = list.length ? `Trong phòng (${list.length}): ${list.join(', ')}` : 'Trong phòng: —';
+          }
+          if (data.voice && data.voice.ts && data.voice.ts > (state.lastVoiceTs || 0) && data.voice.data) {
+            state.lastVoiceTs = data.voice.ts;
+            const vw = $('voicePlayerWrap'), va = $('voiceAudio'), vl = $('voiceLabel');
+            if (vw && va) {
+              vw.classList.remove('hidden');
+              if (vl) vl.textContent = `🔊 ${data.voice.from || 'Tin nhắn thoại'}`;
+              va.src = data.voice.data;
+              va.play().catch(() => {});
+            }
+          }
         } catch (e) {}
+      };
+
+      const btnInviteRoom = $('btnInviteRoom');
+      if (btnInviteRoom) btnInviteRoom.onclick = () => {
+        const rid = (roomCodeInput && roomCodeInput.value.trim()) || state.roomId || 'yeu';
+        const url = `${location.origin}${location.pathname}?room=${encodeURIComponent(rid)}`;
+        try { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).catch(() => {}); } catch (e) {}
+        if (roomStatus) roomStatus.textContent = `Đã copy link phòng ${rid}`;
+      };
+
+      const btnAddMember = $('btnAddMember');
+      if (btnAddMember) btnAddMember.onclick = async () => {
+        const inM = $('inMemberName');
+        const name = (inM && inM.value.trim()) || '';
+        if (!name) return;
+        const rid = (roomCodeInput && roomCodeInput.value.trim()) || state.roomId || 'yeu';
+        state.roomId = rid;
+        const key = name.toLowerCase().replace(/[^a-z0-9]/g, '_').slice(0, 20) || ('u_' + Date.now());
+        try {
+          await fetch(`${state.fbBaseUrl}/rooms/${encodeURIComponent(rid)}/members/${encodeURIComponent(key)}.json`, {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(name)
+          });
+          if (inM) inM.value = '';
+          if (roomStatus) roomStatus.textContent = `Đã thêm: ${name}`;
+          if (!state.roomConnected && btnSyncRoom && btnSyncRoom.onclick) btnSyncRoom.onclick();
+          else pollFirebaseRoom();
+        } catch (e) {
+          if (roomStatus) roomStatus.textContent = 'Lỗi thêm người';
+        }
+      };
+
+      const btnCreateRoom = $('btnCreateRoom');
+      if (btnCreateRoom) btnCreateRoom.onclick = () => {
+        const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+        let code = '';
+        for (let i = 0; i < 6; i++) code += chars[Math.floor(Math.random() * chars.length)];
+        if (roomCodeInput) roomCodeInput.value = code;
+        try { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(code).catch(() => {}); } catch (e) {}
+        if (state.roomConnected) {
+          state.roomConnected = false;
+          clearInterval(roomPollTimer);
+        }
+        roomStatus.textContent = `Đã tạo: ${code}`;
+        if (btnSyncRoom && btnSyncRoom.onclick) btnSyncRoom.onclick();
       };
 
       let roomPollTimer = null;
@@ -1163,6 +1290,68 @@
           }
         } catch (e) {
           roomStatus.textContent = 'Lỗi mạng';
+        }
+      };
+
+      try {
+        const urlRoom = new URLSearchParams(location.search).get('room');
+        if (urlRoom && roomCodeInput && btnSyncRoom && btnSyncRoom.onclick) {
+          roomCodeInput.value = urlRoom.trim().slice(0, 20);
+          btnSyncRoom.onclick();
+        }
+      } catch (e) {}
+
+      const btnVoice = $('btnVoice');
+      let voiceRec = null, voiceChunks = [];
+      if (btnVoice) btnVoice.onclick = async () => {
+        if (voiceRec && voiceRec.state === 'recording') {
+          voiceRec.stop();
+          btnVoice.textContent = '🎤 Ghi âm';
+          return;
+        }
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+          if (roomStatus) roomStatus.textContent = 'Trình duyệt không hỗ trợ micro';
+          return;
+        }
+        try {
+          const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+          voiceChunks = [];
+          voiceRec = new MediaRecorder(stream);
+          voiceRec.ondataavailable = (e) => { if (e.data && e.data.size > 0) voiceChunks.push(e.data); };
+          voiceRec.onstop = () => {
+            stream.getTracks().forEach(t => t.stop());
+            const blob = new Blob(voiceChunks, { type: voiceRec.mimeType || 'audio/webm' });
+            const reader = new FileReader();
+            reader.onloadend = async () => {
+              const dataUrl = reader.result;
+              const ts = Date.now();
+              state.lastVoiceTs = ts;
+              const vw = $('voicePlayerWrap'), va = $('voiceAudio'), vl = $('voiceLabel');
+              if (vw && va) {
+                vw.classList.remove('hidden');
+                if (vl) vl.textContent = '🔊 Bạn vừa gửi';
+                va.src = dataUrl;
+              }
+              if (state.roomConnected) {
+                try {
+                  await fetch(`${state.fbBaseUrl}/rooms/${encodeURIComponent(state.roomId)}/voice.json`, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ data: dataUrl, ts, from: state.femaleName || 'Tin nhắn thoại' })
+                  });
+                  if (roomStatus) roomStatus.textContent = 'Đã gửi thoại!';
+                } catch (e) {
+                  if (roomStatus) roomStatus.textContent = 'Lỗi gửi thoại';
+                }
+              }
+            };
+            reader.readAsDataURL(blob);
+          };
+          voiceRec.start();
+          btnVoice.textContent = '⏹ Dừng gửi';
+          if (roomStatus) roomStatus.textContent = 'Đang ghi âm...';
+        } catch (e) {
+          if (roomStatus) roomStatus.textContent = 'Chưa cấp quyền micro';
         }
       };
 
@@ -2182,16 +2371,16 @@
             ctx.restore();
           } else {
             ctx.fillStyle = 'rgba(244,114,133,0.5)'; ctx.beginPath(); ctx.ellipse(fHeadX + fHeadR * 0.44, fHeadY + 3.2, 3.8, 2.3, 0, 0, Math.PI * 2); ctx.fill();
-          }
-          if (isKissing || isHugging) {
-            ctx.strokeStyle = '#2b1d28'; ctx.lineWidth = 1.6; ctx.beginPath(); ctx.arc(fHeadX + fHeadR * 0.44, fHeadY - 1, 2.5, 0.1 * Math.PI, 0.9 * Math.PI); ctx.stroke();
-          } else {
-            ctx.fillStyle = '#2b1d28'; ctx.beginPath(); ctx.arc(fHeadX + fHeadR * 0.44, fHeadY - 1.5, 2, 0, Math.PI * 2); ctx.fill();
-          }
-          if (isKissing) {
-            ctx.fillStyle = '#e11d48'; ctx.beginPath(); ctx.arc(fHeadX + fHeadR * 0.88, fHeadY + 3.2, 1.8, 0, Math.PI * 2); ctx.fill();
-          } else {
-            ctx.strokeStyle = '#a34857'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(fHeadX + fHeadR * 0.48, fHeadY + 4.2, 3.1, 0.15 * Math.PI, 0.78 * Math.PI); ctx.stroke();
+            if (isKissing || isHugging) {
+              ctx.strokeStyle = '#2b1d28'; ctx.lineWidth = 1.6; ctx.beginPath(); ctx.arc(fHeadX + fHeadR * 0.44, fHeadY - 1, 2.5, 0.1 * Math.PI, 0.9 * Math.PI); ctx.stroke();
+            } else {
+              ctx.fillStyle = '#2b1d28'; ctx.beginPath(); ctx.arc(fHeadX + fHeadR * 0.44, fHeadY - 1.5, 2, 0, Math.PI * 2); ctx.fill();
+            }
+            if (isKissing) {
+              ctx.fillStyle = '#e11d48'; ctx.beginPath(); ctx.arc(fHeadX + fHeadR * 0.88, fHeadY + 3.2, 1.8, 0, Math.PI * 2); ctx.fill();
+            } else {
+              ctx.strokeStyle = '#a34857'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(fHeadX + fHeadR * 0.48, fHeadY + 4.2, 3.1, 0.15 * Math.PI, 0.78 * Math.PI); ctx.stroke();
+            }
           }
           const hs = Math.sin(phase) * 1.6;
           ctx.fillStyle = state.hairColF || '#c1292e';
@@ -2263,26 +2452,52 @@
             ctx.restore();
           } else {
             ctx.fillStyle = 'rgba(244,114,133,0.4)'; ctx.beginPath(); ctx.ellipse(mFaceX + mDir * mHeadR * 0.44, mHeadY + 3.4, 3.4, 2, 0, 0, Math.PI * 2); ctx.fill();
-          }
-          if (isKissing || isHugging) {
-            ctx.strokeStyle = '#1f1924'; ctx.lineWidth = 1.6; ctx.beginPath(); ctx.arc(mFaceX + mDir * mHeadR * 0.44, mHeadY - 1.2, 2.5, 0.1 * Math.PI, 0.9 * Math.PI); ctx.stroke();
-          } else {
-            ctx.fillStyle = '#1f1924'; ctx.beginPath(); ctx.arc(mFaceX + mDir * mHeadR * 0.46, mHeadY - 1.5, 2, 0, Math.PI * 2); ctx.fill();
-          }
-          if (isKissing) {
-            ctx.fillStyle = '#be123c'; ctx.beginPath(); ctx.arc(mFaceX + mDir * mHeadR * 0.88, mHeadY + 3.2, 1.7, 0, Math.PI * 2); ctx.fill();
-          } else {
-            ctx.strokeStyle = '#9c524b'; ctx.lineWidth = 1.5; ctx.beginPath();
-            ctx.arc(mFaceX + mDir * mHeadR * 0.48, mHeadY + 4.5, 3, 0.15 * Math.PI, 0.75 * Math.PI); ctx.stroke();
+            if (isKissing || isHugging) {
+              ctx.strokeStyle = '#1f1924'; ctx.lineWidth = 1.6; ctx.beginPath(); ctx.arc(mFaceX + mDir * mHeadR * 0.44, mHeadY - 1.2, 2.5, 0.1 * Math.PI, 0.9 * Math.PI); ctx.stroke();
+            } else {
+              ctx.fillStyle = '#1f1924'; ctx.beginPath(); ctx.arc(mFaceX + mDir * mHeadR * 0.46, mHeadY - 1.5, 2, 0, Math.PI * 2); ctx.fill();
+            }
+            if (isKissing) {
+              ctx.fillStyle = '#be123c'; ctx.beginPath(); ctx.arc(mFaceX + mDir * mHeadR * 0.88, mHeadY + 3.2, 1.7, 0, Math.PI * 2); ctx.fill();
+            } else {
+              ctx.strokeStyle = '#9c524b'; ctx.lineWidth = 1.5; ctx.beginPath();
+              ctx.arc(mFaceX + mDir * mHeadR * 0.48, mHeadY + 4.5, 3, 0.15 * Math.PI, 0.75 * Math.PI); ctx.stroke();
+            }
           }
 
-          ctx.fillStyle = state.hairColM || '#2d1e1c';
-          ctx.beginPath(); ctx.moveTo(mFaceX + mDir * mHeadR * 0.94, mHeadY - mHeadR * 0.32);
-          ctx.quadraticCurveTo(mFaceX + mDir * mHeadR * 0.65, mHeadY - mHeadR * (state.hairM === 'fluffy' ? 1.42 : 1.24), mFaceX - mDir * mHeadR * 0.25, mHeadY - mHeadR * (state.hairM === 'fluffy' ? 1.34 : 1.18));
-          ctx.quadraticCurveTo(mFaceX - mDir * mHeadR * 1.18, mHeadY - mHeadR * 0.98, mFaceX - mDir * mHeadR * 1.1, mHeadY + mHeadR * 0.15);
-          ctx.quadraticCurveTo(mFaceX - mDir * mHeadR * 0.92, mHeadY + mHeadR * 0.55, mFaceX - mDir * mHeadR * 0.55, mHeadY + mHeadR * 0.42);
-          ctx.quadraticCurveTo(mFaceX - mDir * mHeadR * 0.35, mHeadY - mHeadR * 0.15, mFaceX + mDir * mHeadR * 0.15, mHeadY - mHeadR * 0.26);
-          ctx.quadraticCurveTo(mFaceX + mDir * mHeadR * 0.58, mHeadY - mHeadR * 0.16, mFaceX + mDir * mHeadR * 0.94, mHeadY - mHeadR * 0.32); ctx.closePath(); ctx.fill();
+          if (!state.customFaceM) {
+            ctx.fillStyle = state.hairColM || '#2d1e1c';
+            const hm = state.hairM;
+            if (hm === 'spiky') {
+              ctx.beginPath(); ctx.arc(mFaceX, mHeadY - 2, mHeadR * 1.02, Math.PI * 0.9, Math.PI * 2.05); ctx.fill();
+              for (const sx of [-10, -3, 4, 11]) {
+                ctx.beginPath(); ctx.moveTo(mFaceX + sx - 5, mHeadY - mHeadR * 0.7); ctx.lineTo(mFaceX + sx, mHeadY - mHeadR * 1.48); ctx.lineTo(mFaceX + sx + 5, mHeadY - mHeadR * 0.7); ctx.closePath(); ctx.fill();
+              }
+            } else if (hm === 'curly') {
+              for (let a = Math.PI * 0.85; a <= Math.PI * 2.15; a += 0.38) {
+                ctx.beginPath(); ctx.arc(mFaceX + Math.cos(a) * mHeadR * 0.9, mHeadY + Math.sin(a) * mHeadR * 0.9, 6.2, 0, Math.PI * 2); ctx.fill();
+              }
+            } else if (hm === 'longm') {
+              ctx.beginPath(); ctx.roundRect(mFaceX - mHeadR * 1.15, mHeadY - mHeadR * 0.3, mHeadR * 0.95, mHeadR * 1.9, 8); ctx.fill();
+              ctx.beginPath(); ctx.arc(mFaceX, mHeadY - 2, mHeadR * 1.03, Math.PI * 0.82, Math.PI * 2.08); ctx.fill();
+            } else if (hm === 'undercut') {
+              ctx.beginPath(); ctx.arc(mFaceX + mDir * 2, mHeadY - 4, mHeadR * 0.98, Math.PI * 1.08, Math.PI * 1.98); ctx.fill();
+              ctx.beginPath(); ctx.ellipse(mFaceX + mDir * 5, mHeadY - mHeadR * 0.95, mHeadR * 0.82, 5.5, mDir * -0.1, 0, Math.PI * 2); ctx.fill();
+            } else if (hm === 'part') {
+              ctx.beginPath(); ctx.arc(mFaceX, mHeadY - 2, mHeadR * 1.04, Math.PI * 0.85, Math.PI * 2.08); ctx.fill();
+              ctx.strokeStyle = 'rgba(255,255,255,0.28)'; ctx.lineWidth = 1.6;
+              ctx.beginPath(); ctx.moveTo(mFaceX - mDir * 2, mHeadY - mHeadR * 0.98); ctx.lineTo(mFaceX + mDir * 4, mHeadY - mHeadR * 0.45); ctx.stroke();
+            } else {
+              // short & fluffy
+              const topMult = hm === 'fluffy' ? 1.44 : 1.24;
+              ctx.beginPath(); ctx.moveTo(mFaceX + mDir * mHeadR * 0.94, mHeadY - mHeadR * 0.32);
+              ctx.quadraticCurveTo(mFaceX + mDir * mHeadR * 0.65, mHeadY - mHeadR * topMult, mFaceX - mDir * mHeadR * 0.25, mHeadY - mHeadR * (topMult - 0.06));
+              ctx.quadraticCurveTo(mFaceX - mDir * mHeadR * 1.18, mHeadY - mHeadR * 0.98, mFaceX - mDir * mHeadR * 1.1, mHeadY + mHeadR * 0.15);
+              ctx.quadraticCurveTo(mFaceX - mDir * mHeadR * 0.92, mHeadY + mHeadR * 0.55, mFaceX - mDir * mHeadR * 0.55, mHeadY + mHeadR * 0.42);
+              ctx.quadraticCurveTo(mFaceX - mDir * mHeadR * 0.35, mHeadY - mHeadR * 0.15, mFaceX + mDir * mHeadR * 0.15, mHeadY - mHeadR * 0.26);
+              ctx.quadraticCurveTo(mFaceX + mDir * mHeadR * 0.58, mHeadY - mHeadR * 0.16, mFaceX + mDir * mHeadR * 0.94, mHeadY - mHeadR * 0.32); ctx.closePath(); ctx.fill();
+            }
+          }
           drawAccessory(mFaceX, mHeadY, mHeadR, state.accM, mDir);
           if (state.customImgM) {
             const sz = mHeadR * 2.9;
@@ -2368,6 +2583,102 @@
           ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2); ctx.fill();
         }
         if (isFW) updateAndDrawFireworks(w, h, groundY, dt);
+
+        // 13. Aurora Borealis overlay
+        if (state.auroraOn) {
+          ctx.save();
+          const ag = ctx.createLinearGradient(0, 0, w, h * 0.45);
+          ag.addColorStop(0, 'rgba(52,211,153,0.0)');
+          ag.addColorStop(0.35, 'rgba(52,211,153,0.22)');
+          ag.addColorStop(0.65, 'rgba(167,139,250,0.24)');
+          ag.addColorStop(1, 'rgba(56,189,248,0.0)');
+          ctx.fillStyle = ag;
+          ctx.beginPath();
+          ctx.moveTo(0, h * 0.14);
+          for (let x = 0; x <= w; x += 24) ctx.lineTo(x, h * 0.16 + Math.sin(x * 0.012 + now * 0.001) * 18);
+          ctx.lineTo(w, h * 0.46);
+          ctx.lineTo(0, h * 0.46);
+          ctx.closePath();
+          ctx.fill();
+          ctx.restore();
+        }
+        // 14. Floating Sky Lanterns
+        if (state.lanterns && state.lanterns.length) {
+          ctx.save();
+          for (let i = state.lanterns.length - 1; i >= 0; i--) {
+            const lt = state.lanterns[i];
+            lt.y -= lt.vy * dt; lt.x += Math.sin(now * 0.0015 + lt.ph) * 0.35;
+            ctx.fillStyle = 'rgba(251,146,60,0.85)';
+            ctx.beginPath(); ctx.roundRect(lt.x - 8, lt.y - 10, 16, 20, 5); ctx.fill();
+            ctx.fillStyle = '#fef08a';
+            ctx.beginPath(); ctx.arc(lt.x, lt.y + 4, 4, 0, Math.PI * 2); ctx.fill();
+            if (lt.y < -30) state.lanterns.splice(i, 1);
+          }
+          ctx.restore();
+        }
+        // 20. Floating Sticker Rain
+        if (state.stickers && state.stickers.length) {
+          ctx.save(); ctx.font = '20px system-ui'; ctx.textAlign = 'center';
+          for (let i = state.stickers.length - 1; i >= 0; i--) {
+            const st = state.stickers[i];
+            st.y -= st.vy * dt; st.life += dt;
+            ctx.globalAlpha = Math.max(0, 1 - st.life / 3.5);
+            ctx.fillText(st.e, st.x + Math.sin(st.life * 3) * 12, st.y);
+            if (st.life > 3.5) state.stickers.splice(i, 1);
+          }
+          ctx.restore();
+        }
+        // 24. Glowing Sky Name Signature
+        if (state.skySignText) {
+          ctx.save(); ctx.font = '700 18px system-ui'; ctx.textAlign = 'center';
+          ctx.fillStyle = '#fef08a'; ctx.shadowColor = '#f59e0b'; ctx.shadowBlur = 12;
+          ctx.fillText(`✨ ${state.skySignText} ✨`, w * 0.5, Math.min(h * 0.28, 118));
+          ctx.restore();
+        }
+        // 18. Poetry Banner
+        if (state.poemTimer > 0 && state.poemText) {
+          state.poemTimer = Math.max(0, state.poemTimer - dt);
+          ctx.save(); ctx.globalAlpha = Math.min(1, state.poemTimer);
+          ctx.font = 'italic 600 12.5px system-ui'; ctx.textAlign = 'center'; ctx.fillStyle = '#ffe4e6';
+          ctx.fillText(`"${state.poemText}"`, w * 0.5, h * 0.19);
+          ctx.restore();
+        }
+        // 15. Polaroid / Film Tint & 21. Sleep Dim
+        if (state.polaroidOn) { ctx.fillStyle = 'rgba(217,119,6,0.12)'; ctx.fillRect(0, 0, w, h); }
+        if (state.sleepDim) { ctx.fillStyle = 'rgba(7,11,28,0.42)'; ctx.fillRect(0, 0, w, h); }
+        // 26. Birthday Balloons & Cake
+        if (state.bdayOn) {
+          ctx.save();
+          const cols = ['#fb7185','#facc15','#38bdf8','#c084fc'];
+          for (let i = 0; i < 4; i++) {
+            const bx = w * (0.14 + i * 0.24), by = h * 0.32 + Math.sin(now * 0.002 + i) * 14;
+            ctx.strokeStyle = 'rgba(255,255,255,0.4)'; ctx.beginPath(); ctx.moveTo(bx, by + 14); ctx.lineTo(bx, by + 42); ctx.stroke();
+            ctx.fillStyle = cols[i]; ctx.beginPath(); ctx.ellipse(bx, by, 12, 15, 0, 0, Math.PI * 2); ctx.fill();
+          }
+          ctx.font = '26px system-ui'; ctx.textAlign = 'center'; ctx.fillText('🎂', w * 0.5 + 62, groundY - 4);
+          ctx.restore();
+        }
+        // 27. Rain Ripples on Walkway
+        if (state.ripplesOn) {
+          ctx.save(); ctx.strokeStyle = 'rgba(186,230,253,0.48)'; ctx.lineWidth = 1.2;
+          for (let i = 0; i < 6; i++) {
+            const rx = ((i * 137 + now * 0.03) % w), ry = groundY + 6 + (i % 3) * 8;
+            const r = ((now * 0.025 + i * 7) % 14) + 3;
+            ctx.beginPath(); ctx.ellipse(rx, ry, r, r * 0.28, 0, 0, Math.PI * 2); ctx.stroke();
+          }
+          ctx.restore();
+        }
+        // 29. Fireflies Following Pointer / Touch
+        if (state.fireflyOn && state.ptrX >= 0) {
+          ctx.save();
+          for (let i = 0; i < 6; i++) {
+            const fx = state.ptrX + Math.sin(now * 0.004 + i * 1.3) * 24;
+            const fy = state.ptrY + Math.cos(now * 0.003 + i * 1.7) * 18;
+            ctx.fillStyle = 'rgba(254,240,138,0.85)';
+            ctx.beginPath(); ctx.arc(fx, fy, 2.5, 0, Math.PI * 2); ctx.fill();
+          }
+          ctx.restore();
+        }
 
         // Render synced Shooting Star Wishes
         if (state.shootingStars && state.shootingStars.length) {
@@ -2521,7 +2832,364 @@
         requestAnimationFrame(render);
       }
 
+      // Boot
       updateSpeedButtons(); syncHeightUI(); syncUmbrellaBtn(); resizeCanvas();
+
+      // === 12-FEATURE PRO HUB ===
+      const btnProHub = $('btnProHub'), btnClosePro = $('btnClosePro'), proHub = $('proHub'), proBody = $('proBody');
+      if (btnProHub && proHub) btnProHub.onclick = () => proHub.classList.toggle('hidden');
+      if (btnClosePro && proHub) btnClosePro.onclick = () => proHub.classList.add('hidden');
+
+      let rainNoiseCtx = null, rainNoiseNode = null, asmrOn = false;
+      const toggleRainASMR = () => {
+        if (!asmrOn) {
+          rainNoiseCtx = rainNoiseCtx || new (window.AudioContext || window.webkitAudioContext)();
+          if (rainNoiseCtx.state === 'suspended') rainNoiseCtx.resume();
+          const bufSize = rainNoiseCtx.sampleRate * 2;
+          const buf = rainNoiseCtx.createBuffer(1, bufSize, rainNoiseCtx.sampleRate);
+          const data = buf.getChannelData(0);
+          for (let i = 0; i < bufSize; i++) data[i] = (Math.random() * 2 - 1) * 0.04;
+          rainNoiseNode = rainNoiseCtx.createBufferSource();
+          rainNoiseNode.buffer = buf; rainNoiseNode.loop = true;
+          const filt = rainNoiseCtx.createBiquadFilter(); filt.type = 'lowpass'; filt.frequency.value = 900;
+          rainNoiseNode.connect(filt); filt.connect(rainNoiseCtx.destination);
+          rainNoiseNode.start(); asmrOn = true;
+        } else {
+          if (rainNoiseNode) { try { rainNoiseNode.stop(); } catch (e) {} }
+          asmrOn = false;
+        }
+        return asmrOn;
+      };
+
+      const esc = (s) => String(s || '').replace(/[<>]/g, '');
+      const proActions = {
+        mood: () => {
+          const list = JSON.parse(safeGet('pro_moods') || '[]');
+          proBody.innerHTML = `<b>1. Nhật ký cảm xúc</b><div style="display:flex;gap:4px;margin:5px 0">${['😊','🥰','😴','🥺','😤','🥳'].map(m=>`<button class="btn-sm" data-m="${m}">${m}</button>`).join('')}</div><input id="moodNote" class="chat-in" placeholder="Ghi chú hôm nay..." /><div id="moodList" style="margin-top:5px;color:#cbd5e1">${list.slice(-3).reverse().map(x=>`${x.d}: ${x.m} ${esc(x.n)}`).join('<br/>') || 'Chưa có ghi chép.'}</div>`;
+          proBody.querySelectorAll('[data-m]').forEach(b => b.onclick = () => {
+            const arr = JSON.parse(safeGet('pro_moods') || '[]');
+            arr.push({ d: new Date().toLocaleDateString('vi-VN'), m: b.dataset.m, n: ($('moodNote').value || '').trim() });
+            safeSet('pro_moods', JSON.stringify(arr.slice(-30)));
+            proActions.mood();
+          });
+        },
+        dailyq: () => {
+          const qs = [
+            'Kỷ niệm nào làm bạn cười nhiều nhất?',
+            'Món ăn nào bạn muốn cùng ăn tuần này?',
+            'Một nơi hai bạn nhất định phải đi?',
+            'Điều nhỏ xíu nào của đối phương làm bạn thấy ấm áp nhất?',
+            'Nếu được du lịch ngay cuối tuần này, bạn chọn biển hay núi?'
+          ];
+          const idx = Number(safeGet('pro_dq_idx') ?? (new Date().getDate() % qs.length)) % qs.length;
+          const q = qs[idx];
+          const a = JSON.parse(safeGet('pro_dq') || '{}');
+          const reveal = a.f && a.m;
+          proBody.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;gap:6px"><b style="font-size:13.5px">2. Câu hỏi mỗi ngày (${idx + 1}/${qs.length})</b><button id="btnDqNext" type="button" class="btn-sm">Đổi câu</button></div><div style="margin:8px 0;padding:10px 12px;border-radius:10px;background:rgba(253,230,138,0.1);border:1px solid rgba(253,230,138,0.3);font-size:14.5px;font-weight:700;color:#fef08a;line-height:1.5">${q}</div><div style="display:grid;grid-template-columns:1fr;gap:6px;margin:8px 0"><input id="dqF" class="chat-in" style="font-size:13px;padding:9px 10px" placeholder="Bạn nữ trả lời..." value="${esc(a.f)}" /><input id="dqM" class="chat-in" style="font-size:13px;padding:9px 10px" placeholder="Bạn nam trả lời..." value="${esc(a.m)}" /></div><button id="btnDq" type="button" class="btn-sm btn-amber" style="width:100%;padding:9px;font-size:13px">Lưu câu trả lời</button><div style="margin-top:8px;padding:8px 10px;border-radius:8px;background:rgba(0,0,0,0.28);font-size:13px;color:${reveal?'#fde68a':'#cbd5e1'}">${reveal ? `🎉 Mở khóa!<br/><b>Nữ:</b> ${esc(a.f)}<br/><b>Nam:</b> ${esc(a.m)}` : '🔒 Cả hai trả lời xong mới mở!'}</div>`;
+          $('btnDq').onclick = () => { safeSet('pro_dq', JSON.stringify({ f: $('dqF').value.trim(), m: $('dqM').value.trim() })); proActions.dailyq(); };
+          $('btnDqNext').onclick = () => { safeSet('pro_dq_idx', String((idx + 1) % qs.length)); proActions.dailyq(); };
+        },
+        bucket: () => {
+          const items = JSON.parse(safeGet('pro_bucket') || '[{"t":"Ngắm pháo hoa cùng nhau","done":false},{"t":"Đi Đà Lạt săn mây","done":false}]');
+          const doneC = items.filter(i => i.done).length;
+          proBody.innerHTML = `<b>3. 100 điều muốn làm (${doneC}/${items.length})</b><div style="display:flex;gap:5px;margin:5px 0"><input id="bkIn" class="chat-in" placeholder="Thêm điều mới..." /><button id="btnBkAdd" class="btn-sm btn-amber">+</button></div>${items.map((it,i)=>`<label style="display:flex;gap:6px;align-items:center;margin:2px 0"><input type="checkbox" data-bi="${i}" ${it.done?'checked':''}/> <span style="${it.done?'text-decoration:line-through;opacity:0.6':''}">${esc(it.t)}</span></label>`).join('')}`;
+          $('btnBkAdd').onclick = () => { const v = $('bkIn').value.trim(); if(!v) return; items.push({ t: v, done: false }); safeSet('pro_bucket', JSON.stringify(items)); proActions.bucket(); };
+          proBody.querySelectorAll('[data-bi]').forEach(cb => cb.onchange = () => { items[+cb.dataset.bi].done = cb.checked; safeSet('pro_bucket', JSON.stringify(items)); proActions.bucket(); });
+        },
+        hug: () => {
+          triggerMissYouBurst();
+          proBody.innerHTML = `<b>4. Đã gửi cái ôm & hôn gió! 💞</b><br/>Màn hình vừa bùng mưa tim (đồng bộ 2 máy khi nối Firebase).`;
+        },
+        story: () => {
+          const c2 = document.createElement('canvas'); c2.width = 540; c2.height = 960;
+          const g = c2.getContext('2d');
+          const bg = g.createLinearGradient(0, 0, 0, 960); bg.addColorStop(0, '#1e1338'); bg.addColorStop(1, '#b85d6f');
+          g.fillStyle = bg; g.fillRect(0, 0, 540, 960);
+          g.fillStyle = '#fff'; g.textAlign = 'center'; g.font = 'bold 28px system-ui';
+          g.fillText(`${state.femaleName} ❤️ ${state.maleName}`, 270, 120);
+          g.font = '20px system-ui'; g.fillStyle = '#fde68a';
+          g.fillText(loveBadge ? loveBadge.textContent : 'Chiều Đông & Giao Thừa 2D', 270, 160);
+          try { g.drawImage(canvas, 20, 260, 500, 281); } catch (e) {}
+          const a = document.createElement('a'); a.download = 'story-ky-niem.png'; a.href = c2.toDataURL('image/png'); a.click();
+          proBody.innerHTML = `<b>5. Đã tải Thiệp Story 9:16!</b>`;
+        },
+        quiz: () => {
+          const baseList = [
+            { q: 'Màu áo yêu thích của đối phương là gì?', opts: ['Hồng', 'Xanh', 'Đen', 'Vàng'], custom: false },
+            { q: 'Món nước đối phương hay gọi nhất khi đi cà phê?', opts: ['Trà sữa', 'Cà phê sữa', 'Trà đào', 'Matcha'], custom: false },
+            { q: 'Cuối tuần rảnh rỗi đối phương thích làm gì nhất?', opts: ['Đi dạo phố', 'Xem phim', 'Ngủ nướng', 'Ăn vặt'], custom: false },
+            { q: 'Mùa nào trong năm đối phương thích nhất?', opts: ['Xuân', 'Hạ', 'Thu', 'Đông'], custom: false }
+          ];
+          let customList = [];
+          try { customList = JSON.parse(safeGet('pro_qz_custom') || '[]'); } catch (e) { customList = []; }
+          const qlist = [...baseList, ...customList.map((it, i) => ({ ...it, custom: true, ci: i }))];
+          const qi = Math.max(0, Number(safeGet('pro_qz_idx') || 0)) % qlist.length;
+          const item = qlist[qi];
+          proBody.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap"><b style="font-size:13.5px">6. Quiz hiểu nhau (${qi + 1}/${qlist.length})</b><div style="display:flex;gap:4px">${item.custom ? `<button id="btnQzDel" type="button" class="btn-sm">Xóa</button>` : ''}<button id="btnQzNext" type="button" class="btn-sm">Câu tiếp</button></div></div><div style="margin:8px 0;padding:10px 12px;border-radius:10px;background:rgba(253,230,138,0.1);border:1px solid rgba(253,230,138,0.3);font-size:14.5px;font-weight:700;color:#fef08a;line-height:1.5">${esc(item.q)}</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px">${item.opts.map(c=>`<button type="button" class="btn-sm" style="padding:10px 8px;font-size:13px" data-qz="${esc(c)}">${esc(c)}</button>`).join('')}</div><div id="qzRes" style="margin-top:8px;font-size:13px;color:#fde68a;min-height:20px"></div><details style="margin-top:8px;border-top:1px solid rgba(255,255,255,0.14);padding-top:8px"><summary style="cursor:pointer;font-size:12.5px;color:#fde68a;font-weight:600">➕ Tạo câu hỏi quiz mới</summary><div style="display:grid;gap:6px;margin-top:8px"><input id="qzNewQ" class="chat-in" style="font-size:13px;padding:8px 10px" placeholder="Nhập câu hỏi..." /><input id="qzNewOpts" class="chat-in" style="font-size:13px;padding:8px 10px" placeholder="Đáp án cách nhau dấu phẩy (vd: Đỏ, Xanh, Vàng, Tím)" /><button id="btnQzAdd" type="button" class="btn-sm btn-amber" style="width:100%;padding:8px;font-size:13px">Lưu câu hỏi</button></div></details>`;
+          proBody.querySelectorAll('[data-qz]').forEach(b => b.onclick = () => { $('qzRes').textContent = `Bạn chọn: ${b.dataset.qz} — Hỏi lại người ấy xem đúng không nhé! 😄`; });
+          $('btnQzNext').onclick = () => { safeSet('pro_qz_idx', String((qi + 1) % qlist.length)); proActions.quiz(); };
+          const btnDel = $('btnQzDel');
+          if (btnDel) btnDel.onclick = () => {
+            customList.splice(item.ci, 1);
+            safeSet('pro_qz_custom', JSON.stringify(customList));
+            safeSet('pro_qz_idx', String(Math.max(0, qi - 1)));
+            proActions.quiz();
+          };
+          $('btnQzAdd').onclick = () => {
+            const qText = $('qzNewQ').value.trim();
+            const opts = $('qzNewOpts').value.split(',').map(s => s.trim()).filter(Boolean).slice(0, 6);
+            if (!qText || opts.length < 2) { $('qzRes').textContent = 'Nhập câu hỏi và ít nhất 2 đáp án (cách nhau bằng dấu phẩy).'; return; }
+            customList.push({ q: qText, opts });
+            safeSet('pro_qz_custom', JSON.stringify(customList));
+            safeSet('pro_qz_idx', String(baseList.length + customList.length - 1));
+            proActions.quiz();
+          };
+        },
+        star: () => {
+          let sc = Number(safeGet('pro_star_score') || 0) + 1;
+          safeSet('pro_star_score', String(sc));
+          launchShootingStar(`Bắt được sao băng! ⭐ (${sc} điểm)`);
+          proBody.innerHTML = `<b>7. Bắt sao băng:</b> Đã thả & cộng điểm! Tổng: <b>${sc} ⭐</b>`;
+        },
+        draw: () => {
+          proBody.innerHTML = `<b>8. Bảng vẽ neon</b><canvas id="neonPad" width="260" height="120" style="width:100%;height:120px;background:#090714;border-radius:8px;border:1px solid #38bdf8;margin:5px 0;touch-action:none"></canvas><button id="btnClrPad" class="btn-sm">Xóa bảng</button>`;
+          const np = $('neonPad'), ng = np.getContext('2d'); let draw = false;
+          const pos = (e) => { const r = np.getBoundingClientRect(), t = e.touches ? e.touches[0] : e; return [(t.clientX - r.left) * (np.width / r.width), (t.clientY - r.top) * (np.height / r.height)]; };
+          const mv = (e) => { if (!draw) return; e.preventDefault(); const [x,y] = pos(e); ng.strokeStyle = '#fb7185'; ng.lineWidth = 3; ng.lineTo(x,y); ng.stroke(); };
+          np.onpointerdown = (e) => { draw = true; const [x,y] = pos(e); ng.beginPath(); ng.moveTo(x,y); };
+          np.onpointermove = mv; np.onpointerup = () => draw = false;
+          $('btnClrPad').onclick = () => ng.clearRect(0, 0, np.width, np.height);
+        },
+        asmr: () => {
+          const on = toggleRainASMR();
+          proBody.innerHTML = `<b>9. ASMR Tiếng mưa rơi:</b> ${on ? '🟢 Đang bật' : '⚪ Đã tắt'} (bấm lại nút để đổi).`;
+        },
+        holiday: () => {
+          const nowD = new Date(), mm = nowD.getMonth() + 1, dd = nowD.getDate();
+          let msg = 'Hôm nay là ngày bình thường — bạn có thể tự chọn Phố Tết hoặc Giao thừa!';
+          if (mm === 2 && dd === 14) { state.romance = true; msg = '💘 Chúc mừng Valentine 14/2! Đã bật chế độ Lãng mạn.'; }
+          else if ((mm === 3 && dd === 8) || (mm === 10 && dd === 20)) { state.seasonMode = 'spring'; msg = '🌸 Chúc mừng ngày Phụ nữ! Đã bật cảnh Hoa Xuân.'; }
+          else if (mm === 12 && dd === 25) { state.outfit = 'xmas'; if (selOutfit) selOutfit.value = 'xmas'; msg = '🎄 Giáng sinh an lành! Đã đổi đồ Noel.'; }
+          else if (mm === 1 && dd === 1) { state.mapMode = 'fireworks'; if (selMap) selMap.value = 'fireworks'; msg = '🎆 Chúc mừng Năm Mới! Đã bật Pháo hoa.'; }
+          proBody.innerHTML = `<b>10. Kiểm tra ngày lễ (${dd}/${mm}):</b><br/>${msg}`;
+        },
+        theme: () => {
+          proBody.innerHTML = `<b>11. Đổi nhanh màu cảnh:</b><div style="display:flex;gap:5px;margin-top:5px">${[['spring','Xuân'],['summer','Hạ'],['autumn','Thu'],['winter','Đông']].map(([k,l])=>`<button class="btn-sm" data-th="${k}">${l}</button>`).join('')}</div>`;
+          proBody.querySelectorAll('[data-th]').forEach(b => b.onclick = () => { state.seasonMode = b.dataset.th; if (selSeason) selSeason.value = b.dataset.th; });
+        },
+        preset: () => {
+          const ps = JSON.parse(safeGet('pro_presets') || '[]');
+          proBody.innerHTML = `<b>12. Lưu bộ đồ yêu thích</b><div style="display:flex;gap:5px;margin:5px 0"><input id="prName" class="chat-in" placeholder="Tên bộ đồ..." /><button id="btnPrSave" class="btn-sm btn-amber">Lưu</button></div><div style="display:flex;flex-wrap:wrap;gap:4px">${ps.map((p,i)=>`<button class="btn-sm" data-pr="${i}">${esc(p.n)}</button>`).join('') || 'Chưa lưu bộ nào.'}</div>`;
+          $('btnPrSave').onclick = () => {
+            const n = $('prName').value.trim() || `Bộ ${ps.length + 1}`;
+            ps.push({ n, outfit: state.outfit, hairM: state.hairM, hairColM: state.hairColM, hairF: state.hairF, hairColF: state.hairColF });
+            safeSet('pro_presets', JSON.stringify(ps.slice(-8))); proActions.preset();
+          };
+          proBody.querySelectorAll('[data-pr]').forEach(b => b.onclick = () => {
+            const p = ps[+b.dataset.pr]; if (!p) return;
+            Object.assign(state, { outfit: p.outfit, hairM: p.hairM, hairColM: p.hairColM, hairF: p.hairF, hairColF: p.hairColF });
+            if (selOutfit) selOutfit.value = p.outfit;
+          });
+        },
+        aurora: () => {
+          state.auroraOn = !state.auroraOn;
+          proBody.innerHTML = `<b>13. Bắc Cực Quang:</b> ${state.auroraOn ? '🟢 Đang bật' : '⚪ Đã tắt'}`;
+        },
+        lantern: () => {
+          const w = canvas.clientWidth || 640, h = canvas.clientHeight || 360;
+          for (let i = 0; i < 6; i++) state.lanterns.push({ x: w * 0.15 + Math.random() * w * 0.7, y: h * 0.72 + Math.random() * 40, vy: 22 + Math.random() * 18, ph: Math.random() * 6.28 });
+          proBody.innerHTML = `<b>14. Đã thả 6 đèn trời ước nguyện! 🏮</b>`;
+        },
+        polaroid: () => {
+          state.polaroidOn = !state.polaroidOn;
+          proBody.innerHTML = `<b>15. Bộ lọc phim cổ (Polaroid):</b> ${state.polaroidOn ? '🟢 Đang bật' : '⚪ Đã tắt'}`;
+        },
+        countdown: () => {
+          const nextNY = new Date(new Date().getFullYear() + 1, 0, 1);
+          const days = Math.max(0, Math.ceil((nextNY - Date.now()) / 86400000));
+          proBody.innerHTML = `<b>16. Đếm ngược Năm Mới:</b> Còn <b>${days} ngày</b> nữa đến Giao thừa! 🎆`;
+        },
+        realtime: () => {
+          const hr = new Date().getHours();
+          const s = (hr >= 5 && hr < 10) ? 'spring' : (hr >= 10 && hr < 16) ? 'summer' : (hr >= 16 && hr < 19) ? 'autumn' : 'winter';
+          state.seasonMode = s; if (selSeason) selSeason.value = s;
+          state.isNightLive = (hr >= 19 || hr < 5);
+          proBody.innerHTML = `<b>17. Đã đồng bộ bầu trời theo giờ thật (${hr}h)!</b>`;
+        },
+        poem: () => {
+          const poems = ['Đi chậm thôi để còn giữ tay nhau.', 'Trời càng lạnh, ở cạnh nhau càng ấm.', 'Thế giới rộng lớn, chỉ cần có bạn là đủ.', 'Dưới mưa hay tuyết, vẫn muốn chung một chiếc ô.'];
+          state.poemText = poems[Math.floor(Math.random() * poems.length)];
+          state.poemTimer = 9;
+          proBody.innerHTML = `<b>18. Thơ tình đang hiện trên trời:</b><br/>"${state.poemText}"`;
+        },
+        voucher: () => {
+          const gifts = ['1 ly trà sữa full topping', '1 cái ôm thật chặt 30 giây', 'Được chọn quán ăn hôm nay', '1 buổi đi dạo cùng nhau', 'Miễn rửa bát / dọn dẹp 1 lần'];
+          proBody.innerHTML = `<b>19. Mở hộp quà 🎁:</b><br/>Bạn nhận được: <b>${gifts[Math.floor(Math.random() * gifts.length)]}</b>!`;
+        },
+        stickers: () => {
+          const w = canvas.clientWidth || 640, h = canvas.clientHeight || 360;
+          const es = ['🥰','🌹','✨','🦋','🍓','⛄','💕'];
+          for (let i = 0; i < 14; i++) state.stickers.push({ e: es[i % es.length], x: w * 0.1 + Math.random() * w * 0.8, y: h * 0.78, vy: 48 + Math.random() * 45, life: 0 });
+          proBody.innerHTML = `<b>20. Đã tung mưa Sticker bay đầy màn hình!</b>`;
+        },
+        sleep: () => {
+          state.sleepDim = !state.sleepDim;
+          proBody.innerHTML = `<b>21. Chế độ đi ngủ dịu mắt:</b> ${state.sleepDim ? '🌙 Đang bật' : '☀️ Đã tắt'}`;
+        },
+        ticket: () => {
+          proBody.innerHTML = `<b>22. Vé gặp nhau 🎫</b><div style="display:grid;grid-template-columns:1fr 1fr;gap:5px;margin:5px 0"><input id="tkFrom" class="chat-in" placeholder="Nơi đi (vd: Hà Nội)" /><input id="tkTo" class="chat-in" placeholder="Nơi đến (vd: Đà Nẵng)" /></div><button id="btnTk" class="btn-sm btn-amber">Tạo vé</button><div id="tkOut" style="margin-top:5px;color:#fde68a"></div>`;
+          $('btnTk').onclick = () => { $('tkOut').textContent = `🎫 Vé: ${esc($('tkFrom').value || 'Hà Nội')} ✈️ ${esc($('tkTo').value || 'Đà Nẵng')} — ${state.femaleName} & ${state.maleName}`; };
+        },
+        timelapse: () => {
+          const seq = ['spring','summer','autumn','winter'];
+          let idx = 0;
+          const id = setInterval(() => {
+            state.seasonMode = seq[idx++];
+            if (selSeason) selSeason.value = state.seasonMode;
+            if (idx >= seq.length) clearInterval(id);
+          }, 1500);
+          proBody.innerHTML = `<b>23. Đang tua nhanh 4 mùa (Xuân → Hạ → Thu → Đông)!</b>`;
+        },
+        skysign: () => {
+          proBody.innerHTML = `<b>24. Chữ ký ánh sáng trên trời</b><div style="display:flex;gap:5px;margin:5px 0"><input id="ssIn" class="chat-in" placeholder="VD: Dũng ♥ Quỳnh" value="${esc(state.skySignText)}" /><button id="btnSs" class="btn-sm btn-amber">Hiện</button></div>`;
+          $('btnSs').onclick = () => { state.skySignText = $('ssIn').value.trim(); };
+        },
+        piano: () => {
+          const keys = [['C',261.6],['D',293.7],['E',329.6],['F',349.2],['G',392.0],['A',440.0],['B',493.9]];
+          proBody.innerHTML = `<b>25. Đàn Piano mini</b><div style="display:grid;grid-template-columns:repeat(7,1fr);gap:3px;margin-top:5px">${keys.map(([k,f])=>`<button class="btn-sm" data-pk="${f}" style="padding:10px 0">${k}</button>`).join('')}</div>`;
+          proBody.querySelectorAll('[data-pk]').forEach(b => b.onclick = () => {
+            if (!lofiCtx) lofiCtx = new (window.AudioContext || window.webkitAudioContext)();
+            if (lofiCtx.state === 'suspended') lofiCtx.resume();
+            playSoftTone(+b.dataset.pk, 0.9, 0.08);
+          });
+        },
+        bday: () => {
+          state.bdayOn = !state.bdayOn;
+          proBody.innerHTML = `<b>26. Chế độ Sinh nhật 🎂:</b> ${state.bdayOn ? '🟢 Đang bật' : '⚪ Đã tắt'}`;
+        },
+        ripples: () => {
+          state.ripplesOn = !state.ripplesOn;
+          proBody.innerHTML = `<b>27. Gợn nước mưa dưới chân:</b> ${state.ripplesOn ? '🟢 Đang bật' : '⚪ Đã tắt'}`;
+        },
+        planner: () => {
+          const list = JSON.parse(safeGet('pro_dates') || '[]');
+          proBody.innerHTML = `<b>28. Ghi chú lịch hẹn</b><div style="display:grid;grid-template-columns:1fr 1fr;gap:4px;margin:5px 0"><input id="plD" type="date" class="chat-in"/><input id="plT" class="chat-in" placeholder="Địa điểm..."/></div><button id="btnPl" class="btn-sm btn-amber">Lưu lịch</button><div style="margin-top:5px;color:#cbd5e1">${list.slice(-3).reverse().map(x=>`📅 ${x.d}: ${esc(x.t)}`).join('<br/>') || 'Chưa có lịch hẹn.'}</div>`;
+          $('btnPl').onclick = () => {
+            const d = $('plD').value, t = $('plT').value.trim(); if (!d || !t) return;
+            list.push({ d, t }); safeSet('pro_dates', JSON.stringify(list.slice(-20))); proActions.planner();
+          };
+        },
+        firefly: () => {
+          state.fireflyOn = !state.fireflyOn;
+          proBody.innerHTML = `<b>29. Đom đóm theo ngón tay/chuột:</b> ${state.fireflyOn ? '🟢 Chạm/kéo trên cảnh!' : '⚪ Đã tắt'}`;
+        },
+        swap: () => {
+          state.swapSides = !state.swapSides;
+          const m = state.maleName, f = state.femaleName;
+          state.maleName = f; state.femaleName = m;
+          if (maleNameInput) maleNameInput.value = state.maleName;
+          if (femaleNameInput) femaleNameInput.value = state.femaleName;
+          syncHeightUI();
+          proBody.innerHTML = `<b>30. Đã đảo vị trí tên Nam ↔ Nữ!</b>`;
+        },
+        spin: () => {
+          const opts = JSON.parse(safeGet('pro_spin_opts') || '["Đi ăn lẩu","Uống trà sữa","Xem phim","Dạo phố đêm","Cà phê trò chuyện"]');
+          proBody.innerHTML = `<b>31. Vòng quay hẹn hò</b><div style="display:flex;gap:5px;margin:6px 0"><input id="spIn" class="chat-in" placeholder="Thêm lựa chọn..." /><button id="btnSpAdd" class="btn-sm">+</button></div><button id="btnSpGo" class="btn-sm btn-amber" style="width:100%;padding:8px">🎡 Quay ngay!</button><div id="spOut" style="margin-top:8px;font-size:14px;font-weight:700;color:#fef08a"></div>`;
+          $('btnSpAdd').onclick = () => { const v = $('spIn').value.trim(); if (!v) return; opts.push(v); safeSet('pro_spin_opts', JSON.stringify(opts.slice(-20))); $('spIn').value = ''; $('spOut').textContent = `Đã thêm: ${v}`; };
+          $('btnSpGo').onclick = () => { $('spOut').textContent = `👉 Hôm nay chọn: ${opts[Math.floor(Math.random() * opts.length)]}!`; };
+        },
+        tod: () => {
+          const truths = ['Điều gì làm bạn rung động đầu tiên ở đối phương?', 'Lần gần nhất bạn thấy nhớ đối phương là khi nào?', 'Có thói quen nhỏ nào của người ấy mà bạn thích nhất?'];
+          const dares = ['Nhắn 1 câu khen ngọt ngào ngay bây giờ!', 'Gửi 1 tấm selfie đang cười cho đối phương!', 'Hẹn cuối tuần này dẫn nhau đi ăn món yêu thích!'];
+          proBody.innerHTML = `<b>32. Thật hay Thách</b><div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:8px 0"><button id="btnTodT" class="btn-sm btn-amber" style="padding:9px">💬 Thật</button><button id="btnTodD" class="btn-sm" style="padding:9px">⚡ Thách</button></div><div id="todOut" style="font-size:13.5px;color:#fef08a;line-height:1.5">Bấm chọn Thật hoặc Thách!</div>`;
+          $('btnTodT').onclick = () => { $('todOut').textContent = `💬 THẬT: ${truths[Math.floor(Math.random() * truths.length)]}`; };
+          $('btnTodD').onclick = () => { $('todOut').textContent = `⚡ THÁCH: ${dares[Math.floor(Math.random() * dares.length)]}`; };
+        },
+        rps: () => {
+          const picks = ['✌️ Kéo', '✊ Búa', '✋ Bao'];
+          proBody.innerHTML = `<b>33. Oẳn tù tì</b><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:8px 0">${picks.map((p,i)=>`<button class="btn-sm" style="padding:9px 4px" data-rps="${i}">${p}</button>`).join('')}</div><div id="rpsOut" style="font-size:13px;color:#fef08a">Chọn Kéo, Búa hoặc Bao!</div>`;
+          proBody.querySelectorAll('[data-rps]').forEach(b => b.onclick = () => {
+            const me = +b.dataset.rps, bot = Math.floor(Math.random() * 3);
+            const res = me === bot ? 'Hòa!' : ((me === 0 && bot === 2) || (me === 1 && bot === 0) || (me === 2 && bot === 1)) ? '🎉 Bạn thắng!' : '😄 Bạn thua rồi!';
+            $('rpsOut').textContent = `Bạn: ${picks[me]} • Máy: ${picks[bot]} → ${res}`;
+          });
+        },
+        match: () => {
+          proBody.innerHTML = `<b>34. Chấm điểm độ hợp nhau (vui)</b><div style="display:grid;grid-template-columns:1fr 1fr;gap:5px;margin:6px 0"><input id="mt1" class="chat-in" value="${esc(state.femaleName)}" /><input id="mt2" class="chat-in" value="${esc(state.maleName)}" /></div><button id="btnMt" class="btn-sm btn-amber" style="width:100%;padding:8px">💘 Xem độ hợp</button><div id="mtOut" style="margin-top:8px;font-size:13.5px;color:#fef08a"></div>`;
+          $('btnMt').onclick = () => {
+            const s = ($('mt1').value + $('mt2').value).toLowerCase();
+            let h = 0; for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) % 36;
+            const pct = 65 + h;
+            $('mtOut').textContent = `✨ Độ hợp vui: ${pct}% — Hợp cả nết lẫn nụ cười! (Chỉ để giải trí)`;
+          };
+        },
+        rainbow: () => {
+          state.rainbowOn = !state.rainbowOn;
+          if (state.rainbowOn) { state.seasonMode = 'summer'; }
+          proBody.innerHTML = `<b>35. Cầu vồng sau mưa:</b> ${state.rainbowOn ? '🌈 Đang bật (kèm cảnh sáng dịu)!' : '⚪ Đã tắt'}`;
+        },
+        bubbles: () => {
+          triggerMissYouBurst();
+          proBody.innerHTML = `<b>36. Đã thả mưa tim & bong bóng bay! 🫧</b>`;
+        },
+        campfire: () => {
+          state.campfireOn = !state.campfireOn;
+          proBody.innerHTML = `<b>37. Chế độ lửa trại đêm ấm áp:</b> ${state.campfireOn ? '🔥 Đang bật' : '⚪ Đã tắt'}`;
+        },
+        sparkle: () => {
+          state.fireflyOn = !state.fireflyOn;
+          proBody.innerHTML = `<b>38. Vệt lấp lánh chạm tay:</b> ${state.fireflyOn ? '✨ Đang bật (chạm/kéo trên cảnh!)' : '⚪ Đã tắt'}`;
+        },
+        jar: () => {
+          const jars = JSON.parse(safeGet('pro_jar') || '["Hôm nay bạn cười rất xinh!","Cảm ơn vì đã luôn ở bên mình.","Mình rất trân trọng từng khoảnh khắc với bạn."]');
+          proBody.innerHTML = `<b>39. Hũ lời khen (${jars.length})</b><div style="display:flex;gap:5px;margin:6px 0"><input id="jrIn" class="chat-in" placeholder="Viết 1 lời khen..." /><button id="btnJrAdd" class="btn-sm">+</button></div><button id="btnJrPick" class="btn-sm btn-amber" style="width:100%;padding:8px">🫙 Rút 1 tờ giấy</button><div id="jrOut" style="margin-top:8px;font-size:13.5px;color:#fef08a;line-height:1.5"></div>`;
+          $('btnJrAdd').onclick = () => { const v = $('jrIn').value.trim(); if (!v) return; jars.push(v); safeSet('pro_jar', JSON.stringify(jars.slice(-50))); $('jrIn').value = ''; $('jrOut').textContent = 'Đã bỏ vào hũ! 💌'; };
+          $('btnJrPick').onclick = () => { $('jrOut').textContent = `"${jars[Math.floor(Math.random() * jars.length)]}"`; };
+        },
+        pomo: () => {
+          if (window._pomoTimer) { clearInterval(window._pomoTimer); window._pomoTimer = null; proBody.innerHTML = `<b>40. Pomodoro đôi:</b> ⏹️ Đã dừng đồng hồ.`; return; }
+          let left = 25 * 60;
+          proBody.innerHTML = `<b>40. Pomodoro học/làm cùng nhau</b><div id="pmOut" style="font-size:20px;font-weight:700;color:#fef08a;margin:8px 0">25:00</div><button id="btnPmStop" class="btn-sm">Dừng</button>`;
+          window._pomoTimer = setInterval(() => {
+            left--; if (left <= 0) { clearInterval(window._pomoTimer); window._pomoTimer = null; const el = $('pmOut'); if (el) el.textContent = '🎉 Xong 25 phút! Nghỉ 5 phút nhé!'; return; }
+            const el = $('pmOut'); if (el) el.textContent = `${String(Math.floor(left/60)).padStart(2,'0')}:${String(left%60).padStart(2,'0')}`;
+          }, 1000);
+          $('btnPmStop').onclick = () => { clearInterval(window._pomoTimer); window._pomoTimer = null; proBody.innerHTML = `<b>40. Pomodoro đôi:</b> ⏹️ Đã dừng.`; };
+        },
+        evcount: () => {
+          const ev = JSON.parse(safeGet('pro_ev') || '{"n":"Kỷ niệm của tụi mình","d":""}');
+          let diffTxt = 'Chọn ngày để bắt đầu đếm ngược!';
+          if (ev.d) { const diff = Math.ceil((new Date(ev.d + 'T00:00:00') - new Date()) / 86400000); diffTxt = diff >= 0 ? `Còn <b>${diff} ngày</b> đến ${esc(ev.n)}!` : `Đã qua <b>${Math.abs(diff)} ngày</b> kể từ ${esc(ev.n)}.`; }
+          proBody.innerHTML = `<b>41. Đếm ngược sự kiện riêng</b><div style="display:grid;gap:5px;margin:6px 0"><input id="evN" class="chat-in" placeholder="Tên sự kiện..." value="${esc(ev.n)}" /><input id="evD" type="date" class="chat-in" value="${esc(ev.d)}" /></div><button id="btnEv" class="btn-sm btn-amber" style="width:100%;padding:8px">Lưu sự kiện</button><div style="margin-top:8px;font-size:13.5px;color:#fef08a">${diffTxt}</div>`;
+          $('btnEv').onclick = () => { safeSet('pro_ev', JSON.stringify({ n: $('evN').value.trim() || 'Sự kiện', d: $('evD').value })); proActions.evcount(); };
+        },
+        polacard: () => {
+          const c2 = document.createElement('canvas'); c2.width = 640; c2.height = 500;
+          const g = c2.getContext('2d');
+          g.fillStyle = '#fffaf0'; g.fillRect(0, 0, 640, 500);
+          try { g.drawImage(canvas, 30, 30, 580, 326); } catch (e) {}
+          g.fillStyle = '#3b2f2f'; g.textAlign = 'center'; g.font = 'italic bold 24px system-ui';
+          g.fillText(`${state.femaleName} ❤️ ${state.maleName}`, 320, 405);
+          g.font = '16px system-ui'; g.fillStyle = '#7c6f64';
+          g.fillText(new Date().toLocaleDateString('vi-VN'), 320, 442);
+          const a = document.createElement('a'); a.download = 'polaroid-ky-niem.png'; a.href = c2.toDataURL('image/png'); a.click();
+          proBody.innerHTML = `<b>42. Đã tải ảnh Polaroid có viền & chú thích! 📸</b>`;
+        }
+      };
+      if (canvas) {
+        canvas.onpointermove = (e) => {
+          const r = canvas.getBoundingClientRect();
+          state.ptrX = e.clientX - r.left; state.ptrY = e.clientY - r.top;
+        };
+        canvas.onpointerleave = () => { state.ptrX = -1; state.ptrY = -1; };
+      }
+      if (proHub) {
+        proHub.querySelectorAll('[data-pro]').forEach(b => b.onclick = () => {
+          const fn = proActions[b.dataset.pro];
+          if (fn) fn();
+        });
+      }
+
       requestAnimationFrame(render);
     })();
   </script>
