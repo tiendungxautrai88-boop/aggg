@@ -39,54 +39,53 @@
     }
     canvas { width: 100%; height: 100%; display: block; }
 
-    /* Top Floating HUD */
+    /* Top Floating HUD - Ultra compact so it never covers the umbrella */
     .top-hud {
       position: absolute;
-      top: 10px; left: 10px; right: 10px;
+      top: 8px; left: 8px; right: 8px;
       z-index: 20;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
-      padding: 6px 12px;
-      border-radius: 13px;
-      background: rgba(24, 18, 42, 0.64);
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 12px;
+      background: rgba(24, 18, 42, 0.58);
       backdrop-filter: blur(10px);
-      border: 1px solid rgba(255, 255, 255, 0.15);
-      flex-wrap: wrap;
+      border: 1px solid rgba(255, 255, 255, 0.14);
     }
-    .brand { display: flex; align-items: center; gap: 8px; min-width: 0; }
+    .brand { display: flex; align-items: center; gap: 7px; min-width: 0; }
     .brand-icon {
-      width: 28px; height: 28px; border-radius: 50%;
+      width: 24px; height: 24px; border-radius: 50%;
       display: flex; align-items: center; justify-content: center;
       background: rgba(125, 211, 252, 0.16);
       border: 1px solid rgba(125, 211, 252, 0.35);
-      color: #bae6fd; flex-shrink: 0;
+      color: #bae6fd; flex-shrink: 0; font-size: 12px;
     }
-    .brand-title { font-size: 13px; font-weight: 700; color: #fff; line-height: 1.2; }
-    .brand-sub { font-size: 11px; font-weight: 600; color: #fde68a; line-height: 1.2; }
+    .brand-title { font-size: 12px; font-weight: 700; color: #fff; line-height: 1.15; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .brand-sub { font-size: 11px; font-weight: 600; color: #fde68a; line-height: 1.15; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-    .music-bar { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .music-bar { display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
     .btn-sm, .file-lbl {
-      padding: 5px 9px;
+      padding: 5px 8px;
       border-radius: 8px;
-      font-size: 11px;
+      font-size: 11.5px;
       font-weight: 700;
       color: #fff;
-      background: rgba(255, 255, 255, 0.1);
-      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.18);
       cursor: pointer;
       transition: 0.15s ease;
       white-space: nowrap;
     }
-    .btn-sm:hover, .file-lbl:hover { background: rgba(255, 255, 255, 0.2); }
-    .btn-amber { background: rgba(245, 158, 11, 0.85); border-color: rgba(253, 224, 71, 0.45); }
+    .btn-sm:hover, .file-lbl:hover { background: rgba(255, 255, 255, 0.22); }
+    .btn-amber { background: rgba(245, 158, 11, 0.88); border-color: rgba(253, 224, 71, 0.45); }
     .btn-amber:hover { background: #f59e0b; }
     .url-input {
-      width: 135px;
-      padding: 5px 8px;
+      width: 115px;
+      padding: 5px 7px;
       border-radius: 8px;
-      font-size: 11px;
+      font-size: 11.5px;
       color: #fff;
       background: rgba(0, 0, 0, 0.38);
       border: 1px solid rgba(255, 255, 255, 0.16);
@@ -166,7 +165,7 @@
       padding-top: 7px;
       border-top: 1px solid rgba(255, 255, 255, 0.1);
       display: grid;
-      grid-template-columns: repeat(7, 1fr);
+      grid-template-columns: repeat(4, 1fr);
       gap: 7px;
       font-size: 11px;
     }
@@ -182,11 +181,89 @@
       outline: none;
       cursor: pointer;
     }
+    .row-custom {
+      padding-top: 7px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 7px;
+      font-size: 11px;
+      align-items: end;
+    }
+    .color-in {
+      width: 100%; height: 24px; padding: 0; border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 6px; background: transparent; cursor: pointer;
+    }
+    .row-chat {
+      padding-top: 7px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      display: grid;
+      grid-template-columns: 1fr 1fr auto;
+      gap: 6px;
+      align-items: center;
+    }
+    .chat-in {
+      width: 100%; min-width: 0;
+      padding: 5px 8px;
+      border-radius: 8px;
+      font-size: 11.5px; color: #fff;
+      background: rgba(0, 0, 0, 0.42);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      outline: none;
+    }
+    .chat-in:focus { border-color: #fb7185; }
 
     @media (max-width: 780px) {
       .row-top { grid-template-columns: 1fr 1fr; }
       .quick-btns { grid-column: span 2; }
       .row-selectors { grid-template-columns: repeat(3, 1fr); }
+      .url-input { width: 88px; }
+      .brand-title { display: none; }
+    }
+
+    /* Mobile Landscape Mode: Fullscreen stage + compact side-docked control drawer */
+    @media (orientation: landscape) and (max-height: 540px) {
+      body { padding: 0; }
+      .game-shell {
+        max-width: 100vw;
+        width: 100vw;
+        height: 100dvh;
+        border-radius: 0;
+        border: none;
+        flex-direction: row;
+      }
+      .stage-wrap {
+        flex: 1;
+        height: 100dvh;
+        aspect-ratio: auto;
+        min-height: 0;
+      }
+      .ctrl-panel {
+        width: 310px;
+        height: 100dvh;
+        overflow-y: auto;
+        border-top: none;
+        border-left: 1px solid rgba(255, 255, 255, 0.16);
+        padding: 10px;
+        gap: 10px;
+      }
+      .row-top {
+        grid-template-columns: 1fr;
+        gap: 8px;
+      }
+      .quick-btns {
+        grid-column: span 1;
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .row-selectors {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 8px;
+      }
+      .ctrl-sel, .q-btn {
+        padding: 6px 8px;
+        font-size: 12px;
+      }
+      .name-input, .cm-pill { font-size: 12px; }
     }
   </style>
 </head>
@@ -202,8 +279,8 @@
           <div>
             <div class="brand-title">Chiều Đông & Giao Thừa 2D</div>
             <div id="diffBadge" class="brand-sub">Bạn nam cao hơn Bạn nữ 9 cm</div>
-          </div>
-        </div>
+      </div>
+    </div>
 
         <div class="music-bar">
           <label class="file-lbl">
@@ -213,43 +290,47 @@
           <input id="audioUrl" type="text" class="url-input" placeholder="Dán link .mp3..." />
           <button id="btnPlayMusic" type="button" class="btn-sm btn-amber">▶ Phát</button>
           <audio id="bgAudio" loop class="hidden"></audio>
-          <button id="btnToggleHud" type="button" class="btn-sm">⚙️ Ẩn bảng</button>
-        </div>
-      </div>
+          <div id="embedWrap" class="hidden" style="position:fixed;bottom:10px;right:10px;z-index:50;border-radius:12px;overflow:hidden;box-shadow:0 8px 28px rgba(0,0,0,0.6);background:#12101c;border:1px solid rgba(255,255,255,0.2)">
+            <button id="btnCloseEmbed" type="button" style="position:absolute;top:4px;right:4px;z-index:5;background:rgba(0,0,0,0.7);color:#fff;border:0;border-radius:999px;width:22px;height:22px;cursor:pointer;font-size:12px">✕</button>
+            <iframe id="embedFrame" width="280" height="80" frameborder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
+          </div>
+          <button id="btnToggleHud" type="button" class="btn-sm btn-amber">☰ Menu</button>
     </div>
+  </div>
+</div>
 
     <!-- Bottom Horizontal Controls -->
-    <div id="controlPanel" class="ctrl-panel">
+    <div id="controlPanel" class="ctrl-panel hidden">
       <div class="row-top">
         <div class="slider-card">
           <div class="slider-head">
             <div class="name-wrap">
               <span class="dot dot-m"></span>
               <input id="maleName" type="text" value="Bạn nam" maxlength="16" class="name-input" placeholder="Tên nam..." />
-            </div>
-            <span id="maleValText" class="cm-pill cm-m">165 cm</span>
-          </div>
-          <input id="maleRange" type="range" min="140" max="200" value="165" class="height-slider" style="color:#38bdf8" />
         </div>
+            <span id="maleValText" class="cm-pill cm-m">165 cm</span>
+      </div>
+          <input id="maleRange" type="range" min="140" max="200" value="165" class="height-slider" style="color:#38bdf8" />
+    </div>
 
         <div class="slider-card">
           <div class="slider-head">
             <div class="name-wrap">
               <span class="dot dot-f"></span>
               <input id="femaleName" type="text" value="Bạn nữ" maxlength="16" class="name-input" placeholder="Tên nữ..." />
-            </div>
-            <span id="femaleValText" class="cm-pill cm-f">156 cm</span>
-          </div>
-          <input id="femaleRange" type="range" min="135" max="190" value="156" class="height-slider" style="color:#fb7185" />
         </div>
+            <span id="femaleValText" class="cm-pill cm-f">156 cm</span>
+      </div>
+          <input id="femaleRange" type="range" min="135" max="190" value="156" class="height-slider" style="color:#fb7185" />
+    </div>
 
         <div class="quick-btns">
           <button id="btnSlow" type="button" class="q-btn">Đi chậm</button>
           <button id="btnFast" type="button" class="q-btn">Đi nhanh</button>
           <button id="btnUmbrella" type="button" class="q-btn">☂️ Ô: Bật</button>
           <button id="btnRomance" type="button" class="q-btn" style="background:linear-gradient(135deg,#ec4899,#f43f5e);border-color:rgba(251,113,133,0.5)">✨ Tim</button>
-        </div>
-      </div>
+    </div>
+  </div>
 
       <div class="row-selectors">
         <div>
@@ -261,26 +342,19 @@
             <option value="tet">Phố Tết (Mai/Đào)</option>
             <option value="fireworks">Giao thừa (Pháo hoa)</option>
           </select>
-        </div>
-        <div>
-          <span class="sel-lbl">Thời tiết</span>
-          <select id="selWeather" class="ctrl-sel">
-            <option value="snow_rain">Tuyết & Mưa</option>
-            <option value="snow">Tuyết rơi nhẹ</option>
-            <option value="rain">Mưa đêm</option>
-            <option value="clear">Trời quang / Sao</option>
-          </select>
-        </div>
+    </div>
         <div>
           <span class="sel-lbl">Trang phục</span>
           <select id="selOutfit" class="ctrl-sel">
             <option value="winter">Đông ấm (Hồng/Navy)</option>
+            <option value="summer">Hè biển (Xanh/Vàng)</option>
+            <option value="sun">Hè nhiệt đới (Cam/Mint)</option>
             <option value="tet">Áo dài Tết (Đỏ/Lam)</option>
             <option value="xmas">Giáng sinh (Đỏ/Rêu)</option>
             <option value="pastel">Pastel (Hồng/Tím)</option>
             <option value="mono">Tối giản (Đen/Xám)</option>
           </select>
-        </div>
+    </div>
         <div>
           <span class="sel-lbl">Nhân vật</span>
           <select id="selChars" class="ctrl-sel">
@@ -288,14 +362,14 @@
             <option value="male">1 người (Bạn nam)</option>
             <option value="female">1 người (Bạn nữ)</option>
           </select>
-        </div>
+    </div>
         <div>
           <span class="sel-lbl">Đứng / Ngồi</span>
           <select id="selStance" class="ctrl-sel">
             <option value="stand">Đứng / Đi bộ</option>
             <option value="sit">Ngồi ghế đá</option>
           </select>
-        </div>
+    </div>
         <div>
           <span class="sel-lbl">Hành động</span>
           <select id="selPose" class="ctrl-sel">
@@ -304,7 +378,7 @@
             <option value="hug">Ôm nhau</option>
             <option value="kiss">Hôn nhau</option>
           </select>
-        </div>
+    </div>
         <div>
           <span class="sel-lbl">Nhãn tên (Né ô)</span>
           <select id="selNamePos" class="ctrl-sel">
@@ -313,7 +387,212 @@
             <option value="top">Trên cao (Né ô)</option>
             <option value="off">Ẩn nhãn tên</option>
           </select>
+    </div>
+        <div>
+          <span class="sel-lbl">Thú cưng</span>
+          <select id="selPet" class="ctrl-sel">
+            <option value="all">Tất cả thú cưng</option>
+            <option value="both">Cún & Mèo</option>
+            <option value="dog">Cún Shiba</option>
+            <option value="cat">Mèo con</option>
+            <option value="bunny">Thỏ trắng</option>
+            <option value="fox">Cáo nhỏ</option>
+            <option value="panda">Gấu trúc</option>
+            <option value="birds">Đàn chim bay</option>
+            <option value="none">Không</option>
+          </select>
         </div>
+        <div>
+          <span class="sel-lbl">Mùa (Đồng bộ)</span>
+          <select id="selSeason" class="ctrl-sel">
+            <option value="auto">Tự động (Theo lịch)</option>
+            <option value="spring">Mùa Xuân</option>
+            <option value="summer">Mùa Hạ</option>
+            <option value="autumn">Mùa Thu</option>
+            <option value="winter">Mùa Đông</option>
+          </select>
+    </div>
+        <div>
+          <span class="sel-lbl">Đồng bộ thời tiết</span>
+          <select id="selCity" class="ctrl-sel">
+            <option value="manual">Tự chọn (Thủ công)</option>
+            <optgroup label="Việt Nam - Miền Bắc">
+              <option value="hanoi">Hà Nội</option>
+              <option value="haiphong">Hải Phòng</option>
+              <option value="sapa">Sa Pa (Lào Cai)</option>
+              <option value="halong">Hạ Long (Quảng Ninh)</option>
+              <option value="hagiang">Hà Giang</option>
+              <option value="ninhbinh">Ninh Bình</option>
+              <option value="namdinh">Nam Định</option>
+              <option value="thaibinh">Thái Bình</option>
+              <option value="laocai">Lào Cai</option>
+              <option value="sonla">Sơn La</option>
+              <option value="thainguyen">Thái Nguyên</option>
+              <option value="phutho">Phú Thọ</option>
+              <option value="bacninh">Bắc Ninh</option>
+            </optgroup>
+            <optgroup label="Việt Nam - Miền Trung & Tây Nguyên">
+              <option value="thanhhoa">Thanh Hóa</option>
+              <option value="vinh">Vinh (Nghệ An)</option>
+              <option value="hue">Huế</option>
+              <option value="danang">Đà Nẵng</option>
+              <option value="hoian">Hội An (Quảng Nam)</option>
+              <option value="quynhon">Quy Nhơn (Bình Định)</option>
+              <option value="nhatrang">Nha Trang (Khánh Hòa)</option>
+              <option value="dalat">Đà Lạt (Lâm Đồng)</option>
+              <option value="bmt">Buôn Ma Thuột (Đắk Lắk)</option>
+            </optgroup>
+            <optgroup label="Việt Nam - Miền Nam">
+              <option value="hcmc">TP. Hồ Chí Minh</option>
+              <option value="vungtau">Vũng Tàu</option>
+              <option value="cantho">Cần Thơ</option>
+              <option value="phuquoc">Phú Quốc (Kiên Giang)</option>
+              <option value="camau">Cà Mau</option>
+            </optgroup>
+            <optgroup label="Châu Á">
+              <option value="seoul">Seoul (Hàn Quốc)</option>
+              <option value="busan">Busan (Hàn Quốc)</option>
+              <option value="tokyo">Tokyo (Nhật Bản)</option>
+              <option value="osaka">Osaka (Nhật Bản)</option>
+              <option value="sapporo">Sapporo (Nhật Bản)</option>
+              <option value="beijing">Bắc Kinh (Trung Quốc)</option>
+              <option value="shanghai">Thượng Hải (Trung Quốc)</option>
+              <option value="taipei">Đài Bắc (Đài Loan)</option>
+              <option value="bangkok">Bangkok (Thái Lan)</option>
+              <option value="singapore">Singapore</option>
+            </optgroup>
+            <optgroup label="Châu Âu & Khác">
+              <option value="paris">Paris (Pháp)</option>
+              <option value="london">London (Anh)</option>
+              <option value="berlin">Berlin (Đức)</option>
+              <option value="rome">Rome (Ý)</option>
+              <option value="zurich">Zurich (Thụy Sĩ)</option>
+              <option value="moscow">Moscow (Nga)</option>
+              <option value="newyork">New York (Mỹ)</option>
+              <option value="la">Los Angeles (Mỹ)</option>
+              <option value="toronto">Toronto (Canada)</option>
+              <option value="sydney">Sydney (Úc)</option>
+            </optgroup>
+          </select>
+    </div>
+  </div>
+      <div class="row-custom">
+        <div>
+          <span class="sel-lbl">Tóc nam (Kiểu)</span>
+          <select id="selHairM" class="ctrl-sel">
+            <option value="short">Ngắn gọn</option>
+            <option value="fluffy">Layer xù</option>
+            <option value="part">Rẽ ngôi 7/3</option>
+            <option value="undercut">Undercut</option>
+            <option value="curly">Xoăn nhẹ</option>
+            <option value="spiky">Dựng năng động</option>
+            <option value="longm">Tóc dài lãng tử</option>
+          </select>
+        </div>
+        <div>
+          <span class="sel-lbl">Màu tóc nam</span>
+          <input id="colHairM" type="color" value="#2d1e1c" class="color-in" />
+        </div>
+        <div>
+          <span class="sel-lbl">Phụ kiện nam</span>
+          <select id="selAccM" class="ctrl-sel">
+            <option value="none">Không</option>
+            <option value="beanie">Mũ len</option>
+            <option value="cap">Mũ lưỡi trai</option>
+            <option value="glasses">Kính tròn</option>
+            <option value="sunglasses">Kính râm</option>
+            <option value="bunny">Tai thỏ</option>
+            <option value="catears">Tai mèo</option>
+            <option value="headset">Tai nghe</option>
+            <option value="crown">Vương miện</option>
+            <option value="mask">Khẩu trang</option>
+          </select>
+        </div>
+        <div>
+          <span class="sel-lbl">Tóc nữ (Kiểu)</span>
+          <select id="selHairF" class="ctrl-sel">
+            <option value="shoulder">Ngang vai</option>
+            <option value="long">Tóc dài thẳng</option>
+            <option value="wavy">Dài xoăn sóng</option>
+            <option value="bun">Búi cao</option>
+            <option value="twintail">Buộc 2 bên</option>
+            <option value="ponytail">Đuôi ngựa</option>
+            <option value="short">Tóc bob ngắn</option>
+          </select>
+        </div>
+        <div>
+          <span class="sel-lbl">Màu tóc nữ</span>
+          <input id="colHairF" type="color" value="#c1292e" class="color-in" />
+        </div>
+        <div>
+          <span class="sel-lbl">Phụ kiện nữ</span>
+          <select id="selAccF" class="ctrl-sel">
+            <option value="none">Không</option>
+            <option value="bow">Nơ tóc</option>
+            <option value="beanie">Mũ len</option>
+            <option value="beret">Mũ nồi</option>
+            <option value="glasses">Kính tròn</option>
+            <option value="sunglasses">Kính râm</option>
+            <option value="bunny">Tai thỏ</option>
+            <option value="catears">Tai mèo</option>
+            <option value="flower">Cài hoa</option>
+            <option value="crown">Vương miện</option>
+            <option value="headset">Tai nghe</option>
+            <option value="mask">Khẩu trang</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="row-chat">
+        <label class="file-lbl" style="text-align:center">
+          🖼️ Ảnh mặt Nam
+          <input id="upFaceM" type="file" accept="image/*" class="hidden" />
+        </label>
+        <label class="file-lbl" style="text-align:center">
+          🖼️ Ảnh mặt Nữ
+          <input id="upFaceF" type="file" accept="image/*" class="hidden" />
+        </label>
+        <button id="btnClearFace" type="button" class="btn-sm">Xóa mặt</button>
+      </div>
+      <div class="row-chat">
+        <label class="file-lbl" style="text-align:center">
+          🧢 Tải phụ kiện/tóc Nam
+          <input id="upAccM" type="file" accept="image/*" class="hidden" />
+        </label>
+        <label class="file-lbl" style="text-align:center">
+          🎀 Tải phụ kiện/tóc Nữ
+          <input id="upAccF" type="file" accept="image/*" class="hidden" />
+        </label>
+        <button id="btnClearUp" type="button" class="btn-sm">Xóa ảnh</button>
+      </div>
+      <div class="quick-btns" style="padding-top:6px;border-top:1px solid rgba(255,255,255,0.1)">
+        <button id="btnSnap" type="button" class="q-btn">📸 Chụp ảnh</button>
+        <button id="btnMissYou" type="button" class="q-btn" style="background:linear-gradient(135deg,#f43f5e,#ec4899);border-color:rgba(251,113,133,0.5)">💌 Nhớ bạn</button>
+        <button id="btnCapsule" type="button" class="q-btn">⏳ Thư hẹn</button>
+        <button id="btnTarot" type="button" class="q-btn">🔮 Bói vui</button>
+        <button id="btnWish" type="button" class="q-btn" style="grid-column:span 4;background:linear-gradient(135deg,#4f46e5,#0ea5e9);border-color:rgba(125,211,252,0.5)">🌠 Gửi ước nguyện sao băng (Đồng bộ 2 máy)</button>
+      </div>
+      <div id="extraBox" class="hidden" style="padding:8px 10px;border-radius:10px;background:rgba(0,0,0,0.42);border:1px solid rgba(255,255,255,0.16);font-size:11.5px;line-height:1.5;color:#f8fafc"></div>
+      <div class="row-chat">
+        <input id="inLoveDate" type="date" class="chat-in" title="Ngày quen nhau" />
+        <span id="loveBadge" style="font-size:11px;color:#fecdd3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">💕 Thêm ngày quen nhau</span>
+        <button id="btnClearDate" type="button" class="btn-sm">Xóa</button>
+      </div>
+      <div class="row-chat">
+        <input id="musicQuery" type="text" class="chat-in" maxlength="50" placeholder="🔍 Tìm bài hát / ca sĩ (iTunes)..." />
+        <button id="btnSearchMusic" type="button" class="btn-sm btn-amber">Tìm</button>
+        <button id="btnClearMusicRes" type="button" class="btn-sm">Ẩn</button>
+      </div>
+      <div id="musicResults" class="hidden" style="max-height:130px;overflow-y:auto;display:flex;flex-direction:column;gap:4px;padding:4px 0"></div>
+      <div class="row-chat">
+        <input id="roomCode" type="text" class="chat-in" maxlength="20" placeholder="🔑 Mã phòng (vd: 1234)" value="yeu" />
+        <button id="btnSyncRoom" type="button" class="btn-sm">🌐 Kết nối chat</button>
+        <span id="roomStatus" style="font-size:10.5px;color:#fde68a;white-space:nowrap">Chưa nối</span>
+      </div>
+      <div class="row-chat">
+        <input id="chatF" type="text" class="chat-in" maxlength="60" placeholder="💬 Lời bạn nữ..." />
+        <input id="chatM" type="text" class="chat-in" maxlength="60" placeholder="💬 Lời bạn nam..." />
+        <button id="btnSendChat" type="button" class="btn-sm btn-amber">Gửi</button>
       </div>
     </div>
   </div>
@@ -329,17 +608,288 @@
       const maleValText = $('maleValText'), femaleValText = $('femaleValText'), diffBadge = $('diffBadge');
       const btnSlow = $('btnSlow'), btnFast = $('btnFast');
       const selMap = $('selMap'), selWeather = $('selWeather'), selOutfit = $('selOutfit');
-      const selChars = $('selChars'), selStance = $('selStance'), selPose = $('selPose'), selNamePos = $('selNamePos');
+      const selChars = $('selChars'), selStance = $('selStance'), selPose = $('selPose'), selNamePos = $('selNamePos'), selPet = $('selPet'), selSeason = $('selSeason'), selCity = $('selCity');
+      const selHairM = $('selHairM'), colHairM = $('colHairM'), selAccM = $('selAccM');
+      const selHairF = $('selHairF'), colHairF = $('colHairF'), selAccF = $('selAccF');
+      const chatF = $('chatF'), chatM = $('chatM'), btnSendChat = $('btnSendChat');
+      const roomCodeInput = $('roomCode'), btnSyncRoom = $('btnSyncRoom'), roomStatus = $('roomStatus');
+      const upAccM = $('upAccM'), upAccF = $('upAccF'), btnClearUp = $('btnClearUp');
+      const upFaceM = $('upFaceM'), upFaceF = $('upFaceF'), btnClearFace = $('btnClearFace');
       const btnUmbrella = $('btnUmbrella'), btnRomance = $('btnRomance');
       const btnToggleHud = $('btnToggleHud'), controlPanel = $('controlPanel');
       const audioFile = $('audioFile'), audioUrl = $('audioUrl'), btnPlayMusic = $('btnPlayMusic'), bgAudio = $('bgAudio');
+      const embedWrap = $('embedWrap'), embedFrame = $('embedFrame'), btnCloseEmbed = $('btnCloseEmbed');
+      const inLoveDate = $('inLoveDate'), loveBadge = $('loveBadge'), btnClearDate = $('btnClearDate');
+      const btnSnap = $('btnSnap'), btnMissYou = $('btnMissYou'), btnCapsule = $('btnCapsule'), btnTarot = $('btnTarot'), btnWish = $('btnWish'), extraBox = $('extraBox');
+
+      // 5. Unique Signature Upgrade: Synced Shooting Star Wish!
+      const launchShootingStar = (wish) => {
+        const w = canvas.clientWidth || 640, h = canvas.clientHeight || 360;
+        state.shootingStars.push({
+          x: Math.random() * w * 0.4,
+          y: 28 + Math.random() * (h * 0.25),
+          vx: 260 + Math.random() * 120,
+          vy: 75 + Math.random() * 45,
+          life: 0, maxLife: 1.5
+        });
+        if (wish) { state.wishText = wish; state.wishTimer = 6.5; }
+      };
+      if (btnWish) btnWish.onclick = () => {
+        if (!extraBox) return;
+        extraBox.classList.remove('hidden');
+        extraBox.innerHTML = `<div style="display:flex;gap:6px;align-items:center"><input id="inWish" type="text" class="chat-in" maxlength="60" placeholder="🌠 Viết điều ước..." /><button id="btnSendWish" class="btn-sm btn-amber" type="button">Thả</button></div>`;
+        const sw = $('btnSendWish'), iw = $('inWish');
+        const fire = () => {
+          const tx = (iw.value || '').trim() || 'Mong hai ta luôn bình yên & hạnh phúc ✨';
+          launchShootingStar(tx);
+          iw.value = '';
+          if (state.roomConnected) {
+            fetch(`${state.fbBaseUrl}/rooms/${encodeURIComponent(state.roomId)}.json`, {
+              method: 'PATCH',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ wishText: tx, wishTs: Date.now() })
+            }).catch(() => {});
+          }
+        };
+        sw.onclick = fire;
+        iw.onkeydown = (e) => { if (e.key === 'Enter') fire(); };
+      };
+
+      // 1. Export Memory Snapshot (PNG)
+      if (btnSnap) btnSnap.onclick = () => {
+        try {
+          const a = document.createElement('a');
+          a.download = `ky-niem-${Date.now()}.png`;
+          a.href = canvas.toDataURL('image/png');
+          a.click();
+        } catch (e) {}
+      };
+
+      // 2. "Nhớ bạn!" Heart Burst (synced via Firebase if connected)
+      const triggerMissYouBurst = () => {
+        const w = canvas.clientWidth || 640, h = canvas.clientHeight || 360;
+        for (let i = 0; i < 18; i++) {
+          state.hearts.push({
+            x: w * 0.25 + Math.random() * w * 0.5,
+            y: h * 0.68 + Math.random() * 40,
+            vy: 42 + Math.random() * 38,
+            size: 6 + Math.random() * 7,
+            phase: Math.random() * 6.28,
+            alpha: 0.92
+          });
+        }
+        if (state.hearts.length > 52) state.hearts.splice(0, state.hearts.length - 52);
+        if (navigator.vibrate) try { navigator.vibrate([40, 30, 40]); } catch (e) {}
+      };
+      if (btnMissYou) btnMissYou.onclick = () => {
+        triggerMissYouBurst();
+        if (state.roomConnected) {
+          fetch(`${state.fbBaseUrl}/rooms/${encodeURIComponent(state.roomId)}.json`, {
+            method: 'PATCH',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ missTs: Date.now() })
+          }).catch(() => {});
+        }
+      };
+
+      // 3. Mini Time Capsule (saved locally with safeGet/safeSet)
+      if (btnCapsule) btnCapsule.onclick = () => {
+        if (!extraBox) return;
+        extraBox.classList.remove('hidden');
+        const saved = safeGet('time_capsule');
+        if (saved) {
+          try {
+            const obj = JSON.parse(saved);
+            const openAt = new Date(`${obj.date}T00:00:00`).getTime();
+            const leftD = Math.ceil((openAt - Date.now()) / 86400000);
+            if (leftD > 0) {
+              extraBox.innerHTML = `⏳ <b>Thư đang khóa</b> — mở vào <b>${obj.date}</b> (còn <b>${leftD} ngày</b>). <button id="btnDelCap" class="btn-sm" style="margin-left:6px">Xóa</button>`;
+            } else {
+              extraBox.innerHTML = `🎉 <b>Thư đã mở (${obj.date}):</b><br/>"${obj.text.replace(/[<>]/g, '')}" <button id="btnDelCap" class="btn-sm" style="margin-left:6px">Xóa</button>`;
+            }
+            const dc = $('btnDelCap');
+            if (dc) dc.onclick = () => { safeSet('time_capsule', ''); btnCapsule.click(); };
+            return;
+          } catch (e) {}
+        }
+        extraBox.innerHTML = `<div style="display:flex;flex-direction:column;gap:5px"><b>⏳ Viết thư gửi tương lai</b><input id="capDate" type="date" class="chat-in" /><input id="capText" type="text" class="chat-in" maxlength="120" placeholder="Lời nhắn gửi cho ngày ấy..." /><button id="btnSaveCap" class="btn-sm btn-amber" type="button">Khóa thư</button></div>`;
+        const sc = $('btnSaveCap');
+        if (sc) sc.onclick = () => {
+          const dt = $('capDate').value, tx = $('capText').value.trim();
+          if (!dt || !tx) return;
+          safeSet('time_capsule', JSON.stringify({ date: dt, text: tx }));
+          btnCapsule.click();
+        };
+      };
+
+      // 4. Lighthearted Couple Fortune (only for fun!)
+      const TAROT_MSGS = [
+        ['☀️ Ánh nắng dịu', 'Hôm nay hai bạn hợp đi dạo hoặc chụp chung 1 tấm ảnh kỷ niệm.'],
+        ['🌙 Gió đêm yên bình', 'Cùng nghe một bài nhạc yêu thích và hỏi nhau: "Hôm nay có gì vui?".'],
+        ['🌸 Hoa nở đúng mùa', 'Một lời khen nhỏ hoặc một cái ôm nhẹ sẽ làm cả ngày thêm ấm áp.'],
+        ['⭐ Sao băng may mắn', 'Viết ra 1 điều nhỏ muốn làm cùng nhau cuối tuần này nhé!'],
+        ['☕ Ly trà ấm', 'Hẹn nhau một buổi cà phê/trà sữa ngắn để trò chuyện thật thư giãn.']
+      ];
+      if (btnTarot) btnTarot.onclick = () => {
+        if (!extraBox) return;
+        extraBox.classList.remove('hidden');
+        const [title, act] = TAROT_MSGS[Math.floor(Math.random() * TAROT_MSGS.length)];
+        extraBox.innerHTML = `<b>${title}</b><br/>${act}<div style="font-size:10px;color:#cbd5e1;margin-top:3px">*(Chỉ để giải trí)*</div>`;
+      };
+
+      const safeGet = (k) => { try { return localStorage.getItem(k) || ''; } catch (e) { return ''; } };
+      const safeSet = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
+      const updateLoveDays = () => {
+        const val = inLoveDate ? inLoveDate.value : '';
+        safeSet('love_start_date', val || '');
+        if (!val) {
+          if (loveBadge) loveBadge.textContent = '💕 Thêm ngày quen nhau';
+          return;
+        }
+        const diffMs = Math.max(0, Date.now() - new Date(`${val}T00:00:00`).getTime());
+        const d = Math.floor(diffMs / 86400000);
+        const h = Math.floor((diffMs % 86400000) / 3600000);
+        const m = Math.floor((diffMs % 3600000) / 60000);
+        const next = d < 100 ? `Mốc 100: còn ${100 - d}n` : (d < 365 ? `Mốc 365: còn ${365 - d}n` : (d < 1000 ? `Mốc 1000: còn ${1000 - d}n` : 'Mốc 1000+ 🎉'));
+        if (loveBadge) loveBadge.textContent = `💕 ${d} ngày ${h}g${m}p • ${next}`;
+      };
+      if (inLoveDate) {
+        inLoveDate.value = safeGet('love_start_date');
+        inLoveDate.onchange = updateLoveDays;
+        if (btnClearDate) btnClearDate.onclick = () => { inLoveDate.value = ''; updateLoveDays(); };
+        updateLoveDays();
+        setInterval(updateLoveDays, 15000);
+      }
+      const musicQuery = $('musicQuery'), btnSearchMusic = $('btnSearchMusic'), btnClearMusicRes = $('btnClearMusicRes'), musicResults = $('musicResults');
+
+      const searchITunes = async () => {
+        const q = (musicQuery.value || '').trim();
+        if (!q) return;
+        musicResults.classList.remove('hidden');
+        musicResults.innerHTML = '<div style="font-size:11px;color:#fde68a;padding:4px">Đang tìm...</div>';
+        try {
+          const res = await fetch(`https://itunes.apple.com/search?term=${encodeURIComponent(q)}&media=music&limit=8`);
+          const data = await res.json();
+          const items = (data.results || []).filter(t => t.previewUrl);
+          if (!items.length) {
+            musicResults.innerHTML = '<div style="font-size:11px;color:#cbd5e1;padding:4px">Không tìm thấy bài phù hợp.</div>';
+            return;
+          }
+          musicResults.innerHTML = '';
+          for (const t of items) {
+            const row = document.createElement('button');
+            row.type = 'button';
+            row.style.cssText = 'display:flex;align-items:center;gap:8px;width:100%;text-align:left;padding:5px 7px;border-radius:8px;border:1px solid rgba(255,255,255,0.12);background:rgba(255,255,255,0.06);color:#fff;cursor:pointer;font-size:11px';
+            row.innerHTML = `<img src="${t.artworkUrl60 || ''}" style="width:28px;height:28px;border-radius:5px;object-fit:cover;flex-shrink:0" /><div style="min-width:0;flex:1"><div style="font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${t.trackName}</div><div style="color:#cbd5e1;font-size:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${t.artistName}</div></div><span style="color:#fbbf24;font-weight:700">▶</span>`;
+            row.onclick = () => {
+              toggleLofi(false);
+              if (embedWrap) { embedWrap.classList.add('hidden'); embedFrame.src = ''; }
+              bgAudio.src = t.previewUrl;
+              bgAudio.play().then(syncMusicBtn).catch(() => {});
+            };
+            musicResults.appendChild(row);
+          }
+        } catch (e) {
+          musicResults.innerHTML = '<div style="font-size:11px;color:#fda4af;padding:4px">Lỗi kết nối khi tìm nhạc.</div>';
+        }
+      };
+      if (btnSearchMusic) btnSearchMusic.onclick = searchITunes;
+      if (musicQuery) musicQuery.onkeydown = (e) => { if (e.key === 'Enter') searchITunes(); };
+      if (btnClearMusicRes) btnClearMusicRes.onclick = () => { musicResults.classList.add('hidden'); };
+
+      const tryEmbedUrl = (raw) => {
+        const u = (raw || '').trim();
+        if (!u) return false;
+        let embedSrc = '';
+        if (u.includes('open.spotify.com/')) {
+          embedSrc = u.replace('open.spotify.com/', 'open.spotify.com/embed/').split('?')[0];
+        } else if (u.includes('soundcloud.com/')) {
+          embedSrc = `https://w.soundcloud.com/player/?url=${encodeURIComponent(u)}&color=%23f59e0b&auto_play=true&visual=false`;
+        } else if (u.includes('youtube.com/watch') || u.includes('youtu.be/')) {
+          const m = u.match(/(?:v=|youtu\.be\/)([A-Za-z0-9_-]{6,})/);
+          if (m) embedSrc = `https://www.youtube.com/embed/${m[1]}?autoplay=1`;
+        }
+        if (embedSrc) {
+          toggleLofi(false);
+          bgAudio.pause();
+          embedFrame.src = embedSrc;
+          embedWrap.classList.remove('hidden');
+          btnPlayMusic.textContent = '⏸ Đang mở';
+          return true;
+        }
+        return false;
+      };
+      if (btnCloseEmbed) {
+        btnCloseEmbed.onclick = () => {
+          embedFrame.src = '';
+          embedWrap.classList.add('hidden');
+          btnPlayMusic.textContent = '▶ Phát';
+        };
+      }
 
       const OUTFITS = {
         winter: { fCoat1: '#f48498', fCoat2: '#d96077', fScarf: '#f59e0b', mCoat1: '#2b4c6f', mCoat2: '#1d3552', mScarf: '#d97706', mScarfTail: '#ea580c' },
+        summer: { fCoat1: '#fde047', fCoat2: '#eab308', fScarf: '#38bdf8', mCoat1: '#0ea5e9', mCoat2: '#0284c7', mScarf: '#fef08a', mScarfTail: '#facc15' },
+        sun:    { fCoat1: '#fb923c', fCoat2: '#ea580c', fScarf: '#fef08a', mCoat1: '#2dd4bf', mCoat2: '#0d9488', mScarf: '#fdba74', mScarfTail: '#fb923c' },
         tet:    { fCoat1: '#ef4444', fCoat2: '#b91c1c', fScarf: '#fde047', mCoat1: '#1d4ed8', mCoat2: '#1e3a8a', mScarf: '#facc15', mScarfTail: '#eab308' },
         xmas:   { fCoat1: '#dc2626', fCoat2: '#991b1b', fScarf: '#fef3c7', mCoat1: '#166534', mCoat2: '#14532d', mScarf: '#ef4444', mScarfTail: '#dc2626' },
         pastel: { fCoat1: '#f9a8d4', fCoat2: '#ec4899', fScarf: '#fef08a', mCoat1: '#6366f1', mCoat2: '#4338ca', mScarf: '#fbcfe8', mScarfTail: '#f472b6' },
         mono:   { fCoat1: '#64748b', fCoat2: '#334155', fScarf: '#e2e8f0', mCoat1: '#1e293b', mCoat2: '#0f172a', mScarf: '#94a3b8', mScarfTail: '#64748b' }
+      };
+
+      const CITIES = {
+        // Việt Nam - Miền Bắc
+        hanoi:    { name: 'Hà Nội',       lat: 21.0285, lon: 105.8542 },
+        haiphong: { name: 'Hải Phòng',    lat: 20.8449, lon: 106.6881 },
+        sapa:     { name: 'Sa Pa',        lat: 22.3364, lon: 103.8438 },
+        halong:     { name: 'Hạ Long',      lat: 20.9599, lon: 107.0425 },
+        hagiang:    { name: 'Hà Giang',     lat: 22.8233, lon: 104.9836 },
+        ninhbinh:   { name: 'Ninh Bình',    lat: 20.2506, lon: 105.9745 },
+        namdinh:    { name: 'Nam Định',     lat: 20.4388, lon: 106.1621 },
+        thaibinh:   { name: 'Thái Bình',    lat: 20.4463, lon: 106.3366 },
+        laocai:     { name: 'Lào Cai',      lat: 22.4856, lon: 103.9707 },
+        sonla:      { name: 'Sơn La',       lat: 21.3256, lon: 103.9188 },
+        thainguyen: { name: 'Thái Nguyên',  lat: 21.5942, lon: 105.8482 },
+        phutho:     { name: 'Phú Thọ',      lat: 21.3227, lon: 105.4020 },
+        bacninh:    { name: 'Bắc Ninh',     lat: 21.1861, lon: 106.0763 },
+        // Việt Nam - Miền Trung & Tây Nguyên
+        thanhhoa: { name: 'Thanh Hóa',    lat: 19.8067, lon: 105.7852 },
+        vinh:     { name: 'Vinh',         lat: 18.6796, lon: 105.6813 },
+        hue:      { name: 'Huế',          lat: 16.4637, lon: 107.5909 },
+        danang:   { name: 'Đà Nẵng',      lat: 16.0544, lon: 108.2022 },
+        hoian:    { name: 'Hội An',       lat: 15.8801, lon: 108.3380 },
+        quynhon:  { name: 'Quy Nhơn',     lat: 13.7830, lon: 109.2197 },
+        nhatrang: { name: 'Nha Trang',    lat: 12.2388, lon: 109.1967 },
+        dalat:    { name: 'Đà Lạt',       lat: 11.9404, lon: 108.4583 },
+        bmt:      { name: 'Buôn Ma Thuột',lat: 12.6667, lon: 108.0500 },
+        // Việt Nam - Miền Nam
+        hcmc:     { name: 'TP.HCM',       lat: 10.8231, lon: 106.6297 },
+        vungtau:  { name: 'Vũng Tàu',     lat: 10.3460, lon: 107.0843 },
+        cantho:   { name: 'Cần Thơ',      lat: 10.0452, lon: 105.7469 },
+        phuquoc:  { name: 'Phú Quốc',     lat: 10.2899, lon: 103.9840 },
+        camau:    { name: 'Cà Mau',       lat: 9.1768,  lon: 105.1524 },
+        // Châu Á
+        seoul:    { name: 'Seoul',        lat: 37.5665, lon: 126.9780 },
+        busan:    { name: 'Busan',        lat: 35.1796, lon: 129.0756 },
+        tokyo:    { name: 'Tokyo',        lat: 35.6762, lon: 139.6503 },
+        osaka:    { name: 'Osaka',        lat: 34.6937, lon: 135.5023 },
+        sapporo:  { name: 'Sapporo',      lat: 43.0618, lon: 141.3545 },
+        beijing:  { name: 'Bắc Kinh',     lat: 39.9042, lon: 116.4074 },
+        shanghai: { name: 'Thượng Hải',   lat: 31.2304, lon: 121.4737 },
+        taipei:   { name: 'Đài Bắc',      lat: 25.0330, lon: 121.5654 },
+        bangkok:  { name: 'Bangkok',      lat: 13.7563, lon: 100.5018 },
+        singapore:{ name: 'Singapore',    lat: 1.3521,  lon: 103.8198 },
+        // Châu Âu & Khác
+        paris:    { name: 'Paris',        lat: 48.8566, lon: 2.3522 },
+        london:   { name: 'London',       lat: 51.5074, lon: -0.1278 },
+        berlin:   { name: 'Berlin',       lat: 52.5200, lon: 13.4050 },
+        rome:     { name: 'Rome',         lat: 41.9028, lon: 12.4964 },
+        zurich:   { name: 'Zurich',       lat: 47.3769, lon: 8.5417 },
+        moscow:   { name: 'Moscow',       lat: 55.7558, lon: 37.6173 },
+        newyork:  { name: 'New York',     lat: 40.7128, lon: -74.0060 },
+        la:       { name: 'Los Angeles',  lat: 34.0522, lon: -118.2437 },
+        toronto:  { name: 'Toronto',      lat: 43.6532, lon: -79.3832 },
+        sydney:   { name: 'Sydney',       lat: -33.8688,lon: 151.2093 }
       };
 
       const state = {
@@ -347,7 +897,13 @@
         maleCm: 165, femaleCm: 156,
         speedMode: 'slow', mapMode: 'mixed', weather: 'snow_rain', outfit: 'winter',
         charMode: 'both', stance: 'stand', pose: 'arm',
-        useUmbrella: true, romance: true,
+        useUmbrella: true, romance: true, petMode: 'all',
+        hairM: 'short', hairColM: '#2d1e1c', accM: 'none', customImgM: null, customFaceM: null,
+        hairF: 'shoulder', hairColF: '#c1292e', accF: 'none', customImgF: null, customFaceF: null,
+        msgF: '', msgM: '', msgTimerF: 0, msgTimerM: 0,
+        lastTsF: 0, lastTsM: 0, roomConnected: false, roomId: 'yeu', fbBaseUrl: 'https://thudi-8e8d2-default-rtdb.firebaseio.com',
+        shootingStars: [], wishText: '', wishTimer: 0,
+        liveInfo: '', seasonMode: 'auto', isNightLive: false,
         walkPhase: 0, worldOffset: 0, lastTime: performance.now(),
         breathTimerMale: 0.2, breathTimerFemale: 1.1, fireworkTimer: 0.15,
         breaths: [], snowflakes: [], raindrops: [], hearts: [], rockets: [], fireworks: [], stars: []
@@ -371,10 +927,82 @@
         updateSliderTrack(maleRange, '#38bdf8');
         updateSliderTrack(femaleRange, '#fb7185');
         const mL = (state.maleName || 'Nam').trim(), fL = (state.femaleName || 'Nữ').trim();
-        if (state.charMode === 'male') { diffBadge.textContent = `${mL} • ${state.maleCm} cm`; return; }
-        if (state.charMode === 'female') { diffBadge.textContent = `${fL} • ${state.femaleCm} cm`; return; }
-        const d = state.maleCm - state.femaleCm;
-        diffBadge.textContent = d > 0 ? `${mL} cao hơn ${fL} ${d} cm` : (d < 0 ? `${fL} cao hơn ${mL} ${Math.abs(d)} cm` : `${mL} & ${fL} cao bằng nhau (${state.maleCm} cm)`);
+        let baseTxt = '';
+        if (state.charMode === 'male') baseTxt = `${mL} • ${state.maleCm} cm`;
+        else if (state.charMode === 'female') baseTxt = `${fL} • ${state.femaleCm} cm`;
+        else {
+          const d = state.maleCm - state.femaleCm;
+          baseTxt = d > 0 ? `${mL} cao hơn ${fL} ${d} cm` : (d < 0 ? `${fL} cao hơn ${mL} ${Math.abs(d)} cm` : `${mL} & ${fL} cao bằng nhau (${state.maleCm} cm)`);
+        }
+        diffBadge.textContent = state.liveInfo ? `${state.liveInfo} | ${baseTxt}` : baseTxt;
+      }
+
+      async function syncCityWeather(cityKey) {
+        if (cityKey === 'manual' || !CITIES[cityKey]) {
+          state.liveInfo = '';
+          state.seasonMode = 'auto';
+          state.isNightLive = false;
+          syncHeightUI();
+          return;
+        }
+        const c = CITIES[cityKey];
+        state.liveInfo = `Đang tải ${c.name}...`;
+        syncHeightUI();
+        try {
+          const url = `https://api.open-meteo.com/v1/forecast?latitude=${c.lat}&longitude=${c.lon}&current=temperature_2m,weather_code,is_day&timezone=auto`;
+          const res = await fetch(url);
+          const data = await res.json();
+          const cur = data.current || {};
+          const temp = Math.round(cur.temperature_2m ?? 20);
+          const code = Number(cur.weather_code ?? 0);
+          const isDay = Number(cur.is_day ?? 1) === 1;
+          state.isNightLive = !isDay;
+
+          // Map WMO weather code to scene weather
+          if ((code >= 71 && code <= 77) || (code >= 85 && code <= 86)) {
+            state.weather = 'snow';
+          } else if (code >= 66 && code <= 67) {
+            state.weather = 'snow_rain';
+          } else if ((code >= 51 && code <= 65) || (code >= 80 && code <= 82) || code >= 95) {
+            state.weather = 'rain';
+          } else {
+            state.weather = 'clear';
+          }
+          if (selWeather) selWeather.value = state.weather;
+
+          // Auto toggle umbrella when raining/snowing
+          if (state.weather === 'rain' || state.weather === 'snow_rain') {
+            state.useUmbrella = true;
+          } else {
+            state.useUmbrella = false;
+          }
+          syncUmbrellaBtn();
+
+          // Map month + hemisphere (Southern hemisphere flips seasons!) to season
+          const m = new Date().getMonth() + 1;
+          const isSouth = c.lat < 0;
+          let autoSeason = 'spring';
+          if (m >= 3 && m <= 5) autoSeason = isSouth ? 'autumn' : 'spring';
+          else if (m >= 6 && m <= 8) autoSeason = isSouth ? 'winter' : 'summer';
+          else if (m >= 9 && m <= 11) autoSeason = isSouth ? 'spring' : 'autumn';
+          else autoSeason = isSouth ? 'summer' : 'winter';
+          state.seasonMode = autoSeason;
+          selSeason.value = autoSeason;
+          const sNames = { spring: 'Xuân', summer: 'Hạ', autumn: 'Thu', winter: 'Đông' };
+          const seasonLabel = sNames[autoSeason];
+          // Auto-match outfit to season & weather
+          if (state.mapMode !== 'tet') {
+            const seasonOutfit = autoSeason === 'winter' ? 'winter' : (autoSeason === 'autumn' ? 'xmas' : (autoSeason === 'spring' ? 'pastel' : 'summer'));
+            state.outfit = seasonOutfit;
+            if (selOutfit) selOutfit.value = seasonOutfit;
+          }
+
+          state.liveInfo = `${c.name} ${temp}°C • ${seasonLabel}${isDay ? '' : ' (Đêm)'}`;
+          syncHeightUI();
+        } catch (err) {
+          state.liveInfo = `Không tải được ${c.name}`;
+          syncHeightUI();
+        }
       }
 
       function syncUmbrellaBtn() {
@@ -397,7 +1025,7 @@
       };
       btnToggleHud.onclick = () => {
         const hid = controlPanel.classList.toggle('hidden');
-        btnToggleHud.textContent = hid ? '⚙️ Hiện bảng' : '⚙️ Ẩn bảng';
+        btnToggleHud.textContent = hid ? '☰ Menu' : '✕ Đóng';
         setTimeout(resizeCanvas, 20);
       };
 
@@ -405,39 +1033,214 @@
         state.mapMode = e.target.value;
         state.breaths = []; state.rockets = []; state.fireworks = [];
         if (state.mapMode === 'fireworks') {
-          state.weather = 'clear'; selWeather.value = 'clear';
+          state.weather = 'clear'; if (selWeather) selWeather.value = 'clear';
           state.useUmbrella = false; syncUmbrellaBtn();
           spawnFireworkBurst(canvas.clientWidth * 0.32, canvas.clientHeight * 0.26);
           spawnFireworkBurst(canvas.clientWidth * 0.68, canvas.clientHeight * 0.22);
         } else if (state.mapMode === 'tet') {
-          if (state.weather === 'snow_rain' || state.weather === 'snow') { state.weather = 'clear'; selWeather.value = 'clear'; }
+          if (state.weather === 'snow_rain' || state.weather === 'snow') { state.weather = 'clear'; if (selWeather) selWeather.value = 'clear'; }
           state.useUmbrella = false; syncUmbrellaBtn();
         }
       };
-      selWeather.onchange = (e) => { state.weather = e.target.value; };
+      if (selWeather) selWeather.onchange = (e) => { state.weather = e.target.value; };
       selOutfit.onchange = (e) => { state.outfit = e.target.value; };
       selChars.onchange = (e) => { state.charMode = e.target.value; syncHeightUI(); };
       selStance.onchange = (e) => { state.stance = e.target.value; state.breaths = []; };
       selPose.onchange = (e) => { state.pose = e.target.value; state.breaths = []; };
       selNamePos.onchange = (e) => { state.namePos = e.target.value; };
+      if (selPet) selPet.onchange = (e) => { state.petMode = e.target.value; };
+      selSeason.onchange = (e) => {
+        const v = e.target.value;
+        if (v === 'auto') {
+          const m = new Date().getMonth() + 1;
+          state.seasonMode = (m >= 3 && m <= 5) ? 'spring' : (m >= 6 && m <= 8) ? 'summer' : (m >= 9 && m <= 11) ? 'autumn' : 'winter';
+        } else {
+          state.seasonMode = v;
+        }
+        if (state.mapMode !== 'tet') {
+          const seasonOutfit = state.seasonMode === 'winter' ? 'winter' : (state.seasonMode === 'autumn' ? 'xmas' : (state.seasonMode === 'spring' ? 'pastel' : 'summer'));
+          state.outfit = seasonOutfit;
+          if (selOutfit) selOutfit.value = seasonOutfit;
+        }
+      };
+      selCity.onchange = (e) => { syncCityWeather(e.target.value); };
+      selHairM.onchange = (e) => { state.hairM = e.target.value; };
+      colHairM.oninput = (e) => { state.hairColM = e.target.value; };
+      selAccM.onchange = (e) => { state.accM = e.target.value; };
+      selHairF.onchange = (e) => { state.hairF = e.target.value; };
+      colHairF.oninput = (e) => { state.hairColF = e.target.value; };
+      selAccF.onchange = (e) => { state.accF = e.target.value; };
+
+      const pushChatToFirebase = async (side, text) => {
+        if (!state.roomConnected) return;
+        const ts = Date.now();
+        const payload = side === 'F' ? { msgF: text, tsF: ts } : { msgM: text, tsM: ts };
+        try {
+          await fetch(`${state.fbBaseUrl}/rooms/${encodeURIComponent(state.roomId)}.json`, {
+            method: 'PATCH',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+        } catch (e) {}
+      };
+
+      const pollFirebaseRoom = async () => {
+        if (!state.roomConnected) return;
+        try {
+          const res = await fetch(`${state.fbBaseUrl}/rooms/${encodeURIComponent(state.roomId)}.json`);
+          if (!res.ok) return;
+          const data = await res.json();
+          if (!data) return;
+          if (data.msgF && data.tsF && data.tsF > state.lastTsF) {
+            state.lastTsF = data.tsF;
+            state.msgF = data.msgF;
+            state.msgTimerF = 8.0;
+          }
+          if (data.msgM && data.tsM && data.tsM > state.lastTsM) {
+            state.lastTsM = data.tsM;
+            state.msgM = data.msgM;
+            state.msgTimerM = 8.0;
+          }
+          if (data.missTs && data.missTs > (state.lastMissTs || 0)) {
+            state.lastMissTs = data.missTs;
+            triggerMissYouBurst();
+          }
+          if (data.wishTs && data.wishTs > (state.lastWishTs || 0)) {
+            state.lastWishTs = data.wishTs;
+            launchShootingStar(data.wishText || '');
+          }
+        } catch (e) {}
+      };
+
+      let roomPollTimer = null;
+      btnSyncRoom.onclick = async () => {
+        const rid = (roomCodeInput.value || '').trim() || 'yeu';
+        state.roomId = rid;
+        if (state.roomConnected) {
+          state.roomConnected = false;
+          clearInterval(roomPollTimer);
+          btnSyncRoom.textContent = '🌐 Kết nối chat';
+          roomStatus.textContent = 'Đã ngắt';
+          return;
+        }
+        roomStatus.textContent = 'Đang nối...';
+        try {
+          let ok = false;
+          for (const base of [
+            'https://thudi-8e8d2-default-rtdb.firebaseio.com',
+            'https://thudi-8e8d2-default-rtdb.asia-southeast1.firebasedatabase.app'
+          ]) {
+            const r = await fetch(`${base}/rooms/${encodeURIComponent(rid)}.json`);
+            if (r.ok) { state.fbBaseUrl = base; ok = true; break; }
+          }
+          if (ok) {
+            state.roomConnected = true;
+            btnSyncRoom.textContent = '🟢 Ngắt nối';
+            roomStatus.textContent = `Phòng: ${rid}`;
+            pollFirebaseRoom();
+            roomPollTimer = setInterval(pollFirebaseRoom, 1200);
+          } else {
+            roomStatus.textContent = 'Lỗi quyền RTDB';
+          }
+        } catch (e) {
+          roomStatus.textContent = 'Lỗi mạng';
+        }
+      };
+
+      const sendChat = () => {
+        const tf = chatF.value.trim(), tm = chatM.value.trim();
+        if (tf) { state.msgF = tf; state.msgTimerF = 8.0; state.lastTsF = Date.now(); chatF.value = ''; pushChatToFirebase('F', tf); }
+        if (tm) { state.msgM = tm; state.msgTimerM = 8.0; state.lastTsM = Date.now(); chatM.value = ''; pushChatToFirebase('M', tm); }
+      };
+      btnSendChat.onclick = sendChat;
+      chatF.onkeydown = (e) => { if (e.key === 'Enter') sendChat(); };
+      chatM.onkeydown = (e) => { if (e.key === 'Enter') sendChat(); };
+
+      const loadCustomImg = (file, targetKey) => {
+        if (!file) return;
+        const img = new Image();
+        img.onload = () => { state[targetKey] = img; };
+        img.src = URL.createObjectURL(file);
+      };
+      upAccM.onchange = (e) => loadCustomImg(e.target.files && e.target.files[0], 'customImgM');
+      upAccF.onchange = (e) => loadCustomImg(e.target.files && e.target.files[0], 'customImgF');
+      btnClearUp.onclick = () => { state.customImgM = null; state.customImgF = null; upAccM.value = ''; upAccF.value = ''; };
+      upFaceM.onchange = (e) => loadCustomImg(e.target.files && e.target.files[0], 'customFaceM');
+      upFaceF.onchange = (e) => loadCustomImg(e.target.files && e.target.files[0], 'customFaceF');
+      btnClearFace.onclick = () => { state.customFaceM = null; state.customFaceF = null; upFaceM.value = ''; upFaceF.value = ''; };
 
       // Audio Player
-      const syncMusicBtn = () => { btnPlayMusic.textContent = bgAudio.paused ? '▶ Phát' : '⏸ Dừng'; };
+      // Built-in gentle lo-fi winter piano/music-box (Web Audio API, no MP3 needed!)
+      let lofiCtx = null, lofiTimer = null, lofiPlaying = false, lofiStep = 0;
+      const lofiNotes = [
+        [261.63, 329.63, 392.00, 493.88], // Cmaj7
+        [220.00, 261.63, 329.63, 392.00], // Am7
+        [174.61, 220.00, 261.63, 329.63], // Fmaj7
+        [196.00, 246.94, 293.66, 392.00]  // G6
+      ];
+      const lofiMelody = [523.25, 659.25, 587.33, 523.25, 493.88, 392.00, 440.00, 523.25];
+      function playSoftTone(freq, dur, vol) {
+        if (!lofiCtx) return;
+        const osc = lofiCtx.createOscillator();
+        const gain = lofiCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.value = freq;
+        const now = lofiCtx.currentTime;
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.exponentialRampToValueAtTime(vol, now + 0.06);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+        osc.connect(gain); gain.connect(lofiCtx.destination);
+        osc.start(now); osc.stop(now + dur + 0.05);
+      }
+      function toggleLofi(start) {
+        if (start) {
+          if (!lofiCtx) lofiCtx = new (window.AudioContext || window.webkitAudioContext)();
+          if (lofiCtx.state === 'suspended') lofiCtx.resume();
+          lofiPlaying = true;
+          const tick = () => {
+            if (!lofiPlaying) return;
+            const chord = lofiNotes[Math.floor(lofiStep / 2) % lofiNotes.length];
+            if (lofiStep % 2 === 0) chord.forEach((f) => playSoftTone(f, 2.2, 0.025));
+            playSoftTone(lofiMelody[lofiStep % lofiMelody.length], 1.1, 0.032);
+            lofiStep++;
+          };
+          tick();
+          lofiTimer = setInterval(tick, 1150);
+          btnPlayMusic.textContent = '⏸ Dừng';
+        } else {
+          lofiPlaying = false;
+          clearInterval(lofiTimer);
+          btnPlayMusic.textContent = '▶ Phát';
+        }
+      }
+
+      const syncMusicBtn = () => { btnPlayMusic.textContent = (bgAudio.paused && !lofiPlaying) ? '▶ Phát' : '⏸ Dừng'; };
       audioFile.onchange = (e) => {
         const f = e.target.files && e.target.files[0];
         if (!f) return;
+        toggleLofi(false);
         bgAudio.src = URL.createObjectURL(f);
         bgAudio.play().then(syncMusicBtn).catch(() => {});
       };
       audioUrl.onchange = () => {
-        if (!audioUrl.value.trim()) return;
-        bgAudio.src = audioUrl.value.trim();
+        const u = audioUrl.value.trim();
+        if (!u) return;
+        if (tryEmbedUrl(u)) return;
+        toggleLofi(false);
+        embedWrap.classList.add('hidden'); embedFrame.src = '';
+        bgAudio.src = u;
         bgAudio.play().then(syncMusicBtn).catch(() => {});
       };
       btnPlayMusic.onclick = () => {
-        if (!bgAudio.src && audioUrl.value.trim()) bgAudio.src = audioUrl.value.trim();
-        if (!bgAudio.src) return;
-        bgAudio.paused ? bgAudio.play().then(syncMusicBtn).catch(() => {}) : (bgAudio.pause(), syncMusicBtn());
+        const u = audioUrl.value.trim();
+        if (u && tryEmbedUrl(u)) return;
+        if (bgAudio.src || u) {
+          if (!bgAudio.src && u) bgAudio.src = u;
+          toggleLofi(false);
+          bgAudio.paused ? bgAudio.play().then(syncMusicBtn).catch(() => {}) : (bgAudio.pause(), syncMusicBtn());
+        } else {
+          toggleLofi(!lofiPlaying);
+        }
       };
 
       function initParticles(w, h) {
@@ -450,7 +1253,7 @@
       function resizeCanvas() {
         const r = canvas.getBoundingClientRect();
         if (!r.width || !r.height) return;
-        const dpr = window.devicePixelRatio || 1;
+        const dpr = Math.min(window.devicePixelRatio || 1, 1.75);
         canvas.width = Math.round(r.width * dpr);
         canvas.height = Math.round(r.height * dpr);
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -553,6 +1356,95 @@
 
         ctx.fillStyle = '#1f1726';
         ctx.beginPath(); ctx.moveTo(x - 14, topY + 6); ctx.lineTo(x, topY - 4); ctx.lineTo(x + 14, topY + 6); ctx.closePath(); ctx.fill();
+        ctx.restore();
+      }
+
+      function drawParkSlide(x, groundY) {
+        ctx.save();
+        // Ladder & platform
+        ctx.strokeStyle = '#334155'; ctx.lineWidth = 3.2; ctx.lineCap = 'round';
+        ctx.beginPath(); ctx.moveTo(x, groundY); ctx.lineTo(x + 8, groundY - 46); ctx.moveTo(x + 12, groundY); ctx.lineTo(x + 12, groundY - 46); ctx.stroke();
+        // Ladder rungs
+        ctx.lineWidth = 2;
+        for (let r = 1; r <= 4; r++) {
+          ctx.beginPath(); ctx.moveTo(x + r * 1.6, groundY - r * 9.5); ctx.lineTo(x + 12, groundY - r * 9.5); ctx.stroke();
+        }
+        // Top deck
+        ctx.fillStyle = '#0284c7'; ctx.beginPath(); ctx.roundRect(x + 6, groundY - 48, 20, 6, 2); ctx.fill();
+        // Curved yellow slide chute
+        ctx.strokeStyle = '#f59e0b'; ctx.lineWidth = 7; ctx.lineCap = 'round';
+        ctx.beginPath(); ctx.moveTo(x + 22, groundY - 45); ctx.quadraticCurveTo(x + 42, groundY - 38, x + 60, groundY - 4); ctx.stroke();
+        ctx.strokeStyle = '#fef08a'; ctx.lineWidth = 2.2;
+        ctx.beginPath(); ctx.moveTo(x + 22, groundY - 47); ctx.quadraticCurveTo(x + 42, groundY - 40, x + 60, groundY - 6); ctx.stroke();
+        ctx.restore();
+      }
+
+      function drawParkLake(x, groundY, now) {
+        ctx.save();
+        const lw = 148, lh = 22, ly = groundY - 8;
+        const lg = ctx.createLinearGradient(x, ly - lh, x, ly + 4);
+        lg.addColorStop(0, '#38bdf8'); lg.addColorStop(1, '#0369a1');
+        ctx.fillStyle = lg;
+        ctx.beginPath(); ctx.ellipse(x + lw * 0.5, ly - 4, lw * 0.5, lh * 0.55, 0, 0, Math.PI * 2); ctx.fill();
+        // Gentle water ripples
+        ctx.strokeStyle = 'rgba(255,255,255,0.55)'; ctx.lineWidth = 1.4;
+        for (let i = 0; i < 3; i++) {
+          const rx = x + 32 + i * 42 + Math.sin(now * 0.002 + i) * 5;
+          const ry = ly - 6 + (i % 2) * 5;
+          ctx.beginPath(); ctx.moveTo(rx - 10, ry); ctx.lineTo(rx + 10, ry); ctx.stroke();
+        }
+        // Protective safety railing around the lake
+        ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 2; ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(x - 4, groundY - 19); ctx.lineTo(x + lw + 4, groundY - 19);
+        ctx.moveTo(x - 4, groundY - 11); ctx.lineTo(x + lw + 4, groundY - 11);
+        for (let rx = x; rx <= x + lw; rx += 24) {
+          ctx.moveTo(rx, groundY - 21); ctx.lineTo(rx, groundY - 2);
+        }
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      function drawParkPeople(base, groundY) {
+        const drawSeatedPerson = (px, h, col, scarf, hairCol, cane) => {
+          ctx.save();
+          const seatY = groundY - 14;
+          // Legs bent down from bench seat
+          ctx.strokeStyle = '#1e293b'; ctx.lineWidth = 3.2; ctx.lineCap = 'round';
+          ctx.beginPath(); ctx.moveTo(px - 3, seatY); ctx.lineTo(px - 3, groundY); ctx.moveTo(px + 3, seatY); ctx.lineTo(px + 3, groundY); ctx.stroke();
+          // Seated torso on bench
+          ctx.fillStyle = col; ctx.beginPath(); ctx.roundRect(px - h * 0.14, seatY - h * 0.44, h * 0.28, h * 0.44, 4); ctx.fill();
+          ctx.fillStyle = scarf; ctx.fillRect(px - h * 0.13, seatY - h * 0.45, h * 0.26, 3.2);
+          // Head with tiny eyes looking toward the couple walking by
+          const hy = seatY - h * 0.56;
+          ctx.fillStyle = '#ffe0ce'; ctx.beginPath(); ctx.arc(px, hy, h * 0.125, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = hairCol; ctx.beginPath(); ctx.arc(px, hy - 1.5, h * 0.128, Math.PI, 0, false); ctx.fill();
+          ctx.fillStyle = '#1e1b2e'; ctx.beginPath(); ctx.arc(px - 2, hy + 0.5, 0.9, 0, Math.PI * 2); ctx.arc(px + 2, hy + 0.5, 0.9, 0, Math.PI * 2); ctx.fill();
+          if (cane) {
+            ctx.strokeStyle = '#78350f'; ctx.lineWidth = 2;
+            ctx.beginPath(); ctx.moveTo(px + 9, seatY - 10); ctx.lineTo(px + 11, groundY); ctx.stroke();
+          }
+          ctx.restore();
+        };
+        // Elderly person & adult sitting on the park bench (at base + 350, width 74) watching the couple
+        drawSeatedPerson(base + 371, 48, '#475569', '#f59e0b', '#e2e8f0', true);
+        drawSeatedPerson(base + 402, 54, '#0f766e', '#fde68a', '#292524', false);
+      }
+
+      function drawSlideChild(x, groundY) {
+        // Child sitting right on top of the blue ladder platform ready to slide
+        const cx = x + 15, cy = groundY - 52;
+        ctx.save();
+        // Little legs sitting forward on the blue deck
+        ctx.strokeStyle = '#1e293b'; ctx.lineWidth = 3; ctx.lineCap = 'round';
+        ctx.beginPath(); ctx.moveTo(cx + 2, cy + 5); ctx.lineTo(cx + 11, cy + 6); ctx.stroke();
+        // Pink jacket torso
+        ctx.fillStyle = '#ec4899'; ctx.beginPath(); ctx.roundRect(cx - 5.5, cy - 8, 11, 13, 4); ctx.fill();
+        ctx.fillStyle = '#fef08a'; ctx.fillRect(cx - 4.5, cy - 9, 9, 2.8);
+        // Happy head facing right toward the slide chute
+        ctx.fillStyle = '#ffe0ce'; ctx.beginPath(); ctx.arc(cx, cy - 13.5, 5.2, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#451a03'; ctx.beginPath(); ctx.arc(cx - 0.5, cy - 15, 5.4, Math.PI * 0.9, Math.PI * 2.1); ctx.fill();
+        ctx.fillStyle = '#1e1b2e'; ctx.beginPath(); ctx.arc(cx + 2, cy - 13.5, 0.85, 0, Math.PI * 2); ctx.fill();
         ctx.restore();
       }
 
@@ -712,6 +1604,122 @@
           if (sp.lg) { ctx.beginPath(); ctx.roundRect(sp.x - rad, hy, rad * 2, rad * 1.45, 5); ctx.fill(); }
           ctx.restore();
         }
+      }
+
+      // Draw Character Accessory (beanie, glasses, bunny ears, bow, flower, mask)
+      function drawAccessory(cx, hy, hr, acc, dir) {
+        if (!acc || acc === 'none') return;
+        ctx.save();
+        if (acc === 'beanie') {
+          ctx.fillStyle = '#e11d48';
+          ctx.beginPath(); ctx.arc(cx, hy - hr * 0.35, hr * 1.05, Math.PI, 0, false); ctx.closePath(); ctx.fill();
+          ctx.fillStyle = '#fda4af';
+          ctx.beginPath(); ctx.roundRect(cx - hr * 1.08, hy - hr * 0.45, hr * 2.16, 6.5, 3); ctx.fill();
+          ctx.fillStyle = '#fff';
+          ctx.beginPath(); ctx.arc(cx, hy - hr * 1.42, 4.5, 0, Math.PI * 2); ctx.fill();
+        } else if (acc === 'bunny') {
+          for (const ex of [-hr * 0.38, hr * 0.38]) {
+            ctx.fillStyle = '#fff1f2';
+            ctx.beginPath(); ctx.ellipse(cx + ex, hy - hr * 1.25, 4.2, 11.5, ex < 0 ? -0.14 : 0.14, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = '#fda4af';
+            ctx.beginPath(); ctx.ellipse(cx + ex, hy - hr * 1.22, 2.0, 7.2, ex < 0 ? -0.14 : 0.14, 0, Math.PI * 2); ctx.fill();
+          }
+        } else if (acc === 'bow') {
+          ctx.fillStyle = '#fb7185';
+          ctx.beginPath(); ctx.ellipse(cx - hr * 0.25, hy - hr * 0.92, 6, 4, -0.3, 0, Math.PI * 2); ctx.fill();
+          ctx.beginPath(); ctx.ellipse(cx + hr * 0.25, hy - hr * 0.92, 6, 4, 0.3, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#fff1f2'; ctx.beginPath(); ctx.arc(cx, hy - hr * 0.92, 2.6, 0, Math.PI * 2); ctx.fill();
+        } else if (acc === 'flower') {
+          const fx = cx - dir * hr * 0.55, fy = hy - hr * 0.6;
+          ctx.fillStyle = '#fef08a';
+          for (let i = 0; i < 5; i++) {
+            const a = (Math.PI * 2 * i) / 5;
+            ctx.beginPath(); ctx.arc(fx + Math.cos(a) * 3.8, fy + Math.sin(a) * 3.8, 2.6, 0, Math.PI * 2); ctx.fill();
+          }
+          ctx.fillStyle = '#fb923c'; ctx.beginPath(); ctx.arc(fx, fy, 2.2, 0, Math.PI * 2); ctx.fill();
+        } else if (acc === 'glasses') {
+          ctx.strokeStyle = '#1e293b'; ctx.lineWidth = 1.6;
+          ctx.beginPath(); ctx.arc(cx + dir * hr * 0.42, hy - 1.2, 4.4, 0, Math.PI * 2); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(cx + dir * hr * 0.42 - 4.4, hy - 1.2); ctx.lineTo(cx - dir * hr * 0.2, hy - 2.2); ctx.stroke();
+        } else if (acc === 'mask') {
+          ctx.fillStyle = '#f8fafc';
+          ctx.beginPath(); ctx.roundRect(cx + (dir > 0 ? 0 : -hr * 0.92), hy + 1.5, hr * 0.92, hr * 0.55, 3); ctx.fill();
+          ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 1; ctx.stroke();
+        } else if (acc === 'cap') {
+          ctx.fillStyle = '#1e293b';
+          ctx.beginPath(); ctx.arc(cx, hy - hr * 0.35, hr * 1.05, Math.PI, 0, false); ctx.closePath(); ctx.fill();
+          ctx.beginPath(); ctx.roundRect(cx + (dir > 0 ? -hr * 0.2 : -hr * 1.35), hy - hr * 0.42, hr * 1.55, 4.8, 2.4); ctx.fill();
+        } else if (acc === 'beret') {
+          ctx.fillStyle = '#9f1239';
+          ctx.beginPath(); ctx.ellipse(cx - dir * 3, hy - hr * 0.85, hr * 1.15, hr * 0.45, -dir * 0.18, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#881337'; ctx.beginPath(); ctx.arc(cx - dir * 3, hy - hr * 1.25, 2.4, 0, Math.PI * 2); ctx.fill();
+        } else if (acc === 'sunglasses') {
+          ctx.fillStyle = '#0f172a';
+          ctx.beginPath(); ctx.roundRect(cx + (dir > 0 ? 0 : -hr * 0.82), hy - 4.5, hr * 0.82, 6.2, 2.2); ctx.fill();
+          ctx.strokeStyle = '#e2e8f0'; ctx.lineWidth = 1.2;
+          ctx.beginPath(); ctx.moveTo(cx + (dir > 0 ? 0 : -hr * 0.82), hy - 2.5); ctx.lineTo(cx - dir * hr * 0.2, hy - 3); ctx.stroke();
+        } else if (acc === 'catears') {
+          for (const ex of [-hr * 0.46, hr * 0.46]) {
+            ctx.fillStyle = '#1e1b2e';
+            ctx.beginPath(); ctx.moveTo(cx + ex - 4.5, hy - hr * 0.72); ctx.lineTo(cx + ex, hy - hr * 1.45); ctx.lineTo(cx + ex + 4.5, hy - hr * 0.72); ctx.closePath(); ctx.fill();
+            ctx.fillStyle = '#fda4af';
+            ctx.beginPath(); ctx.moveTo(cx + ex - 2.2, hy - hr * 0.78); ctx.lineTo(cx + ex, hy - hr * 1.22); ctx.lineTo(cx + ex + 2.2, hy - hr * 0.78); ctx.closePath(); ctx.fill();
+          }
+        } else if (acc === 'headset') {
+          ctx.strokeStyle = '#334155'; ctx.lineWidth = 3;
+          ctx.beginPath(); ctx.arc(cx, hy - 2, hr * 1.06, Math.PI * 1.05, Math.PI * 1.95); ctx.stroke();
+          ctx.fillStyle = '#38bdf8';
+          ctx.beginPath(); ctx.roundRect(cx - dir * hr * 0.25 - 4, hy - 3, 8, 10, 3); ctx.fill();
+        } else if (acc === 'crown') {
+          ctx.fillStyle = '#facc15';
+          ctx.beginPath();
+          ctx.moveTo(cx - 9, hy - hr * 0.82); ctx.lineTo(cx - 10, hy - hr * 1.38); ctx.lineTo(cx - 4, hy - hr * 1.08);
+          ctx.lineTo(cx, hy - hr * 1.48); ctx.lineTo(cx + 4, hy - hr * 1.08); ctx.lineTo(cx + 10, hy - hr * 1.38);
+          ctx.lineTo(cx + 9, hy - hr * 0.82); ctx.closePath(); ctx.fill();
+          ctx.fillStyle = '#f43f5e'; ctx.beginPath(); ctx.arc(cx, hy - hr * 1.02, 1.8, 0, Math.PI * 2); ctx.fill();
+        }
+        ctx.restore();
+      }
+
+      // Draw Clean Wrapped Speech Bubbles (never overlaps umbrella or breaks layout)
+      function drawSpeechBubbles(w, info, dt) {
+        if (state.msgTimerF > 0) state.msgTimerF = Math.max(0, state.msgTimerF - dt);
+        if (state.msgTimerM > 0) state.msgTimerM = Math.max(0, state.msgTimerM - dt);
+        const drawOne = (text, timer, anchorX, anchorY, sideDir, accent) => {
+          if (!text || timer <= 0) return;
+          const alpha = timer < 1 ? timer : 1;
+          ctx.save();
+          ctx.globalAlpha = alpha;
+          ctx.font = '600 12px system-ui, -apple-system, sans-serif';
+          const maxW = Math.min(180, w * 0.34);
+          const words = text.split(/\s+/);
+          const lines = [];
+          let cur = '';
+          for (const wd of words) {
+            const test = cur ? `${cur} ${wd}` : wd;
+            if (ctx.measureText(test).width > maxW - 18 && cur) { lines.push(cur); cur = wd; }
+            else cur = test;
+          }
+          if (cur) lines.push(cur);
+          const lineH = 16;
+          const bw = Math.min(maxW, Math.max(54, Math.max(...lines.map(l => ctx.measureText(l).width)) + 20));
+          const bh = lines.length * lineH + 12;
+          let bx = anchorX + sideDir * (26 + bw * 0.5);
+          bx = Math.max(bw * 0.5 + 8, Math.min(w - bw * 0.5 - 8, bx));
+          const by = Math.max(58 + bh * 0.5, anchorY - 36);
+
+          ctx.fillStyle = 'rgba(255, 255, 255, 0.94)';
+          ctx.beginPath(); ctx.roundRect(bx - bw * 0.5, by - bh * 0.5, bw, bh, 12); ctx.fill();
+          ctx.strokeStyle = accent; ctx.lineWidth = 1.6; ctx.stroke();
+
+          ctx.fillStyle = '#1e1b2e'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+          lines.forEach((ln, idx) => {
+            ctx.fillText(ln, bx, by - ((lines.length - 1) * lineH) * 0.5 + idx * lineH);
+          });
+          ctx.restore();
+        };
+        if (info.showFemale) drawOne(state.msgF, state.msgTimerF, info.femaleX, info.fHeadY, -1, '#fb7185');
+        if (info.showMale) drawOne(state.msgM, state.msgTimerM, info.maleX, info.mHeadY, 1, '#38bdf8');
       }
 
       // Smart Umbrella-Avoiding Name Badges
@@ -938,6 +1946,155 @@
       }
 
       // 2D Side-View Walking & Standing Couple
+      // Cute Park Animals (Dog, Cat, Bunny, Fox, Panda & Flying Birds)
+      function drawPets(w, groundY, now, isStanding) {
+        if (state.petMode === 'none') return;
+        const pm = state.petMode;
+        const show = (k) => pm === 'all' || pm === k || (pm === 'both' && (k === 'dog' || k === 'cat'));
+        const isRear = state.mapMode === 'fireworks' || state.stance === 'sit';
+        const t = now * 0.005;
+        const bob = isStanding ? Math.sin(t * 0.8) * 1 : Math.abs(Math.sin(t * 1.4)) * 3;
+        const legSw = isStanding ? 0 : Math.sin(t * 1.4) * 4;
+        const tailWag = Math.sin(t * 3.2) * 0.45;
+
+        if (isRear) {
+          // Rear view: all pets sitting/standing side-by-side looking out at the fireworks/horizon like their owners!
+          const drawRearPet = (px, bodyCol, earCol, size, tailCol, isBunny) => {
+            ctx.save();
+            const hop = isBunny ? Math.abs(Math.sin(t * 0.7)) * 3.5 : Math.sin(t * 0.8) * 0.6;
+            const py = groundY - hop;
+            ctx.fillStyle = 'rgba(15,12,28,0.28)'; ctx.beginPath(); ctx.ellipse(px, groundY + 2, size * 0.9, 2.8, 0, 0, Math.PI * 2); ctx.fill();
+            // Ears from behind
+            ctx.fillStyle = earCol;
+            if (isBunny) {
+              ctx.beginPath(); ctx.ellipse(px - 3.5, py - size * 2.15, 2.1, 6.2, -0.15, 0, Math.PI * 2); ctx.ellipse(px + 3.5, py - size * 2.15, 2.1, 6.2, 0.15, 0, Math.PI * 2); ctx.fill();
+            } else {
+              ctx.beginPath(); ctx.moveTo(px - size * 0.6, py - size * 1.4); ctx.lineTo(px - size * 0.75, py - size * 2.05); ctx.lineTo(px - size * 0.15, py - size * 1.55); ctx.fill();
+              ctx.beginPath(); ctx.moveTo(px + size * 0.6, py - size * 1.4); ctx.lineTo(px + size * 0.75, py - size * 2.05); ctx.lineTo(px + size * 0.15, py - size * 1.55); ctx.fill();
+            }
+            // Body back
+            ctx.fillStyle = bodyCol; ctx.beginPath(); ctx.ellipse(px, py - size * 0.65, size * 0.78, size * 0.68, 0, 0, Math.PI * 2); ctx.fill();
+            // Head back
+            ctx.beginPath(); ctx.arc(px, py - size * 1.32, size * 0.62, 0, Math.PI * 2); ctx.fill();
+            // Fluffy tail facing viewer
+            ctx.fillStyle = tailCol;
+            ctx.beginPath(); ctx.arc(px + Math.sin(tailWag) * 2.2, py - size * 0.42, isBunny ? 3.2 : 2.8, 0, Math.PI * 2); ctx.fill();
+            ctx.restore();
+          };
+          if (show('panda')) drawRearPet(w * 0.5 - 156, '#f8fafc', '#1e1b2e', 11.5, '#1e1b2e', false);
+          if (show('bunny')) drawRearPet(w * 0.5 - 118, '#ffffff', '#ffffff', 8.5, '#fff1f2', true);
+          if (show('dog'))   drawRearPet(w * 0.5 - 78,  '#f59e0b', '#d97706', 10.5, '#fde68a', false);
+          if (show('cat'))   drawRearPet(w * 0.5 + 80,  '#f8fafc', '#fb923c', 8.5, '#fb923c', false);
+          if (show('fox'))   drawRearPet(w * 0.5 + 120, '#ea580c', '#c2410c', 9.5, '#fff7ed', false);
+          if (show('birds')) {
+            ctx.save(); ctx.strokeStyle = 'rgba(255,255,255,0.72)'; ctx.lineWidth = 1.6; ctx.lineCap = 'round';
+            for (let i = 0; i < 4; i++) {
+              const bx = ((now * (0.04 + i * 0.008) + i * 190) % (w + 60)) - 30;
+              const by = groundY * (0.28 + (i % 3) * 0.11) + Math.sin(t + i * 1.7) * 6;
+              const flap = Math.sin(t * 2.4 + i) * 4;
+              ctx.beginPath(); ctx.moveTo(bx - 7, by + flap); ctx.quadraticCurveTo(bx - 3, by - 4, bx, by); ctx.quadraticCurveTo(bx + 3, by - 4, bx + 7, by + flap); ctx.stroke();
+            }
+            ctx.restore();
+          }
+          return;
+        }
+
+        // 1. Shiba Dog
+        if (show('dog')) {
+          const dx = w * 0.5 - 78, dy = groundY - bob;
+          ctx.save();
+          ctx.fillStyle = 'rgba(30,20,40,0.18)'; ctx.beginPath(); ctx.ellipse(dx, groundY + 2, 14, 3.2, 0, 0, Math.PI * 2); ctx.fill();
+          ctx.strokeStyle = '#d97706'; ctx.lineWidth = 3.5; ctx.lineCap = 'round';
+          ctx.beginPath(); ctx.moveTo(dx - 11, dy - 14); ctx.lineTo(dx - 18, dy - 20 + Math.sin(tailWag) * 4); ctx.stroke();
+          ctx.strokeStyle = '#b45309'; ctx.lineWidth = 3.2;
+          ctx.beginPath(); ctx.moveTo(dx - 7, dy - 10); ctx.lineTo(dx - 7 - legSw, groundY); ctx.moveTo(dx + 7, dy - 10); ctx.lineTo(dx + 7 + legSw, groundY); ctx.stroke();
+          ctx.fillStyle = '#f59e0b'; ctx.beginPath(); ctx.roundRect(dx - 12, dy - 20, 24, 12, 6); ctx.fill();
+          ctx.fillStyle = '#fbbf24'; ctx.beginPath(); ctx.arc(dx + 12, dy - 20, 8, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#d97706'; ctx.beginPath(); ctx.moveTo(dx + 7, dy - 25); ctx.lineTo(dx + 9, dy - 33); ctx.lineTo(dx + 13, dy - 26); ctx.fill();
+          ctx.fillStyle = '#1e1b2e'; ctx.beginPath(); ctx.arc(dx + 15, dy - 21, 1.3, 0, Math.PI * 2); ctx.arc(dx + 19, dy - 19, 1.5, 0, Math.PI * 2); ctx.fill();
+          ctx.restore();
+        }
+        // 2. White-Orange Cat
+        if (show('cat')) {
+          const cx = w * 0.5 + 80, cy = groundY - bob * 0.7;
+          ctx.save();
+          ctx.fillStyle = 'rgba(30,20,40,0.18)'; ctx.beginPath(); ctx.ellipse(cx, groundY + 2, 11, 2.8, 0, 0, Math.PI * 2); ctx.fill();
+          ctx.strokeStyle = '#fb923c'; ctx.lineWidth = 2.8; ctx.lineCap = 'round';
+          ctx.beginPath(); ctx.moveTo(cx - 8, cy - 10); ctx.quadraticCurveTo(cx - 15, cy - 18, cx - 12 + Math.sin(t) * 3, cy - 24); ctx.stroke();
+          ctx.strokeStyle = '#f8fafc'; ctx.lineWidth = 2.8;
+          ctx.beginPath(); ctx.moveTo(cx - 5, cy - 7); ctx.lineTo(cx - 5 + legSw * 0.7, groundY); ctx.moveTo(cx + 5, cy - 7); ctx.lineTo(cx + 5 - legSw * 0.7, groundY); ctx.stroke();
+          ctx.fillStyle = '#f8fafc'; ctx.beginPath(); ctx.roundRect(cx - 9, cy - 15, 18, 9.5, 5); ctx.fill();
+          ctx.fillStyle = '#fb923c'; ctx.beginPath(); ctx.arc(cx - 2, cy - 11, 3.8, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#f8fafc'; ctx.beginPath(); ctx.arc(cx + 9, cy - 15, 6.2, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#fb923c'; ctx.beginPath(); ctx.moveTo(cx + 5, cy - 19); ctx.lineTo(cx + 7, cy - 25); ctx.lineTo(cx + 10, cy - 20); ctx.fill();
+          ctx.fillStyle = '#1e1b2e'; ctx.beginPath(); ctx.arc(cx + 11.5, cy - 16, 1.1, 0, Math.PI * 2); ctx.fill();
+          ctx.restore();
+        }
+        // 3. Hopping White Bunny
+        if (show('bunny')) {
+          const hop = isStanding ? Math.abs(Math.sin(t * 0.7)) * 4 : Math.abs(Math.sin(t * 2.1)) * 9;
+          const bx = w * 0.5 - 128, by = groundY - hop;
+          ctx.save();
+          ctx.fillStyle = 'rgba(30,20,40,0.16)'; ctx.beginPath(); ctx.ellipse(bx, groundY + 2, 9, 2.5, 0, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#ffffff';
+          ctx.beginPath(); ctx.arc(bx - 7, by - 7, 3.5, 0, Math.PI * 2); ctx.fill(); // fluffy tail
+          ctx.beginPath(); ctx.ellipse(bx, by - 8, 9, 7, 0, 0, Math.PI * 2); ctx.fill();
+          ctx.beginPath(); ctx.arc(bx + 7, by - 12, 5.8, 0, Math.PI * 2); ctx.fill();
+          ctx.beginPath(); ctx.ellipse(bx + 4, by - 22, 2.2, 6.8, -0.2, 0, Math.PI * 2); ctx.fill();
+          ctx.beginPath(); ctx.ellipse(bx + 7, by - 22, 2.2, 6.5, 0.1, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#fb7185'; ctx.beginPath(); ctx.ellipse(bx + 7, by - 21.5, 1.1, 4.2, 0.1, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#1e1b2e'; ctx.beginPath(); ctx.arc(bx + 9.5, by - 13, 1.1, 0, Math.PI * 2); ctx.fill();
+          ctx.restore();
+        }
+        // 4. Little Orange Fox
+        if (show('fox')) {
+          const fx = w * 0.5 + 128, fy = groundY - bob * 0.9;
+          ctx.save();
+          ctx.fillStyle = 'rgba(30,20,40,0.18)'; ctx.beginPath(); ctx.ellipse(fx, groundY + 2, 13, 3, 0, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#ea580c'; ctx.beginPath(); ctx.ellipse(fx - 13, fy - 12 + Math.sin(tailWag) * 2, 8, 4.2, -0.35, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(fx - 19, fy - 15 + Math.sin(tailWag) * 2, 3, 0, Math.PI * 2); ctx.fill();
+          ctx.strokeStyle = '#7c2d12'; ctx.lineWidth = 2.8;
+          ctx.beginPath(); ctx.moveTo(fx - 6, fy - 8); ctx.lineTo(fx - 6 - legSw, groundY); ctx.moveTo(fx + 6, fy - 8); ctx.lineTo(fx + 6 + legSw, groundY); ctx.stroke();
+          ctx.fillStyle = '#ea580c'; ctx.beginPath(); ctx.roundRect(fx - 10, fy - 17, 20, 10, 5); ctx.fill();
+          ctx.beginPath(); ctx.arc(fx + 10, fy - 17, 6.8, 0, Math.PI * 2); ctx.fill();
+          ctx.beginPath(); ctx.moveTo(fx + 6, fy - 22); ctx.lineTo(fx + 8, fy - 29); ctx.lineTo(fx + 12, fy - 23); ctx.fill();
+          ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(fx + 13, fy - 15, 2.8, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#1e1b2e'; ctx.beginPath(); ctx.arc(fx + 12, fy - 18, 1.1, 0, Math.PI * 2); ctx.arc(fx + 16, fy - 16, 1.3, 0, Math.PI * 2); ctx.fill();
+          ctx.restore();
+        }
+        // 5. Baby Panda
+        if (show('panda')) {
+          const px = w * 0.5 - 174, py = groundY - bob * 0.6;
+          ctx.save();
+          ctx.fillStyle = 'rgba(30,20,40,0.18)'; ctx.beginPath(); ctx.ellipse(px, groundY + 2, 13, 3.2, 0, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#1e1b2e';
+          ctx.beginPath(); ctx.arc(px - 6, py - 4, 4, 0, Math.PI * 2); ctx.arc(px + 6, py - 4, 4, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#f8fafc'; ctx.beginPath(); ctx.ellipse(px, py - 12, 12, 10, 0, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#1e1b2e'; ctx.beginPath(); ctx.ellipse(px, py - 16, 11.5, 4.5, 0, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#f8fafc'; ctx.beginPath(); ctx.arc(px + 8, py - 21, 7.8, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#1e1b2e'; ctx.beginPath(); ctx.arc(px + 3, py - 27, 2.8, 0, Math.PI * 2); ctx.arc(px + 13, py - 27, 2.8, 0, Math.PI * 2); ctx.fill();
+          ctx.beginPath(); ctx.arc(px + 10.5, py - 21, 2.1, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(px + 11, py - 21.5, 0.8, 0, Math.PI * 2); ctx.fill();
+          ctx.restore();
+        }
+        // 6. Flying Birds in the Sky
+        if (show('birds')) {
+          ctx.save();
+          ctx.strokeStyle = 'rgba(255, 255, 255, 0.72)'; ctx.lineWidth = 1.6; ctx.lineCap = 'round';
+          for (let i = 0; i < 4; i++) {
+            const bx = ((now * (0.04 + i * 0.008) + i * 190) % (w + 60)) - 30;
+            const by = groundY * (0.28 + (i % 3) * 0.11) + Math.sin(t + i * 1.7) * 6;
+            const flap = Math.sin(t * 2.4 + i) * 4;
+            ctx.beginPath();
+            ctx.moveTo(bx - 7, by + flap);
+            ctx.quadraticCurveTo(bx - 3, by - 4, bx, by);
+            ctx.quadraticCurveTo(bx + 3, by - 4, bx + 7, by + flap);
+            ctx.stroke();
+          }
+          ctx.restore();
+        }
+      }
+
       function drawCouple(w, groundY, dt) {
         if (state.mapMode === 'fireworks' || state.stance === 'sit') { drawRearScenicCouple(w, groundY); return; }
 
@@ -1000,7 +2157,13 @@
           ctx.fillStyle = '#fff5f7'; ctx.beginPath(); ctx.roundRect(femaleX - 19.5, fCoatBotY - 3, 40, 5.2, 3); ctx.fill();
 
           ctx.fillStyle = '#ffe2d1'; ctx.beginPath(); ctx.arc(fHeadX, fHeadY, fHeadR, 0, Math.PI * 2); ctx.fill();
-          ctx.fillStyle = 'rgba(244,114,133,0.5)'; ctx.beginPath(); ctx.ellipse(fHeadX + fHeadR * 0.44, fHeadY + 3.2, 3.8, 2.3, 0, 0, Math.PI * 2); ctx.fill();
+          if (state.customFaceF) {
+            ctx.save(); ctx.beginPath(); ctx.arc(fHeadX, fHeadY, fHeadR, 0, Math.PI * 2); ctx.clip();
+            ctx.drawImage(state.customFaceF, fHeadX - fHeadR, fHeadY - fHeadR, fHeadR * 2, fHeadR * 2);
+            ctx.restore();
+          } else {
+            ctx.fillStyle = 'rgba(244,114,133,0.5)'; ctx.beginPath(); ctx.ellipse(fHeadX + fHeadR * 0.44, fHeadY + 3.2, 3.8, 2.3, 0, 0, Math.PI * 2); ctx.fill();
+          }
           if (isKissing || isHugging) {
             ctx.strokeStyle = '#2b1d28'; ctx.lineWidth = 1.6; ctx.beginPath(); ctx.arc(fHeadX + fHeadR * 0.44, fHeadY - 1, 2.5, 0.1 * Math.PI, 0.9 * Math.PI); ctx.stroke();
           } else {
@@ -1012,14 +2175,25 @@
             ctx.strokeStyle = '#a34857'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(fHeadX + fHeadR * 0.48, fHeadY + 4.2, 3.1, 0.15 * Math.PI, 0.78 * Math.PI); ctx.stroke();
           }
           const hs = Math.sin(phase) * 1.6;
-          ctx.fillStyle = '#c1292e';
-          ctx.beginPath(); ctx.moveTo(fHeadX + fHeadR * 0.88, fHeadY - fHeadR * 0.35);
-          ctx.quadraticCurveTo(fHeadX + fHeadR * 0.2, fHeadY - fHeadR * 1.22, fHeadX - fHeadR * 0.85, fHeadY - fHeadR * 0.65);
-          ctx.quadraticCurveTo(fHeadX - fHeadR * 1.32, fHeadY + fHeadR * 0.2, fHeadX - fHeadR * 1.15 - hs, fHeadY + fHeadR + 10);
-          ctx.quadraticCurveTo(fHeadX - fHeadR * 0.4, fHeadY + fHeadR + 14, fHeadX - 1 - hs * 0.5, fHeadY + fHeadR + 10);
-          ctx.quadraticCurveTo(fHeadX + 1, fHeadY + fHeadR * 0.35, fHeadX - 2, fHeadY - fHeadR * 0.22);
-          ctx.quadraticCurveTo(fHeadX + fHeadR * 0.45, fHeadY - fHeadR * 0.18, fHeadX + fHeadR * 0.88, fHeadY - fHeadR * 0.35); ctx.closePath(); ctx.fill();
+          ctx.fillStyle = state.hairColF || '#c1292e';
+          if (state.hairF === 'bun') {
+            ctx.beginPath(); ctx.arc(fHeadX - fHeadR * 0.85, fHeadY - fHeadR * 0.65, fHeadR * 0.48, 0, Math.PI * 2); ctx.fill();
+            ctx.beginPath(); ctx.arc(fHeadX, fHeadY - 1, fHeadR, Math.PI * 0.8, Math.PI * 2.05); ctx.fill();
+          } else {
+            const extraH = state.hairF === 'long' ? 28 : (state.hairF === 'short' ? 0 : 10);
+            ctx.beginPath(); ctx.moveTo(fHeadX + fHeadR * 0.88, fHeadY - fHeadR * 0.35);
+            ctx.quadraticCurveTo(fHeadX + fHeadR * 0.2, fHeadY - fHeadR * 1.22, fHeadX - fHeadR * 0.85, fHeadY - fHeadR * 0.65);
+            ctx.quadraticCurveTo(fHeadX - fHeadR * 1.32, fHeadY + fHeadR * 0.2, fHeadX - fHeadR * 1.15 - hs, fHeadY + fHeadR + extraH);
+            ctx.quadraticCurveTo(fHeadX - fHeadR * 0.4, fHeadY + fHeadR + extraH + 4, fHeadX - 1 - hs * 0.5, fHeadY + fHeadR + extraH);
+            ctx.quadraticCurveTo(fHeadX + 1, fHeadY + fHeadR * 0.35, fHeadX - 2, fHeadY - fHeadR * 0.22);
+            ctx.quadraticCurveTo(fHeadX + fHeadR * 0.45, fHeadY - fHeadR * 0.18, fHeadX + fHeadR * 0.88, fHeadY - fHeadR * 0.35); ctx.closePath(); ctx.fill();
+          }
           ctx.strokeStyle = '#fef3c7'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(fHeadX - 3, fHeadY - 4); ctx.lineTo(fHeadX + 3, fHeadY - 6); ctx.stroke();
+          drawAccessory(fHeadX, fHeadY, fHeadR, state.accF, 1);
+          if (state.customImgF) {
+            const sz = fHeadR * 2.9;
+            ctx.drawImage(state.customImgF, fHeadX - sz * 0.5, fHeadY - sz * 0.72, sz, sz);
+          }
 
           ctx.fillStyle = pal.fScarf; ctx.beginPath(); ctx.roundRect(femaleX - 11, fCoatTopY - 1, 22, 8, 4); ctx.fill();
           ctx.restore();
@@ -1064,7 +2238,13 @@
           }
 
           ctx.fillStyle = '#ffe0ce'; ctx.beginPath(); ctx.arc(mFaceX, mHeadY, mHeadR, 0, Math.PI * 2); ctx.fill();
-          ctx.fillStyle = 'rgba(244,114,133,0.4)'; ctx.beginPath(); ctx.ellipse(mFaceX + mDir * mHeadR * 0.44, mHeadY + 3.4, 3.4, 2, 0, 0, Math.PI * 2); ctx.fill();
+          if (state.customFaceM) {
+            ctx.save(); ctx.beginPath(); ctx.arc(mFaceX, mHeadY, mHeadR, 0, Math.PI * 2); ctx.clip();
+            ctx.drawImage(state.customFaceM, mFaceX - mHeadR, mHeadY - mHeadR, mHeadR * 2, mHeadR * 2);
+            ctx.restore();
+          } else {
+            ctx.fillStyle = 'rgba(244,114,133,0.4)'; ctx.beginPath(); ctx.ellipse(mFaceX + mDir * mHeadR * 0.44, mHeadY + 3.4, 3.4, 2, 0, 0, Math.PI * 2); ctx.fill();
+          }
           if (isKissing || isHugging) {
             ctx.strokeStyle = '#1f1924'; ctx.lineWidth = 1.6; ctx.beginPath(); ctx.arc(mFaceX + mDir * mHeadR * 0.44, mHeadY - 1.2, 2.5, 0.1 * Math.PI, 0.9 * Math.PI); ctx.stroke();
           } else {
@@ -1077,13 +2257,18 @@
             ctx.arc(mFaceX + mDir * mHeadR * 0.48, mHeadY + 4.5, 3, 0.15 * Math.PI, 0.75 * Math.PI); ctx.stroke();
           }
 
-          ctx.fillStyle = '#2d1e1c';
+          ctx.fillStyle = state.hairColM || '#2d1e1c';
           ctx.beginPath(); ctx.moveTo(mFaceX + mDir * mHeadR * 0.94, mHeadY - mHeadR * 0.32);
-          ctx.quadraticCurveTo(mFaceX + mDir * mHeadR * 0.65, mHeadY - mHeadR * 1.24, mFaceX - mDir * mHeadR * 0.25, mHeadY - mHeadR * 1.18);
+          ctx.quadraticCurveTo(mFaceX + mDir * mHeadR * 0.65, mHeadY - mHeadR * (state.hairM === 'fluffy' ? 1.42 : 1.24), mFaceX - mDir * mHeadR * 0.25, mHeadY - mHeadR * (state.hairM === 'fluffy' ? 1.34 : 1.18));
           ctx.quadraticCurveTo(mFaceX - mDir * mHeadR * 1.18, mHeadY - mHeadR * 0.98, mFaceX - mDir * mHeadR * 1.1, mHeadY + mHeadR * 0.15);
           ctx.quadraticCurveTo(mFaceX - mDir * mHeadR * 0.92, mHeadY + mHeadR * 0.55, mFaceX - mDir * mHeadR * 0.55, mHeadY + mHeadR * 0.42);
           ctx.quadraticCurveTo(mFaceX - mDir * mHeadR * 0.35, mHeadY - mHeadR * 0.15, mFaceX + mDir * mHeadR * 0.15, mHeadY - mHeadR * 0.26);
           ctx.quadraticCurveTo(mFaceX + mDir * mHeadR * 0.58, mHeadY - mHeadR * 0.16, mFaceX + mDir * mHeadR * 0.94, mHeadY - mHeadR * 0.32); ctx.closePath(); ctx.fill();
+          drawAccessory(mFaceX, mHeadY, mHeadR, state.accM, mDir);
+          if (state.customImgM) {
+            const sz = mHeadR * 2.9;
+            ctx.drawImage(state.customImgM, mFaceX - sz * 0.5, mHeadY - sz * 0.72, sz, sz);
+          }
 
           ctx.fillStyle = pal.mScarf; ctx.beginPath(); ctx.roundRect(maleX - 12, mCoatTopY - 1, 24, 8.5, 4); ctx.fill();
           ctx.restore();
@@ -1122,6 +2307,7 @@
         }
 
         drawSmartNameBadges(w, canvas.clientHeight, groundY, { showFemale, showMale, femaleX, maleX, fHeadY, fHeadR, mHeadY, mHeadR, fShoulderY: femaleShoulderY, mShoulderY: maleShoulderY, umbActive, umbX, umbCY, umbR });
+        drawSpeechBubbles(w, { showFemale, showMale, femaleX, maleX, fHeadY, mHeadY }, dt);
       }
 
       // Main Animation Loop
@@ -1140,8 +2326,11 @@
         ctx.clearRect(0, 0, w, h);
 
         const sky = ctx.createLinearGradient(0, 0, 0, groundY);
-        if (isFW) { sky.addColorStop(0, '#070b1c'); sky.addColorStop(0.45, '#131838'); sky.addColorStop(1, '#482a5c'); }
+        if (isFW || state.isNightLive) { sky.addColorStop(0, '#070b1c'); sky.addColorStop(0.45, '#131838'); sky.addColorStop(1, '#3b2454'); }
         else if (state.mapMode === 'tet') { sky.addColorStop(0, '#31183e'); sky.addColorStop(0.4, '#7c2d52'); sky.addColorStop(0.75, '#d96b52'); sky.addColorStop(1, '#fde09b'); }
+        else if (state.seasonMode === 'spring') { sky.addColorStop(0, '#3b5998'); sky.addColorStop(0.45, '#7fa8d8'); sky.addColorStop(1, '#f8e1e7'); }
+        else if (state.seasonMode === 'summer') { sky.addColorStop(0, '#0ea5e9'); sky.addColorStop(0.5, '#38bdf8'); sky.addColorStop(1, '#fef3c7'); }
+        else if (state.seasonMode === 'autumn') { sky.addColorStop(0, '#4c1d3d'); sky.addColorStop(0.4, '#b45309'); sky.addColorStop(1, '#fde68a'); }
         else { sky.addColorStop(0, '#25193e'); sky.addColorStop(0.3, '#552c5b'); sky.addColorStop(0.6, '#b0556c'); sky.addColorStop(1, '#fbd1a7'); }
         ctx.fillStyle = sky; ctx.fillRect(0, 0, w, h);
 
@@ -1160,6 +2349,42 @@
           ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2); ctx.fill();
         }
         if (isFW) updateAndDrawFireworks(w, h, groundY, dt);
+
+        // Render synced Shooting Star Wishes
+        if (state.shootingStars && state.shootingStars.length) {
+          ctx.save();
+          for (let i = state.shootingStars.length - 1; i >= 0; i--) {
+            const st = state.shootingStars[i];
+            st.life += dt;
+            st.x += st.vx * dt;
+            st.y += st.vy * dt;
+            const al = Math.max(0, 1 - st.life / st.maxLife);
+            const grad = ctx.createLinearGradient(st.x, st.y, st.x - 80, st.y - 24);
+            grad.addColorStop(0, `rgba(255,255,255,${al})`);
+            grad.addColorStop(0.4, `rgba(253,224,71,${al * 0.8})`);
+            grad.addColorStop(1, 'rgba(255,255,255,0)');
+            ctx.strokeStyle = grad; ctx.lineWidth = 3; ctx.lineCap = 'round';
+            ctx.beginPath(); ctx.moveTo(st.x, st.y); ctx.lineTo(st.x - 80, st.y - 24); ctx.stroke();
+            ctx.fillStyle = `rgba(255,255,255,${al})`;
+            ctx.beginPath(); ctx.arc(st.x, st.y, 3.2, 0, Math.PI * 2); ctx.fill();
+            if (st.life >= st.maxLife) state.shootingStars.splice(i, 1);
+          }
+          ctx.restore();
+        }
+        if (state.wishTimer > 0 && state.wishText) {
+          state.wishTimer = Math.max(0, state.wishTimer - dt);
+          ctx.save();
+          ctx.globalAlpha = state.wishTimer < 1 ? state.wishTimer : 1;
+          ctx.font = 'italic 600 13px system-ui, -apple-system, sans-serif';
+          const lbl = `🌠 ${state.wishText}`;
+          const tw = Math.min(w - 40, ctx.measureText(lbl).width + 28);
+          ctx.fillStyle = 'rgba(15, 23, 42, 0.72)';
+          ctx.beginPath(); ctx.roundRect(w * 0.5 - tw * 0.5, 58, tw, 28, 999); ctx.fill();
+          ctx.strokeStyle = 'rgba(253, 224, 71, 0.65)'; ctx.lineWidth = 1.3; ctx.stroke();
+          ctx.fillStyle = '#fef9c3'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+          ctx.fillText(lbl, w * 0.5, 72);
+          ctx.restore();
+        }
 
         ctx.fillStyle = isFW ? 'rgba(36,28,64,0.72)' : 'rgba(138,79,108,0.45)';
         ctx.beginPath(); ctx.moveTo(0, groundY);
@@ -1187,7 +2412,8 @@
           for (let rx = 18; rx < w; rx += 36) { ctx.moveTo(rx, groundY - 27); ctx.lineTo(rx, groundY - 5); }
           ctx.stroke();
         } else {
-          ctx.fillStyle = isWarmTet ? '#6b364e' : '#f2d3d2';
+          const hillCol = state.seasonMode === 'spring' ? '#86b38b' : (state.seasonMode === 'summer' ? '#4d9b5d' : (state.seasonMode === 'autumn' ? '#c27a48' : (isWarmTet ? '#6b364e' : '#f2d3d2')));
+          ctx.fillStyle = hillCol;
           ctx.beginPath(); ctx.moveTo(0, groundY);
           for (let x = 0; x <= w + 20; x += 20) ctx.lineTo(x, groundY - 28 - Math.cos((x + state.worldOffset * 0.55) * 0.017) * 7);
           ctx.lineTo(w, groundY); ctx.closePath(); ctx.fill();
@@ -1211,9 +2437,11 @@
             drawStreetLamp(b + 95, groundY - 6); drawTetTree(b + 215, groundY - 6, '#facc15');
             drawTetTree(b + 505, groundY - 6, '#f472b6'); drawStreetLamp(b + 625, groundY - 6);
           } else {
-            drawBareTree(b + 45, groundY - 10, 82, 1.05, 0.72); drawShopFront(b + 115, groundY - 6, '#be123c');
-            drawStreetLamp(b + 295, groundY - 6); if (state.stance !== 'sit') drawParkBench(b + 350, groundY - 5);
-            drawCozyHouse(b + 470, groundY - 6); drawBareTree(b + 635, groundY - 11, 88, 1.08, 0.74);
+            drawBareTree(b + 35, groundY - 10, 82, 1.05, 0.72); drawShopFront(b + 85, groundY - 6, '#be123c');
+            drawStreetLamp(b + 315, groundY - 6);
+            if (state.stance !== 'sit') drawParkBench(b + 350, groundY - 5);
+            drawParkSlide(b + 505, groundY - 5);
+            drawCozyHouse(b + 580, groundY - 6); drawBareTree(b + 695, groundY - 11, 88, 1.08, 0.74);
           }
         }
         if (isFW) drawParkSpectators(w, groundY);
@@ -1225,6 +2453,7 @@
         ctx.fillStyle = pg; ctx.fillRect(0, groundY - 6, w, h - groundY + 6);
 
         drawCouple(w, groundY, dt);
+        drawPets(w, groundY, now, isStanding);
 
         if (state.weather === 'snow_rain' || state.weather === 'snow') {
           for (const f of state.snowflakes) {
@@ -1244,6 +2473,23 @@
             ctx.beginPath(); ctx.moveTo(r.x, r.y); ctx.lineTo(r.x + r.vx * 0.035, r.y + r.len); ctx.stroke();
           }
           ctx.restore();
+        }
+        if (state.seasonMode === 'spring' || state.seasonMode === 'autumn' || state.seasonMode === 'summer') {
+          const pCol = state.seasonMode === 'spring' ? 'rgba(251,207,232,0.8)' : (state.seasonMode === 'autumn' ? 'rgba(251,146,60,0.8)' : 'rgba(254,240,138,0.65)');
+          ctx.fillStyle = pCol;
+          for (let i = 0; i < 24; i++) {
+            const f = state.snowflakes[i];
+            if (!f) continue;
+            f.y += (state.seasonMode === 'summer' ? -8 : f.vy * 0.85) * dt;
+            f.x += (f.vx - (isStanding ? 0 : 12)) * dt + Math.sin(now * 0.002 + f.drift) * 0.45;
+            if (f.y > h + 6) { f.y = -6; f.x = Math.random() * (w + 30); }
+            if (f.y < -10) { f.y = h + 6; f.x = Math.random() * w; }
+            if (f.x < -10) f.x = w + 8;
+            ctx.beginPath();
+            if (state.seasonMode === 'summer') ctx.arc(f.x, f.y, 1.8, 0, Math.PI * 2);
+            else ctx.ellipse(f.x, f.y, f.r * 1.6, f.r * 0.9, f.drift + now * 0.001, 0, Math.PI * 2);
+            ctx.fill();
+          }
         }
         if (state.romance) {
           for (const ht of state.hearts) {
