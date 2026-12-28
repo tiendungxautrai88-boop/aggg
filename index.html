@@ -220,6 +220,10 @@
       .url-input { width: 88px; }
       .brand-title { display: none; }
     }
+    @media (max-width: 560px) {
+      .brand-sub, .url-input { display: none; }
+      .top-hud { gap: 4px; padding: 5px 8px; }
+    }
 
     /* Mobile Landscape Mode: Fullscreen stage + compact side-docked control drawer */
     @media (orientation: landscape) and (max-height: 540px) {
@@ -294,6 +298,7 @@
             <button id="btnCloseEmbed" type="button" style="position:absolute;top:4px;right:4px;z-index:5;background:rgba(0,0,0,0.7);color:#fff;border:0;border-radius:999px;width:22px;height:22px;cursor:pointer;font-size:12px">✕</button>
             <iframe id="embedFrame" width="280" height="80" frameborder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
           </div>
+          <button id="btnRotate" type="button" class="btn-sm" title="Toàn màn hình & xoay ngang">⛶</button>
           <button id="btnToggleHud" type="button" class="btn-sm btn-amber">☰ Menu</button>
     </div>
   </div>
@@ -616,7 +621,21 @@
       const upAccM = $('upAccM'), upAccF = $('upAccF'), btnClearUp = $('btnClearUp');
       const upFaceM = $('upFaceM'), upFaceF = $('upFaceF'), btnClearFace = $('btnClearFace');
       const btnUmbrella = $('btnUmbrella'), btnRomance = $('btnRomance');
-      const btnToggleHud = $('btnToggleHud'), controlPanel = $('controlPanel');
+      const btnToggleHud = $('btnToggleHud'), btnRotate = $('btnRotate'), controlPanel = $('controlPanel');
+      if (btnRotate) {
+        btnRotate.onclick = async () => {
+          try {
+            if (!document.fullscreenElement) {
+              await document.documentElement.requestFullscreen();
+              if (screen.orientation && screen.orientation.lock) {
+                await screen.orientation.lock('landscape').catch(() => {});
+              }
+            } else {
+              await document.exitFullscreen();
+            }
+          } catch (e) {}
+        };
+      }
       const audioFile = $('audioFile'), audioUrl = $('audioUrl'), btnPlayMusic = $('btnPlayMusic'), bgAudio = $('bgAudio');
       const embedWrap = $('embedWrap'), embedFrame = $('embedFrame'), btnCloseEmbed = $('btnCloseEmbed');
       const inLoveDate = $('inLoveDate'), loveBadge = $('loveBadge'), btnClearDate = $('btnClearDate');
