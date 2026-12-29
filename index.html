@@ -940,7 +940,7 @@
       </div>
       <div id="extraBox" class="hidden" style="padding:8px 10px;border-radius:10px;background:rgba(0,0,0,0.42);border:1px solid rgba(255,255,255,0.16);font-size:11.5px;line-height:1.5;color:#f8fafc"></div>
       <div class="row-chat">
-        <input id="inLoveDate" type="date" class="chat-in" title="Ngày quen nhau" />
+        <input id="inLoveDate" type="date" class="chat-in" min="1990-01-01" max="2035-12-31" title="Ngày quen nhau" />
         <span id="loveBadge" style="font-size:11px;color:#fecdd3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">💕 Thêm ngày quen nhau</span>
         <button id="btnClearDate" type="button" class="btn-sm">Xóa</button>
       </div>
@@ -999,6 +999,12 @@
         <input id="musicQuery" type="text" class="chat-in" maxlength="50" placeholder="🔍 Tìm bài hát / ca sĩ (Spotify &amp; iTunes)..." />
         <button id="btnSearchMusic" type="button" class="btn-sm btn-amber">Tìm</button>
         <button id="btnClearMusicRes" type="button" class="btn-sm">Ẩn</button>
+      </div>
+      <div style="display:flex;gap:5px;flex-wrap:wrap">
+        <button type="button" class="btn-sm" data-mq="nhạc chill việt nam">🌙 Chill</button>
+        <button type="button" class="btn-sm" data-mq="lofi hip hop">🎧 Lo-fi</button>
+        <button type="button" class="btn-sm" data-mq="vpop ballad">💕 Ballad</button>
+        <button type="button" class="btn-sm" data-mq="acoustic love">🎸 Acoustic</button>
       </div>
       <div id="musicResults" class="hidden" style="max-height:130px;overflow-y:auto;display:flex;flex-direction:column;gap:4px;padding:4px 0"></div>
       </div>
@@ -1433,13 +1439,18 @@
       const safeGet = (k) => { try { return localStorage.getItem(k) || _memStore[k] || ''; } catch (e) { return _memStore[k] || ''; } };
       const safeSet = (k, v) => { _memStore[k] = String(v ?? ''); try { localStorage.setItem(k, _memStore[k]); } catch (e) {} };
       const updateLoveDays = () => {
-        const val = inLoveDate ? inLoveDate.value : '';
+        const val = inLoveDate ? (inLoveDate.value || '').trim() : '';
         safeSet('love_start_date', val || '');
-        if (!val) {
+        if (!val || !/^\d{4}-\d{2}-\d{2}$/.test(val)) {
           if (loveBadge) loveBadge.textContent = '💕 Thêm ngày quen nhau';
           return;
         }
-        const diffMs = Math.max(0, Date.now() - new Date(`${val}T00:00:00`).getTime());
+        const ts = new Date(`${val}T00:00:00`).getTime();
+        if (isNaN(ts)) {
+          if (loveBadge) loveBadge.textContent = '💕 Thêm ngày quen nhau';
+          return;
+        }
+        const diffMs = Math.max(0, Date.now() - ts);
         const d = Math.floor(diffMs / 86400000);
         const h = Math.floor((diffMs % 86400000) / 3600000);
         const m = Math.floor((diffMs % 3600000) / 60000);
@@ -1586,6 +1597,9 @@
       if (btnSearchMusic) btnSearchMusic.onclick = () => searchITunes();
       if (musicQuery) musicQuery.onkeydown = (e) => { if (e.key === 'Enter') searchITunes(); };
       if (btnClearMusicRes) btnClearMusicRes.onclick = () => { musicResults.classList.add('hidden'); };
+      document.querySelectorAll('[data-mq]').forEach(btn => {
+        btn.onclick = () => { searchITunes(btn.dataset.mq, false); };
+      });
 
       const tryEmbedUrl = (raw) => {
         const u = (raw || '').trim();
@@ -1756,7 +1770,7 @@
       const state = {
         maleName: 'Bạn nam', femaleName: 'Bạn nữ', namePos: 'side',
         maleCm: 165, femaleCm: 156,
-        speedMode: 'slow', mapMode: 'mixed', weather: 'snow_rain', outfit: 'winter',
+        speedMode: 'slow', mapMode: 'mixed', weather: 'clear', outfit: 'winter',
         charMode: 'both', stance: 'stand', pose: 'arm',
         useUmbrella: true, romance: true, petMode: 'all',
         hairM: 'short', hairColM: '#2d1e1c', accM: 'none', customImgM: null, customFaceM: null,
@@ -1915,6 +1929,10 @@
         } else if (state.mapMode === 'tet') {
           if (state.weather === 'snow_rain' || state.weather === 'snow') { state.weather = 'clear'; if (selWeather) selWeather.value = 'clear'; }
           state.useUmbrella = false; syncUmbrellaBtn();
+        } else if (state.mapMode === 'park') {
+          state.weather = 'snow'; state.useUmbrella = true; syncUmbrellaBtn();
+        } else {
+          state.weather = 'clear'; state.useUmbrella = false; syncUmbrellaBtn();
         }
       };
       if (selWeather) selWeather.onchange = (e) => { state.weather = e.target.value; };
@@ -2653,20 +2671,40 @@
         bgAudio.src = URL.createObjectURL(f);
         bgAudio.play().then(syncMusicBtn).catch(() => {});
       };
+      const unlockAudioForIOS = () => {
+        try {
+          if (bgAudio && bgAudio.load && !bgAudio.src) bgAudio.load();
+          if (typeof lofiCtx !== 'undefined' && lofiCtx && lofiCtx.state === 'suspended') lofiCtx.resume().catch(() => {});
+        } catch (e) {}
+      };
+      const showTapToPlayHint = () => {
+        if (btnPlayMusic) btnPlayMusic.textContent = '▶ Chạm lại để phát';
+        if (musicResults) {
+          musicResults.classList.remove('hidden');
+          if (!musicResults.innerHTML.includes('Chạm vào nút')) {
+            const tip = document.createElement('div');
+            tip.style.cssText = 'font-size:11px;color:#fde68a;padding:4px 6px;background:rgba(245,158,11,0.14);border-radius:8px';
+            tip.textContent = '📱 Trên iPhone: hãy chạm trực tiếp nút ▶ bên dưới để bật tiếng.';
+            musicResults.prepend ? musicResults.prepend(tip) : musicResults.appendChild(tip);
+          }
+        }
+      };
+
       const tabMusicUrl = $('tabMusicUrl'), btnTabPlayUrl = $('btnTabPlayUrl');
       if (btnTabPlayUrl && tabMusicUrl) {
-        const playFromTab = () => { playAnyMusicInput(tabMusicUrl.value); };
+        const playFromTab = () => { unlockAudioForIOS(); playAnyMusicInput(tabMusicUrl.value); };
         btnTabPlayUrl.onclick = playFromTab;
         tabMusicUrl.onkeydown = (e) => { if (e.key === 'Enter') playFromTab(); };
       }
       audioUrl.onchange = () => {
         const u = audioUrl.value.trim();
-        if (u) playAnyMusicInput(u);
+        if (u) { unlockAudioForIOS(); playAnyMusicInput(u); }
       };
       audioUrl.onkeydown = (e) => {
-        if (e.key === 'Enter' && audioUrl.value.trim()) playAnyMusicInput(audioUrl.value);
+        if (e.key === 'Enter' && audioUrl.value.trim()) { unlockAudioForIOS(); playAnyMusicInput(audioUrl.value); }
       };
       btnPlayMusic.onclick = () => {
+        unlockAudioForIOS();
         const u = (audioUrl && audioUrl.value.trim()) || (tabMusicUrl && tabMusicUrl.value.trim()) || '';
         if (u) {
           if (!bgAudio.paused && lastPlayedDirectUrl === u) { bgAudio.pause(); syncMusicBtn(); return; }
@@ -2675,7 +2713,7 @@
         }
         if (bgAudio.src) {
           toggleLofi(false);
-          bgAudio.paused ? bgAudio.play().then(syncMusicBtn).catch(() => {}) : (bgAudio.pause(), syncMusicBtn());
+          bgAudio.paused ? bgAudio.play().then(syncMusicBtn).catch(showTapToPlayHint) : (bgAudio.pause(), syncMusicBtn());
         } else {
           toggleLofi(!lofiPlaying);
         }
@@ -3594,8 +3632,9 @@
         const fHeadX = femaleX + 1 + (isLeaning ? 5.5 : (isKissing ? 3.5 : (isHugging ? 3 : 0)));
         const mFaceX = maleX + mDir + (isKissing ? -3.5 : (isHugging ? -2.5 : 0));
         const fHipY = groundY - femaleH * 0.34 - femaleBob, mHipY = groundY - maleH * 0.37 - maleBob;
-        const fCoatTopY = fHeadY + fHeadR - 2, fCoatBotY = groundY - femaleH * 0.23 - femaleBob;
-        const mCoatTopY = mHeadY + mHeadR - 2, mCoatBotY = groundY - maleH * 0.25 - maleBob;
+        const isSummerFit = state.outfit === 'summer' || state.outfit === 'sun';
+        const fCoatTopY = fHeadY + fHeadR - 2, fCoatBotY = groundY - femaleH * (isSummerFit ? 0.34 : 0.23) - femaleBob;
+        const mCoatTopY = mHeadY + mHeadR - 2, mCoatBotY = groundY - maleH * (isSummerFit ? 0.44 : 0.25) - maleBob;
 
         if (showFemale) {
           ctx.save();
@@ -3617,8 +3656,8 @@
           const cg = ctx.createLinearGradient(femaleX, fCoatTopY, femaleX, fCoatBotY);
           cg.addColorStop(0, pal.fCoat1); cg.addColorStop(1, pal.fCoat2); ctx.fillStyle = cg;
           ctx.beginPath(); ctx.moveTo(femaleX - 11, fCoatTopY + 4); ctx.lineTo(femaleX + 11, fCoatTopY + 4);
-          ctx.lineTo(femaleX + 20, fCoatBotY); ctx.quadraticCurveTo(femaleX, fCoatBotY + 5, femaleX - 19, fCoatBotY); ctx.closePath(); ctx.fill();
-          ctx.fillStyle = '#fff5f7'; ctx.beginPath(); ctx.roundRect(femaleX - 19.5, fCoatBotY - 3, 40, 5.2, 3); ctx.fill();
+          ctx.lineTo(femaleX + (isSummerFit ? 24 : 20), fCoatBotY); ctx.quadraticCurveTo(femaleX, fCoatBotY + 5, femaleX - (isSummerFit ? 23 : 19), fCoatBotY); ctx.closePath(); ctx.fill();
+          if (!isSummerFit) { ctx.fillStyle = '#fff5f7'; ctx.beginPath(); ctx.roundRect(femaleX - 19.5, fCoatBotY - 3, 40, 5.2, 3); ctx.fill(); }
 
           ctx.fillStyle = '#ffe2d1'; ctx.beginPath(); ctx.arc(fHeadX, fHeadY, fHeadR, 0, Math.PI * 2); ctx.fill();
           if (state.customFaceF) {
