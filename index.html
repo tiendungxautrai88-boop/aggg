@@ -2,7 +2,10 @@
 <html lang="vi">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="theme-color" content="#0c0818" />
   <title>Chiều Đông & Giao Thừa 2D - Hoạt Ảnh Cặp Đôi</title>
   <style>
     * { box-sizing: border-box; user-select: none; }
@@ -366,6 +369,70 @@
     }
     .ctrl-pane { display: flex; flex-direction: column; gap: 8px; }
     .ctrl-pane.hidden { display: none !important; }
+
+    /* Subtle Liquid Glass UI & App-like Mobile Polish */
+    .top-hud {
+      background: linear-gradient(135deg, rgba(22, 18, 42, 0.56), rgba(14, 12, 28, 0.44)) !important;
+      backdrop-filter: blur(18px) saturate(160%) !important;
+      -webkit-backdrop-filter: blur(18px) saturate(160%) !important;
+      border: 1px solid rgba(255, 255, 255, 0.18) !important;
+      box-shadow: 0 8px 26px rgba(0, 0, 0, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.24) !important;
+    }
+    .ctrl-panel {
+      background: linear-gradient(180deg, rgba(22, 18, 42, 0.76), rgba(12, 10, 26, 0.86)) !important;
+      backdrop-filter: blur(22px) saturate(165%) !important;
+      -webkit-backdrop-filter: blur(22px) saturate(165%) !important;
+      border: 1px solid rgba(255, 255, 255, 0.18) !important;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.22) !important;
+    }
+    .ctrl-sel, .q-btn, .btn-sm {
+      transition: transform 0.12s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+    .ctrl-sel:hover, .q-btn:hover, .btn-sm:hover {
+      border-color: rgba(255, 255, 255, 0.34);
+    }
+    .q-btn:active, .btn-sm:active, .ctrl-tab:active {
+      transform: scale(0.96);
+    }
+    @keyframes paneSlideIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes panelPopUp {
+      from { opacity: 0; transform: translateY(14px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .ctrl-panel:not(.hidden) {
+      animation: panelPopUp 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .ctrl-pane:not(.hidden) {
+      animation: paneSlideIn 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .ctrl-tab {
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), background 0.25s ease, box-shadow 0.25s ease, border-color 0.2s ease !important;
+    }
+    .ctrl-tab.active {
+      transform: translateY(-1px) scale(1.02);
+    }
+    @media (max-width: 768px) {
+      .ctrl-panel {
+        border-radius: 20px 20px 12px 12px !important;
+        padding: 12px 10px !important;
+      }
+      .ctrl-tab { min-height: 38px; font-size: 12px; }
+      .ctrl-sel, .q-btn, .btn-sm { min-height: 38px; }
+    }
+    body.low-fx .top-hud,
+    body.low-fx .ctrl-panel,
+    body.low-fx .auth-liquid-card,
+    body.low-fx .auth-liquid-card .chat-in,
+    body.low-fx #proHub {
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+    }
+    body.low-fx .top-hud { background: rgba(16, 14, 30, 0.92) !important; }
+    body.low-fx .ctrl-panel { background: rgba(15, 13, 28, 0.96) !important; }
+    body.low-fx .auth-orb { display: none !important; }
   </style>
 </head>
 <body>
@@ -395,7 +462,7 @@
             <button id="btnCloseEmbed" type="button" style="position:absolute;top:4px;right:4px;z-index:5;background:rgba(0,0,0,0.7);color:#fff;border:0;border-radius:999px;width:22px;height:22px;cursor:pointer;font-size:12px">✕</button>
             <iframe id="embedFrame" width="280" height="80" frameborder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
           </div>
-          <button id="btnAuth" type="button" class="btn-sm" title="Đăng nhập / Hồ sơ đôi">👤 Tài khoản</button>
+          <button id="btnAuth" type="button" class="btn-sm" title="Đăng nhập / Hồ sơ đôi" style="display:inline-flex;align-items:center;gap:5px">👤 Tài khoản</button>
           <button id="btnRotate" type="button" class="btn-sm" title="Toàn màn hình & xoay ngang">⛶</button>
           <button id="btnToggleHud" type="button" class="btn-sm btn-amber">☰ Menu</button>
     </div>
@@ -460,7 +527,14 @@
           <div id="authMsg" style="font-size:12px;color:#fda4af;min-height:16px"></div>
         </div>
         <div id="authLoggedIn" class="hidden" style="display:flex;flex-direction:column;gap:9px">
-          <div id="authInfo" style="padding:10px;border-radius:10px;background:rgba(255,255,255,0.06);font-size:12.5px;line-height:1.5"></div>
+          <div style="display:flex;align-items:center;gap:10px;padding:10px;border-radius:12px;background:rgba(255,255,255,0.06)">
+            <img id="authAvatarPreview" alt="" class="hidden" style="width:52px;height:52px;border-radius:999px;object-fit:cover;border:2px solid rgba(251,113,133,0.7);flex-shrink:0" />
+            <div id="authInfo" style="font-size:12.5px;line-height:1.5;flex:1"></div>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr auto;gap:6px">
+            <label class="btn-sm btn-amber" style="padding:8px;text-align:center;cursor:pointer">🖼️ Chọn ảnh mặt / Avatar từ máy<input id="inAuthAvatar" type="file" accept="image/*" class="hidden" /></label>
+            <button id="btnClearAvatar" type="button" class="btn-sm" style="padding:8px">Xóa ảnh</button>
+          </div>
           <div style="font-size:12px;color:#cbd5e1">Cập nhật tên, giới tính &amp; PIN (4 số):</div>
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
             <input id="editAuthName" type="text" maxlength="24" class="chat-in" style="padding:8px 10px;font-size:13px" placeholder="Tên..." />
@@ -694,6 +768,7 @@
   </div>
       <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:2px 0">
         <button id="btnGeoWeather" type="button" class="btn-sm" style="padding:7px 12px;border-radius:10px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.18);font-size:12px">🌡️ Theo thời tiết nơi tôi</button>
+        <button id="btnPerf" type="button" class="btn-sm" style="padding:7px 12px;border-radius:10px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.18);font-size:12px" title="Đổi mức đồ họa cho máy yếu / trung bình / mạnh">⚡ Đồ họa: Tự động</button>
         <span id="geoWeatherStatus" style="font-size:11.5px;color:#94a3b8">Bạn chưa cho phép vị trí.</span>
       </div>
       </div>
@@ -859,6 +934,10 @@
         <button id="btnClearDate" type="button" class="btn-sm">Xóa</button>
       </div>
       <div class="row-chat">
+        <input id="tabMusicUrl" type="text" class="chat-in" placeholder="🔗 Dán link Spotify / SoundCloud / YouTube / .mp3..." />
+        <button id="btnTabPlayUrl" type="button" class="btn-sm btn-amber">▶ Mở</button>
+      </div>
+      <div class="row-chat">
         <input id="musicQuery" type="text" class="chat-in" maxlength="50" placeholder="🔍 Tìm bài hát / ca sĩ (iTunes)..." />
         <button id="btnSearchMusic" type="button" class="btn-sm btn-amber">Tìm</button>
         <button id="btnClearMusicRes" type="button" class="btn-sm">Ẩn</button>
@@ -894,9 +973,43 @@
 
   <script>
     (function () {
+      if (typeof CanvasRenderingContext2D !== 'undefined' && !CanvasRenderingContext2D.prototype.roundRect) {
+        CanvasRenderingContext2D.prototype.roundRect = function (x, y, w, h, radii) {
+          let r = Array.isArray(radii) ? (radii[0] || 0) : (Number(radii) || 0);
+          r = Math.max(0, Math.min(r, Math.abs(w) / 2, Math.abs(h) / 2));
+          this.moveTo(x + r, y);
+          this.arcTo(x + w, y, x + w, y + h, r);
+          this.arcTo(x + w, y + h, x, y + h, r);
+          this.arcTo(x, y + h, x, y, r);
+          this.arcTo(x, y, x + w, y, r);
+          this.closePath();
+          return this;
+        };
+      }
       const canvas = document.getElementById('parkCanvas');
       const ctx = canvas.getContext('2d');
+      if (ctx && !ctx.roundRect) {
+        ctx.roundRect = function (x, y, w, h) { if (this.rect) this.rect(x, y, w, h); };
+      }
       const $ = (id) => document.getElementById(id);
+
+      // Hardware tier detection: 0 = Low-end, 1 = Mid-range, 2 = High-end
+      const detectAutoTier = () => {
+        const cores = Number(navigator.hardwareConcurrency || 4);
+        const mem = Number(navigator.deviceMemory || 4);
+        if (cores <= 2 || mem <= 2) return 0;
+        if (cores <= 4 || mem <= 4) return 1;
+        return 2;
+      };
+      let perfMode = 'auto'; // 'auto' | 'low' | 'high'
+      let perfTier = detectAutoTier();
+      const syncPerfClass = () => {
+        if (document.body && document.body.classList) {
+          if (perfTier === 0) document.body.classList.add('low-fx');
+          else document.body.classList.remove('low-fx');
+        }
+      };
+      syncPerfClass();
 
       const maleRange = $('maleRange'), femaleRange = $('femaleRange');
       const maleNameInput = $('maleName'), femaleNameInput = $('femaleName');
@@ -948,7 +1061,16 @@
           if (info) info.innerHTML = `<b>Tên:</b> ${esc(u.name)}<br/><b>Giới tính:</b> ${esc(u.gender || 'Nữ')} • <b>Năm sinh:</b> ${u.birthYear} (${age} tuổi)${loveTxt}<br/><b>Mã khóa:</b> ${u.pin ? '•••• (Đã đặt)' : 'Không đặt'}`;
           if ($('editAuthName')) $('editAuthName').value = u.name || '';
           if ($('editAuthGender')) $('editAuthGender').value = u.gender || 'Nữ';
-          if (btnAuth) btnAuth.textContent = `👤 ${u.name}`;
+          const avPrev = $('authAvatarPreview');
+          if (avPrev) {
+            if (u.avatar) { avPrev.src = u.avatar; avPrev.classList.remove('hidden'); }
+            else avPrev.classList.add('hidden');
+          }
+          if (btnAuth) {
+            btnAuth.innerHTML = u.avatar
+              ? `<img src="${u.avatar}" alt="" style="width:18px;height:18px;border-radius:999px;object-fit:cover"/> ${esc(u.name)}`
+              : `👤 ${esc(u.name)}`;
+          }
         } else {
           outBox.classList.remove('hidden'); inBox.classList.add('hidden');
           if (authModal) authModal.style.opacity = '1';
@@ -1082,6 +1204,27 @@
         safeSet('demo_auth', JSON.stringify(u)); renderAuthUI();
       };
       if ($('btnSavePin')) $('btnSavePin').onclick = () => { const u = JSON.parse(safeGet('demo_auth') || '{}'); u.pin = ($('authPin').value || '').trim().slice(0, 4); safeSet('demo_auth', JSON.stringify(u)); $('authPin').value = ''; renderAuthUI(); };
+      if ($('inAuthAvatar')) $('inAuthAvatar').onchange = (e) => {
+        const f = e.target.files && e.target.files[0]; if (!f) return;
+        const img = new Image();
+        img.onload = () => {
+          const c = document.createElement('canvas'); c.width = 128; c.height = 128;
+          const g = c.getContext('2d');
+          const s = Math.min(img.width, img.height);
+          g.drawImage(img, (img.width - s) / 2, (img.height - s) / 2, s, s, 0, 0, 128, 128);
+          const u = JSON.parse(safeGet('demo_auth') || '{}');
+          u.avatar = c.toDataURL('image/jpeg', 0.82);
+          safeSet('demo_auth', JSON.stringify(u));
+          renderAuthUI();
+        };
+        img.src = URL.createObjectURL(f);
+      };
+      if ($('btnClearAvatar')) $('btnClearAvatar').onclick = () => {
+        const u = JSON.parse(safeGet('demo_auth') || '{}');
+        delete u.avatar;
+        safeSet('demo_auth', JSON.stringify(u));
+        renderAuthUI();
+      };
       if ($('btnAuthLogout')) $('btnAuthLogout').onclick = () => { safeSet('demo_auth', ''); renderAuthUI(); };
       setTimeout(renderAuthUI, 0);
       if (btnRotate) {
@@ -1149,7 +1292,9 @@
       // 2. "Nhớ bạn!" Heart Burst (synced via Firebase if connected)
       const triggerMissYouBurst = () => {
         const w = canvas.clientWidth || 640, h = canvas.clientHeight || 360;
-        for (let i = 0; i < 18; i++) {
+        state.burstTimer = 4.5;
+        const n = perfTier === 0 ? 10 : 18;
+        for (let i = 0; i < n; i++) {
           state.hearts.push({
             x: w * 0.25 + Math.random() * w * 0.5,
             y: h * 0.68 + Math.random() * 40,
@@ -1284,12 +1429,18 @@
         if (!u) return false;
         let embedSrc = '';
         if (u.includes('open.spotify.com/')) {
-          embedSrc = u.replace('open.spotify.com/', 'open.spotify.com/embed/').split('?')[0];
+          const clean = u.replace(/\/intl-[a-z-]+\//i, '/').split('?')[0];
+          embedSrc = clean.replace('open.spotify.com/', 'open.spotify.com/embed/');
+          if (embedFrame) embedFrame.height = '152';
         } else if (u.includes('soundcloud.com/')) {
-          embedSrc = `https://w.soundcloud.com/player/?url=${encodeURIComponent(u)}&color=%23f59e0b&auto_play=true&visual=false`;
-        } else if (u.includes('youtube.com/watch') || u.includes('youtu.be/')) {
-          const m = u.match(/(?:v=|youtu\.be\/)([A-Za-z0-9_-]{6,})/);
-          if (m) embedSrc = `https://www.youtube.com/embed/${m[1]}?autoplay=1`;
+          embedSrc = `https://w.soundcloud.com/player/?url=${encodeURIComponent(u.split('?')[0])}&color=%23f59e0b&auto_play=false&visual=false`;
+          if (embedFrame) embedFrame.height = '120';
+        } else if (u.includes('youtube.com/') || u.includes('youtu.be/')) {
+          const m = u.match(/(?:v=|youtu\.be\/|shorts\/|embed\/)([A-Za-z0-9_-]{6,})/);
+          if (m) {
+            embedSrc = `https://www.youtube.com/embed/${m[1]}?autoplay=1&playsinline=1`;
+            if (embedFrame) embedFrame.height = '160';
+          }
         }
         if (embedSrc) {
           toggleLofi(false);
@@ -1556,9 +1707,13 @@
           state.seasonMode = 'spring'; state.romance = true; state.outfit = 'pastel'; if (selOutfit) selOutfit.value = 'pastel'; return;
         } else if (v === 'midautumn') {
           state.seasonMode = 'autumn'; state.isNightLive = true;
-          if (state.lanterns) for (let i = 0; i < 6; i++) state.lanterns.push({ x: 80 + Math.random() * 480, y: 280 + Math.random() * 60, vy: 0.4 + Math.random() * 0.4 });
+          const w0 = canvas.clientWidth || 640, h0 = canvas.clientHeight || 360;
+          if (state.lanterns) {
+            for (let i = 0; i < 6; i++) state.lanterns.push({ x: w0 * 0.15 + Math.random() * w0 * 0.7, y: h0 * 0.72 + Math.random() * 40, vy: 22 + Math.random() * 18, ph: Math.random() * 6.28 });
+            if (state.lanterns.length > 24) state.lanterns.splice(0, state.lanterns.length - 24);
+          }
         } else if (v === 'xmas') {
-          state.seasonMode = 'winter'; state.weather = 'both'; state.outfit = 'xmas'; if (selOutfit) selOutfit.value = 'xmas'; return;
+          state.seasonMode = 'winter'; state.weather = 'snow_rain'; state.outfit = 'xmas'; if (selOutfit) selOutfit.value = 'xmas'; return;
         } else if (v === 'newyear') {
           state.seasonMode = 'winter'; state.mapMode = 'fireworks'; if (selMap) selMap.value = 'fireworks'; return;
         } else if (v === 'birthday') {
@@ -1898,6 +2053,21 @@
         bgAudio.src = URL.createObjectURL(f);
         bgAudio.play().then(syncMusicBtn).catch(() => {});
       };
+      const tabMusicUrl = $('tabMusicUrl'), btnTabPlayUrl = $('btnTabPlayUrl');
+      if (btnTabPlayUrl && tabMusicUrl) {
+        const playFromTab = () => {
+          const u = tabMusicUrl.value.trim();
+          if (!u) return;
+          if (audioUrl) audioUrl.value = u;
+          if (tryEmbedUrl(u)) return;
+          toggleLofi(false);
+          embedWrap.classList.add('hidden'); embedFrame.src = '';
+          bgAudio.src = u;
+          bgAudio.play().then(syncMusicBtn).catch(() => {});
+        };
+        btnTabPlayUrl.onclick = playFromTab;
+        tabMusicUrl.onkeydown = (e) => { if (e.key === 'Enter') playFromTab(); };
+      }
       audioUrl.onchange = () => {
         const u = audioUrl.value.trim();
         if (!u) return;
@@ -1920,22 +2090,36 @@
       };
 
       function initParticles(w, h) {
-        state.stars = Array.from({ length: 48 }, () => ({ x: Math.random() * w, y: Math.random() * h * 0.52, r: 0.7 + Math.random() * 1.5, twinkle: Math.random() * 6.28 }));
-        state.snowflakes = Array.from({ length: 75 }, () => ({ x: Math.random() * w, y: Math.random() * h, r: 1.3 + Math.random() * 2.5, vy: 18 + Math.random() * 24, vx: -8 - Math.random() * 12, drift: Math.random() * 6.28, alpha: 0.45 + Math.random() * 0.5 }));
-        state.raindrops = Array.from({ length: 95 }, () => ({ x: Math.random() * (w + 100), y: Math.random() * h, len: 14 + Math.random() * 14, vy: 350 + Math.random() * 160, vx: -65 - Math.random() * 35, alpha: 0.22 + Math.random() * 0.26 }));
-        state.hearts = Array.from({ length: 16 }, () => ({ x: w * 0.36 + Math.random() * w * 0.28, y: h * 0.35 + Math.random() * h * 0.45, vy: 15 + Math.random() * 16, size: 4 + Math.random() * 4.5, phase: Math.random() * 6.28, alpha: 0.35 + Math.random() * 0.45 }));
+        const mult = perfTier === 0 ? 0.42 : (perfTier === 1 ? 0.72 : 1);
+        state.stars = Array.from({ length: Math.max(16, Math.round(48 * mult)) }, () => ({ x: Math.random() * w, y: Math.random() * h * 0.52, r: 0.7 + Math.random() * 1.5, twinkle: Math.random() * 6.28 }));
+        state.snowflakes = Array.from({ length: Math.max(26, Math.round(75 * mult)) }, () => ({ x: Math.random() * w, y: Math.random() * h, r: 1.3 + Math.random() * 2.5, vy: 18 + Math.random() * 24, vx: -8 - Math.random() * 12, drift: Math.random() * 6.28, alpha: 0.45 + Math.random() * 0.5 }));
+        state.raindrops = Array.from({ length: Math.max(36, Math.round(95 * mult)) }, () => ({ x: Math.random() * (w + 100), y: Math.random() * h, len: 14 + Math.random() * 14, vy: 350 + Math.random() * 160, vx: -65 - Math.random() * 35, alpha: 0.22 + Math.random() * 0.26 }));
+        state.hearts = Array.from({ length: Math.max(10, Math.round(16 * mult)) }, () => ({ x: w * 0.36 + Math.random() * w * 0.28, y: h * 0.35 + Math.random() * h * 0.45, vy: 15 + Math.random() * 16, size: 4 + Math.random() * 4.5, phase: Math.random() * 6.28, alpha: 0.35 + Math.random() * 0.45 }));
       }
 
       function resizeCanvas() {
         const r = canvas.getBoundingClientRect();
         if (!r.width || !r.height) return;
-        const dpr = Math.min(window.devicePixelRatio || 1, 1.75);
+        const maxDpr = perfTier === 0 ? 1.0 : (perfTier === 1 ? 1.35 : 1.75);
+        const dpr = Math.min(window.devicePixelRatio || 1, maxDpr);
         canvas.width = Math.round(r.width * dpr);
         canvas.height = Math.round(r.height * dpr);
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
         initParticles(r.width, r.height);
       }
-      window.addEventListener('resize', resizeCanvas);
+      const btnPerf = $('btnPerf');
+      if (btnPerf) btnPerf.onclick = () => {
+        if (perfMode === 'auto') { perfMode = 'low'; perfTier = 0; btnPerf.textContent = '🚀 Đồ họa: Máy yếu'; }
+        else if (perfMode === 'low') { perfMode = 'high'; perfTier = 2; btnPerf.textContent = '✨ Đồ họa: Đầy đủ'; }
+        else { perfMode = 'auto'; perfTier = detectAutoTier(); btnPerf.textContent = '⚡ Đồ họa: Tự động'; }
+        syncPerfClass();
+        resizeCanvas();
+      };
+      let resizeRaf = 0;
+      window.addEventListener('resize', () => {
+        if (resizeRaf) cancelAnimationFrame(resizeRaf);
+        resizeRaf = requestAnimationFrame(resizeCanvas);
+      });
 
       // Shared Drawing Helpers
       function drawHeartShape(hx, hy, s) {
@@ -3023,8 +3207,17 @@
       }
 
       // Main Animation Loop
+      let slowFrameCount = 0;
       function render(now) {
-        const dt = Math.min(0.05, (now - state.lastTime) / 1000); state.lastTime = now;
+        if (document.hidden) { state.lastTime = now; requestAnimationFrame(render); return; }
+        const rawDt = (now - state.lastTime) / 1000;
+        const dt = Math.min(0.05, Math.max(0.001, rawDt)); state.lastTime = now;
+        if (perfMode === 'auto' && perfTier > 0 && rawDt > 0.036 && rawDt < 0.25) {
+          slowFrameCount++;
+          if (slowFrameCount > 36) { perfTier--; slowFrameCount = 0; syncPerfClass(); resizeCanvas(); }
+        } else if (slowFrameCount > 0) {
+          slowFrameCount--;
+        }
         const w = canvas.clientWidth, h = canvas.clientHeight;
         if (!w || !h) { requestAnimationFrame(render); return; }
 
@@ -3432,6 +3625,17 @@
             ctx.strokeStyle = 'rgba(255,255,255,0.45)'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(bx, by + 9); ctx.lineTo(bx, by + 22); ctx.stroke();
           }
         }
+        // 35. Rainbow After Rain
+        if (state.rainbowOn) {
+          ctx.save();
+          const rCols = ['rgba(239,68,68,0.24)','rgba(249,115,22,0.24)','rgba(250,204,21,0.24)','rgba(34,197,94,0.24)','rgba(56,189,248,0.24)','rgba(168,85,247,0.24)'];
+          ctx.lineWidth = 5;
+          rCols.forEach((c, idx) => {
+            ctx.strokeStyle = c;
+            ctx.beginPath(); ctx.arc(w * 0.5, groundY + 20, Math.min(w, h) * 0.68 - idx * 5, Math.PI * 1.08, Math.PI * 1.92); ctx.stroke();
+          });
+          ctx.restore();
+        }
         // 20. Wet Ground Reflections (Rain)
         if (isRainAny) {
           ctx.fillStyle = 'rgba(253,224,71,0.16)';
@@ -3439,6 +3643,20 @@
             const rx = (i * 150 + 60) % w;
             ctx.fillRect(rx, groundY + 4, 24, 3); ctx.fillRect(rx + 4, groundY + 11, 16, 2);
           }
+        }
+        // 37. Warm Night Campfire
+        if (state.campfireOn) {
+          const fx = w * 0.64, fy = groundY - 3;
+          const fg = ctx.createRadialGradient(fx, fy - 12, 3, fx, fy - 12, 54);
+          fg.addColorStop(0, 'rgba(251,146,60,0.42)'); fg.addColorStop(1, 'rgba(251,146,60,0)');
+          ctx.fillStyle = fg; ctx.beginPath(); ctx.arc(fx, fy - 12, 54, 0, Math.PI * 2); ctx.fill();
+          ctx.strokeStyle = '#78350f'; ctx.lineWidth = 4;
+          ctx.beginPath(); ctx.moveTo(fx - 13, fy); ctx.lineTo(fx + 13, fy - 5); ctx.moveTo(fx + 13, fy); ctx.lineTo(fx - 13, fy - 5); ctx.stroke();
+          const flH = 17 + Math.sin(tS * 11) * 3;
+          ctx.fillStyle = '#f97316';
+          ctx.beginPath(); ctx.moveTo(fx - 9, fy - 3); ctx.quadraticCurveTo(fx, fy - 3 - flH * 1.25, fx + 9, fy - 3); ctx.closePath(); ctx.fill();
+          ctx.fillStyle = '#fde047';
+          ctx.beginPath(); ctx.moveTo(fx - 5, fy - 3); ctx.quadraticCurveTo(fx, fy - 3 - flH * 0.8, fx + 5, fy - 3); ctx.closePath(); ctx.fill();
         }
         ctx.restore();
 
@@ -3448,10 +3666,11 @@
         // Foreground Map Effects (Petals, Leaves, Fireflies, Butterflies, Breath, Wind, Bokeh)
         ctx.save();
         // 1. Sakura/Tet Petals & 8. Autumn Maple Leaves
+        const fxStep = perfTier === 0 ? 2 : 1;
         if (state.mapMode === 'sakura' || state.mapMode === 'tet' || state.seasonMode === 'autumn') {
           const pCol = state.seasonMode === 'autumn' ? '#ea580c' : (state.mapMode === 'tet' ? '#facc15' : '#f9a8d4');
           ctx.fillStyle = pCol;
-          for (let i = 0; i < 16; i++) {
+          for (let i = 0; i < 16; i += fxStep) {
             const px = (w - ((tS * 32 + i * 53) % (w + 40))) + Math.sin(tS * 2 + i) * 12;
             const py = (tS * 28 + i * 37) % (h + 20);
             ctx.save(); ctx.translate(px, py); ctx.rotate(tS * 2 + i);
@@ -3490,7 +3709,7 @@
           ctx.beginPath(); ctx.moveTo(wp * w - 60, wy); ctx.quadraticCurveTo(wp * w, wy - 8, wp * w + 55, wy); ctx.stroke();
         }
         // 19. Golden Bokeh (Romance / Tet)
-        if (state.romance || state.mapMode === 'tet') {
+        if (perfTier > 0 && (state.romance || state.mapMode === 'tet')) {
           for (let i = 0; i < 8; i++) {
             const kx = (w * 0.08 + i * (w * 0.12)) + Math.sin(tS * 0.7 + i) * 14;
             const ky = h * 0.2 + (i % 3) * (h * 0.22) + Math.cos(tS * 0.6 + i) * 10;
@@ -3536,7 +3755,8 @@
             ctx.fill();
           }
         }
-        if (state.romance) {
+        if (state.burstTimer > 0) state.burstTimer = Math.max(0, state.burstTimer - dt);
+        if (state.romance || state.burstTimer > 0) {
           for (const ht of state.hearts) {
             ht.y -= ht.vy * dt; ht.phase += dt * 2.2;
             if (ht.y < h * 0.15) { ht.y = groundY - 25; ht.x = w * 0.38 + Math.random() * w * 0.24; }
@@ -3733,6 +3953,7 @@
         lantern: () => {
           const w = canvas.clientWidth || 640, h = canvas.clientHeight || 360;
           for (let i = 0; i < 6; i++) state.lanterns.push({ x: w * 0.15 + Math.random() * w * 0.7, y: h * 0.72 + Math.random() * 40, vy: 22 + Math.random() * 18, ph: Math.random() * 6.28 });
+          if (state.lanterns.length > 24) state.lanterns.splice(0, state.lanterns.length - 24);
           proBody.innerHTML = `<b>14. Đã thả 6 đèn trời ước nguyện! 🏮</b>`;
         },
         polaroid: () => {
@@ -3764,7 +3985,9 @@
         stickers: () => {
           const w = canvas.clientWidth || 640, h = canvas.clientHeight || 360;
           const es = ['🥰','🌹','✨','🦋','🍓','⛄','💕'];
-          for (let i = 0; i < 14; i++) state.stickers.push({ e: es[i % es.length], x: w * 0.1 + Math.random() * w * 0.8, y: h * 0.78, vy: 48 + Math.random() * 45, life: 0 });
+          const count = perfTier === 0 ? 8 : 14;
+          for (let i = 0; i < count; i++) state.stickers.push({ e: es[i % es.length], x: w * 0.1 + Math.random() * w * 0.8, y: h * 0.78, vy: 48 + Math.random() * 45, life: 0 });
+          if (state.stickers.length > 28) state.stickers.splice(0, state.stickers.length - 28);
           proBody.innerHTML = `<b>20. Đã tung mưa Sticker bay đầy màn hình!</b>`;
         },
         sleep: () => {
