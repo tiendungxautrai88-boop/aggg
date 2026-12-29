@@ -618,6 +618,11 @@
             <option value="dalat">⛰️ Đồi săn mây Đà Lạt</option>
             <option value="hoian">🏮 Phố cổ Hội An</option>
             <option value="ferris">🎡 Vòng quay khổng lồ</option>
+            <option value="pixel">👾 Thế giới Pixel Art</option>
+            <option value="tokyo">🗻 Tokyo &amp; Phú Sĩ (Nhật)</option>
+            <option value="paris">🗼 Paris (Tháp Eiffel)</option>
+            <option value="seoul">🇰🇷 Seoul (Tháp Namsan)</option>
+            <option value="ny">🗽 New York (Đêm phố)</option>
           </select>
     </div>
         <div>
@@ -654,6 +659,9 @@
             <option value="lean">Dựa vai nhau</option>
             <option value="hug">Ôm nhau</option>
             <option value="kiss">Hôn nhau</option>
+            <option value="run">🏃 Chạy bộ</option>
+            <option value="skip">💃 Nhảy chân sáo</option>
+            <option value="jump">🦘 Nhảy lên vui vẻ</option>
           </select>
     </div>
         <div>
@@ -765,6 +773,13 @@
       <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:2px 0">
         <button id="btnGeoWeather" type="button" class="btn-sm" style="padding:7px 12px;border-radius:10px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.18);font-size:12px">🌡️ Theo thời tiết nơi tôi</button>
         <button id="btnPerf" type="button" class="btn-sm" style="padding:7px 12px;border-radius:10px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.18);font-size:12px" title="Đổi mức đồ họa cho máy yếu / trung bình / mạnh">⚡ Đồ họa: Tự động</button>
+        <select id="selTourMap" class="ctrl-sel" style="width:auto;padding:6px 10px;font-size:12px" title="Tự động chuyển qua tất cả các map theo vòng lặp vô tận">
+          <option value="0">🌍 Tua Map: Tắt</option>
+          <option value="15">🌍 Tua Map: 15 giây</option>
+          <option value="120">🌍 Tua Map: 2 phút</option>
+          <option value="180">🌍 Tua Map: 3 phút</option>
+          <option value="300">🌍 Tua Map: 5 phút</option>
+        </select>
         <span id="geoWeatherStatus" style="font-size:11.5px;color:#94a3b8">Bạn chưa cho phép vị trí.</span>
       </div>
       </div>
@@ -930,17 +945,30 @@
         <button id="btnClearDate" type="button" class="btn-sm">Xóa</button>
       </div>
       <div class="row-chat">
-        <label class="btn-sm btn-amber" style="padding:8px 10px;text-align:center;cursor:pointer;white-space:nowrap">📸 Gửi Locket<input id="inLocketFile" type="file" accept="image/*" capture="environment" class="hidden" /></label>
+        <label class="btn-sm btn-amber" style="padding:8px 10px;text-align:center;cursor:pointer;white-space:nowrap">📸 Gửi Locket<input id="inLocketFile" type="file" accept="image/*" class="hidden" /></label>
         <input id="inLocketCap" type="text" class="chat-in" maxlength="50" placeholder="Chú thích Locket..." />
         <button id="btnToggleLocket" type="button" class="btn-sm">Xem</button>
       </div>
       <div id="locketCard" class="hidden" style="display:flex;align-items:center;gap:10px;padding:8px;border-radius:14px;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.18)">
-        <img id="locketImg" alt="" style="width:68px;height:68px;border-radius:14px;object-fit:cover;border:2px solid #f59e0b;flex-shrink:0" />
+        <img id="locketImg" alt="" style="width:68px;height:68px;border-radius:14px;object-fit:cover;border:2px solid #f59e0b;flex-shrink:0;cursor:pointer" title="Bấm để phóng to" />
         <div style="font-size:12px;line-height:1.45;color:#f8fafc;flex:1">
           <b id="locketFrom" style="color:#fde68a">📸 Locket Đôi</b>
           <div id="locketCapText" style="color:#e2e8f0">Chưa có ảnh mới.</div>
+          <div id="locketStatus" style="font-size:10.5px;color:#94a3b8"></div>
         </div>
       </div>
+      <details style="border:1px solid rgba(255,255,255,0.14);border-radius:12px;padding:6px 10px;background:rgba(255,255,255,0.04)">
+        <summary style="cursor:pointer;font-size:12px;font-weight:700;color:#fde68a">🌟 6 Tính năng Độc quyền</summary>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px">
+          <button id="btnHeartbeat" type="button" class="q-btn" style="background:linear-gradient(135deg,#e11d48,#fb7185);border-color:rgba(251,113,133,0.5)">💓 Gửi nhịp tim</button>
+          <button id="btnSplitSky" type="button" class="q-btn">🌓 Trời 2 nơi</button>
+          <button id="btnPetLv" type="button" class="q-btn">🐾 Thú cưng Lv</button>
+          <button id="btnBindMapSong" type="button" class="q-btn">🎶 Gắn nhạc Map</button>
+          <button id="btnSleepPair" type="button" class="q-btn">🌙 Ngủ chung 15p</button>
+          <button id="btnJourneyKm" type="button" class="q-btn">🗺️ Hành trình km</button>
+        </div>
+        <div id="uniqueStatus" style="margin-top:6px;font-size:11.5px;color:#e2e8f0;line-height:1.45"></div>
+      </details>
       <div class="row-chat">
         <input id="tabMusicUrl" type="text" class="chat-in" placeholder="🔗 Dán link Zing MP3 / Spotify / SoundCloud / YouTube / .mp3..." />
         <button id="btnTabPlayUrl" type="button" class="btn-sm btn-amber">▶ Mở</button>
@@ -1251,7 +1279,36 @@
               if (screen.orientation && screen.orientation.lock) {
                 await screen.orientation.lock('landscape').catch(() => {});
               }
-            } else {
+            } else if (state.mapMode === 'tokyo') {
+            // Mt. Fuji & Red Torii Gate
+            ctx.fillStyle = '#475569'; ctx.beginPath(); ctx.moveTo(b + 120, groundY - 6); ctx.lineTo(b + 260, groundY - 135); ctx.lineTo(b + 400, groundY - 6); ctx.closePath(); ctx.fill();
+            ctx.fillStyle = '#f8fafc'; ctx.beginPath(); ctx.moveTo(b + 215, groundY - 92); ctx.lineTo(b + 260, groundY - 135); ctx.lineTo(b + 305, groundY - 92); ctx.lineTo(b + 280, groundY - 82); ctx.lineTo(b + 260, groundY - 92); ctx.lineTo(b + 240, groundY - 82); ctx.closePath(); ctx.fill();
+            ctx.fillStyle = '#dc2626'; ctx.fillRect(b + 480, groundY - 86, 10, 80); ctx.fillRect(b + 550, groundY - 86, 10, 80);
+            ctx.fillRect(b + 465, groundY - 94, 110, 10); ctx.fillRect(b + 474, groundY - 72, 92, 7);
+            drawTetTree(b + 80, groundY - 6, '#f9a8d4');
+          } else if (state.mapMode === 'paris') {
+            // Eiffel Tower
+            const ex = b + 360;
+            ctx.strokeStyle = '#fde047'; ctx.lineWidth = 3;
+            ctx.beginPath(); ctx.moveTo(ex - 42, groundY - 6); ctx.quadraticCurveTo(ex - 12, groundY - 60, ex - 4, groundY - 155); ctx.lineTo(ex + 4, groundY - 155); ctx.quadraticCurveTo(ex + 12, groundY - 60, ex + 42, groundY - 6); ctx.stroke();
+            ctx.beginPath(); ctx.moveTo(ex - 26, groundY - 46); ctx.lineTo(ex + 26, groundY - 46); ctx.moveTo(ex - 15, groundY - 92); ctx.lineTo(ex + 15, groundY - 92); ctx.stroke();
+            drawStreetLamp(b + 140, groundY - 6); drawStreetLamp(b + 580, groundY - 6);
+          } else if (state.mapMode === 'seoul') {
+            // Namsan Tower
+            const nx = b + 380;
+            ctx.fillStyle = '#94a3b8'; ctx.fillRect(nx - 6, groundY - 125, 12, 119);
+            ctx.fillStyle = '#38bdf8'; ctx.beginPath(); ctx.roundRect(nx - 22, groundY - 135, 44, 18, 6); ctx.fill();
+            ctx.fillStyle = '#f43f5e'; ctx.fillRect(nx - 2, groundY - 165, 4, 30);
+            drawStreetLamp(b + 150, groundY - 6); drawTetTree(b + 560, groundY - 6, '#f9a8d4');
+          } else if (state.mapMode === 'ny') {
+            // NYC Skyline
+            for (const [bx, bw, bh] of [[b+40,48,110],[b+110,56,145],[b+200,44,95],[b+440,60,155],[b+530,52,120],[b+610,46,90]]) {
+              ctx.fillStyle = '#1e293b'; ctx.fillRect(bx, groundY - bh, bw, bh - 6);
+              ctx.fillStyle = 'rgba(253,224,71,0.65)';
+              for (let wy = groundY - bh + 12; wy < groundY - 18; wy += 16)
+                for (let wx = bx + 8; wx < bx + bw - 10; wx += 14) ctx.fillRect(wx, wy, 6, 8);
+            }
+          } else {
               await document.exitFullscreen();
             }
           } catch (e) {}
@@ -1346,7 +1403,36 @@
             const leftD = Math.ceil((openAt - Date.now()) / 86400000);
             if (leftD > 0) {
               extraBox.innerHTML = `⏳ <b>Thư đang khóa</b> — mở vào <b>${obj.date}</b> (còn <b>${leftD} ngày</b>). <button id="btnDelCap" class="btn-sm" style="margin-left:6px">Xóa</button>`;
-            } else {
+            } else if (state.mapMode === 'tokyo') {
+            // Mt. Fuji & Red Torii Gate
+            ctx.fillStyle = '#475569'; ctx.beginPath(); ctx.moveTo(b + 120, groundY - 6); ctx.lineTo(b + 260, groundY - 135); ctx.lineTo(b + 400, groundY - 6); ctx.closePath(); ctx.fill();
+            ctx.fillStyle = '#f8fafc'; ctx.beginPath(); ctx.moveTo(b + 215, groundY - 92); ctx.lineTo(b + 260, groundY - 135); ctx.lineTo(b + 305, groundY - 92); ctx.lineTo(b + 280, groundY - 82); ctx.lineTo(b + 260, groundY - 92); ctx.lineTo(b + 240, groundY - 82); ctx.closePath(); ctx.fill();
+            ctx.fillStyle = '#dc2626'; ctx.fillRect(b + 480, groundY - 86, 10, 80); ctx.fillRect(b + 550, groundY - 86, 10, 80);
+            ctx.fillRect(b + 465, groundY - 94, 110, 10); ctx.fillRect(b + 474, groundY - 72, 92, 7);
+            drawTetTree(b + 80, groundY - 6, '#f9a8d4');
+          } else if (state.mapMode === 'paris') {
+            // Eiffel Tower
+            const ex = b + 360;
+            ctx.strokeStyle = '#fde047'; ctx.lineWidth = 3;
+            ctx.beginPath(); ctx.moveTo(ex - 42, groundY - 6); ctx.quadraticCurveTo(ex - 12, groundY - 60, ex - 4, groundY - 155); ctx.lineTo(ex + 4, groundY - 155); ctx.quadraticCurveTo(ex + 12, groundY - 60, ex + 42, groundY - 6); ctx.stroke();
+            ctx.beginPath(); ctx.moveTo(ex - 26, groundY - 46); ctx.lineTo(ex + 26, groundY - 46); ctx.moveTo(ex - 15, groundY - 92); ctx.lineTo(ex + 15, groundY - 92); ctx.stroke();
+            drawStreetLamp(b + 140, groundY - 6); drawStreetLamp(b + 580, groundY - 6);
+          } else if (state.mapMode === 'seoul') {
+            // Namsan Tower
+            const nx = b + 380;
+            ctx.fillStyle = '#94a3b8'; ctx.fillRect(nx - 6, groundY - 125, 12, 119);
+            ctx.fillStyle = '#38bdf8'; ctx.beginPath(); ctx.roundRect(nx - 22, groundY - 135, 44, 18, 6); ctx.fill();
+            ctx.fillStyle = '#f43f5e'; ctx.fillRect(nx - 2, groundY - 165, 4, 30);
+            drawStreetLamp(b + 150, groundY - 6); drawTetTree(b + 560, groundY - 6, '#f9a8d4');
+          } else if (state.mapMode === 'ny') {
+            // NYC Skyline
+            for (const [bx, bw, bh] of [[b+40,48,110],[b+110,56,145],[b+200,44,95],[b+440,60,155],[b+530,52,120],[b+610,46,90]]) {
+              ctx.fillStyle = '#1e293b'; ctx.fillRect(bx, groundY - bh, bw, bh - 6);
+              ctx.fillStyle = 'rgba(253,224,71,0.65)';
+              for (let wy = groundY - bh + 12; wy < groundY - 18; wy += 16)
+                for (let wx = bx + 8; wx < bx + bw - 10; wx += 14) ctx.fillRect(wx, wy, 6, 8);
+            }
+          } else {
               extraBox.innerHTML = `🎉 <b>Thư đã mở (${obj.date}):</b><br/>"${obj.text.replace(/[<>]/g, '')}" <button id="btnDelCap" class="btn-sm" style="margin-left:6px">Xóa</button>`;
             }
             const dc = $('btnDelCap');
@@ -1764,6 +1850,35 @@
             state.weather = 'snow_rain';
           } else if ((code >= 51 && code <= 65) || (code >= 80 && code <= 82) || code >= 95) {
             state.weather = 'rain';
+          } else if (state.mapMode === 'tokyo') {
+            // Mt. Fuji & Red Torii Gate
+            ctx.fillStyle = '#475569'; ctx.beginPath(); ctx.moveTo(b + 120, groundY - 6); ctx.lineTo(b + 260, groundY - 135); ctx.lineTo(b + 400, groundY - 6); ctx.closePath(); ctx.fill();
+            ctx.fillStyle = '#f8fafc'; ctx.beginPath(); ctx.moveTo(b + 215, groundY - 92); ctx.lineTo(b + 260, groundY - 135); ctx.lineTo(b + 305, groundY - 92); ctx.lineTo(b + 280, groundY - 82); ctx.lineTo(b + 260, groundY - 92); ctx.lineTo(b + 240, groundY - 82); ctx.closePath(); ctx.fill();
+            ctx.fillStyle = '#dc2626'; ctx.fillRect(b + 480, groundY - 86, 10, 80); ctx.fillRect(b + 550, groundY - 86, 10, 80);
+            ctx.fillRect(b + 465, groundY - 94, 110, 10); ctx.fillRect(b + 474, groundY - 72, 92, 7);
+            drawTetTree(b + 80, groundY - 6, '#f9a8d4');
+          } else if (state.mapMode === 'paris') {
+            // Eiffel Tower
+            const ex = b + 360;
+            ctx.strokeStyle = '#fde047'; ctx.lineWidth = 3;
+            ctx.beginPath(); ctx.moveTo(ex - 42, groundY - 6); ctx.quadraticCurveTo(ex - 12, groundY - 60, ex - 4, groundY - 155); ctx.lineTo(ex + 4, groundY - 155); ctx.quadraticCurveTo(ex + 12, groundY - 60, ex + 42, groundY - 6); ctx.stroke();
+            ctx.beginPath(); ctx.moveTo(ex - 26, groundY - 46); ctx.lineTo(ex + 26, groundY - 46); ctx.moveTo(ex - 15, groundY - 92); ctx.lineTo(ex + 15, groundY - 92); ctx.stroke();
+            drawStreetLamp(b + 140, groundY - 6); drawStreetLamp(b + 580, groundY - 6);
+          } else if (state.mapMode === 'seoul') {
+            // Namsan Tower
+            const nx = b + 380;
+            ctx.fillStyle = '#94a3b8'; ctx.fillRect(nx - 6, groundY - 125, 12, 119);
+            ctx.fillStyle = '#38bdf8'; ctx.beginPath(); ctx.roundRect(nx - 22, groundY - 135, 44, 18, 6); ctx.fill();
+            ctx.fillStyle = '#f43f5e'; ctx.fillRect(nx - 2, groundY - 165, 4, 30);
+            drawStreetLamp(b + 150, groundY - 6); drawTetTree(b + 560, groundY - 6, '#f9a8d4');
+          } else if (state.mapMode === 'ny') {
+            // NYC Skyline
+            for (const [bx, bw, bh] of [[b+40,48,110],[b+110,56,145],[b+200,44,95],[b+440,60,155],[b+530,52,120],[b+610,46,90]]) {
+              ctx.fillStyle = '#1e293b'; ctx.fillRect(bx, groundY - bh, bw, bh - 6);
+              ctx.fillStyle = 'rgba(253,224,71,0.65)';
+              for (let wy = groundY - bh + 12; wy < groundY - 18; wy += 16)
+                for (let wx = bx + 8; wx < bx + bw - 10; wx += 14) ctx.fillRect(wx, wy, 6, 8);
+            }
           } else {
             state.weather = 'clear';
           }
@@ -1772,6 +1887,35 @@
           // Auto toggle umbrella when raining/snowing
           if (state.weather === 'rain' || state.weather === 'snow_rain') {
             state.useUmbrella = true;
+          } else if (state.mapMode === 'tokyo') {
+            // Mt. Fuji & Red Torii Gate
+            ctx.fillStyle = '#475569'; ctx.beginPath(); ctx.moveTo(b + 120, groundY - 6); ctx.lineTo(b + 260, groundY - 135); ctx.lineTo(b + 400, groundY - 6); ctx.closePath(); ctx.fill();
+            ctx.fillStyle = '#f8fafc'; ctx.beginPath(); ctx.moveTo(b + 215, groundY - 92); ctx.lineTo(b + 260, groundY - 135); ctx.lineTo(b + 305, groundY - 92); ctx.lineTo(b + 280, groundY - 82); ctx.lineTo(b + 260, groundY - 92); ctx.lineTo(b + 240, groundY - 82); ctx.closePath(); ctx.fill();
+            ctx.fillStyle = '#dc2626'; ctx.fillRect(b + 480, groundY - 86, 10, 80); ctx.fillRect(b + 550, groundY - 86, 10, 80);
+            ctx.fillRect(b + 465, groundY - 94, 110, 10); ctx.fillRect(b + 474, groundY - 72, 92, 7);
+            drawTetTree(b + 80, groundY - 6, '#f9a8d4');
+          } else if (state.mapMode === 'paris') {
+            // Eiffel Tower
+            const ex = b + 360;
+            ctx.strokeStyle = '#fde047'; ctx.lineWidth = 3;
+            ctx.beginPath(); ctx.moveTo(ex - 42, groundY - 6); ctx.quadraticCurveTo(ex - 12, groundY - 60, ex - 4, groundY - 155); ctx.lineTo(ex + 4, groundY - 155); ctx.quadraticCurveTo(ex + 12, groundY - 60, ex + 42, groundY - 6); ctx.stroke();
+            ctx.beginPath(); ctx.moveTo(ex - 26, groundY - 46); ctx.lineTo(ex + 26, groundY - 46); ctx.moveTo(ex - 15, groundY - 92); ctx.lineTo(ex + 15, groundY - 92); ctx.stroke();
+            drawStreetLamp(b + 140, groundY - 6); drawStreetLamp(b + 580, groundY - 6);
+          } else if (state.mapMode === 'seoul') {
+            // Namsan Tower
+            const nx = b + 380;
+            ctx.fillStyle = '#94a3b8'; ctx.fillRect(nx - 6, groundY - 125, 12, 119);
+            ctx.fillStyle = '#38bdf8'; ctx.beginPath(); ctx.roundRect(nx - 22, groundY - 135, 44, 18, 6); ctx.fill();
+            ctx.fillStyle = '#f43f5e'; ctx.fillRect(nx - 2, groundY - 165, 4, 30);
+            drawStreetLamp(b + 150, groundY - 6); drawTetTree(b + 560, groundY - 6, '#f9a8d4');
+          } else if (state.mapMode === 'ny') {
+            // NYC Skyline
+            for (const [bx, bw, bh] of [[b+40,48,110],[b+110,56,145],[b+200,44,95],[b+440,60,155],[b+530,52,120],[b+610,46,90]]) {
+              ctx.fillStyle = '#1e293b'; ctx.fillRect(bx, groundY - bh, bw, bh - 6);
+              ctx.fillStyle = 'rgba(253,224,71,0.65)';
+              for (let wy = groundY - bh + 12; wy < groundY - 18; wy += 16)
+                for (let wx = bx + 8; wx < bx + bw - 10; wx += 14) ctx.fillRect(wx, wy, 6, 8);
+            }
           } else {
             state.useUmbrella = false;
           }
@@ -1889,6 +2033,20 @@
           if (selOutfit) selOutfit.value = seasonOutfit;
         }
       };
+      let tourTimer = null;
+      const selTourMap = $('selTourMap');
+      if (selTourMap) selTourMap.onchange = (e) => {
+        if (tourTimer) { clearInterval(tourTimer); tourTimer = null; }
+        const sec = Number(e.target.value || 0);
+        if (!sec || !selMap) return;
+        tourTimer = setInterval(() => {
+          const opts = [...selMap.options].map(o => o.value);
+          if (!opts.length) return;
+          const idx = (opts.indexOf(state.mapMode) + 1) % opts.length;
+          selMap.value = opts[idx];
+          if (selMap.onchange) selMap.onchange({ target: { value: opts[idx] } });
+        }, sec * 1000);
+      };
       selCity.onchange = (e) => { syncCityWeather(e.target.value); };
       const btnGeoWeather = $('btnGeoWeather'), geoWeatherStatus = $('geoWeatherStatus');
       if (btnGeoWeather) btnGeoWeather.onclick = () => {
@@ -1998,13 +2156,20 @@
           }
           if (data.locket && data.locket.ts && data.locket.ts > (state.lastLocketTs || 0) && data.locket.img) {
             state.lastLocketTs = data.locket.ts;
-            const lc = $('locketCard'), li = $('locketImg'), lf = $('locketFrom'), lct = $('locketCapText');
+            safeSet('last_locket', JSON.stringify(data.locket));
+            const lc = $('locketCard'), li = $('locketImg'), lf = $('locketFrom'), lct = $('locketCapText'), lst = $('locketStatus');
             if (lc && li) {
               lc.classList.remove('hidden');
               li.src = data.locket.img;
               if (lf) lf.textContent = `📸 ${data.locket.from || 'Locket Đôi'}`;
-              if (lct) lct.textContent = data.locket.cap || '';
+              if (lct) lct.textContent = data.locket.cap || 'Vừa gửi khoảnh khắc mới!';
+              if (lst) lst.textContent = `🕒 ${new Date(data.locket.ts).toLocaleTimeString('vi-VN')}`;
             }
+          }
+          if (data.hbTs && data.hbTs > (state.lastHbTs || 0)) {
+            state.lastHbTs = data.hbTs;
+            state.hbPulse = 3.2;
+            if (navigator.vibrate) try { navigator.vibrate([60, 80, 60, 260, 60, 80, 60]); } catch (e) {}
           }
         } catch (e) {}
       };
@@ -2082,6 +2247,35 @@
             roomStatus.textContent = `Phòng: ${rid}`;
             pollFirebaseRoom();
             roomPollTimer = setInterval(pollFirebaseRoom, 1200);
+          } else if (state.mapMode === 'tokyo') {
+            // Mt. Fuji & Red Torii Gate
+            ctx.fillStyle = '#475569'; ctx.beginPath(); ctx.moveTo(b + 120, groundY - 6); ctx.lineTo(b + 260, groundY - 135); ctx.lineTo(b + 400, groundY - 6); ctx.closePath(); ctx.fill();
+            ctx.fillStyle = '#f8fafc'; ctx.beginPath(); ctx.moveTo(b + 215, groundY - 92); ctx.lineTo(b + 260, groundY - 135); ctx.lineTo(b + 305, groundY - 92); ctx.lineTo(b + 280, groundY - 82); ctx.lineTo(b + 260, groundY - 92); ctx.lineTo(b + 240, groundY - 82); ctx.closePath(); ctx.fill();
+            ctx.fillStyle = '#dc2626'; ctx.fillRect(b + 480, groundY - 86, 10, 80); ctx.fillRect(b + 550, groundY - 86, 10, 80);
+            ctx.fillRect(b + 465, groundY - 94, 110, 10); ctx.fillRect(b + 474, groundY - 72, 92, 7);
+            drawTetTree(b + 80, groundY - 6, '#f9a8d4');
+          } else if (state.mapMode === 'paris') {
+            // Eiffel Tower
+            const ex = b + 360;
+            ctx.strokeStyle = '#fde047'; ctx.lineWidth = 3;
+            ctx.beginPath(); ctx.moveTo(ex - 42, groundY - 6); ctx.quadraticCurveTo(ex - 12, groundY - 60, ex - 4, groundY - 155); ctx.lineTo(ex + 4, groundY - 155); ctx.quadraticCurveTo(ex + 12, groundY - 60, ex + 42, groundY - 6); ctx.stroke();
+            ctx.beginPath(); ctx.moveTo(ex - 26, groundY - 46); ctx.lineTo(ex + 26, groundY - 46); ctx.moveTo(ex - 15, groundY - 92); ctx.lineTo(ex + 15, groundY - 92); ctx.stroke();
+            drawStreetLamp(b + 140, groundY - 6); drawStreetLamp(b + 580, groundY - 6);
+          } else if (state.mapMode === 'seoul') {
+            // Namsan Tower
+            const nx = b + 380;
+            ctx.fillStyle = '#94a3b8'; ctx.fillRect(nx - 6, groundY - 125, 12, 119);
+            ctx.fillStyle = '#38bdf8'; ctx.beginPath(); ctx.roundRect(nx - 22, groundY - 135, 44, 18, 6); ctx.fill();
+            ctx.fillStyle = '#f43f5e'; ctx.fillRect(nx - 2, groundY - 165, 4, 30);
+            drawStreetLamp(b + 150, groundY - 6); drawTetTree(b + 560, groundY - 6, '#f9a8d4');
+          } else if (state.mapMode === 'ny') {
+            // NYC Skyline
+            for (const [bx, bw, bh] of [[b+40,48,110],[b+110,56,145],[b+200,44,95],[b+440,60,155],[b+530,52,120],[b+610,46,90]]) {
+              ctx.fillStyle = '#1e293b'; ctx.fillRect(bx, groundY - bh, bw, bh - 6);
+              ctx.fillStyle = 'rgba(253,224,71,0.65)';
+              for (let wy = groundY - bh + 12; wy < groundY - 18; wy += 16)
+                for (let wx = bx + 8; wx < bx + bw - 10; wx += 14) ctx.fillRect(wx, wy, 6, 8);
+            }
           } else {
             roomStatus.textContent = 'Lỗi quyền RTDB';
           }
@@ -2153,44 +2347,134 @@
       };
 
       const inLocketFile = $('inLocketFile'), inLocketCap = $('inLocketCap'), btnToggleLocket = $('btnToggleLocket');
+      const renderLocketObj = (obj, statusText) => {
+        if (!obj || !obj.img) return;
+        const lc = $('locketCard'), li = $('locketImg'), lf = $('locketFrom'), lct = $('locketCapText'), lst = $('locketStatus');
+        if (lc && li) {
+          lc.classList.remove('hidden'); li.src = obj.img;
+          if (lf) lf.textContent = `📸 ${obj.from || 'Locket Đôi'}`;
+          if (lct) lct.textContent = obj.cap || 'Vừa gửi khoảnh khắc mới!';
+          if (lst) lst.textContent = statusText || (obj.ts ? `🕒 ${new Date(obj.ts).toLocaleTimeString('vi-VN')}` : '');
+        }
+      };
+      try {
+        const savedL = JSON.parse(safeGet('last_locket') || 'null');
+        if (savedL && savedL.img) { state.lastLocketTs = savedL.ts || 0; renderLocketObj(savedL, 'Đã lưu trên máy'); }
+      } catch (e) {}
+      if ($('locketImg')) $('locketImg').onclick = () => {
+        const s = $('locketImg').src; if (!s) return;
+        const ov = document.createElement('div');
+        ov.style.cssText = 'position:fixed;inset:0;z-index:10001;background:rgba(0,0,0,0.88);display:flex;align-items:center;justify-content:center;padding:16px;cursor:pointer';
+        ov.innerHTML = `<img src="${s}" style="max-width:92vw;max-height:82vh;border-radius:18px;border:2px solid #f59e0b" />`;
+        ov.onclick = () => ov.remove();
+        document.body.appendChild(ov);
+      };
       if (btnToggleLocket) btnToggleLocket.onclick = () => {
         const lc = $('locketCard');
         if (lc) lc.classList.toggle('hidden');
       };
       if (inLocketFile) inLocketFile.onchange = (e) => {
         const f = e.target.files && e.target.files[0]; if (!f) return;
-        const img = new Image();
-        img.onload = async () => {
-          const c = document.createElement('canvas'); c.width = 280; c.height = 280;
-          const g = c.getContext('2d');
-          const s = Math.min(img.width, img.height);
-          g.drawImage(img, (img.width - s) / 2, (img.height - s) / 2, s, s, 0, 0, 280, 280);
-          const dataUrl = c.toDataURL('image/jpeg', 0.72);
+        const lst = $('locketStatus');
+        if (lst) lst.textContent = 'Đang xử lý ảnh...';
+        const handleDataUrl = async (dataUrl) => {
           const cap = (inLocketCap && inLocketCap.value.trim()) || '';
           const u = JSON.parse(safeGet('demo_auth') || '{}');
           const from = u.name || state.femaleName || 'Bạn';
           const ts = Date.now();
+          const payload = { img: dataUrl, cap, from, ts };
           state.lastLocketTs = ts;
-          const lc = $('locketCard'), li = $('locketImg'), lf = $('locketFrom'), lct = $('locketCapText');
-          if (lc && li) {
-            lc.classList.remove('hidden'); li.src = dataUrl;
-            if (lf) lf.textContent = `📸 ${from}`;
-            if (lct) lct.textContent = cap || 'Vừa gửi khoảnh khắc mới!';
-          }
+          safeSet('last_locket', JSON.stringify(payload));
+          renderLocketObj(payload, state.roomConnected ? 'Đang gửi lên phòng...' : '✅ Đã lưu trên máy (chưa nối phòng)');
           if (inLocketCap) inLocketCap.value = '';
+          inLocketFile.value = '';
           if (state.roomConnected) {
             try {
-              await fetch(`${state.fbBaseUrl}/rooms/${encodeURIComponent(state.roomId)}/locket.json`, {
+              const r = await fetch(`${state.fbBaseUrl}/rooms/${encodeURIComponent(state.roomId)}/locket.json`, {
                 method: 'PUT', headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ img: dataUrl, cap, from, ts })
+                body: JSON.stringify(payload)
               });
-              if (roomStatus) roomStatus.textContent = 'Đã gửi Locket!';
+              if (lst) lst.textContent = r.ok ? '✅ Đã gửi Locket cho người ấy!' : '⚠️ Lỗi quyền ghi Firebase';
             } catch (err) {
-              if (roomStatus) roomStatus.textContent = 'Lỗi gửi Locket';
+              if (lst) lst.textContent = '❌ Lỗi mạng khi gửi Locket';
             }
           }
         };
-        img.src = URL.createObjectURL(f);
+        const img = new Image();
+        const objUrl = URL.createObjectURL(f);
+        img.onload = () => {
+          try { URL.revokeObjectURL(objUrl); } catch (er) {}
+          const c = document.createElement('canvas'); c.width = 280; c.height = 280;
+          const g = c.getContext('2d');
+          const s = Math.min(img.width, img.height);
+          g.drawImage(img, (img.width - s) / 2, (img.height - s) / 2, s, s, 0, 0, 280, 280);
+          handleDataUrl(c.toDataURL('image/jpeg', 0.72));
+        };
+        img.onerror = () => {
+          try { URL.revokeObjectURL(objUrl); } catch (er) {}
+          const rd = new FileReader();
+          rd.onload = () => handleDataUrl(rd.result);
+          rd.readAsDataURL(f);
+        };
+        img.src = objUrl;
+      };
+
+      // === 6 UNIQUE SIGNATURE FEATURES ===
+      const uniqueStatus = $('uniqueStatus');
+      state.hbPulse = 0; state.splitSkyOn = false; state.kmWalked = Number(safeGet('pro_km') || 0);
+      let sleepPairTimer = null;
+      if ($('btnHeartbeat')) $('btnHeartbeat').onclick = () => {
+        state.hbPulse = 3.2;
+        if (navigator.vibrate) try { navigator.vibrate([60, 80, 60, 260, 60, 80, 60]); } catch (e) {}
+        if (uniqueStatus) uniqueStatus.textContent = '💓 Đã phát nhịp tim & rung nhẹ!' + (state.roomConnected ? ' (Đã đồng bộ sang máy kia)' : '');
+        if (state.roomConnected) {
+          fetch(`${state.fbBaseUrl}/rooms/${encodeURIComponent(state.roomId)}.json`, {
+            method: 'PATCH', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ hbTs: Date.now() })
+          }).catch(() => {});
+        }
+      };
+      if ($('btnSplitSky')) $('btnSplitSky').onclick = () => {
+        state.splitSkyOn = !state.splitSkyOn;
+        if (uniqueStatus) uniqueStatus.textContent = state.splitSkyOn ? '🌓 Đã bật Bầu trời chia đôi (Trái: Ngày • Phải: Đêm cho cặp yêu xa)!' : '🌓 Đã tắt Bầu trời chia đôi.';
+      };
+      if ($('btnPetLv')) $('btnPetLv').onclick = () => {
+        const dStr = safeGet('love_start_date');
+        const days = dStr ? Math.max(0, Math.floor((Date.now() - new Date(dStr + 'T00:00:00').getTime()) / 86400000)) : 0;
+        const lv = days >= 365 ? 'Lv.4 👑 Huyền thoại (365n+)' : days >= 100 ? 'Lv.3 🎀 Trưởng thành (100n+)' : days >= 30 ? 'Lv.2 🧣 Khăn ấm (30n+)' : 'Lv.1 🥚 Bé con';
+        if (uniqueStatus) uniqueStatus.innerHTML = `🐾 Thú cưng hiện tại: <b>${lv}</b> (${days} ngày yêu).`;
+      };
+      if ($('btnBindMapSong')) $('btnBindMapSong').onclick = () => {
+        const url = (audioUrl && audioUrl.value.trim()) || (tabMusicUrl && tabMusicUrl.value.trim()) || '';
+        const mapSongs = JSON.parse(safeGet('pro_map_songs') || '{}');
+        if (!url) { if (uniqueStatus) uniqueStatus.textContent = 'Hãy dán link nhạc vào ô nhạc trước rồi bấm Gắn nhạc Map!'; return; }
+        mapSongs[state.mapMode] = url;
+        safeSet('pro_map_songs', JSON.stringify(mapSongs));
+        if (uniqueStatus) uniqueStatus.textContent = `🎶 Đã gắn bài nhạc kỷ niệm cho map "${state.mapMode}"!`;
+      };
+      if ($('btnSleepPair')) $('btnSleepPair').onclick = () => {
+        if (sleepPairTimer) { clearInterval(sleepPairTimer); sleepPairTimer = null; state.sleepDim = false; if (uniqueStatus) uniqueStatus.textContent = '☀️ Đã tắt hẹn giờ ngủ chung.'; return; }
+        state.stance = 'sit'; state.pose = 'lean'; state.isNightLive = true; state.sleepDim = true;
+        if (selStance) selStance.value = 'sit';
+        if (selPose) selPose.value = 'lean';
+        let leftSec = 15 * 60;
+        if (uniqueStatus) uniqueStatus.textContent = '🌙 Ngủ chung 15:00 — 2 nhân vật dựa vai dưới trời sao!';
+        sleepPairTimer = setInterval(() => {
+          leftSec--;
+          if (leftSec <= 0) {
+            clearInterval(sleepPairTimer); sleepPairTimer = null;
+            if (bgAudio && bgAudio.pause) bgAudio.pause();
+            if (typeof toggleLofi === 'function') toggleLofi(false);
+            if (uniqueStatus) uniqueStatus.textContent = '😴 Hết 15 phút — Chúc hai bạn ngủ ngon!';
+            return;
+          }
+          if (uniqueStatus) uniqueStatus.textContent = `🌙 Ngủ chung còn ${String(Math.floor(leftSec / 60)).padStart(2, '0')}:${String(leftSec % 60).padStart(2, '0')}`;
+        }, 1000);
+      };
+      if ($('btnJourneyKm')) $('btnJourneyKm').onclick = () => {
+        const km = (state.kmWalked || 0).toFixed(2);
+        const dest = state.kmWalked >= 50 ? 'Đà Lạt ⛰️' : state.kmWalked >= 20 ? 'Đà Nẵng 🏖️' : state.kmWalked >= 10 ? 'Huế 🏯' : state.kmWalked >= 3 ? 'Ninh Bình 🚣' : 'Hà Nội 🌆';
+        if (uniqueStatus) uniqueStatus.innerHTML = `🗺️ Đã đi cùng nhau: <b>${km} km</b> • Cột mốc: <b>${dest}</b>`;
       };
 
       const sendChat = () => {
@@ -2822,9 +3106,67 @@
             if (umbActive) {
               lx = umbX + sideDir * (umbR + boxW * 0.5 + 10);
               ly = Math.max(hudTop, umbCY - umbR * 0.42);
-            } else {
+            } else if (state.mapMode === 'tokyo') {
+            // Mt. Fuji & Red Torii Gate
+            ctx.fillStyle = '#475569'; ctx.beginPath(); ctx.moveTo(b + 120, groundY - 6); ctx.lineTo(b + 260, groundY - 135); ctx.lineTo(b + 400, groundY - 6); ctx.closePath(); ctx.fill();
+            ctx.fillStyle = '#f8fafc'; ctx.beginPath(); ctx.moveTo(b + 215, groundY - 92); ctx.lineTo(b + 260, groundY - 135); ctx.lineTo(b + 305, groundY - 92); ctx.lineTo(b + 280, groundY - 82); ctx.lineTo(b + 260, groundY - 92); ctx.lineTo(b + 240, groundY - 82); ctx.closePath(); ctx.fill();
+            ctx.fillStyle = '#dc2626'; ctx.fillRect(b + 480, groundY - 86, 10, 80); ctx.fillRect(b + 550, groundY - 86, 10, 80);
+            ctx.fillRect(b + 465, groundY - 94, 110, 10); ctx.fillRect(b + 474, groundY - 72, 92, 7);
+            drawTetTree(b + 80, groundY - 6, '#f9a8d4');
+          } else if (state.mapMode === 'paris') {
+            // Eiffel Tower
+            const ex = b + 360;
+            ctx.strokeStyle = '#fde047'; ctx.lineWidth = 3;
+            ctx.beginPath(); ctx.moveTo(ex - 42, groundY - 6); ctx.quadraticCurveTo(ex - 12, groundY - 60, ex - 4, groundY - 155); ctx.lineTo(ex + 4, groundY - 155); ctx.quadraticCurveTo(ex + 12, groundY - 60, ex + 42, groundY - 6); ctx.stroke();
+            ctx.beginPath(); ctx.moveTo(ex - 26, groundY - 46); ctx.lineTo(ex + 26, groundY - 46); ctx.moveTo(ex - 15, groundY - 92); ctx.lineTo(ex + 15, groundY - 92); ctx.stroke();
+            drawStreetLamp(b + 140, groundY - 6); drawStreetLamp(b + 580, groundY - 6);
+          } else if (state.mapMode === 'seoul') {
+            // Namsan Tower
+            const nx = b + 380;
+            ctx.fillStyle = '#94a3b8'; ctx.fillRect(nx - 6, groundY - 125, 12, 119);
+            ctx.fillStyle = '#38bdf8'; ctx.beginPath(); ctx.roundRect(nx - 22, groundY - 135, 44, 18, 6); ctx.fill();
+            ctx.fillStyle = '#f43f5e'; ctx.fillRect(nx - 2, groundY - 165, 4, 30);
+            drawStreetLamp(b + 150, groundY - 6); drawTetTree(b + 560, groundY - 6, '#f9a8d4');
+          } else if (state.mapMode === 'ny') {
+            // NYC Skyline
+            for (const [bx, bw, bh] of [[b+40,48,110],[b+110,56,145],[b+200,44,95],[b+440,60,155],[b+530,52,120],[b+610,46,90]]) {
+              ctx.fillStyle = '#1e293b'; ctx.fillRect(bx, groundY - bh, bw, bh - 6);
+              ctx.fillStyle = 'rgba(253,224,71,0.65)';
+              for (let wy = groundY - bh + 12; wy < groundY - 18; wy += 16)
+                for (let wx = bx + 8; wx < bx + bw - 10; wx += 14) ctx.fillRect(wx, wy, 6, 8);
+            }
+          } else {
               lx = (showFemale && showMale) ? cx + sideDir * (boxW * 0.35 + 14) : cx;
               ly = Math.max(hudTop, headY - headR - 22);
+            }
+          } else if (state.mapMode === 'tokyo') {
+            // Mt. Fuji & Red Torii Gate
+            ctx.fillStyle = '#475569'; ctx.beginPath(); ctx.moveTo(b + 120, groundY - 6); ctx.lineTo(b + 260, groundY - 135); ctx.lineTo(b + 400, groundY - 6); ctx.closePath(); ctx.fill();
+            ctx.fillStyle = '#f8fafc'; ctx.beginPath(); ctx.moveTo(b + 215, groundY - 92); ctx.lineTo(b + 260, groundY - 135); ctx.lineTo(b + 305, groundY - 92); ctx.lineTo(b + 280, groundY - 82); ctx.lineTo(b + 260, groundY - 92); ctx.lineTo(b + 240, groundY - 82); ctx.closePath(); ctx.fill();
+            ctx.fillStyle = '#dc2626'; ctx.fillRect(b + 480, groundY - 86, 10, 80); ctx.fillRect(b + 550, groundY - 86, 10, 80);
+            ctx.fillRect(b + 465, groundY - 94, 110, 10); ctx.fillRect(b + 474, groundY - 72, 92, 7);
+            drawTetTree(b + 80, groundY - 6, '#f9a8d4');
+          } else if (state.mapMode === 'paris') {
+            // Eiffel Tower
+            const ex = b + 360;
+            ctx.strokeStyle = '#fde047'; ctx.lineWidth = 3;
+            ctx.beginPath(); ctx.moveTo(ex - 42, groundY - 6); ctx.quadraticCurveTo(ex - 12, groundY - 60, ex - 4, groundY - 155); ctx.lineTo(ex + 4, groundY - 155); ctx.quadraticCurveTo(ex + 12, groundY - 60, ex + 42, groundY - 6); ctx.stroke();
+            ctx.beginPath(); ctx.moveTo(ex - 26, groundY - 46); ctx.lineTo(ex + 26, groundY - 46); ctx.moveTo(ex - 15, groundY - 92); ctx.lineTo(ex + 15, groundY - 92); ctx.stroke();
+            drawStreetLamp(b + 140, groundY - 6); drawStreetLamp(b + 580, groundY - 6);
+          } else if (state.mapMode === 'seoul') {
+            // Namsan Tower
+            const nx = b + 380;
+            ctx.fillStyle = '#94a3b8'; ctx.fillRect(nx - 6, groundY - 125, 12, 119);
+            ctx.fillStyle = '#38bdf8'; ctx.beginPath(); ctx.roundRect(nx - 22, groundY - 135, 44, 18, 6); ctx.fill();
+            ctx.fillStyle = '#f43f5e'; ctx.fillRect(nx - 2, groundY - 165, 4, 30);
+            drawStreetLamp(b + 150, groundY - 6); drawTetTree(b + 560, groundY - 6, '#f9a8d4');
+          } else if (state.mapMode === 'ny') {
+            // NYC Skyline
+            for (const [bx, bw, bh] of [[b+40,48,110],[b+110,56,145],[b+200,44,95],[b+440,60,155],[b+530,52,120],[b+610,46,90]]) {
+              ctx.fillStyle = '#1e293b'; ctx.fillRect(bx, groundY - bh, bw, bh - 6);
+              ctx.fillStyle = 'rgba(253,224,71,0.65)';
+              for (let wy = groundY - bh + 12; wy < groundY - 18; wy += 16)
+                for (let wx = bx + 8; wx < bx + bw - 10; wx += 14) ctx.fillRect(wx, wy, 6, 8);
             }
           } else {
             ax = cx + sideDir * 13; ay = shY + 10;
@@ -2944,6 +3286,35 @@
             ctx.quadraticCurveTo(kx - fHeadR * 0.35, ky + fHeadR + 14, kx, ky + fHeadR + 10);
             ctx.quadraticCurveTo(kx + 1, ky + fHeadR * 0.3, kx - 2, ky - fHeadR * 0.22);
             ctx.quadraticCurveTo(kx + fHeadR * 0.45, ky - fHeadR * 0.18, kx + fHeadR * 0.86, ky - fHeadR * 0.35); ctx.closePath(); ctx.fill();
+          } else if (state.mapMode === 'tokyo') {
+            // Mt. Fuji & Red Torii Gate
+            ctx.fillStyle = '#475569'; ctx.beginPath(); ctx.moveTo(b + 120, groundY - 6); ctx.lineTo(b + 260, groundY - 135); ctx.lineTo(b + 400, groundY - 6); ctx.closePath(); ctx.fill();
+            ctx.fillStyle = '#f8fafc'; ctx.beginPath(); ctx.moveTo(b + 215, groundY - 92); ctx.lineTo(b + 260, groundY - 135); ctx.lineTo(b + 305, groundY - 92); ctx.lineTo(b + 280, groundY - 82); ctx.lineTo(b + 260, groundY - 92); ctx.lineTo(b + 240, groundY - 82); ctx.closePath(); ctx.fill();
+            ctx.fillStyle = '#dc2626'; ctx.fillRect(b + 480, groundY - 86, 10, 80); ctx.fillRect(b + 550, groundY - 86, 10, 80);
+            ctx.fillRect(b + 465, groundY - 94, 110, 10); ctx.fillRect(b + 474, groundY - 72, 92, 7);
+            drawTetTree(b + 80, groundY - 6, '#f9a8d4');
+          } else if (state.mapMode === 'paris') {
+            // Eiffel Tower
+            const ex = b + 360;
+            ctx.strokeStyle = '#fde047'; ctx.lineWidth = 3;
+            ctx.beginPath(); ctx.moveTo(ex - 42, groundY - 6); ctx.quadraticCurveTo(ex - 12, groundY - 60, ex - 4, groundY - 155); ctx.lineTo(ex + 4, groundY - 155); ctx.quadraticCurveTo(ex + 12, groundY - 60, ex + 42, groundY - 6); ctx.stroke();
+            ctx.beginPath(); ctx.moveTo(ex - 26, groundY - 46); ctx.lineTo(ex + 26, groundY - 46); ctx.moveTo(ex - 15, groundY - 92); ctx.lineTo(ex + 15, groundY - 92); ctx.stroke();
+            drawStreetLamp(b + 140, groundY - 6); drawStreetLamp(b + 580, groundY - 6);
+          } else if (state.mapMode === 'seoul') {
+            // Namsan Tower
+            const nx = b + 380;
+            ctx.fillStyle = '#94a3b8'; ctx.fillRect(nx - 6, groundY - 125, 12, 119);
+            ctx.fillStyle = '#38bdf8'; ctx.beginPath(); ctx.roundRect(nx - 22, groundY - 135, 44, 18, 6); ctx.fill();
+            ctx.fillStyle = '#f43f5e'; ctx.fillRect(nx - 2, groundY - 165, 4, 30);
+            drawStreetLamp(b + 150, groundY - 6); drawTetTree(b + 560, groundY - 6, '#f9a8d4');
+          } else if (state.mapMode === 'ny') {
+            // NYC Skyline
+            for (const [bx, bw, bh] of [[b+40,48,110],[b+110,56,145],[b+200,44,95],[b+440,60,155],[b+530,52,120],[b+610,46,90]]) {
+              ctx.fillStyle = '#1e293b'; ctx.fillRect(bx, groundY - bh, bw, bh - 6);
+              ctx.fillStyle = 'rgba(253,224,71,0.65)';
+              for (let wy = groundY - bh + 12; wy < groundY - 18; wy += 16)
+                for (let wx = bx + 8; wx < bx + bw - 10; wx += 14) ctx.fillRect(wx, wy, 6, 8);
+            }
           } else {
             const hx = femaleX + (isHugging ? 2 : 0), hy = fHeadY;
             ctx.fillStyle = '#ffe2d1'; ctx.beginPath(); ctx.arc(hx, hy, fHeadR + 0.6, 0, Math.PI * 2); ctx.fill();
@@ -2985,6 +3356,35 @@
             ctx.quadraticCurveTo(kx + mHeadR * 0.92, ky + mHeadR * 0.55, kx + mHeadR * 0.55, ky + mHeadR * 0.42);
             ctx.quadraticCurveTo(kx + mHeadR * 0.35, ky - mHeadR * 0.15, kx - mHeadR * 0.15, ky - mHeadR * 0.26);
             ctx.quadraticCurveTo(kx - mHeadR * 0.58, ky - mHeadR * 0.16, kx - mHeadR * 0.94, ky - mHeadR * 0.32); ctx.closePath(); ctx.fill();
+          } else if (state.mapMode === 'tokyo') {
+            // Mt. Fuji & Red Torii Gate
+            ctx.fillStyle = '#475569'; ctx.beginPath(); ctx.moveTo(b + 120, groundY - 6); ctx.lineTo(b + 260, groundY - 135); ctx.lineTo(b + 400, groundY - 6); ctx.closePath(); ctx.fill();
+            ctx.fillStyle = '#f8fafc'; ctx.beginPath(); ctx.moveTo(b + 215, groundY - 92); ctx.lineTo(b + 260, groundY - 135); ctx.lineTo(b + 305, groundY - 92); ctx.lineTo(b + 280, groundY - 82); ctx.lineTo(b + 260, groundY - 92); ctx.lineTo(b + 240, groundY - 82); ctx.closePath(); ctx.fill();
+            ctx.fillStyle = '#dc2626'; ctx.fillRect(b + 480, groundY - 86, 10, 80); ctx.fillRect(b + 550, groundY - 86, 10, 80);
+            ctx.fillRect(b + 465, groundY - 94, 110, 10); ctx.fillRect(b + 474, groundY - 72, 92, 7);
+            drawTetTree(b + 80, groundY - 6, '#f9a8d4');
+          } else if (state.mapMode === 'paris') {
+            // Eiffel Tower
+            const ex = b + 360;
+            ctx.strokeStyle = '#fde047'; ctx.lineWidth = 3;
+            ctx.beginPath(); ctx.moveTo(ex - 42, groundY - 6); ctx.quadraticCurveTo(ex - 12, groundY - 60, ex - 4, groundY - 155); ctx.lineTo(ex + 4, groundY - 155); ctx.quadraticCurveTo(ex + 12, groundY - 60, ex + 42, groundY - 6); ctx.stroke();
+            ctx.beginPath(); ctx.moveTo(ex - 26, groundY - 46); ctx.lineTo(ex + 26, groundY - 46); ctx.moveTo(ex - 15, groundY - 92); ctx.lineTo(ex + 15, groundY - 92); ctx.stroke();
+            drawStreetLamp(b + 140, groundY - 6); drawStreetLamp(b + 580, groundY - 6);
+          } else if (state.mapMode === 'seoul') {
+            // Namsan Tower
+            const nx = b + 380;
+            ctx.fillStyle = '#94a3b8'; ctx.fillRect(nx - 6, groundY - 125, 12, 119);
+            ctx.fillStyle = '#38bdf8'; ctx.beginPath(); ctx.roundRect(nx - 22, groundY - 135, 44, 18, 6); ctx.fill();
+            ctx.fillStyle = '#f43f5e'; ctx.fillRect(nx - 2, groundY - 165, 4, 30);
+            drawStreetLamp(b + 150, groundY - 6); drawTetTree(b + 560, groundY - 6, '#f9a8d4');
+          } else if (state.mapMode === 'ny') {
+            // NYC Skyline
+            for (const [bx, bw, bh] of [[b+40,48,110],[b+110,56,145],[b+200,44,95],[b+440,60,155],[b+530,52,120],[b+610,46,90]]) {
+              ctx.fillStyle = '#1e293b'; ctx.fillRect(bx, groundY - bh, bw, bh - 6);
+              ctx.fillStyle = 'rgba(253,224,71,0.65)';
+              for (let wy = groundY - bh + 12; wy < groundY - 18; wy += 16)
+                for (let wx = bx + 8; wx < bx + bw - 10; wx += 14) ctx.fillRect(wx, wy, 6, 8);
+            }
           } else {
             ctx.fillStyle = '#ffe0ce'; ctx.beginPath(); ctx.arc(mHeadX, mHeadY + 1, mHeadR + 0.5, 0, Math.PI * 2); ctx.fill();
             ctx.fillStyle = '#2d1e1c'; ctx.beginPath(); ctx.arc(mHeadX, mHeadY - 1.5, mHeadR + 0.4, 0, Math.PI * 2); ctx.fill();
@@ -3045,7 +3445,36 @@
             ctx.fillStyle = earCol;
             if (isBunny) {
               ctx.beginPath(); ctx.ellipse(px - 3.5, py - size * 2.15, 2.1, 6.2, -0.15, 0, Math.PI * 2); ctx.ellipse(px + 3.5, py - size * 2.15, 2.1, 6.2, 0.15, 0, Math.PI * 2); ctx.fill();
-            } else {
+            } else if (state.mapMode === 'tokyo') {
+            // Mt. Fuji & Red Torii Gate
+            ctx.fillStyle = '#475569'; ctx.beginPath(); ctx.moveTo(b + 120, groundY - 6); ctx.lineTo(b + 260, groundY - 135); ctx.lineTo(b + 400, groundY - 6); ctx.closePath(); ctx.fill();
+            ctx.fillStyle = '#f8fafc'; ctx.beginPath(); ctx.moveTo(b + 215, groundY - 92); ctx.lineTo(b + 260, groundY - 135); ctx.lineTo(b + 305, groundY - 92); ctx.lineTo(b + 280, groundY - 82); ctx.lineTo(b + 260, groundY - 92); ctx.lineTo(b + 240, groundY - 82); ctx.closePath(); ctx.fill();
+            ctx.fillStyle = '#dc2626'; ctx.fillRect(b + 480, groundY - 86, 10, 80); ctx.fillRect(b + 550, groundY - 86, 10, 80);
+            ctx.fillRect(b + 465, groundY - 94, 110, 10); ctx.fillRect(b + 474, groundY - 72, 92, 7);
+            drawTetTree(b + 80, groundY - 6, '#f9a8d4');
+          } else if (state.mapMode === 'paris') {
+            // Eiffel Tower
+            const ex = b + 360;
+            ctx.strokeStyle = '#fde047'; ctx.lineWidth = 3;
+            ctx.beginPath(); ctx.moveTo(ex - 42, groundY - 6); ctx.quadraticCurveTo(ex - 12, groundY - 60, ex - 4, groundY - 155); ctx.lineTo(ex + 4, groundY - 155); ctx.quadraticCurveTo(ex + 12, groundY - 60, ex + 42, groundY - 6); ctx.stroke();
+            ctx.beginPath(); ctx.moveTo(ex - 26, groundY - 46); ctx.lineTo(ex + 26, groundY - 46); ctx.moveTo(ex - 15, groundY - 92); ctx.lineTo(ex + 15, groundY - 92); ctx.stroke();
+            drawStreetLamp(b + 140, groundY - 6); drawStreetLamp(b + 580, groundY - 6);
+          } else if (state.mapMode === 'seoul') {
+            // Namsan Tower
+            const nx = b + 380;
+            ctx.fillStyle = '#94a3b8'; ctx.fillRect(nx - 6, groundY - 125, 12, 119);
+            ctx.fillStyle = '#38bdf8'; ctx.beginPath(); ctx.roundRect(nx - 22, groundY - 135, 44, 18, 6); ctx.fill();
+            ctx.fillStyle = '#f43f5e'; ctx.fillRect(nx - 2, groundY - 165, 4, 30);
+            drawStreetLamp(b + 150, groundY - 6); drawTetTree(b + 560, groundY - 6, '#f9a8d4');
+          } else if (state.mapMode === 'ny') {
+            // NYC Skyline
+            for (const [bx, bw, bh] of [[b+40,48,110],[b+110,56,145],[b+200,44,95],[b+440,60,155],[b+530,52,120],[b+610,46,90]]) {
+              ctx.fillStyle = '#1e293b'; ctx.fillRect(bx, groundY - bh, bw, bh - 6);
+              ctx.fillStyle = 'rgba(253,224,71,0.65)';
+              for (let wy = groundY - bh + 12; wy < groundY - 18; wy += 16)
+                for (let wx = bx + 8; wx < bx + bw - 10; wx += 14) ctx.fillRect(wx, wy, 6, 8);
+            }
+          } else {
               ctx.beginPath(); ctx.moveTo(px - size * 0.6, py - size * 1.4); ctx.lineTo(px - size * 0.75, py - size * 2.05); ctx.lineTo(px - size * 0.15, py - size * 1.55); ctx.fill();
               ctx.beginPath(); ctx.moveTo(px + size * 0.6, py - size * 1.4); ctx.lineTo(px + size * 0.75, py - size * 2.05); ctx.lineTo(px + size * 0.15, py - size * 1.55); ctx.fill();
             }
@@ -3188,10 +3617,12 @@
         const femaleX = isBoth ? centerX - gap : centerX, maleX = isBoth ? centerX + gap : centerX;
 
         const phase = isStanding ? 0 : state.walkPhase;
-        const strideAmp = isStanding ? 0 : (state.speedMode === 'fast' ? 1.15 : 0.85);
+        const isRun = state.pose === 'run', isSkip = state.pose === 'skip', isJump = state.pose === 'jump';
+        const strideAmp = isStanding ? 0 : (isRun ? 1.45 : (isSkip ? 1.3 : (state.speedMode === 'fast' ? 1.15 : 0.85)));
         const breathBob = Math.sin(performance.now() * 0.0025) * 0.9;
-        const femaleBob = isStanding ? breathBob : Math.abs(Math.sin(phase)) * 2.8 * strideAmp;
-        const maleBob = isStanding ? breathBob : Math.abs(Math.sin(phase + 0.45)) * 3.0 * strideAmp;
+        const jumpLift = isJump ? Math.max(0, Math.sin(phase * 0.9)) * 22 : (isSkip ? Math.abs(Math.sin(phase)) * 9 : 0);
+        const femaleBob = (isStanding ? breathBob : Math.abs(Math.sin(phase)) * 2.8 * strideAmp) + jumpLift;
+        const maleBob = (isStanding ? breathBob : Math.abs(Math.sin(phase + 0.45)) * 3.0 * strideAmp) + jumpLift;
 
         ctx.fillStyle = 'rgba(38,22,48,0.2)'; ctx.beginPath();
         if (showFemale) ctx.ellipse(femaleX, groundY + 2, 21, 5, 0, 0, Math.PI * 2);
@@ -3238,16 +3669,103 @@
             ctx.save(); ctx.beginPath(); ctx.arc(fHeadX, fHeadY, fHeadR, 0, Math.PI * 2); ctx.clip();
             ctx.drawImage(state.customFaceF, fHeadX - fHeadR, fHeadY - fHeadR, fHeadR * 2, fHeadR * 2);
             ctx.restore();
+          } else if (state.mapMode === 'tokyo') {
+            // Mt. Fuji & Red Torii Gate
+            ctx.fillStyle = '#475569'; ctx.beginPath(); ctx.moveTo(b + 120, groundY - 6); ctx.lineTo(b + 260, groundY - 135); ctx.lineTo(b + 400, groundY - 6); ctx.closePath(); ctx.fill();
+            ctx.fillStyle = '#f8fafc'; ctx.beginPath(); ctx.moveTo(b + 215, groundY - 92); ctx.lineTo(b + 260, groundY - 135); ctx.lineTo(b + 305, groundY - 92); ctx.lineTo(b + 280, groundY - 82); ctx.lineTo(b + 260, groundY - 92); ctx.lineTo(b + 240, groundY - 82); ctx.closePath(); ctx.fill();
+            ctx.fillStyle = '#dc2626'; ctx.fillRect(b + 480, groundY - 86, 10, 80); ctx.fillRect(b + 550, groundY - 86, 10, 80);
+            ctx.fillRect(b + 465, groundY - 94, 110, 10); ctx.fillRect(b + 474, groundY - 72, 92, 7);
+            drawTetTree(b + 80, groundY - 6, '#f9a8d4');
+          } else if (state.mapMode === 'paris') {
+            // Eiffel Tower
+            const ex = b + 360;
+            ctx.strokeStyle = '#fde047'; ctx.lineWidth = 3;
+            ctx.beginPath(); ctx.moveTo(ex - 42, groundY - 6); ctx.quadraticCurveTo(ex - 12, groundY - 60, ex - 4, groundY - 155); ctx.lineTo(ex + 4, groundY - 155); ctx.quadraticCurveTo(ex + 12, groundY - 60, ex + 42, groundY - 6); ctx.stroke();
+            ctx.beginPath(); ctx.moveTo(ex - 26, groundY - 46); ctx.lineTo(ex + 26, groundY - 46); ctx.moveTo(ex - 15, groundY - 92); ctx.lineTo(ex + 15, groundY - 92); ctx.stroke();
+            drawStreetLamp(b + 140, groundY - 6); drawStreetLamp(b + 580, groundY - 6);
+          } else if (state.mapMode === 'seoul') {
+            // Namsan Tower
+            const nx = b + 380;
+            ctx.fillStyle = '#94a3b8'; ctx.fillRect(nx - 6, groundY - 125, 12, 119);
+            ctx.fillStyle = '#38bdf8'; ctx.beginPath(); ctx.roundRect(nx - 22, groundY - 135, 44, 18, 6); ctx.fill();
+            ctx.fillStyle = '#f43f5e'; ctx.fillRect(nx - 2, groundY - 165, 4, 30);
+            drawStreetLamp(b + 150, groundY - 6); drawTetTree(b + 560, groundY - 6, '#f9a8d4');
+          } else if (state.mapMode === 'ny') {
+            // NYC Skyline
+            for (const [bx, bw, bh] of [[b+40,48,110],[b+110,56,145],[b+200,44,95],[b+440,60,155],[b+530,52,120],[b+610,46,90]]) {
+              ctx.fillStyle = '#1e293b'; ctx.fillRect(bx, groundY - bh, bw, bh - 6);
+              ctx.fillStyle = 'rgba(253,224,71,0.65)';
+              for (let wy = groundY - bh + 12; wy < groundY - 18; wy += 16)
+                for (let wx = bx + 8; wx < bx + bw - 10; wx += 14) ctx.fillRect(wx, wy, 6, 8);
+            }
           } else {
             ctx.fillStyle = 'rgba(244,114,133,0.5)'; ctx.beginPath(); ctx.ellipse(fHeadX + fHeadR * 0.44, fHeadY + 3.2, 3.8, 2.3, 0, 0, Math.PI * 2); ctx.fill();
             if (isKissing || isHugging) {
               ctx.strokeStyle = '#2b1d28'; ctx.lineWidth = 1.6; ctx.beginPath(); ctx.arc(fHeadX + fHeadR * 0.44, fHeadY - 1, 2.5, 0.1 * Math.PI, 0.9 * Math.PI); ctx.stroke();
-            } else {
+            } else if (state.mapMode === 'tokyo') {
+            // Mt. Fuji & Red Torii Gate
+            ctx.fillStyle = '#475569'; ctx.beginPath(); ctx.moveTo(b + 120, groundY - 6); ctx.lineTo(b + 260, groundY - 135); ctx.lineTo(b + 400, groundY - 6); ctx.closePath(); ctx.fill();
+            ctx.fillStyle = '#f8fafc'; ctx.beginPath(); ctx.moveTo(b + 215, groundY - 92); ctx.lineTo(b + 260, groundY - 135); ctx.lineTo(b + 305, groundY - 92); ctx.lineTo(b + 280, groundY - 82); ctx.lineTo(b + 260, groundY - 92); ctx.lineTo(b + 240, groundY - 82); ctx.closePath(); ctx.fill();
+            ctx.fillStyle = '#dc2626'; ctx.fillRect(b + 480, groundY - 86, 10, 80); ctx.fillRect(b + 550, groundY - 86, 10, 80);
+            ctx.fillRect(b + 465, groundY - 94, 110, 10); ctx.fillRect(b + 474, groundY - 72, 92, 7);
+            drawTetTree(b + 80, groundY - 6, '#f9a8d4');
+          } else if (state.mapMode === 'paris') {
+            // Eiffel Tower
+            const ex = b + 360;
+            ctx.strokeStyle = '#fde047'; ctx.lineWidth = 3;
+            ctx.beginPath(); ctx.moveTo(ex - 42, groundY - 6); ctx.quadraticCurveTo(ex - 12, groundY - 60, ex - 4, groundY - 155); ctx.lineTo(ex + 4, groundY - 155); ctx.quadraticCurveTo(ex + 12, groundY - 60, ex + 42, groundY - 6); ctx.stroke();
+            ctx.beginPath(); ctx.moveTo(ex - 26, groundY - 46); ctx.lineTo(ex + 26, groundY - 46); ctx.moveTo(ex - 15, groundY - 92); ctx.lineTo(ex + 15, groundY - 92); ctx.stroke();
+            drawStreetLamp(b + 140, groundY - 6); drawStreetLamp(b + 580, groundY - 6);
+          } else if (state.mapMode === 'seoul') {
+            // Namsan Tower
+            const nx = b + 380;
+            ctx.fillStyle = '#94a3b8'; ctx.fillRect(nx - 6, groundY - 125, 12, 119);
+            ctx.fillStyle = '#38bdf8'; ctx.beginPath(); ctx.roundRect(nx - 22, groundY - 135, 44, 18, 6); ctx.fill();
+            ctx.fillStyle = '#f43f5e'; ctx.fillRect(nx - 2, groundY - 165, 4, 30);
+            drawStreetLamp(b + 150, groundY - 6); drawTetTree(b + 560, groundY - 6, '#f9a8d4');
+          } else if (state.mapMode === 'ny') {
+            // NYC Skyline
+            for (const [bx, bw, bh] of [[b+40,48,110],[b+110,56,145],[b+200,44,95],[b+440,60,155],[b+530,52,120],[b+610,46,90]]) {
+              ctx.fillStyle = '#1e293b'; ctx.fillRect(bx, groundY - bh, bw, bh - 6);
+              ctx.fillStyle = 'rgba(253,224,71,0.65)';
+              for (let wy = groundY - bh + 12; wy < groundY - 18; wy += 16)
+                for (let wx = bx + 8; wx < bx + bw - 10; wx += 14) ctx.fillRect(wx, wy, 6, 8);
+            }
+          } else {
               ctx.fillStyle = '#2b1d28'; ctx.beginPath(); ctx.arc(fHeadX + fHeadR * 0.44, fHeadY - 1.5, 2, 0, Math.PI * 2); ctx.fill();
             }
             if (isKissing) {
               ctx.fillStyle = '#e11d48'; ctx.beginPath(); ctx.arc(fHeadX + fHeadR * 0.88, fHeadY + 3.2, 1.8, 0, Math.PI * 2); ctx.fill();
-            } else {
+            } else if (state.mapMode === 'tokyo') {
+            // Mt. Fuji & Red Torii Gate
+            ctx.fillStyle = '#475569'; ctx.beginPath(); ctx.moveTo(b + 120, groundY - 6); ctx.lineTo(b + 260, groundY - 135); ctx.lineTo(b + 400, groundY - 6); ctx.closePath(); ctx.fill();
+            ctx.fillStyle = '#f8fafc'; ctx.beginPath(); ctx.moveTo(b + 215, groundY - 92); ctx.lineTo(b + 260, groundY - 135); ctx.lineTo(b + 305, groundY - 92); ctx.lineTo(b + 280, groundY - 82); ctx.lineTo(b + 260, groundY - 92); ctx.lineTo(b + 240, groundY - 82); ctx.closePath(); ctx.fill();
+            ctx.fillStyle = '#dc2626'; ctx.fillRect(b + 480, groundY - 86, 10, 80); ctx.fillRect(b + 550, groundY - 86, 10, 80);
+            ctx.fillRect(b + 465, groundY - 94, 110, 10); ctx.fillRect(b + 474, groundY - 72, 92, 7);
+            drawTetTree(b + 80, groundY - 6, '#f9a8d4');
+          } else if (state.mapMode === 'paris') {
+            // Eiffel Tower
+            const ex = b + 360;
+            ctx.strokeStyle = '#fde047'; ctx.lineWidth = 3;
+            ctx.beginPath(); ctx.moveTo(ex - 42, groundY - 6); ctx.quadraticCurveTo(ex - 12, groundY - 60, ex - 4, groundY - 155); ctx.lineTo(ex + 4, groundY - 155); ctx.quadraticCurveTo(ex + 12, groundY - 60, ex + 42, groundY - 6); ctx.stroke();
+            ctx.beginPath(); ctx.moveTo(ex - 26, groundY - 46); ctx.lineTo(ex + 26, groundY - 46); ctx.moveTo(ex - 15, groundY - 92); ctx.lineTo(ex + 15, groundY - 92); ctx.stroke();
+            drawStreetLamp(b + 140, groundY - 6); drawStreetLamp(b + 580, groundY - 6);
+          } else if (state.mapMode === 'seoul') {
+            // Namsan Tower
+            const nx = b + 380;
+            ctx.fillStyle = '#94a3b8'; ctx.fillRect(nx - 6, groundY - 125, 12, 119);
+            ctx.fillStyle = '#38bdf8'; ctx.beginPath(); ctx.roundRect(nx - 22, groundY - 135, 44, 18, 6); ctx.fill();
+            ctx.fillStyle = '#f43f5e'; ctx.fillRect(nx - 2, groundY - 165, 4, 30);
+            drawStreetLamp(b + 150, groundY - 6); drawTetTree(b + 560, groundY - 6, '#f9a8d4');
+          } else if (state.mapMode === 'ny') {
+            // NYC Skyline
+            for (const [bx, bw, bh] of [[b+40,48,110],[b+110,56,145],[b+200,44,95],[b+440,60,155],[b+530,52,120],[b+610,46,90]]) {
+              ctx.fillStyle = '#1e293b'; ctx.fillRect(bx, groundY - bh, bw, bh - 6);
+              ctx.fillStyle = 'rgba(253,224,71,0.65)';
+              for (let wy = groundY - bh + 12; wy < groundY - 18; wy += 16)
+                for (let wx = bx + 8; wx < bx + bw - 10; wx += 14) ctx.fillRect(wx, wy, 6, 8);
+            }
+          } else {
               ctx.strokeStyle = '#a34857'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(fHeadX + fHeadR * 0.48, fHeadY + 4.2, 3.1, 0.15 * Math.PI, 0.78 * Math.PI); ctx.stroke();
             }
           }
@@ -3256,6 +3774,35 @@
           if (state.hairF === 'bun') {
             ctx.beginPath(); ctx.arc(fHeadX - fHeadR * 0.85, fHeadY - fHeadR * 0.65, fHeadR * 0.48, 0, Math.PI * 2); ctx.fill();
             ctx.beginPath(); ctx.arc(fHeadX, fHeadY - 1, fHeadR, Math.PI * 0.8, Math.PI * 2.05); ctx.fill();
+          } else if (state.mapMode === 'tokyo') {
+            // Mt. Fuji & Red Torii Gate
+            ctx.fillStyle = '#475569'; ctx.beginPath(); ctx.moveTo(b + 120, groundY - 6); ctx.lineTo(b + 260, groundY - 135); ctx.lineTo(b + 400, groundY - 6); ctx.closePath(); ctx.fill();
+            ctx.fillStyle = '#f8fafc'; ctx.beginPath(); ctx.moveTo(b + 215, groundY - 92); ctx.lineTo(b + 260, groundY - 135); ctx.lineTo(b + 305, groundY - 92); ctx.lineTo(b + 280, groundY - 82); ctx.lineTo(b + 260, groundY - 92); ctx.lineTo(b + 240, groundY - 82); ctx.closePath(); ctx.fill();
+            ctx.fillStyle = '#dc2626'; ctx.fillRect(b + 480, groundY - 86, 10, 80); ctx.fillRect(b + 550, groundY - 86, 10, 80);
+            ctx.fillRect(b + 465, groundY - 94, 110, 10); ctx.fillRect(b + 474, groundY - 72, 92, 7);
+            drawTetTree(b + 80, groundY - 6, '#f9a8d4');
+          } else if (state.mapMode === 'paris') {
+            // Eiffel Tower
+            const ex = b + 360;
+            ctx.strokeStyle = '#fde047'; ctx.lineWidth = 3;
+            ctx.beginPath(); ctx.moveTo(ex - 42, groundY - 6); ctx.quadraticCurveTo(ex - 12, groundY - 60, ex - 4, groundY - 155); ctx.lineTo(ex + 4, groundY - 155); ctx.quadraticCurveTo(ex + 12, groundY - 60, ex + 42, groundY - 6); ctx.stroke();
+            ctx.beginPath(); ctx.moveTo(ex - 26, groundY - 46); ctx.lineTo(ex + 26, groundY - 46); ctx.moveTo(ex - 15, groundY - 92); ctx.lineTo(ex + 15, groundY - 92); ctx.stroke();
+            drawStreetLamp(b + 140, groundY - 6); drawStreetLamp(b + 580, groundY - 6);
+          } else if (state.mapMode === 'seoul') {
+            // Namsan Tower
+            const nx = b + 380;
+            ctx.fillStyle = '#94a3b8'; ctx.fillRect(nx - 6, groundY - 125, 12, 119);
+            ctx.fillStyle = '#38bdf8'; ctx.beginPath(); ctx.roundRect(nx - 22, groundY - 135, 44, 18, 6); ctx.fill();
+            ctx.fillStyle = '#f43f5e'; ctx.fillRect(nx - 2, groundY - 165, 4, 30);
+            drawStreetLamp(b + 150, groundY - 6); drawTetTree(b + 560, groundY - 6, '#f9a8d4');
+          } else if (state.mapMode === 'ny') {
+            // NYC Skyline
+            for (const [bx, bw, bh] of [[b+40,48,110],[b+110,56,145],[b+200,44,95],[b+440,60,155],[b+530,52,120],[b+610,46,90]]) {
+              ctx.fillStyle = '#1e293b'; ctx.fillRect(bx, groundY - bh, bw, bh - 6);
+              ctx.fillStyle = 'rgba(253,224,71,0.65)';
+              for (let wy = groundY - bh + 12; wy < groundY - 18; wy += 16)
+                for (let wx = bx + 8; wx < bx + bw - 10; wx += 14) ctx.fillRect(wx, wy, 6, 8);
+            }
           } else {
             const extraH = state.hairF === 'long' ? 28 : (state.hairF === 'short' ? 0 : 10);
             ctx.beginPath(); ctx.moveTo(fHeadX + fHeadR * 0.88, fHeadY - fHeadR * 0.35);
@@ -3307,6 +3854,35 @@
             ctx.strokeStyle = pal.fCoat1; ctx.lineWidth = 7.8; ctx.beginPath(); ctx.moveTo(femaleX + 4, femaleShoulderY + 7); ctx.quadraticCurveTo(centerX, femaleShoulderY + 16, maleX - 2, maleShoulderY + 14); ctx.stroke();
             ctx.strokeStyle = pal.mCoat1; ctx.lineWidth = 8.8; ctx.beginPath(); ctx.moveTo(maleX - 2, maleShoulderY + 7); ctx.quadraticCurveTo(centerX + 1, maleShoulderY + 20, femaleX - 3, femaleShoulderY + 18); ctx.stroke();
             ctx.fillStyle = '#b45309'; ctx.beginPath(); ctx.arc(femaleX - 4, femaleShoulderY + 18, 4.4, 0, Math.PI * 2); ctx.fill();
+          } else if (state.mapMode === 'tokyo') {
+            // Mt. Fuji & Red Torii Gate
+            ctx.fillStyle = '#475569'; ctx.beginPath(); ctx.moveTo(b + 120, groundY - 6); ctx.lineTo(b + 260, groundY - 135); ctx.lineTo(b + 400, groundY - 6); ctx.closePath(); ctx.fill();
+            ctx.fillStyle = '#f8fafc'; ctx.beginPath(); ctx.moveTo(b + 215, groundY - 92); ctx.lineTo(b + 260, groundY - 135); ctx.lineTo(b + 305, groundY - 92); ctx.lineTo(b + 280, groundY - 82); ctx.lineTo(b + 260, groundY - 92); ctx.lineTo(b + 240, groundY - 82); ctx.closePath(); ctx.fill();
+            ctx.fillStyle = '#dc2626'; ctx.fillRect(b + 480, groundY - 86, 10, 80); ctx.fillRect(b + 550, groundY - 86, 10, 80);
+            ctx.fillRect(b + 465, groundY - 94, 110, 10); ctx.fillRect(b + 474, groundY - 72, 92, 7);
+            drawTetTree(b + 80, groundY - 6, '#f9a8d4');
+          } else if (state.mapMode === 'paris') {
+            // Eiffel Tower
+            const ex = b + 360;
+            ctx.strokeStyle = '#fde047'; ctx.lineWidth = 3;
+            ctx.beginPath(); ctx.moveTo(ex - 42, groundY - 6); ctx.quadraticCurveTo(ex - 12, groundY - 60, ex - 4, groundY - 155); ctx.lineTo(ex + 4, groundY - 155); ctx.quadraticCurveTo(ex + 12, groundY - 60, ex + 42, groundY - 6); ctx.stroke();
+            ctx.beginPath(); ctx.moveTo(ex - 26, groundY - 46); ctx.lineTo(ex + 26, groundY - 46); ctx.moveTo(ex - 15, groundY - 92); ctx.lineTo(ex + 15, groundY - 92); ctx.stroke();
+            drawStreetLamp(b + 140, groundY - 6); drawStreetLamp(b + 580, groundY - 6);
+          } else if (state.mapMode === 'seoul') {
+            // Namsan Tower
+            const nx = b + 380;
+            ctx.fillStyle = '#94a3b8'; ctx.fillRect(nx - 6, groundY - 125, 12, 119);
+            ctx.fillStyle = '#38bdf8'; ctx.beginPath(); ctx.roundRect(nx - 22, groundY - 135, 44, 18, 6); ctx.fill();
+            ctx.fillStyle = '#f43f5e'; ctx.fillRect(nx - 2, groundY - 165, 4, 30);
+            drawStreetLamp(b + 150, groundY - 6); drawTetTree(b + 560, groundY - 6, '#f9a8d4');
+          } else if (state.mapMode === 'ny') {
+            // NYC Skyline
+            for (const [bx, bw, bh] of [[b+40,48,110],[b+110,56,145],[b+200,44,95],[b+440,60,155],[b+530,52,120],[b+610,46,90]]) {
+              ctx.fillStyle = '#1e293b'; ctx.fillRect(bx, groundY - bh, bw, bh - 6);
+              ctx.fillStyle = 'rgba(253,224,71,0.65)';
+              for (let wy = groundY - bh + 12; wy < groundY - 18; wy += 16)
+                for (let wx = bx + 8; wx < bx + bw - 10; wx += 14) ctx.fillRect(wx, wy, 6, 8);
+            }
           } else {
             const armSw = Math.sin(phase) * 10 * strideAmp, hx = maleX + 9 + armSw, hy = maleShoulderY + 33;
             ctx.strokeStyle = pal.mCoat1; ctx.lineWidth = 9; ctx.lineCap = 'round';
@@ -3319,16 +3895,103 @@
             ctx.save(); ctx.beginPath(); ctx.arc(mFaceX, mHeadY, mHeadR, 0, Math.PI * 2); ctx.clip();
             ctx.drawImage(state.customFaceM, mFaceX - mHeadR, mHeadY - mHeadR, mHeadR * 2, mHeadR * 2);
             ctx.restore();
+          } else if (state.mapMode === 'tokyo') {
+            // Mt. Fuji & Red Torii Gate
+            ctx.fillStyle = '#475569'; ctx.beginPath(); ctx.moveTo(b + 120, groundY - 6); ctx.lineTo(b + 260, groundY - 135); ctx.lineTo(b + 400, groundY - 6); ctx.closePath(); ctx.fill();
+            ctx.fillStyle = '#f8fafc'; ctx.beginPath(); ctx.moveTo(b + 215, groundY - 92); ctx.lineTo(b + 260, groundY - 135); ctx.lineTo(b + 305, groundY - 92); ctx.lineTo(b + 280, groundY - 82); ctx.lineTo(b + 260, groundY - 92); ctx.lineTo(b + 240, groundY - 82); ctx.closePath(); ctx.fill();
+            ctx.fillStyle = '#dc2626'; ctx.fillRect(b + 480, groundY - 86, 10, 80); ctx.fillRect(b + 550, groundY - 86, 10, 80);
+            ctx.fillRect(b + 465, groundY - 94, 110, 10); ctx.fillRect(b + 474, groundY - 72, 92, 7);
+            drawTetTree(b + 80, groundY - 6, '#f9a8d4');
+          } else if (state.mapMode === 'paris') {
+            // Eiffel Tower
+            const ex = b + 360;
+            ctx.strokeStyle = '#fde047'; ctx.lineWidth = 3;
+            ctx.beginPath(); ctx.moveTo(ex - 42, groundY - 6); ctx.quadraticCurveTo(ex - 12, groundY - 60, ex - 4, groundY - 155); ctx.lineTo(ex + 4, groundY - 155); ctx.quadraticCurveTo(ex + 12, groundY - 60, ex + 42, groundY - 6); ctx.stroke();
+            ctx.beginPath(); ctx.moveTo(ex - 26, groundY - 46); ctx.lineTo(ex + 26, groundY - 46); ctx.moveTo(ex - 15, groundY - 92); ctx.lineTo(ex + 15, groundY - 92); ctx.stroke();
+            drawStreetLamp(b + 140, groundY - 6); drawStreetLamp(b + 580, groundY - 6);
+          } else if (state.mapMode === 'seoul') {
+            // Namsan Tower
+            const nx = b + 380;
+            ctx.fillStyle = '#94a3b8'; ctx.fillRect(nx - 6, groundY - 125, 12, 119);
+            ctx.fillStyle = '#38bdf8'; ctx.beginPath(); ctx.roundRect(nx - 22, groundY - 135, 44, 18, 6); ctx.fill();
+            ctx.fillStyle = '#f43f5e'; ctx.fillRect(nx - 2, groundY - 165, 4, 30);
+            drawStreetLamp(b + 150, groundY - 6); drawTetTree(b + 560, groundY - 6, '#f9a8d4');
+          } else if (state.mapMode === 'ny') {
+            // NYC Skyline
+            for (const [bx, bw, bh] of [[b+40,48,110],[b+110,56,145],[b+200,44,95],[b+440,60,155],[b+530,52,120],[b+610,46,90]]) {
+              ctx.fillStyle = '#1e293b'; ctx.fillRect(bx, groundY - bh, bw, bh - 6);
+              ctx.fillStyle = 'rgba(253,224,71,0.65)';
+              for (let wy = groundY - bh + 12; wy < groundY - 18; wy += 16)
+                for (let wx = bx + 8; wx < bx + bw - 10; wx += 14) ctx.fillRect(wx, wy, 6, 8);
+            }
           } else {
             ctx.fillStyle = 'rgba(244,114,133,0.4)'; ctx.beginPath(); ctx.ellipse(mFaceX + mDir * mHeadR * 0.44, mHeadY + 3.4, 3.4, 2, 0, 0, Math.PI * 2); ctx.fill();
             if (isKissing || isHugging) {
               ctx.strokeStyle = '#1f1924'; ctx.lineWidth = 1.6; ctx.beginPath(); ctx.arc(mFaceX + mDir * mHeadR * 0.44, mHeadY - 1.2, 2.5, 0.1 * Math.PI, 0.9 * Math.PI); ctx.stroke();
-            } else {
+            } else if (state.mapMode === 'tokyo') {
+            // Mt. Fuji & Red Torii Gate
+            ctx.fillStyle = '#475569'; ctx.beginPath(); ctx.moveTo(b + 120, groundY - 6); ctx.lineTo(b + 260, groundY - 135); ctx.lineTo(b + 400, groundY - 6); ctx.closePath(); ctx.fill();
+            ctx.fillStyle = '#f8fafc'; ctx.beginPath(); ctx.moveTo(b + 215, groundY - 92); ctx.lineTo(b + 260, groundY - 135); ctx.lineTo(b + 305, groundY - 92); ctx.lineTo(b + 280, groundY - 82); ctx.lineTo(b + 260, groundY - 92); ctx.lineTo(b + 240, groundY - 82); ctx.closePath(); ctx.fill();
+            ctx.fillStyle = '#dc2626'; ctx.fillRect(b + 480, groundY - 86, 10, 80); ctx.fillRect(b + 550, groundY - 86, 10, 80);
+            ctx.fillRect(b + 465, groundY - 94, 110, 10); ctx.fillRect(b + 474, groundY - 72, 92, 7);
+            drawTetTree(b + 80, groundY - 6, '#f9a8d4');
+          } else if (state.mapMode === 'paris') {
+            // Eiffel Tower
+            const ex = b + 360;
+            ctx.strokeStyle = '#fde047'; ctx.lineWidth = 3;
+            ctx.beginPath(); ctx.moveTo(ex - 42, groundY - 6); ctx.quadraticCurveTo(ex - 12, groundY - 60, ex - 4, groundY - 155); ctx.lineTo(ex + 4, groundY - 155); ctx.quadraticCurveTo(ex + 12, groundY - 60, ex + 42, groundY - 6); ctx.stroke();
+            ctx.beginPath(); ctx.moveTo(ex - 26, groundY - 46); ctx.lineTo(ex + 26, groundY - 46); ctx.moveTo(ex - 15, groundY - 92); ctx.lineTo(ex + 15, groundY - 92); ctx.stroke();
+            drawStreetLamp(b + 140, groundY - 6); drawStreetLamp(b + 580, groundY - 6);
+          } else if (state.mapMode === 'seoul') {
+            // Namsan Tower
+            const nx = b + 380;
+            ctx.fillStyle = '#94a3b8'; ctx.fillRect(nx - 6, groundY - 125, 12, 119);
+            ctx.fillStyle = '#38bdf8'; ctx.beginPath(); ctx.roundRect(nx - 22, groundY - 135, 44, 18, 6); ctx.fill();
+            ctx.fillStyle = '#f43f5e'; ctx.fillRect(nx - 2, groundY - 165, 4, 30);
+            drawStreetLamp(b + 150, groundY - 6); drawTetTree(b + 560, groundY - 6, '#f9a8d4');
+          } else if (state.mapMode === 'ny') {
+            // NYC Skyline
+            for (const [bx, bw, bh] of [[b+40,48,110],[b+110,56,145],[b+200,44,95],[b+440,60,155],[b+530,52,120],[b+610,46,90]]) {
+              ctx.fillStyle = '#1e293b'; ctx.fillRect(bx, groundY - bh, bw, bh - 6);
+              ctx.fillStyle = 'rgba(253,224,71,0.65)';
+              for (let wy = groundY - bh + 12; wy < groundY - 18; wy += 16)
+                for (let wx = bx + 8; wx < bx + bw - 10; wx += 14) ctx.fillRect(wx, wy, 6, 8);
+            }
+          } else {
               ctx.fillStyle = '#1f1924'; ctx.beginPath(); ctx.arc(mFaceX + mDir * mHeadR * 0.46, mHeadY - 1.5, 2, 0, Math.PI * 2); ctx.fill();
             }
             if (isKissing) {
               ctx.fillStyle = '#be123c'; ctx.beginPath(); ctx.arc(mFaceX + mDir * mHeadR * 0.88, mHeadY + 3.2, 1.7, 0, Math.PI * 2); ctx.fill();
-            } else {
+            } else if (state.mapMode === 'tokyo') {
+            // Mt. Fuji & Red Torii Gate
+            ctx.fillStyle = '#475569'; ctx.beginPath(); ctx.moveTo(b + 120, groundY - 6); ctx.lineTo(b + 260, groundY - 135); ctx.lineTo(b + 400, groundY - 6); ctx.closePath(); ctx.fill();
+            ctx.fillStyle = '#f8fafc'; ctx.beginPath(); ctx.moveTo(b + 215, groundY - 92); ctx.lineTo(b + 260, groundY - 135); ctx.lineTo(b + 305, groundY - 92); ctx.lineTo(b + 280, groundY - 82); ctx.lineTo(b + 260, groundY - 92); ctx.lineTo(b + 240, groundY - 82); ctx.closePath(); ctx.fill();
+            ctx.fillStyle = '#dc2626'; ctx.fillRect(b + 480, groundY - 86, 10, 80); ctx.fillRect(b + 550, groundY - 86, 10, 80);
+            ctx.fillRect(b + 465, groundY - 94, 110, 10); ctx.fillRect(b + 474, groundY - 72, 92, 7);
+            drawTetTree(b + 80, groundY - 6, '#f9a8d4');
+          } else if (state.mapMode === 'paris') {
+            // Eiffel Tower
+            const ex = b + 360;
+            ctx.strokeStyle = '#fde047'; ctx.lineWidth = 3;
+            ctx.beginPath(); ctx.moveTo(ex - 42, groundY - 6); ctx.quadraticCurveTo(ex - 12, groundY - 60, ex - 4, groundY - 155); ctx.lineTo(ex + 4, groundY - 155); ctx.quadraticCurveTo(ex + 12, groundY - 60, ex + 42, groundY - 6); ctx.stroke();
+            ctx.beginPath(); ctx.moveTo(ex - 26, groundY - 46); ctx.lineTo(ex + 26, groundY - 46); ctx.moveTo(ex - 15, groundY - 92); ctx.lineTo(ex + 15, groundY - 92); ctx.stroke();
+            drawStreetLamp(b + 140, groundY - 6); drawStreetLamp(b + 580, groundY - 6);
+          } else if (state.mapMode === 'seoul') {
+            // Namsan Tower
+            const nx = b + 380;
+            ctx.fillStyle = '#94a3b8'; ctx.fillRect(nx - 6, groundY - 125, 12, 119);
+            ctx.fillStyle = '#38bdf8'; ctx.beginPath(); ctx.roundRect(nx - 22, groundY - 135, 44, 18, 6); ctx.fill();
+            ctx.fillStyle = '#f43f5e'; ctx.fillRect(nx - 2, groundY - 165, 4, 30);
+            drawStreetLamp(b + 150, groundY - 6); drawTetTree(b + 560, groundY - 6, '#f9a8d4');
+          } else if (state.mapMode === 'ny') {
+            // NYC Skyline
+            for (const [bx, bw, bh] of [[b+40,48,110],[b+110,56,145],[b+200,44,95],[b+440,60,155],[b+530,52,120],[b+610,46,90]]) {
+              ctx.fillStyle = '#1e293b'; ctx.fillRect(bx, groundY - bh, bw, bh - 6);
+              ctx.fillStyle = 'rgba(253,224,71,0.65)';
+              for (let wy = groundY - bh + 12; wy < groundY - 18; wy += 16)
+                for (let wx = bx + 8; wx < bx + bw - 10; wx += 14) ctx.fillRect(wx, wy, 6, 8);
+            }
+          } else {
               ctx.strokeStyle = '#9c524b'; ctx.lineWidth = 1.5; ctx.beginPath();
               ctx.arc(mFaceX + mDir * mHeadR * 0.48, mHeadY + 4.5, 3, 0.15 * Math.PI, 0.75 * Math.PI); ctx.stroke();
             }
@@ -3356,7 +4019,36 @@
               ctx.beginPath(); ctx.arc(mFaceX, mHeadY - 2, mHeadR * 1.04, Math.PI * 0.85, Math.PI * 2.08); ctx.fill();
               ctx.strokeStyle = 'rgba(255,255,255,0.28)'; ctx.lineWidth = 1.6;
               ctx.beginPath(); ctx.moveTo(mFaceX - mDir * 2, mHeadY - mHeadR * 0.98); ctx.lineTo(mFaceX + mDir * 4, mHeadY - mHeadR * 0.45); ctx.stroke();
-            } else {
+            } else if (state.mapMode === 'tokyo') {
+            // Mt. Fuji & Red Torii Gate
+            ctx.fillStyle = '#475569'; ctx.beginPath(); ctx.moveTo(b + 120, groundY - 6); ctx.lineTo(b + 260, groundY - 135); ctx.lineTo(b + 400, groundY - 6); ctx.closePath(); ctx.fill();
+            ctx.fillStyle = '#f8fafc'; ctx.beginPath(); ctx.moveTo(b + 215, groundY - 92); ctx.lineTo(b + 260, groundY - 135); ctx.lineTo(b + 305, groundY - 92); ctx.lineTo(b + 280, groundY - 82); ctx.lineTo(b + 260, groundY - 92); ctx.lineTo(b + 240, groundY - 82); ctx.closePath(); ctx.fill();
+            ctx.fillStyle = '#dc2626'; ctx.fillRect(b + 480, groundY - 86, 10, 80); ctx.fillRect(b + 550, groundY - 86, 10, 80);
+            ctx.fillRect(b + 465, groundY - 94, 110, 10); ctx.fillRect(b + 474, groundY - 72, 92, 7);
+            drawTetTree(b + 80, groundY - 6, '#f9a8d4');
+          } else if (state.mapMode === 'paris') {
+            // Eiffel Tower
+            const ex = b + 360;
+            ctx.strokeStyle = '#fde047'; ctx.lineWidth = 3;
+            ctx.beginPath(); ctx.moveTo(ex - 42, groundY - 6); ctx.quadraticCurveTo(ex - 12, groundY - 60, ex - 4, groundY - 155); ctx.lineTo(ex + 4, groundY - 155); ctx.quadraticCurveTo(ex + 12, groundY - 60, ex + 42, groundY - 6); ctx.stroke();
+            ctx.beginPath(); ctx.moveTo(ex - 26, groundY - 46); ctx.lineTo(ex + 26, groundY - 46); ctx.moveTo(ex - 15, groundY - 92); ctx.lineTo(ex + 15, groundY - 92); ctx.stroke();
+            drawStreetLamp(b + 140, groundY - 6); drawStreetLamp(b + 580, groundY - 6);
+          } else if (state.mapMode === 'seoul') {
+            // Namsan Tower
+            const nx = b + 380;
+            ctx.fillStyle = '#94a3b8'; ctx.fillRect(nx - 6, groundY - 125, 12, 119);
+            ctx.fillStyle = '#38bdf8'; ctx.beginPath(); ctx.roundRect(nx - 22, groundY - 135, 44, 18, 6); ctx.fill();
+            ctx.fillStyle = '#f43f5e'; ctx.fillRect(nx - 2, groundY - 165, 4, 30);
+            drawStreetLamp(b + 150, groundY - 6); drawTetTree(b + 560, groundY - 6, '#f9a8d4');
+          } else if (state.mapMode === 'ny') {
+            // NYC Skyline
+            for (const [bx, bw, bh] of [[b+40,48,110],[b+110,56,145],[b+200,44,95],[b+440,60,155],[b+530,52,120],[b+610,46,90]]) {
+              ctx.fillStyle = '#1e293b'; ctx.fillRect(bx, groundY - bh, bw, bh - 6);
+              ctx.fillStyle = 'rgba(253,224,71,0.65)';
+              for (let wy = groundY - bh + 12; wy < groundY - 18; wy += 16)
+                for (let wx = bx + 8; wx < bx + bw - 10; wx += 14) ctx.fillRect(wx, wy, 6, 8);
+            }
+          } else {
               // short & fluffy
               const topMult = hm === 'fluffy' ? 1.44 : 1.24;
               ctx.beginPath(); ctx.moveTo(mFaceX + mDir * mHeadR * 0.94, mHeadY - mHeadR * 0.32);
@@ -3432,23 +4124,45 @@
         const isFW = state.mapMode === 'fireworks';
         const isStanding = isFW || state.stance === 'sit' || (state.charMode === 'both' && (state.pose === 'kiss' || state.pose === 'hug'));
         if (!isStanding) {
-          state.walkPhase += dt * (state.speedMode === 'fast' ? 7.2 : 3.7);
-          state.worldOffset = (state.worldOffset + dt * (state.speedMode === 'fast' ? 68 : 32)) % 720;
+          const isFastAct = state.speedMode === 'fast' || state.pose === 'run' || state.pose === 'skip';
+          state.walkPhase += dt * (state.pose === 'run' ? 10.5 : (state.pose === 'skip' ? 8.2 : (isFastAct ? 7.2 : 3.7)));
+          state.worldOffset = (state.worldOffset + dt * (state.pose === 'run' ? 110 : (isFastAct ? 68 : 32))) % 720;
+          state.kmWalked = (state.kmWalked || 0) + dt * (state.pose === 'run' ? 0.075 : (isFastAct ? 0.045 : 0.02));
+          if (Math.random() < 0.01) safeSet('pro_km', state.kmWalked.toFixed(3));
         }
         ctx.clearRect(0, 0, w, h);
 
         const sky = ctx.createLinearGradient(0, 0, 0, groundY);
-        if (isFW || state.isNightLive || state.mapMode === 'cafe' || state.mapMode === 'hoian') { sky.addColorStop(0, '#070b1c'); sky.addColorStop(0.45, '#131838'); sky.addColorStop(1, '#3b2454'); }
+        if (isFW || state.isNightLive || state.mapMode === 'cafe' || state.mapMode === 'hoian' || state.mapMode === 'ny' || state.mapMode === 'seoul') { sky.addColorStop(0, '#070b1c'); sky.addColorStop(0.45, '#131838'); sky.addColorStop(1, '#3b2454'); }
+        else if (state.mapMode === 'tokyo') { sky.addColorStop(0, '#2563eb'); sky.addColorStop(0.5, '#93c5fd'); sky.addColorStop(1, '#fbcfe8'); }
+        else if (state.mapMode === 'paris') { sky.addColorStop(0, '#311042'); sky.addColorStop(0.48, '#be185d'); sky.addColorStop(1, '#fdba74'); }
         else if (state.mapMode === 'beach') { sky.addColorStop(0, '#4c1d95'); sky.addColorStop(0.42, '#db2777'); sky.addColorStop(0.75, '#fb923c'); sky.addColorStop(1, '#fef08a'); }
         else if (state.mapMode === 'sakura') { sky.addColorStop(0, '#60a5fa'); sky.addColorStop(0.55, '#fbcfe8'); sky.addColorStop(1, '#fff1f2'); }
         else if (state.mapMode === 'dalat') { sky.addColorStop(0, '#1e3a8a'); sky.addColorStop(0.45, '#f472b6'); sky.addColorStop(1, '#fef3c7'); }
         else if (state.mapMode === 'ferris') { sky.addColorStop(0, '#1e1b4b'); sky.addColorStop(0.5, '#6d28d9'); sky.addColorStop(1, '#f472b6'); }
+        else if (state.mapMode === 'pixel') { sky.addColorStop(0, '#1d1135'); sky.addColorStop(0.5, '#5643fd'); sky.addColorStop(1, '#f9a8d4'); }
         else if (state.mapMode === 'tet') { sky.addColorStop(0, '#31183e'); sky.addColorStop(0.4, '#7c2d52'); sky.addColorStop(0.75, '#d96b52'); sky.addColorStop(1, '#fde09b'); }
         else if (state.seasonMode === 'spring') { sky.addColorStop(0, '#3b5998'); sky.addColorStop(0.45, '#7fa8d8'); sky.addColorStop(1, '#f8e1e7'); }
         else if (state.seasonMode === 'summer') { sky.addColorStop(0, '#0ea5e9'); sky.addColorStop(0.5, '#38bdf8'); sky.addColorStop(1, '#fef3c7'); }
         else if (state.seasonMode === 'autumn') { sky.addColorStop(0, '#4c1d3d'); sky.addColorStop(0.4, '#b45309'); sky.addColorStop(1, '#fde68a'); }
         else { sky.addColorStop(0, '#25193e'); sky.addColorStop(0.3, '#552c5b'); sky.addColorStop(0.6, '#b0556c'); sky.addColorStop(1, '#fbd1a7'); }
         ctx.fillStyle = sky; ctx.fillRect(0, 0, w, h);
+        if (state.splitSkyOn) {
+          const rSky = ctx.createLinearGradient(0, 0, 0, groundY);
+          rSky.addColorStop(0, '#070b1c'); rSky.addColorStop(0.55, '#1e1b4b'); rSky.addColorStop(1, '#3b2454');
+          ctx.fillStyle = rSky; ctx.fillRect(w * 0.5, 0, w * 0.5, groundY);
+          ctx.strokeStyle = 'rgba(255,255,255,0.28)'; ctx.lineWidth = 1.5;
+          ctx.beginPath(); ctx.moveTo(w * 0.5, 0); ctx.lineTo(w * 0.5, groundY); ctx.stroke();
+        }
+        if (state.hbPulse > 0) {
+          state.hbPulse = Math.max(0, state.hbPulse - dt);
+          const pr = (1 - (state.hbPulse % 0.8) / 0.8) * 140 + 20;
+          ctx.save();
+          ctx.strokeStyle = `rgba(251,113,133,${Math.min(0.85, state.hbPulse * 0.35)})`;
+          ctx.lineWidth = 4;
+          ctx.beginPath(); ctx.arc(w * 0.5, groundY - 58, pr, 0, Math.PI * 2); ctx.stroke();
+          ctx.restore();
+        }
 
         if (isFW || state.isNightLive) {
           const mx = w * 0.84, my = h * 0.22;
@@ -3726,6 +4440,58 @@
               ctx.beginPath(); ctx.roundRect(gx - 6, gy - 5, 12, 10, 3); ctx.fill();
             }
             drawStreetLamp(b + 120, groundY - 6); drawStreetLamp(b + 600, groundY - 6);
+          } else if (state.mapMode === 'pixel') {
+            // Retro Pixel Clouds
+            ctx.fillStyle = 'rgba(255,255,255,0.82)';
+            for (const [cx, cy] of [[b + 80, groundY - 165], [b + 420, groundY - 145]]) {
+              ctx.fillRect(cx, cy, 48, 12); ctx.fillRect(cx + 12, cy - 12, 24, 12);
+            }
+            // Pixel House
+            ctx.fillStyle = '#3b28cc'; ctx.fillRect(b + 48, groundY - 84, 84, 78);
+            ctx.fillStyle = '#ec4899';
+            ctx.fillRect(b + 36, groundY - 96, 108, 12); ctx.fillRect(b + 48, groundY - 108, 84, 12); ctx.fillRect(b + 60, groundY - 120, 60, 12);
+            ctx.fillStyle = '#fde047';
+            ctx.fillRect(b + 60, groundY - 66, 20, 20); ctx.fillRect(b + 100, groundY - 66, 20, 20);
+            ctx.fillStyle = '#78350f'; ctx.fillRect(b + 78, groundY - 36, 24, 30);
+            // Pixel Trees
+            for (const tx of [b + 220, b + 560]) {
+              ctx.fillStyle = '#92400e'; ctx.fillRect(tx, groundY - 40, 14, 34);
+              ctx.fillStyle = '#22c55e';
+              ctx.fillRect(tx - 20, groundY - 66, 54, 26); ctx.fillRect(tx - 10, groundY - 86, 34, 20); ctx.fillRect(tx, groundY - 98, 14, 12);
+            }
+            // Pixel Shop Block
+            ctx.fillStyle = '#0ea5e9'; ctx.fillRect(b + 330, groundY - 72, 110, 66);
+            ctx.fillStyle = '#facc15'; ctx.fillRect(b + 322, groundY - 84, 126, 12);
+            ctx.fillStyle = '#fef08a'; ctx.fillRect(b + 344, groundY - 54, 82, 26);
+          } else if (state.mapMode === 'tokyo') {
+            // Mt. Fuji & Red Torii Gate
+            ctx.fillStyle = '#475569'; ctx.beginPath(); ctx.moveTo(b + 120, groundY - 6); ctx.lineTo(b + 260, groundY - 135); ctx.lineTo(b + 400, groundY - 6); ctx.closePath(); ctx.fill();
+            ctx.fillStyle = '#f8fafc'; ctx.beginPath(); ctx.moveTo(b + 215, groundY - 92); ctx.lineTo(b + 260, groundY - 135); ctx.lineTo(b + 305, groundY - 92); ctx.lineTo(b + 280, groundY - 82); ctx.lineTo(b + 260, groundY - 92); ctx.lineTo(b + 240, groundY - 82); ctx.closePath(); ctx.fill();
+            ctx.fillStyle = '#dc2626'; ctx.fillRect(b + 480, groundY - 86, 10, 80); ctx.fillRect(b + 550, groundY - 86, 10, 80);
+            ctx.fillRect(b + 465, groundY - 94, 110, 10); ctx.fillRect(b + 474, groundY - 72, 92, 7);
+            drawTetTree(b + 80, groundY - 6, '#f9a8d4');
+          } else if (state.mapMode === 'paris') {
+            // Eiffel Tower
+            const ex = b + 360;
+            ctx.strokeStyle = '#fde047'; ctx.lineWidth = 3;
+            ctx.beginPath(); ctx.moveTo(ex - 42, groundY - 6); ctx.quadraticCurveTo(ex - 12, groundY - 60, ex - 4, groundY - 155); ctx.lineTo(ex + 4, groundY - 155); ctx.quadraticCurveTo(ex + 12, groundY - 60, ex + 42, groundY - 6); ctx.stroke();
+            ctx.beginPath(); ctx.moveTo(ex - 26, groundY - 46); ctx.lineTo(ex + 26, groundY - 46); ctx.moveTo(ex - 15, groundY - 92); ctx.lineTo(ex + 15, groundY - 92); ctx.stroke();
+            drawStreetLamp(b + 140, groundY - 6); drawStreetLamp(b + 580, groundY - 6);
+          } else if (state.mapMode === 'seoul') {
+            // Namsan Tower
+            const nx = b + 380;
+            ctx.fillStyle = '#94a3b8'; ctx.fillRect(nx - 6, groundY - 125, 12, 119);
+            ctx.fillStyle = '#38bdf8'; ctx.beginPath(); ctx.roundRect(nx - 22, groundY - 135, 44, 18, 6); ctx.fill();
+            ctx.fillStyle = '#f43f5e'; ctx.fillRect(nx - 2, groundY - 165, 4, 30);
+            drawStreetLamp(b + 150, groundY - 6); drawTetTree(b + 560, groundY - 6, '#f9a8d4');
+          } else if (state.mapMode === 'ny') {
+            // NYC Skyline
+            for (const [bx, bw, bh] of [[b+40,48,110],[b+110,56,145],[b+200,44,95],[b+440,60,155],[b+530,52,120],[b+610,46,90]]) {
+              ctx.fillStyle = '#1e293b'; ctx.fillRect(bx, groundY - bh, bw, bh - 6);
+              ctx.fillStyle = 'rgba(253,224,71,0.65)';
+              for (let wy = groundY - bh + 12; wy < groundY - 18; wy += 16)
+                for (let wx = bx + 8; wx < bx + bw - 10; wx += 14) ctx.fillRect(wx, wy, 6, 8);
+            }
           } else {
             drawBareTree(b + 35, groundY - 10, 82, 1.05, 0.72); drawShopFront(b + 85, groundY - 6, '#be123c');
             drawStreetLamp(b + 315, groundY - 6);
@@ -3915,7 +4681,36 @@
           ctx.strokeStyle = `rgba(255,255,255,${(1 - wp) * 0.25})`; ctx.lineWidth = 1.5;
           ctx.beginPath(); ctx.moveTo(wp * w - 60, wy); ctx.quadraticCurveTo(wp * w, wy - 8, wp * w + 55, wy); ctx.stroke();
         }
-        // 19. Golden Bokeh (Romance / Tet)
+        // 19. Golden Bokeh (Romance / Tet) + Romantic Couple Halo
+        if (state.romance || state.pose === 'hug' || state.pose === 'kiss') {
+          const hg = ctx.createRadialGradient(w * 0.5, groundY - 58, 10, w * 0.5, groundY - 58, 110);
+          hg.addColorStop(0, 'rgba(244,114,182,0.18)'); hg.addColorStop(1, 'rgba(244,114,182,0)');
+          ctx.fillStyle = hg; ctx.beginPath(); ctx.arc(w * 0.5, groundY - 58, 110, 0, Math.PI * 2); ctx.fill();
+        }
+        // Step Sparkles when Running / Skipping / Jumping
+        if (perfTier > 0 && (state.pose === 'run' || state.pose === 'skip' || state.pose === 'jump')) {
+          for (let i = 0; i < 6; i++) {
+            const sx = w * 0.5 - 18 - ((tS * 60 + i * 16) % 70);
+            const sy = groundY - 6 - Math.abs(Math.sin(tS * 8 + i)) * 18;
+            ctx.fillStyle = i % 2 ? 'rgba(253,224,71,0.75)' : 'rgba(244,114,182,0.75)';
+            ctx.beginPath(); ctx.arc(sx, sy, 2.3, 0, Math.PI * 2); ctx.fill();
+          }
+        }
+        // World Map Signature Effects (Paris Eiffel Sparkle & Tokyo Petals)
+        if (state.mapMode === 'paris') {
+          for (let i = 0; i < 8; i++) {
+            ctx.fillStyle = `rgba(254,240,138,${0.3 + 0.65 * Math.abs(Math.sin(tS * 6 + i * 1.7))})`;
+            ctx.beginPath(); ctx.arc(w * 0.5 + Math.sin(i * 2.3) * 22, groundY - 30 - i * 15, 2, 0, Math.PI * 2); ctx.fill();
+          }
+        }
+        if (state.mapMode === 'tokyo') {
+          ctx.fillStyle = 'rgba(249,168,212,0.82)';
+          for (let i = 0; i < (perfTier === 0 ? 6 : 12); i++) {
+            const px = (w - ((tS * 34 + i * 62) % (w + 40))) + Math.sin(tS * 2 + i) * 10;
+            const py = (tS * 26 + i * 41) % (h + 20);
+            ctx.beginPath(); ctx.ellipse(px, py, 4, 2.2, tS + i, 0, Math.PI * 2); ctx.fill();
+          }
+        }
         if (perfTier > 0 && (state.romance || state.mapMode === 'tet')) {
           for (let i = 0; i < 8; i++) {
             const kx = (w * 0.08 + i * (w * 0.12)) + Math.sin(tS * 0.7 + i) * 14;
