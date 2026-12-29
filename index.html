@@ -455,7 +455,7 @@
             📁 Nhạc
             <input id="audioFile" type="file" accept="audio/*" class="hidden" />
           </label>
-          <input id="audioUrl" type="text" class="url-input" placeholder="Dán link .mp3..." />
+          <input id="audioUrl" type="text" class="url-input" placeholder="Dán link nhạc (Zing, Spotify, YT...)" />
           <button id="btnPlayMusic" type="button" class="btn-sm btn-amber">▶ Phát</button>
           <audio id="bgAudio" loop class="hidden"></audio>
           <button id="btnAuth" type="button" class="btn-sm" title="Đăng nhập / Hồ sơ đôi" style="display:inline-flex;align-items:center;gap:5px">👤 Tài khoản</button>
@@ -942,11 +942,11 @@
         </div>
       </div>
       <div class="row-chat">
-        <input id="tabMusicUrl" type="text" class="chat-in" placeholder="🔗 Dán link Spotify / SoundCloud / YouTube / .mp3..." />
+        <input id="tabMusicUrl" type="text" class="chat-in" placeholder="🔗 Dán link Zing MP3 / Spotify / SoundCloud / YouTube / .mp3..." />
         <button id="btnTabPlayUrl" type="button" class="btn-sm btn-amber">▶ Mở</button>
       </div>
       <div class="row-chat">
-        <input id="musicQuery" type="text" class="chat-in" maxlength="50" placeholder="🔍 Tìm bài hát / ca sĩ (iTunes)..." />
+        <input id="musicQuery" type="text" class="chat-in" maxlength="50" placeholder="🔍 Tìm bài hát / ca sĩ (Spotify &amp; iTunes)..." />
         <button id="btnSearchMusic" type="button" class="btn-sm btn-amber">Tìm</button>
         <button id="btnClearMusicRes" type="button" class="btn-sm">Ẩn</button>
       </div>
@@ -977,6 +977,14 @@
       </div>
       </div>
     </div>
+  </div>
+
+  <div id="embedWrap" class="hidden" style="position:fixed;bottom:14px;right:14px;z-index:9500;width:min(330px,92vw);border-radius:14px;overflow:hidden;box-shadow:0 12px 36px rgba(0,0,0,0.75);background:#12101c;border:1px solid rgba(255,255,255,0.24)">
+    <div style="display:flex;align-items:center;justify-content:space-between;padding:5px 10px;background:rgba(255,255,255,0.06);font-size:11px;color:#fde68a">
+      <span id="embedTitle" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:260px">🎵 Trình phát nhạc</span>
+      <button id="btnCloseEmbed" type="button" style="background:rgba(0,0,0,0.65);color:#fff;border:0;border-radius:999px;width:22px;height:22px;cursor:pointer;font-size:12px;flex-shrink:0">✕</button>
+    </div>
+    <iframe id="embedFrame" width="100%" height="152" frameborder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" style="display:block;border:0"></iframe>
   </div>
 
   <script>
@@ -1397,68 +1405,216 @@
       }
       const musicQuery = $('musicQuery'), btnSearchMusic = $('btnSearchMusic'), btnClearMusicRes = $('btnClearMusicRes'), musicResults = $('musicResults');
 
-      const searchITunes = async () => {
-        const q = (musicQuery.value || '').trim();
-        if (!q) return;
-        musicResults.classList.remove('hidden');
-        musicResults.innerHTML = '<div style="font-size:11px;color:#fde68a;padding:4px">Đang tìm...</div>';
+      const showEmbedPlayer = (src, h, label) => {
+        if (!embedWrap || !embedFrame) return false;
+        embedFrame.height = String(h || 152);
+        embedFrame.src = src;
+        const et = $('embedTitle');
+        if (et) et.textContent = label || '🎵 Bấm ▶ trong khung để nghe full';
+        embedWrap.classList.remove('hidden');
+        return true;
+      };
+
+      const extractQueryFromMusicUrl = (u) => {
         try {
-          const res = await fetch(`https://itunes.apple.com/search?term=${encodeURIComponent(q)}&country=VN&media=music&entity=song&limit=8`);
-          const data = await res.json();
-          const items = (data.results || []).filter(t => t.previewUrl);
-          if (!items.length) {
-            musicResults.innerHTML = '<div style="font-size:11px;color:#cbd5e1;padding:4px">Không tìm thấy bài phù hợp.</div>';
-            return;
+          const parsed = new URL(u);
+          const segs = parsed.pathname.split('/').filter(Boolean);
+          // Zing MP3: /album/slug/ID.html or /bai-hat/slug/ID.html
+          // NhacCuaTui: /bai-hat/slug.ID.html
+          let slug = '';
+          if (parsed.hostname.includes('zingmp3.vn') && segs.length >= 2) {
+            slug = segs[1];
+          } else if (segs.length >= 1) {
+            slug = segs.find(s => s.includes('-') && s.length > 6) || segs[segs.length - 1] || '';
           }
-          musicResults.innerHTML = '';
-          for (const t of items) {
-            const row = document.createElement('button');
-            row.type = 'button';
-            row.style.cssText = 'display:flex;align-items:center;gap:8px;width:100%;text-align:left;padding:5px 7px;border-radius:8px;border:1px solid rgba(255,255,255,0.12);background:rgba(255,255,255,0.06);color:#fff;cursor:pointer;font-size:11px';
-            row.innerHTML = `<img src="${t.artworkUrl60 || ''}" style="width:28px;height:28px;border-radius:5px;object-fit:cover;flex-shrink:0" /><div style="min-width:0;flex:1"><div style="font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${t.trackName}</div><div style="color:#cbd5e1;font-size:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${t.artistName}</div></div><span style="color:#fbbf24;font-weight:700">▶</span>`;
-            row.onclick = () => {
-              toggleLofi(false);
+          slug = slug.replace(/\.html?$/i, '').replace(/\.[A-Za-z0-9]{6,}$/, '');
+          slug = decodeURIComponent(slug)
+            .replace(/\b(Single|Album|EP|OST|MV|Official|Music|Video|Audio|Lyrics|Visualizer)\b/gi, ' ')
+            .replace(/[-_+]+/g, ' ')
+            .replace(/\s+/g, ' ')
+            .trim();
+          return slug;
+        } catch (e) { return ''; }
+      };
+
+      const searchITunes = async (overrideQ, autoPlayFirst) => {
+        const q = (typeof overrideQ === 'string' ? overrideQ : (musicQuery ? musicQuery.value : '')).trim();
+        if (!q) return false;
+        if (musicQuery && typeof overrideQ === 'string') musicQuery.value = q;
+        if (musicResults) {
+          musicResults.classList.remove('hidden');
+          musicResults.innerHTML = `<div style="font-size:11px;color:#fde68a;padding:4px">🔍 Đang tìm "${q.replace(/[<>]/g, '')}"...</div>`;
+        }
+        try {
+          const [spRes, itRes] = await Promise.allSettled([
+            fetch(`/api/spotify?q=${encodeURIComponent(q)}`).then(r => r.ok ? r.json() : null).catch(() => null),
+            fetch(`https://itunes.apple.com/search?term=${encodeURIComponent(q)}&country=VN&media=music&entity=song&limit=8`).then(r => r.ok ? r.json() : null).catch(() => null)
+          ]);
+          const spItems = (spRes.status === 'fulfilled' && spRes.value && spRes.value.items) ? spRes.value.items : [];
+          const itItems = (itRes.status === 'fulfilled' && itRes.value && itRes.value.results) ? itRes.value.results.filter(t => t.previewUrl) : [];
+
+          const combined = [];
+          for (const s of spItems.slice(0, 5)) {
+            const matchIt = itItems.find(it => (it.trackName || '').toLowerCase() === (s.title || '').toLowerCase());
+            combined.push({
+              title: s.title, artist: s.artist, cover: s.cover || (matchIt && matchIt.artworkUrl60) || '',
+              embed: s.embed, preview: s.preview || (matchIt && matchIt.previewUrl) || '', badge: 'Spotify'
+            });
+          }
+          for (const t of itItems) {
+            if (!combined.some(c => (c.title || '').toLowerCase() === (t.trackName || '').toLowerCase())) {
+              combined.push({
+                title: t.trackName, artist: t.artistName, cover: t.artworkUrl60 || '',
+                embed: '', preview: t.previewUrl, badge: 'Audio'
+              });
+            }
+          }
+
+          if (!combined.length) {
+            if (musicResults) musicResults.innerHTML = '<div style="font-size:11px;color:#cbd5e1;padding:4px">Không tìm thấy bài phù hợp. Thử gõ tên bài + ca sĩ vào ô Tìm nhạc!</div>';
+            return false;
+          }
+          if (musicResults) {
+            musicResults.innerHTML = '';
+            for (const item of combined.slice(0, 8)) {
+              const row = document.createElement('button');
+              row.type = 'button';
+              row.style.cssText = 'display:flex;align-items:center;gap:8px;width:100%;text-align:left;padding:5px 7px;border-radius:8px;border:1px solid rgba(255,255,255,0.12);background:rgba(255,255,255,0.06);color:#fff;cursor:pointer;font-size:11px';
+              const safeT = String(item.title || '').replace(/[<>]/g, ''), safeA = String(item.artist || '').replace(/[<>]/g, '');
+              row.innerHTML = `<img src="${item.cover}" style="width:28px;height:28px;border-radius:5px;object-fit:cover;flex-shrink:0" /><div style="min-width:0;flex:1"><div style="font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${safeT}</div><div style="color:#cbd5e1;font-size:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${safeA} • <span style="color:#86efac">${item.badge}</span></div></div><span style="color:#fbbf24;font-weight:700">▶</span>`;
+              row.onclick = () => {
+                toggleLofi(false);
+                if (item.embed) {
+                  bgAudio.pause();
+                  showEmbedPlayer(item.embed, 152, `🟢 ${safeT} - ${safeA}`);
+                  btnPlayMusic.textContent = '⏸ Đang mở';
+                } else if (item.preview) {
+                  if (embedWrap) { embedWrap.classList.add('hidden'); embedFrame.src = ''; }
+                  bgAudio.src = item.preview;
+                  bgAudio.play().then(syncMusicBtn).catch(() => {});
+                }
+              };
+              musicResults.appendChild(row);
+            }
+          }
+
+          if (autoPlayFirst) {
+            toggleLofi(false);
+            const firstPreview = combined.find(x => x.preview);
+            const firstEmbed = combined.find(x => x.embed);
+            // Play instant background audio if available, AND open full Spotify player if available!
+            if (firstEmbed) {
+              bgAudio.pause();
+              showEmbedPlayer(firstEmbed.embed, 152, `🟢 ${firstEmbed.title} (Bấm ▶ để phát full)`);
+              btnPlayMusic.textContent = '⏸ Đang mở';
+            } else if (firstPreview) {
               if (embedWrap) { embedWrap.classList.add('hidden'); embedFrame.src = ''; }
-              bgAudio.src = t.previewUrl;
+              bgAudio.src = firstPreview.preview;
               bgAudio.play().then(syncMusicBtn).catch(() => {});
-            };
-            musicResults.appendChild(row);
+            }
           }
+          return true;
         } catch (e) {
-          musicResults.innerHTML = '<div style="font-size:11px;color:#fda4af;padding:4px">Lỗi kết nối khi tìm nhạc.</div>';
+          if (musicResults) musicResults.innerHTML = '<div style="font-size:11px;color:#fda4af;padding:4px">Lỗi kết nối khi tìm nhạc.</div>';
+          return false;
         }
       };
-      if (btnSearchMusic) btnSearchMusic.onclick = searchITunes;
+      if (btnSearchMusic) btnSearchMusic.onclick = () => searchITunes();
       if (musicQuery) musicQuery.onkeydown = (e) => { if (e.key === 'Enter') searchITunes(); };
       if (btnClearMusicRes) btnClearMusicRes.onclick = () => { musicResults.classList.add('hidden'); };
 
       const tryEmbedUrl = (raw) => {
         const u = (raw || '').trim();
         if (!u) return false;
-        let embedSrc = '';
         if (u.includes('open.spotify.com/')) {
           const clean = u.replace(/\/intl-[a-z-]+\//i, '/').split('?')[0];
-          embedSrc = clean.replace('open.spotify.com/', 'open.spotify.com/embed/');
-          if (embedFrame) embedFrame.height = '152';
-        } else if (u.includes('soundcloud.com/')) {
-          embedSrc = `https://w.soundcloud.com/player/?url=${encodeURIComponent(u.split('?')[0])}&color=%23f59e0b&auto_play=false&visual=false`;
-          if (embedFrame) embedFrame.height = '120';
-        } else if (u.includes('youtube.com/') || u.includes('youtu.be/')) {
+          const src = clean.replace('open.spotify.com/', 'open.spotify.com/embed/');
+          toggleLofi(false); bgAudio.pause();
+          showEmbedPlayer(src, 152, '🟢 Spotify — Bấm ▶ bên dưới để phát');
+          btnPlayMusic.textContent = '⏸ Đang mở';
+          return true;
+        }
+        if (u.includes('soundcloud.com/') && !u.includes('on.soundcloud.com/')) {
+          const src = `https://w.soundcloud.com/player/?url=${encodeURIComponent(u.split('?')[0])}&color=%23f59e0b&auto_play=true&visual=false`;
+          toggleLofi(false); bgAudio.pause();
+          showEmbedPlayer(src, 125, '🟠 SoundCloud — Bấm ▶ bên dưới để phát');
+          btnPlayMusic.textContent = '⏸ Đang mở';
+          return true;
+        }
+        if (u.includes('youtube.com/') || u.includes('youtu.be/')) {
           const m = u.match(/(?:v=|youtu\.be\/|shorts\/|embed\/)([A-Za-z0-9_-]{6,})/);
-          if (m) {
-            embedSrc = `https://www.youtube.com/embed/${m[1]}?autoplay=1&playsinline=1`;
-            if (embedFrame) embedFrame.height = '160';
+          const listM = u.match(/[?&]list=([A-Za-z0-9_-]+)/);
+          const src = m
+            ? `https://www.youtube.com/embed/${m[1]}?autoplay=1&playsinline=1${listM ? `&list=${listM[1]}` : ''}`
+            : (listM ? `https://www.youtube.com/embed/videoseries?list=${listM[1]}&autoplay=1` : '');
+          if (src) {
+            toggleLofi(false); bgAudio.pause();
+            showEmbedPlayer(src, 165, '🔴 YouTube — Đang phát');
+            btnPlayMusic.textContent = '⏸ Đang mở';
+            return true;
           }
         }
-        if (embedSrc) {
-          toggleLofi(false);
-          bgAudio.pause();
-          embedFrame.src = embedSrc;
-          embedWrap.classList.remove('hidden');
+        if (u.includes('music.apple.com/')) {
+          const src = u.replace('music.apple.com/', 'embed.music.apple.com/');
+          toggleLofi(false); bgAudio.pause();
+          showEmbedPlayer(src, 175, '🍎 Apple Music — Bấm ▶ để phát');
           btnPlayMusic.textContent = '⏸ Đang mở';
           return true;
         }
         return false;
+      };
+
+      let lastPlayedDirectUrl = '';
+      const playAnyMusicInput = async (raw) => {
+        const u = (raw || '').trim();
+        if (!u) return false;
+        if (audioUrl && audioUrl.value.trim() !== u) audioUrl.value = u;
+        if (tabMusicUrl && tabMusicUrl.value.trim() !== u) tabMusicUrl.value = u;
+
+        // 1. Official direct embeds (Spotify, SoundCloud, YouTube, Apple Music)
+        if (tryEmbedUrl(u)) return true;
+
+        // 2. Direct audio file stream (.mp3, .m4a, .wav, .ogg, .aac, .flac, blob:, data:audio)
+        if (/^(blob:|data:audio\/)/i.test(u) || /\.(mp3|m4a|wav|ogg|aac|flac|opus)(\?.*)?$/i.test(u)) {
+          toggleLofi(false);
+          if (embedWrap) { embedWrap.classList.add('hidden'); embedFrame.src = ''; }
+          if (lastPlayedDirectUrl !== u || bgAudio.src !== u) {
+            bgAudio.src = u;
+            lastPlayedDirectUrl = u;
+          }
+          bgAudio.play().then(syncMusicBtn).catch(() => {});
+          return true;
+        }
+
+        // 3. Plain song name (not a URL) -> search & play immediately!
+        if (!/^https?:\/\//i.test(u)) {
+          btnPlayMusic.textContent = '⏳ Đang tìm...';
+          await searchITunes(u, true);
+          return true;
+        }
+
+        // 4. Zing MP3, NhacCuaTui, on.soundcloud.com, TikTok, or any other webpage URL!
+        btnPlayMusic.textContent = '⏳ Đang mở...';
+        let slugQuery = extractQueryFromMusicUrl(u);
+        try {
+          const rr = await fetch(`/api/resolve-music?url=${encodeURIComponent(u)}`).then(r => r.ok ? r.json() : null).catch(() => null);
+          if (rr && rr.finalUrl && rr.finalUrl !== u && tryEmbedUrl(rr.finalUrl)) return true;
+          if (rr && rr.title) slugQuery = rr.title;
+        } catch (e) {}
+
+        if (slugQuery) {
+          const ok = await searchITunes(slugQuery, true);
+          if (ok) return true;
+        }
+
+        // 5. Last-resort direct audio attempt
+        toggleLofi(false);
+        bgAudio.src = u;
+        lastPlayedDirectUrl = u;
+        bgAudio.play().then(syncMusicBtn).catch(() => {
+          btnPlayMusic.textContent = '⚠️ Link chặn';
+        });
+        return true;
       };
       if (btnCloseEmbed) {
         btnCloseEmbed.onclick = () => {
@@ -2114,33 +2270,25 @@
       };
       const tabMusicUrl = $('tabMusicUrl'), btnTabPlayUrl = $('btnTabPlayUrl');
       if (btnTabPlayUrl && tabMusicUrl) {
-        const playFromTab = () => {
-          const u = tabMusicUrl.value.trim();
-          if (!u) return;
-          if (audioUrl) audioUrl.value = u;
-          if (tryEmbedUrl(u)) return;
-          toggleLofi(false);
-          embedWrap.classList.add('hidden'); embedFrame.src = '';
-          bgAudio.src = u;
-          bgAudio.play().then(syncMusicBtn).catch(() => {});
-        };
+        const playFromTab = () => { playAnyMusicInput(tabMusicUrl.value); };
         btnTabPlayUrl.onclick = playFromTab;
         tabMusicUrl.onkeydown = (e) => { if (e.key === 'Enter') playFromTab(); };
       }
       audioUrl.onchange = () => {
         const u = audioUrl.value.trim();
-        if (!u) return;
-        if (tryEmbedUrl(u)) return;
-        toggleLofi(false);
-        embedWrap.classList.add('hidden'); embedFrame.src = '';
-        bgAudio.src = u;
-        bgAudio.play().then(syncMusicBtn).catch(() => {});
+        if (u) playAnyMusicInput(u);
+      };
+      audioUrl.onkeydown = (e) => {
+        if (e.key === 'Enter' && audioUrl.value.trim()) playAnyMusicInput(audioUrl.value);
       };
       btnPlayMusic.onclick = () => {
-        const u = audioUrl.value.trim();
-        if (u && tryEmbedUrl(u)) return;
-        if (bgAudio.src || u) {
-          if (!bgAudio.src && u) bgAudio.src = u;
+        const u = (audioUrl && audioUrl.value.trim()) || (tabMusicUrl && tabMusicUrl.value.trim()) || '';
+        if (u) {
+          if (!bgAudio.paused && lastPlayedDirectUrl === u) { bgAudio.pause(); syncMusicBtn(); return; }
+          playAnyMusicInput(u);
+          return;
+        }
+        if (bgAudio.src) {
           toggleLofi(false);
           bgAudio.paused ? bgAudio.play().then(syncMusicBtn).catch(() => {}) : (bgAudio.pause(), syncMusicBtn());
         } else {
@@ -4217,9 +4365,5 @@
       requestAnimationFrame(render);
     })();
   </script>
-  <div id="embedWrap" class="hidden" style="position:fixed;bottom:14px;right:14px;z-index:9500;width:min(320px,92vw);border-radius:14px;overflow:hidden;box-shadow:0 12px 36px rgba(0,0,0,0.7);background:#12101c;border:1px solid rgba(255,255,255,0.22)">
-    <button id="btnCloseEmbed" type="button" style="position:absolute;top:6px;right:6px;z-index:5;background:rgba(0,0,0,0.75);color:#fff;border:0;border-radius:999px;width:24px;height:24px;cursor:pointer;font-size:12px">✕</button>
-    <iframe id="embedFrame" width="100%" height="152" frameborder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" style="display:block;border:0"></iframe>
-  </div>
 </body>
 </html>
