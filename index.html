@@ -958,7 +958,7 @@
         </div>
       </div>
       <details style="border:1px solid rgba(255,255,255,0.14);border-radius:12px;padding:6px 10px;background:rgba(255,255,255,0.04)">
-        <summary style="cursor:pointer;font-size:12px;font-weight:700;color:#fde68a">🌟 6 Tính năng Độc quyền</summary>
+        <summary style="cursor:pointer;font-size:12px;font-weight:700;color:#fde68a">🌟 Tính năng Độc quyền &amp; Kỷ niệm</summary>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px">
           <button id="btnHeartbeat" type="button" class="q-btn" style="background:linear-gradient(135deg,#e11d48,#fb7185);border-color:rgba(251,113,133,0.5)">💓 Gửi nhịp tim</button>
           <button id="btnSplitSky" type="button" class="q-btn">🌓 Trời 2 nơi</button>
@@ -966,6 +966,22 @@
           <button id="btnBindMapSong" type="button" class="q-btn">🎶 Gắn nhạc Map</button>
           <button id="btnSleepPair" type="button" class="q-btn">🌙 Ngủ chung 15p</button>
           <button id="btnJourneyKm" type="button" class="q-btn">🗺️ Hành trình km</button>
+          <select id="selCinema" class="ctrl-sel" style="padding:6px 8px;font-size:12px" title="Bộ lọc màu điện ảnh">
+            <option value="none">🎨 Màu: Thường</option>
+            <option value="vintage">🎞️ Phim cổ (Vintage)</option>
+            <option value="dreamy">🌸 Mơ màng (Dreamy)</option>
+            <option value="bw">🖤 Đen trắng (B&amp;W)</option>
+          </select>
+          <button id="btnSaveLook" type="button" class="q-btn">💾 Lưu mặc định</button>
+          <button id="btnLockNow" type="button" class="q-btn" style="grid-column:span 2">🔒 Khóa màn hình bằng hồ sơ / PIN</button>
+          <button id="btnLoveId" type="button" class="q-btn">🪪 Thẻ căn cước yêu</button>
+          <button id="btnBadges" type="button" class="q-btn">🏆 Thành tích đôi</button>
+          <button id="btnRemind" type="button" class="q-btn">⏰ Nhắc ngủ/nước</button>
+          <button id="btnCollage" type="button" class="q-btn">🎞️ Ghép ảnh Locket</button>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;margin-top:8px;font-size:11.5px;color:#cbd5e1">
+          <span>🎧 Âm lượng nhạc:</span>
+          <input id="mixMusic" type="range" min="0" max="1" step="0.05" value="0.85" style="flex:1" />
         </div>
         <div id="uniqueStatus" style="margin-top:6px;font-size:11.5px;color:#e2e8f0;line-height:1.45"></div>
       </details>
@@ -2331,6 +2347,115 @@
         const dest = state.kmWalked >= 50 ? 'Đà Lạt ⛰️' : state.kmWalked >= 20 ? 'Đà Nẵng 🏖️' : state.kmWalked >= 10 ? 'Huế 🏯' : state.kmWalked >= 3 ? 'Ninh Bình 🚣' : 'Hà Nội 🌆';
         if (uniqueStatus) uniqueStatus.innerHTML = `🗺️ Đã đi cùng nhau: <b>${km} km</b> • Cột mốc: <b>${dest}</b>`;
       };
+      if ($('selCinema')) $('selCinema').onchange = (e) => {
+        const v = e.target.value;
+        const mapF = {
+          none: '',
+          vintage: 'sepia(0.38) contrast(1.06) brightness(0.95)',
+          dreamy: 'saturate(1.28) brightness(1.06) contrast(0.94)',
+          bw: 'grayscale(1) contrast(1.12)'
+        };
+        if (canvas && canvas.style) canvas.style.filter = mapF[v] || '';
+        safeSet('pro_cinema', v);
+        if (uniqueStatus) uniqueStatus.textContent = `🎨 Đã áp dụng bộ lọc: ${v}`;
+      };
+      if ($('btnSaveLook')) $('btnSaveLook').onclick = () => {
+        const look = {
+          mapMode: state.mapMode, outfit: state.outfit, pose: state.pose, stance: state.stance,
+          hairM: state.hairM, hairColM: state.hairColM, hairF: state.hairF, hairColF: state.hairColF,
+          petMode: state.petMode
+        };
+        safeSet('pro_default_look', JSON.stringify(look));
+        if (uniqueStatus) uniqueStatus.textContent = '💾 Đã lưu giao diện mặc định! Mở lại app sẽ tự nhớ.';
+      };
+      if ($('btnLockNow')) $('btnLockNow').onclick = () => {
+        if (controlPanel) controlPanel.classList.add('hidden');
+        if (btnToggleHud) btnToggleHud.textContent = '☰ Menu';
+        if (authModal) authModal.classList.remove('hidden');
+      };
+      // 1. Love ID Card
+      if ($('btnLoveId')) $('btnLoveId').onclick = () => {
+        const c2 = document.createElement('canvas'); c2.width = 640; c2.height = 380;
+        const g = c2.getContext('2d');
+        const bg = g.createLinearGradient(0, 0, 640, 380);
+        bg.addColorStop(0, '#1e1338'); bg.addColorStop(1, '#be185d');
+        g.fillStyle = bg; g.fillRect(0, 0, 640, 380);
+        g.strokeStyle = 'rgba(255,255,255,0.45)'; g.lineWidth = 3; g.strokeRect(14, 14, 612, 352);
+        g.fillStyle = '#fde68a'; g.font = 'bold 26px system-ui'; g.textAlign = 'center';
+        g.fillText('🪪 THẺ CĂN CƯỚC TÌNH YÊU', 320, 62);
+        g.fillStyle = '#fff'; g.font = 'bold 30px system-ui';
+        g.fillText(`${state.femaleName} ❤️ ${state.maleName}`, 320, 145);
+        const dStr = safeGet('love_start_date');
+        const days = dStr ? Math.max(0, Math.floor((Date.now() - new Date(dStr + 'T00:00:00').getTime()) / 86400000)) : 0;
+        g.font = '20px system-ui'; g.fillStyle = '#fecdd3';
+        g.fillText(dStr ? `Ngày quen nhau: ${dStr} • ${days} ngày` : 'Chưa đặt ngày quen nhau', 320, 200);
+        g.font = '16px system-ui'; g.fillStyle = '#e2e8f0';
+        g.fillText(`Hành trình: ${(state.kmWalked || 0).toFixed(2)} km • Chung Đôi 2D`, 320, 255);
+        const a = document.createElement('a'); a.download = 'love-id-card.png'; a.href = c2.toDataURL('image/png'); a.click();
+        if (uniqueStatus) uniqueStatus.textContent = '🪪 Đã tải Thẻ căn cước tình yêu (love-id-card.png)!';
+      };
+      // 2. Couple Badges
+      if ($('btnBadges')) $('btnBadges').onclick = () => {
+        const dStr = safeGet('love_start_date');
+        const days = dStr ? Math.max(0, Math.floor((Date.now() - new Date(dStr + 'T00:00:00').getTime()) / 86400000)) : 0;
+        const km = state.kmWalked || 0;
+        const list = [
+          `${days >= 7 ? '✅' : '🔒'} 7 ngày bên nhau (${days}/7)`,
+          `${days >= 100 ? '✅' : '🔒'} Cột mốc 100 ngày (${days}/100)`,
+          `${km >= 10 ? '✅' : '🔒'} Đi bộ 10 km (${km.toFixed(1)}/10)`,
+          `${safeGet('last_locket') ? '✅' : '🔒'} Gửi ảnh Locket đầu tiên`
+        ];
+        if (uniqueStatus) uniqueStatus.innerHTML = `<b>🏆 Thành tích đôi:</b><br/>${list.join('<br/>')}`;
+      };
+      // 3. Cute Reminder
+      if ($('btnRemind')) $('btnRemind').onclick = () => {
+        const hr = new Date().getHours();
+        const msg = hr >= 22 || hr < 5 ? 'Nhớ đi ngủ sớm nha! 🌙' : (hr >= 11 && hr <= 13 ? 'Ăn trưa chưa nè? 🍚' : 'Nhớ uống đủ nước nhé! 💧');
+        state.msgF = msg; state.msgTimerF = 9;
+        if (uniqueStatus) uniqueStatus.textContent = `⏰ Đã hiện lời nhắc trên đầu nhân vật: "${msg}"`;
+      };
+      // 4. Locket Collage Story
+      if ($('btnCollage')) $('btnCollage').onclick = () => {
+        const saved = JSON.parse(safeGet('last_locket') || 'null');
+        const c2 = document.createElement('canvas'); c2.width = 540; c2.height = 680;
+        const g = c2.getContext('2d');
+        g.fillStyle = '#fffaf0'; g.fillRect(0, 0, 540, 680);
+        g.fillStyle = '#1e1b2e'; g.fillRect(28, 28, 484, 484);
+        g.fillStyle = '#3b2f2f'; g.textAlign = 'center'; g.font = 'bold 26px system-ui';
+        g.fillText(`${state.femaleName} ❤️ ${state.maleName}`, 270, 570);
+        g.font = '18px system-ui'; g.fillStyle = '#7c6f64';
+        g.fillText(saved && saved.cap ? saved.cap : 'Locket Kỷ Niệm • Chung Đôi 2D', 270, 615);
+        const drawDone = () => {
+          const a = document.createElement('a'); a.download = 'locket-story.png'; a.href = c2.toDataURL('image/png'); a.click();
+          if (uniqueStatus) uniqueStatus.textContent = '🎞️ Đã tải ảnh Story Locket!';
+        };
+        if (saved && saved.img) {
+          const im = new Image();
+          im.onload = () => { g.drawImage(im, 28, 28, 484, 484); drawDone(); };
+          im.onerror = drawDone;
+          im.src = saved.img;
+        } else { drawDone(); }
+      };
+      // 5. Chill Audio Mixer
+      if ($('mixMusic')) $('mixMusic').oninput = (e) => {
+        if (bgAudio) bgAudio.volume = Math.max(0, Math.min(1, Number(e.target.value)));
+      };
+      try {
+        const savedLook = JSON.parse(safeGet('pro_default_look') || 'null');
+        if (savedLook && savedLook.mapMode) {
+          Object.assign(state, savedLook);
+          if (selMap) selMap.value = savedLook.mapMode;
+          if (selOutfit && savedLook.outfit) selOutfit.value = savedLook.outfit;
+          if (selPose && savedLook.pose) selPose.value = savedLook.pose;
+          if (selStance && savedLook.stance) selStance.value = savedLook.stance;
+          if (selPet && savedLook.petMode) selPet.value = savedLook.petMode;
+        }
+        const savedCinema = safeGet('pro_cinema');
+        if (savedCinema && $('selCinema')) {
+          $('selCinema').value = savedCinema;
+          $('selCinema').onchange({ target: { value: savedCinema } });
+        }
+      } catch (e) {}
 
       const sendChat = () => {
         const tf = chatF.value.trim(), tm = chatM.value.trim();
@@ -4159,6 +4284,34 @@
             const py = (tS * 26 + i * 41) % (h + 20);
             ctx.beginPath(); ctx.ellipse(px, py, 4, 2.2, tS + i, 0, Math.PI * 2); ctx.fill();
           }
+        }
+        // City Night Car Light Trails (NY / Tokyo / Seoul)
+        if (state.mapMode === 'ny' || state.mapMode === 'tokyo' || state.mapMode === 'seoul') {
+          for (let i = 0; i < 4; i++) {
+            const lx = ((tS * (95 + i * 24) + i * 190) % (w + 120)) - 60;
+            const ly = groundY - 8 + (i % 2) * 5;
+            ctx.fillStyle = i % 2 ? 'rgba(239,68,68,0.55)' : 'rgba(254,240,138,0.55)';
+            ctx.fillRect(lx, ly, 26, 2.2);
+          }
+        }
+        // Water Rain Ripples (Beach / Hoi An)
+        if (isRainAny && (state.mapMode === 'beach' || state.mapMode === 'hoian')) {
+          ctx.strokeStyle = 'rgba(255,255,255,0.42)'; ctx.lineWidth = 1.2;
+          for (let i = 0; i < 4; i++) {
+            const p = (tS * 1.6 + i * 0.25) % 1;
+            const rx = w * (0.18 + i * 0.22);
+            ctx.beginPath(); ctx.ellipse(rx, groundY - 14, 4 + p * 14, 1.5 + p * 3.5, 0, 0, Math.PI * 2); ctx.stroke();
+          }
+        }
+        // Long-Tail Comet (Da Lat / Paris)
+        if (state.mapMode === 'dalat' || state.mapMode === 'paris') {
+          const cp = (tS * 0.14) % 1;
+          const cx = w * 0.9 - cp * (w * 0.9), cy = h * 0.12 + cp * 55;
+          const cg = ctx.createLinearGradient(cx, cy, cx + 65, cy - 18);
+          cg.addColorStop(0, 'rgba(125,211,252,0.85)'); cg.addColorStop(0.5, 'rgba(244,114,182,0.45)'); cg.addColorStop(1, 'rgba(244,114,182,0)');
+          ctx.strokeStyle = cg; ctx.lineWidth = 2.6;
+          ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx + 65, cy - 18); ctx.stroke();
+          ctx.fillStyle = '#e0f2fe'; ctx.beginPath(); ctx.arc(cx, cy, 2.8, 0, Math.PI * 2); ctx.fill();
         }
         if (perfTier > 0 && (state.romance || state.mapMode === 'tet')) {
           for (let i = 0; i < 8; i++) {
