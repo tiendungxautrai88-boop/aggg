@@ -1005,6 +1005,7 @@
         <button type="button" class="btn-sm" data-mq="lofi hip hop">🎧 Lo-fi</button>
         <button type="button" class="btn-sm" data-mq="vpop ballad">💕 Ballad</button>
         <button type="button" class="btn-sm" data-mq="acoustic love">🎸 Acoustic</button>
+        <button id="btnSavedSongs" type="button" class="btn-sm btn-amber">❤️ Nhạc đã lưu</button>
       </div>
       <div id="musicResults" class="hidden" style="max-height:130px;overflow-y:auto;display:flex;flex-direction:column;gap:4px;padding:4px 0"></div>
       </div>
@@ -1416,6 +1417,9 @@
           const dt = $('capDate').value, tx = $('capText').value.trim();
           if (!dt || !tx) return;
           safeSet('time_capsule', JSON.stringify({ date: dt, text: tx }));
+          state.capsuleFlyTimer = 4.2;
+          if (typeof triggerMissYouBurst === 'function') triggerMissYouBurst();
+          if (typeof launchShootingStar === 'function') launchShootingStar('💌 Đã niêm phong thư hẹn!');
           btnCapsule.click();
         };
       };
@@ -1552,12 +1556,11 @@
           if (musicResults) {
             musicResults.innerHTML = '';
             for (const item of combined.slice(0, 8)) {
-              const row = document.createElement('button');
-              row.type = 'button';
-              row.style.cssText = 'display:flex;align-items:center;gap:8px;width:100%;text-align:left;padding:5px 7px;border-radius:8px;border:1px solid rgba(255,255,255,0.12);background:rgba(255,255,255,0.06);color:#fff;cursor:pointer;font-size:11px';
+              const row = document.createElement('div');
+              row.style.cssText = 'display:flex;align-items:center;gap:6px;width:100%;padding:5px 7px;border-radius:8px;border:1px solid rgba(255,255,255,0.12);background:rgba(255,255,255,0.06);color:#fff;font-size:11px';
               const safeT = String(item.title || '').replace(/[<>]/g, ''), safeA = String(item.artist || '').replace(/[<>]/g, '');
-              row.innerHTML = `<img src="${item.cover}" style="width:28px;height:28px;border-radius:5px;object-fit:cover;flex-shrink:0" /><div style="min-width:0;flex:1"><div style="font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${safeT}</div><div style="color:#cbd5e1;font-size:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${safeA} • <span style="color:#86efac">${item.badge}</span></div></div><span style="color:#fbbf24;font-weight:700">▶</span>`;
-              row.onclick = () => {
+              row.innerHTML = `<img src="${item.cover}" style="width:28px;height:28px;border-radius:5px;object-fit:cover;flex-shrink:0" /><div style="min-width:0;flex:1;cursor:pointer"><div style="font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${safeT}</div><div style="color:#cbd5e1;font-size:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${safeA} • <span style="color:#86efac">${item.badge}</span></div></div><button type="button" class="btn-sm" data-save-song="1" title="Lưu bài này">❤️</button><button type="button" class="btn-sm btn-amber" data-play-song="1">▶</button>`;
+              const playThis = () => {
                 toggleLofi(false);
                 if (item.embed) {
                   bgAudio.pause();
@@ -1566,8 +1569,18 @@
                 } else if (item.preview) {
                   if (embedWrap) { embedWrap.classList.add('hidden'); embedFrame.src = ''; }
                   bgAudio.src = item.preview;
-                  bgAudio.play().then(syncMusicBtn).catch(() => {});
+                  bgAudio.play().then(syncMusicBtn).catch(showTapToPlayHint);
                 }
+              };
+              row.children[1].onclick = playThis;
+              row.querySelector('[data-play-song]').onclick = playThis;
+              row.querySelector('[data-save-song]').onclick = (ev) => {
+                const list = JSON.parse(safeGet('pro_saved_songs') || '[]');
+                if (!list.some(x => x.title === safeT && x.artist === safeA)) {
+                  list.unshift({ title: safeT, artist: safeA, cover: item.cover || '', embed: item.embed || '', preview: item.preview || '', badge: item.badge || 'Saved' });
+                  safeSet('pro_saved_songs', JSON.stringify(list.slice(0, 30)));
+                }
+                ev.target.textContent = '✅';
               };
               musicResults.appendChild(row);
             }
@@ -1600,6 +1613,32 @@
       document.querySelectorAll('[data-mq]').forEach(btn => {
         btn.onclick = () => { searchITunes(btn.dataset.mq, false); };
       });
+      if ($('btnSavedSongs')) $('btnSavedSongs').onclick = () => {
+        const list = JSON.parse(safeGet('pro_saved_songs') || '[]');
+        if (!musicResults) return;
+        musicResults.classList.remove('hidden');
+        if (!list.length) {
+          musicResults.innerHTML = '<div style="font-size:11px;color:#cbd5e1;padding:4px">Chưa có bài nào được lưu. Bấm ❤️ ở kết quả tìm kiếm để lưu!</div>';
+          return;
+        }
+        musicResults.innerHTML = '';
+        list.forEach((item, idx) => {
+          const row = document.createElement('div');
+          row.style.cssText = 'display:flex;align-items:center;gap:6px;width:100%;padding:5px 7px;border-radius:8px;border:1px solid rgba(255,255,255,0.12);background:rgba(255,255,255,0.06);color:#fff;font-size:11px';
+          row.innerHTML = `<img src="${item.cover || ''}" style="width:28px;height:28px;border-radius:5px;object-fit:cover;flex-shrink:0" /><div style="min-width:0;flex:1;cursor:pointer"><div style="font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${item.title}</div><div style="color:#cbd5e1;font-size:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${item.artist}</div></div><button type="button" class="btn-sm" data-del-song="${idx}">🗑️</button><button type="button" class="btn-sm btn-amber" data-play-saved="${idx}">▶</button>`;
+          const playSaved = () => {
+            toggleLofi(false);
+            if (item.embed) { bgAudio.pause(); showEmbedPlayer(item.embed, 152, `🟢 ${item.title} - ${item.artist}`); btnPlayMusic.textContent = '⏸ Đang mở'; }
+            else if (item.preview) { if (embedWrap) { embedWrap.classList.add('hidden'); embedFrame.src = ''; } bgAudio.src = item.preview; bgAudio.play().then(syncMusicBtn).catch(showTapToPlayHint); }
+          };
+          row.children[1].onclick = playSaved;
+          row.querySelector('[data-play-saved]').onclick = playSaved;
+          row.querySelector('[data-del-song]').onclick = () => {
+            list.splice(idx, 1); safeSet('pro_saved_songs', JSON.stringify(list)); $('btnSavedSongs').onclick();
+          };
+          musicResults.appendChild(row);
+        });
+      };
 
       const tryEmbedUrl = (raw) => {
         const u = (raw || '').trim();
@@ -1909,6 +1948,7 @@
 
       selMap.onchange = (e) => {
         state.mapMode = e.target.value;
+        state.mapFade = 1.0;
         state.breaths = []; state.rockets = []; state.fireworks = [];
         try {
           if (window._mapBlobSongs && window._mapBlobSongs[state.mapMode]) {
@@ -1939,7 +1979,7 @@
       selOutfit.onchange = (e) => { state.outfit = e.target.value; };
       selChars.onchange = (e) => { state.charMode = e.target.value; syncHeightUI(); };
       selStance.onchange = (e) => { state.stance = e.target.value; state.breaths = []; };
-      selPose.onchange = (e) => { state.pose = e.target.value; state.breaths = []; };
+      selPose.onchange = (e) => { state.pose = e.target.value; state.poseFade = 0.6; state.breaths = []; };
       selNamePos.onchange = (e) => { state.namePos = e.target.value; };
       if (selPet) selPet.onchange = (e) => { state.petMode = e.target.value; };
       selSeason.onchange = (e) => {
@@ -2505,18 +2545,27 @@
       if ($('mixMusic')) $('mixMusic').oninput = (e) => {
         if (bgAudio) bgAudio.volume = Math.max(0, Math.min(1, Number(e.target.value)));
       };
-      // 1. Letter for Next Year
+      // 1. Letter for Last Day Before New Year (2027 Mascot 🐐 Delivery)
       if ($('btnNextYear')) $('btnNextYear').onclick = () => {
         const list = JSON.parse(safeGet('pro_ny_letters') || '[]');
         const msg = (inLocketCap && inLocketCap.value.trim()) || '';
+        const today = new Date().toISOString().slice(0, 10);
+        const nyEve = `${new Date().getFullYear()}-12-31`;
         if (msg) {
-          const d = new Date(); d.setFullYear(d.getFullYear() + 1);
-          list.push({ msg, unlock: d.toISOString().slice(0, 10) });
+          list.push({ msg, unlock: nyEve });
           safeSet('pro_ny_letters', JSON.stringify(list.slice(-10)));
           if (inLocketCap) inLocketCap.value = '';
-          if (uniqueStatus) uniqueStatus.textContent = `💌 Đã khóa thư! Mở vào ngày ${d.toISOString().slice(0, 10)}.`;
+          state.mascot2027Timer = 5.5;
+          if (uniqueStatus) uniqueStatus.textContent = `🐐✨ Linh vật 2027 đã cất thư! Sẽ tự mở vào ngày cuối năm (${nyEve}).`;
         } else {
-          if (uniqueStatus) uniqueStatus.innerHTML = list.length ? `💌 Bạn có <b>${list.length}</b> thư đang khóa (gõ lời nhắn vào ô Chú thích Locket rồi bấm lại để gửi thêm).` : 'Gõ lời nhắn vào ô Chú thích Locket rồi bấm "💌 Thư năm sau"!';
+          const unlocked = list.filter(x => today >= x.unlock);
+          if (unlocked.length) {
+            state.mascot2027Timer = 6.0;
+            if (typeof spawnFireworkBurst === 'function') spawnFireworkBurst((canvas.clientWidth || 640) * 0.5, (canvas.clientHeight || 360) * 0.25);
+            if (uniqueStatus) uniqueStatus.innerHTML = `🐐🎉 <b>Thư chuyển giao 2027 đã mở:</b><br/>${unlocked.map(x => `💌 "${esc(x.msg)}"`).join('<br/>')}`;
+          } else {
+            if (uniqueStatus) uniqueStatus.innerHTML = list.length ? `🐐🔒 Có <b>${list.length}</b> thư chờ mở đúng ngày <b>${nyEve}</b> (gõ vào ô Chú thích Locket để gửi thêm).` : `Gõ lời nhắn vào ô Chú thích Locket rồi bấm "💌 Thư năm sau" — Linh vật 2027 🐐 sẽ giao đúng ngày 31/12!`;
+          }
         }
       };
       // 2. Heart Catching Mini-game (20s)
@@ -2598,8 +2647,8 @@
 
       const sendChat = () => {
         const tf = chatF.value.trim(), tm = chatM.value.trim();
-        if (tf) { state.msgF = tf; state.msgTimerF = 8.0; state.lastTsF = Date.now(); chatF.value = ''; pushChatToFirebase('F', tf); }
-        if (tm) { state.msgM = tm; state.msgTimerM = 8.0; state.lastTsM = Date.now(); chatM.value = ''; pushChatToFirebase('M', tm); }
+        if (tf) { state.msgF = tf; state.msgTimerF = 8.0; state.lastTsF = Date.now(); chatF.value = ''; state.chatPetalTimer = 3.5; pushChatToFirebase('F', tf); }
+        if (tm) { state.msgM = tm; state.msgTimerM = 8.0; state.lastTsM = Date.now(); chatM.value = ''; state.chatPetalTimer = 3.5; pushChatToFirebase('M', tm); }
       };
       btnSendChat.onclick = sendChat;
       chatF.onkeydown = (e) => { if (e.key === 'Enter') sendChat(); };
@@ -4520,6 +4569,98 @@
           }
         }
         if (state.burstTimer > 0) state.burstTimer = Math.max(0, state.burstTimer - dt);
+        if (state.mascot2027Timer > 0) {
+          state.mascot2027Timer = Math.max(0, state.mascot2027Timer - dt);
+          const p = 1 - state.mascot2027Timer / 5.5;
+          const mx = w * (0.1 + p * 0.8), my = h * 0.28 + Math.sin(now * 0.008) * 14;
+          ctx.save(); ctx.font = '26px system-ui'; ctx.textAlign = 'center';
+          ctx.fillText('🐐💌', mx, my);
+          ctx.font = 'bold 12px system-ui'; ctx.fillStyle = '#fde047';
+          ctx.fillText('✨ 2027 ✨', mx, my + 20);
+          ctx.restore();
+        }
+        // === 10 ROMANTIC & VISUAL POLISH EFFECTS ===
+        // 1. Far Parallax Ridge Silhouette
+        if (!isFW && perfTier > 0) {
+          ctx.save();
+          ctx.fillStyle = isNightAny ? 'rgba(15,23,42,0.32)' : 'rgba(91,33,182,0.09)';
+          const pOff = (state.worldOffset * 0.15) % w;
+          ctx.beginPath(); ctx.moveTo(0, groundY - 40);
+          for (let x = 0; x <= w + 40; x += 40) ctx.lineTo(x, groundY - 72 - Math.sin((x + pOff) * 0.008) * 16);
+          ctx.lineTo(w, groundY - 40); ctx.closePath(); ctx.fill();
+          ctx.restore();
+        }
+        // 2. Warm Night Lamp & Window Glow
+        if (isNightAny && perfTier > 0) {
+          const ng = ctx.createRadialGradient(w * 0.5, groundY - 45, 20, w * 0.5, groundY - 45, w * 0.45);
+          ng.addColorStop(0, 'rgba(253,224,71,0.08)'); ng.addColorStop(1, 'rgba(253,224,71,0)');
+          ctx.fillStyle = ng; ctx.fillRect(0, 0, w, groundY);
+        }
+        // 3. Red Thread of Fate + 4. Heart Shadow on Ground (when both chars shown)
+        if (state.charMode === 'both') {
+          ctx.save();
+          ctx.strokeStyle = 'rgba(244,63,94,0.72)'; ctx.lineWidth = 1.6;
+          ctx.beginPath();
+          ctx.moveTo(w * 0.5 - 16, groundY - 42);
+          ctx.quadraticCurveTo(w * 0.5, groundY - 30 + Math.sin(tS * 4) * 3, w * 0.5 + 16, groundY - 42);
+          ctx.stroke();
+          ctx.fillStyle = 'rgba(244,63,94,0.22)';
+          drawHeartShape(w * 0.5, groundY + 4, 7.5);
+          ctx.restore();
+        }
+        // 5. Orbiting Love Hearts during Hug / Kiss + 6. Smooth Pose Transition Glow
+        if (state.pose === 'hug' || state.pose === 'kiss') {
+          ctx.save();
+          for (let i = 0; i < 4; i++) {
+            const a = tS * 2.4 + i * (Math.PI / 2);
+            ctx.fillStyle = 'rgba(251,113,133,0.78)';
+            drawHeartShape(w * 0.5 + Math.cos(a) * 44, groundY - 62 + Math.sin(a) * 18, 4.2);
+          }
+          ctx.restore();
+        }
+        if (state.poseFade > 0) {
+          state.poseFade = Math.max(0, state.poseFade - dt * 2.4);
+          ctx.save(); ctx.fillStyle = `rgba(251,113,133,${state.poseFade * 0.22})`;
+          ctx.beginPath(); ctx.arc(w * 0.5, groundY - 58, 65, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+        }
+        // 7. Heart-Shaped Firework Ring (Fireworks map)
+        if (isFW && (tS % 4.5) < 1.3) {
+          const fp = (tS % 4.5) / 1.3;
+          ctx.save(); ctx.fillStyle = `rgba(251,113,133,${(1 - fp) * 0.85})`;
+          for (let k = 0; k < 16; k++) {
+            const t = (k / 16) * Math.PI * 2;
+            const hx = 16 * Math.pow(Math.sin(t), 3) * (1.2 + fp * 1.4);
+            const hy = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t)) * (1.2 + fp * 1.4);
+            ctx.beginPath(); ctx.arc(w * 0.5 + hx, h * 0.26 + hy, 2.2, 0, Math.PI * 2); ctx.fill();
+          }
+          ctx.restore();
+        }
+        // 8. Chat Rose Petals
+        if (state.chatPetalTimer > 0) {
+          state.chatPetalTimer = Math.max(0, state.chatPetalTimer - dt);
+          ctx.save(); ctx.fillStyle = 'rgba(244,63,94,0.75)';
+          for (let i = 0; i < 8; i++) {
+            const rx = w * 0.32 + ((i * 38 + tS * 26) % (w * 0.36));
+            const ry = h * 0.25 + ((tS * 48 + i * 29) % (groundY - h * 0.25));
+            ctx.beginPath(); ctx.ellipse(rx, ry, 4, 2.2, tS * 2 + i, 0, Math.PI * 2); ctx.fill();
+          }
+          ctx.restore();
+        }
+        // 9. Smooth Map Crossfade Overlay
+        if (state.mapFade > 0) {
+          state.mapFade = Math.max(0, state.mapFade - dt * 2.2);
+          ctx.fillStyle = `rgba(12,8,24,${state.mapFade * 0.65})`;
+          ctx.fillRect(0, 0, w, h);
+        }
+        if (state.capsuleFlyTimer > 0) {
+          state.capsuleFlyTimer = Math.max(0, state.capsuleFlyTimer - dt);
+          const p = 1 - state.capsuleFlyTimer / 4.2;
+          const ex = w * 0.5 + Math.sin(p * 8) * 28, ey = groundY - 60 - p * (h * 0.65);
+          ctx.save(); ctx.globalAlpha = Math.min(1, state.capsuleFlyTimer);
+          ctx.font = '26px system-ui'; ctx.textAlign = 'center';
+          ctx.fillText('✉️✨', ex, ey);
+          ctx.restore();
+        }
         if (state.romance || state.burstTimer > 0) {
           for (const ht of state.hearts) {
             ht.y -= ht.vy * dt; ht.phase += dt * 2.2;
@@ -4904,6 +5045,18 @@
           state.ptrX = e.clientX - r.left; state.ptrY = e.clientY - r.top;
         };
         canvas.onpointerleave = () => { state.ptrX = -1; state.ptrY = -1; };
+        // 10. Tap Couple Interaction (Cute quote + heart burst)
+        canvas.onclick = (e) => {
+          const r = canvas.getBoundingClientRect();
+          const cx = e.clientX - r.left;
+          if (Math.abs(cx - r.width * 0.5) < 95) {
+            const qs = ['Yêu bạn nhiều lắm! 💕', 'Đi dạo cùng nhau thích ghê ✨', 'Nắm tay chặt nha! 🤝', 'Ở cạnh bạn là vui nhất 🥰'];
+            state.msgF = qs[Math.floor(Math.random() * qs.length)];
+            state.msgTimerF = 4.5;
+            state.poseFade = 0.5;
+            if (typeof triggerMissYouBurst === 'function') triggerMissYouBurst();
+          }
+        };
       }
       if (proHub) {
         const proSearch = $('proSearch');
