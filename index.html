@@ -3971,7 +3971,7 @@
             ctx.strokeStyle = pal.mCoat1; ctx.lineWidth = 9; ctx.lineCap = 'round';
             ctx.beginPath(); ctx.moveTo(maleX + 3, maleShoulderY + 6); ctx.quadraticCurveTo(maleX + 8 + armSw * 0.5, maleShoulderY + 20, hx, hy); ctx.stroke();
             ctx.fillStyle = '#b45309'; ctx.beginPath(); ctx.arc(hx, hy, 4.5, 0, Math.PI * 2); ctx.fill();
-            if (!isBoth && !umbActive) {
+            if (!isBoth && !state.useUmbrella) {
               const lhx = maleX - 11 - armSw, lhy = maleShoulderY + 32;
               ctx.strokeStyle = pal.mCoat1; ctx.lineWidth = 9; ctx.lineCap = 'round';
               ctx.beginPath(); ctx.moveTo(maleX - 5, maleShoulderY + 6); ctx.quadraticCurveTo(maleX - 10 - armSw * 0.5, maleShoulderY + 20, lhx, lhy); ctx.stroke();
