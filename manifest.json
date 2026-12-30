@@ -1,0 +1,10 @@
+{
+  "name": "Chung Đôi 2D",
+  "short_name": "Chung Đôi",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "landscape",
+  "background_color": "#0c0818",
+  "theme_color": "#0c0818",
+  "description": "Góc nhỏ của hai người — 11 Map, 42 Tính năng, Chat & Nhạc đồng bộ."
+}
