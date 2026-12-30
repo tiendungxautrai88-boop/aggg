@@ -989,6 +989,12 @@
           <button id="btnSyncSongNow" type="button" class="q-btn">🎵 Gửi nhạc phòng</button>
           <button id="btnTikTokHub" type="button" class="q-btn" style="background:#010101;border-color:rgba(255,255,255,0.28)">🎵 TikTok</button>
           <button id="btnFeedPet" type="button" class="q-btn" style="grid-column:span 2">🐾 Cho thú cưng ăn (+thân thiết)</button>
+          <button id="btnRoomQR" type="button" class="q-btn">📱 QR mời phòng</button>
+          <button id="btnLocketBg" type="button" class="q-btn">🖼️ Locket làm nền</button>
+          <button id="btnRoomPlaylist" type="button" class="q-btn">🎶 Playlist phòng</button>
+          <button id="btnPostTikTok" type="button" class="q-btn" style="background:linear-gradient(135deg,#010101,#ec4899);border-color:rgba(244,114,182,0.5)">🎬 Đăng lên TikTok</button>
+          <button id="btnWrapped" type="button" class="q-btn">📊 Wrapped đôi</button>
+          <button id="btnRenameApp" type="button" class="q-btn">✏️ Đổi tên web</button>
         </div>
         <div style="display:flex;align-items:center;gap:8px;margin-top:8px;font-size:11.5px;color:#cbd5e1">
           <span>🎧 Âm lượng nhạc:</span>
@@ -1037,6 +1043,20 @@
         <span id="voiceLabel">🔊 Tin nhắn thoại</span>
         <audio id="voiceAudio" controls style="height:28px;flex:1;min-width:140px"></audio>
       </div>
+      <div style="display:flex;gap:5px;flex-wrap:wrap">
+        <button type="button" class="btn-sm" data-qsig="☕ Ăn chưa nè?">☕ Ăn chưa?</button>
+        <button type="button" class="btn-sm" data-qsig="🥺 Nhớ bạn rồi">🥺 Nhớ rồi</button>
+        <button type="button" class="btn-sm" data-qsig="😴 Ngủ ngon nha">😴 Ngủ ngon</button>
+        <button type="button" class="btn-sm" data-qsig="🛵 Về tới chưa?">🛵 Về chưa?</button>
+      </div>
+      <div style="display:flex;gap:5px;flex-wrap:wrap">
+        <button type="button" class="btn-sm" data-qstk="🥰">🥰</button>
+        <button type="button" class="btn-sm" data-qstk="💋">💋</button>
+        <button type="button" class="btn-sm" data-qstk="🤗">🤗</button>
+        <button type="button" class="btn-sm" data-qstk="🌸">🌸</button>
+        <button type="button" class="btn-sm" data-qstk="🎆">🎆</button>
+      </div>
+      <div id="chatHistoryBox" style="max-height:92px;overflow-y:auto;padding:6px 8px;border-radius:8px;background:rgba(0,0,0,0.28);font-size:11px;color:#cbd5e1;line-height:1.45">Chưa có lịch sử chat.</div>
       </div>
     </div>
   </div>
@@ -1146,8 +1166,15 @@
           }
           if (btnAuth) {
             btnAuth.innerHTML = u.avatar
-              ? `<img src="${u.avatar}" alt="" style="width:18px;height:18px;border-radius:999px;object-fit:cover"/> ${esc(u.name)}`
+              ? `<img src="${u.avatar}" alt="" style="width:20px;height:20px;border-radius:999px;object-fit:cover;border:1.5px solid rgba(255,255,255,0.7)"/> ${esc(u.name)}`
               : `👤 ${esc(u.name)}`;
+            if (u.avatar) {
+              btnAuth.style.backgroundImage = `linear-gradient(rgba(15,12,28,0.52),rgba(15,12,28,0.72)), url("${u.avatar}")`;
+              btnAuth.style.backgroundSize = 'cover';
+              btnAuth.style.backgroundPosition = 'center';
+            } else {
+              btnAuth.style.backgroundImage = '';
+            }
           }
         } else {
           outBox.classList.remove('hidden'); inBox.classList.add('hidden');
@@ -2185,6 +2212,7 @@
           }
           if (data.locket && data.locket.ts && data.locket.ts > (state.lastLocketTs || 0) && data.locket.img) {
             state.lastLocketTs = data.locket.ts;
+            if (typeof playTing === 'function') playTing();
             safeSet('last_locket', JSON.stringify(data.locket));
             const lc = $('locketCard'), li = $('locketImg'), lf = $('locketFrom'), lct = $('locketCapText'), lst = $('locketStatus');
             if (lc && li) {
@@ -2666,14 +2694,49 @@
         uniqueStatus.innerHTML = `<div style="display:flex;flex-direction:column;gap:6px;margin-top:4px">
           <a href="/api/tiktok-login" class="btn-sm" style="text-align:center;text-decoration:none;background:#010101;border-color:rgba(255,255,255,0.28);color:#fff;padding:8px">🎵 Liên kết tài khoản TikTok</a>
           <div style="display:flex;gap:5px">
-            <input id="ttVidIn" type="text" class="chat-in" placeholder="Dán link video TikTok..." style="flex:1;padding:7px 9px;font-size:12px" />
+            <input id="ttUserIn" type="text" class="chat-in" placeholder="Nhập @tên kênh hoặc từ khóa TikTok..." style="flex:1;padding:7px 9px;font-size:12px" />
+            <button id="btnTtOpenUser" type="button" class="btn-sm btn-amber">🔍 Mở</button>
+          </div>
+          <div style="display:flex;gap:5px">
+            <input id="ttVidIn" type="text" class="chat-in" placeholder="Hoặc dán link video TikTok..." style="flex:1;padding:7px 9px;font-size:12px" />
             <button id="btnTtPlay" type="button" class="btn-sm btn-amber">▶ Xem</button>
           </div>
+          <button id="btnShareApp" type="button" class="btn-sm" style="padding:8px;background:rgba(236,72,153,0.22);border-color:rgba(244,114,182,0.45)">📤 Chia sẻ web / rủ người ấy vào phòng</button>
         </div>`;
+        if ($('btnTtOpenUser')) $('btnTtOpenUser').onclick = () => {
+          const raw = ($('ttUserIn') && $('ttUserIn').value.trim()) || '';
+          if (!raw) return;
+          const clean = raw.replace(/^@/, '');
+          const url = /\s/.test(clean)
+            ? `https://www.tiktok.com/search?q=${encodeURIComponent(clean)}`
+            : `https://www.tiktok.com/@${encodeURIComponent(clean)}`;
+          window.open(url, '_blank');
+        };
         if ($('btnTtPlay')) $('btnTtPlay').onclick = () => {
           const u = ($('ttVidIn') && $('ttVidIn').value.trim()) || '';
           if (u && typeof playAnyMusicInput === 'function') playAnyMusicInput(u);
         };
+        if ($('btnShareApp')) $('btnShareApp').onclick = async () => {
+          const shareUrl = `${location.origin}${location.pathname}${state.roomId ? `?room=${encodeURIComponent(state.roomId)}` : ''}`;
+          const text = `Vào góc nhỏ "${state.femaleName} ❤️ ${state.maleName}" cùng mình nè!`;
+          if (navigator.share) {
+            try { await navigator.share({ title: 'Chung Đôi 2D', text, url: shareUrl }); return; } catch (e) {}
+          }
+          try { await navigator.clipboard.writeText(`${text} ${shareUrl}`); } catch (e) {}
+          if ($('btnShareApp')) $('btnShareApp').textContent = '✅ Đã copy link chia sẻ!';
+        };
+      };
+      const playTing = () => {
+        try {
+          const ac = new (window.AudioContext || window.webkitAudioContext)();
+          const o = ac.createOscillator(), g = ac.createGain();
+          o.type = 'sine'; o.frequency.setValueAtTime(880, ac.currentTime);
+          o.frequency.exponentialRampToValueAtTime(1320, ac.currentTime + 0.12);
+          g.gain.setValueAtTime(0.08, ac.currentTime);
+          g.gain.exponentialRampToValueAtTime(0.0001, ac.currentTime + 0.28);
+          o.connect(g); g.connect(ac.destination); o.start(); o.stop(ac.currentTime + 0.3);
+          if (navigator.vibrate) navigator.vibrate(35);
+        } catch (e) {}
       };
       // 5. Feed Pet Affinity
       if ($('btnFeedPet')) $('btnFeedPet').onclick = () => {
@@ -2682,6 +2745,61 @@
         if (typeof triggerMissYouBurst === 'function') triggerMissYouBurst();
         state.msgF = `Cho bé ăn xong! (+${lv} điểm thân thiết 🐾)`; state.msgTimerF = 5;
         if (uniqueStatus) uniqueStatus.textContent = `🐾 Đã cho thú cưng ăn! Điểm thân thiết: ${lv}`;
+      };
+      // 7. Room Invite QR Code
+      if ($('btnRoomQR')) $('btnRoomQR').onclick = () => {
+        const url = `${location.origin}${location.pathname}?room=${encodeURIComponent(state.roomId || 'yeu')}`;
+        const qr = `https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=${encodeURIComponent(url)}`;
+        if (uniqueStatus) uniqueStatus.innerHTML = `<div style="text-align:center;padding:6px"><div>📱 Quét QR để vào phòng <b>${esc(state.roomId || 'yeu')}</b></div><img src="${qr}" alt="QR" style="margin-top:6px;border-radius:10px;border:3px solid #fff;width:150px;height:150px"/></div>`;
+      };
+      // 8. Use Latest Locket as Soft Scene Background
+      state.locketBgImg = null;
+      if ($('btnLocketBg')) $('btnLocketBg').onclick = () => {
+        if (state.locketBgImg) { state.locketBgImg = null; if (uniqueStatus) uniqueStatus.textContent = '🖼️ Đã tắt ảnh Locket làm nền.'; return; }
+        const saved = JSON.parse(safeGet('last_locket') || 'null');
+        if (!saved || !saved.img) { if (uniqueStatus) uniqueStatus.textContent = 'Chưa có ảnh Locket nào để đặt làm nền!'; return; }
+        const im = new Image();
+        im.onload = () => { state.locketBgImg = im; if (uniqueStatus) uniqueStatus.textContent = '🖼️ Đã đặt ảnh Locket làm nền nghệ thuật!'; };
+        im.src = saved.img;
+      };
+      // 9. Shared Room Playlist
+      if ($('btnRoomPlaylist')) $('btnRoomPlaylist').onclick = async () => {
+        if (!state.roomConnected) { if (uniqueStatus) uniqueStatus.textContent = 'Hãy kết nối mã phòng ở Tab Chat để dùng Playlist chung!'; return; }
+        if (uniqueStatus) uniqueStatus.textContent = '🎶 Đang tải Playlist phòng...';
+        try {
+          const r = await fetch(`${state.fbBaseUrl}/rooms/${encodeURIComponent(state.roomId)}/playlist.json`);
+          const list = (r.ok ? await r.json() : null) || [];
+          const arr = Array.isArray(list) ? list : Object.values(list);
+          const curUrl = (audioUrl && audioUrl.value.trim()) || (tabMusicUrl && tabMusicUrl.value.trim()) || '';
+          uniqueStatus.innerHTML = `<b>🎶 Playlist phòng (${arr.length})</b><div style="display:flex;gap:5px;margin:5px 0"><button id="btnAddPl" type="button" class="btn-sm btn-amber">+ Thêm bài đang mở</button></div><div style="display:flex;flex-direction:column;gap:4px">${arr.map((u, i) => `<button type="button" class="btn-sm" data-pl-u="${esc(u)}" style="text-align:left;overflow:hidden;text-overflow:ellipsis">▶ ${i + 1}. ${esc(u)}</button>`).join('') || 'Chưa có bài nào.'}</div>`;
+          if ($('btnAddPl')) $('btnAddPl').onclick = async () => {
+            if (!curUrl) return;
+            arr.unshift(curUrl);
+            await fetch(`${state.fbBaseUrl}/rooms/${encodeURIComponent(state.roomId)}/playlist.json`, {
+              method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(arr.slice(0, 15))
+            });
+            $('btnRoomPlaylist').onclick();
+          };
+          uniqueStatus.querySelectorAll('[data-pl-u]').forEach(b => b.onclick = () => { if (typeof playAnyMusicInput === 'function') playAnyMusicInput(b.dataset.plU); });
+        } catch (e) { if (uniqueStatus) uniqueStatus.textContent = '❌ Lỗi tải Playlist phòng.'; }
+      };
+      // 10. Post Moment Snapshot Directly to TikTok
+      if ($('btnPostTikTok')) $('btnPostTikTok').onclick = async () => {
+        try {
+          const blob = await new Promise(res => canvas.toBlob ? canvas.toBlob(res, 'image/png') : res(null));
+          if (blob && navigator.canShare) {
+            const file = new File([blob], 'chungdoi-tiktok.png', { type: 'image/png' });
+            if (navigator.canShare({ files: [file] })) {
+              await navigator.share({ files: [file], title: 'Chung Đôi 2D', text: `${state.femaleName} ❤️ ${state.maleName} #ChungDoi2D` });
+              return;
+            }
+          }
+          const a = document.createElement('a'); a.download = 'chungdoi-tiktok.png'; a.href = canvas.toDataURL('image/png'); a.click();
+          window.open('https://www.tiktok.com/upload', '_blank');
+          if (uniqueStatus) uniqueStatus.textContent = '🎬 Đã tải ảnh khoảnh khắc & mở trang đăng TikTok!';
+        } catch (e) {
+          window.open('https://www.tiktok.com/upload', '_blank');
+        }
       };
       try {
         const savedLook = JSON.parse(safeGet('pro_default_look') || 'null');
@@ -2702,8 +2820,14 @@
 
       const sendChat = () => {
         const tf = chatF.value.trim(), tm = chatM.value.trim();
-        if (tf) { state.msgF = tf; state.msgTimerF = 8.0; state.lastTsF = Date.now(); chatF.value = ''; state.chatPetalTimer = 3.5; pushChatToFirebase('F', tf); }
-        if (tm) { state.msgM = tm; state.msgTimerM = 8.0; state.lastTsM = Date.now(); chatM.value = ''; state.chatPetalTimer = 3.5; pushChatToFirebase('M', tm); }
+        const hist = JSON.parse(safeGet('pro_chat_log') || '[]');
+        if (tf) { state.msgF = tf; state.msgTimerF = 8.0; state.lastTsF = Date.now(); chatF.value = ''; state.chatPetalTimer = 3.5; hist.push(`${state.femaleName}: ${tf}`); pushChatToFirebase('F', tf); }
+        if (tm) { state.msgM = tm; state.msgTimerM = 8.0; state.lastTsM = Date.now(); chatM.value = ''; state.chatPetalTimer = 3.5; hist.push(`${state.maleName}: ${tm}`); pushChatToFirebase('M', tm); }
+        if (tf || tm) {
+          safeSet('pro_chat_log', JSON.stringify(hist.slice(-25)));
+          const hb = $('chatHistoryBox');
+          if (hb) hb.innerHTML = hist.slice(-25).reverse().map(x => `<div>${esc(x)}</div>`).join('');
+        }
       };
       btnSendChat.onclick = sendChat;
       chatF.onkeydown = (e) => { if (e.key === 'Enter') sendChat(); };
@@ -3985,6 +4109,11 @@
         else if (state.seasonMode === 'autumn') { sky.addColorStop(0, '#4c1d3d'); sky.addColorStop(0.4, '#b45309'); sky.addColorStop(1, '#fde68a'); }
         else { sky.addColorStop(0, '#25193e'); sky.addColorStop(0.3, '#552c5b'); sky.addColorStop(0.6, '#b0556c'); sky.addColorStop(1, '#fbd1a7'); }
         ctx.fillStyle = sky; ctx.fillRect(0, 0, w, h);
+        if (state.locketBgImg) {
+          ctx.save(); ctx.globalAlpha = 0.28;
+          ctx.drawImage(state.locketBgImg, 0, 0, w, groundY);
+          ctx.restore();
+        }
         if (state.splitSkyOn) {
           const rSky = ctx.createLinearGradient(0, 0, 0, groundY);
           rSky.addColorStop(0, '#070b1c'); rSky.addColorStop(0.55, '#1e1b4b'); rSky.addColorStop(1, '#3b2454');
@@ -5158,6 +5287,79 @@
       }
 
       requestAnimationFrame(render);
+      // 11 Upgrades: PWA SW, saved names/heights, chat log, quick signals, stickers, Wrapped, rename, keyboard shortcuts
+      try { if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('/sw.js').catch(() => {}); } catch (e) {}
+      try {
+        const np = JSON.parse(safeGet('pro_couple_names') || 'null');
+        if (np) {
+          if (np.mN) { state.maleName = np.mN; if (maleNameInput) maleNameInput.value = np.mN; }
+          if (np.fN) { state.femaleName = np.fN; if (femaleNameInput) femaleNameInput.value = np.fN; }
+          if (np.mC) { state.maleCm = np.mC; if (maleRange) maleRange.value = np.mC; }
+          if (np.fC) { state.femaleCm = np.fC; if (femaleRange) femaleRange.value = np.fC; }
+          syncHeightUI();
+        }
+        const savedTitle = safeGet('pro_app_title');
+        const bt = document.querySelector('.brand-title');
+        if (savedTitle && bt) bt.textContent = savedTitle;
+        const hist0 = JSON.parse(safeGet('pro_chat_log') || '[]');
+        const hb0 = $('chatHistoryBox');
+        if (hb0 && hist0.length) hb0.innerHTML = hist0.slice(-25).reverse().map(x => `<div>${esc(x)}</div>`).join('');
+      } catch (e) {}
+      const saveCoupleNames = () => safeSet('pro_couple_names', JSON.stringify({ mN: state.maleName, fN: state.femaleName, mC: state.maleCm, fC: state.femaleCm }));
+      if (maleNameInput) maleNameInput.addEventListener('change', saveCoupleNames);
+      if (femaleNameInput) femaleNameInput.addEventListener('change', saveCoupleNames);
+      if (maleRange) maleRange.addEventListener('change', saveCoupleNames);
+      if (femaleRange) femaleRange.addEventListener('change', saveCoupleNames);
+      document.querySelectorAll('[data-qsig]').forEach(b => b.onclick = () => {
+        if (chatF) chatF.value = b.dataset.qsig;
+        sendChat();
+      });
+      document.querySelectorAll('[data-qstk]').forEach(b => b.onclick = () => {
+        const w = canvas.clientWidth || 640, h = canvas.clientHeight || 360;
+        for (let i = 0; i < 6; i++) state.stickers.push({ e: b.dataset.qstk, x: w * 0.2 + Math.random() * w * 0.6, y: h * 0.78, vy: 50 + Math.random() * 40, life: 0 });
+      });
+      if ($('btnWrapped')) $('btnWrapped').onclick = () => {
+        const c2 = document.createElement('canvas'); c2.width = 540; c2.height = 760;
+        const g = c2.getContext('2d');
+        const bg = g.createLinearGradient(0, 0, 0, 760); bg.addColorStop(0, '#0f172a'); bg.addColorStop(1, '#9d174d');
+        g.fillStyle = bg; g.fillRect(0, 0, 540, 760);
+        g.fillStyle = '#fde68a'; g.textAlign = 'center'; g.font = 'bold 28px system-ui'; g.fillText('📊 WRAPPED ĐÔI', 270, 95);
+        g.fillStyle = '#fff'; g.font = 'bold 30px system-ui'; g.fillText(`${state.femaleName} ❤️ ${state.maleName}`, 270, 175);
+        const dStr = safeGet('love_start_date');
+        const days = dStr ? Math.max(0, Math.floor((Date.now() - new Date(dStr + 'T00:00:00').getTime()) / 86400000)) : 0;
+        g.font = '22px system-ui'; g.fillStyle = '#fecdd3';
+        g.fillText(`💕 ${days} ngày bên nhau`, 270, 270);
+        g.fillText(`🗺️ ${(state.kmWalked || 0).toFixed(2)} km hành trình`, 270, 330);
+        g.fillText(`🐾 ${Number(safeGet('pro_pet_love') || 0)} điểm thân thiết thú cưng`, 270, 390);
+        g.fillText(`❤️ ${JSON.parse(safeGet('pro_saved_songs') || '[]').length} bài hát đã lưu`, 270, 450);
+        const a = document.createElement('a'); a.download = 'chungdoi-wrapped.png'; a.href = c2.toDataURL('image/png'); a.click();
+      };
+      if ($('btnRenameApp')) $('btnRenameApp').onclick = () => {
+        const nm = (inLocketCap && inLocketCap.value.trim()) || '';
+        const bt = document.querySelector('.brand-title');
+        if (!nm) { if (uniqueStatus) uniqueStatus.textContent = 'Gõ tên web mới vào ô Chú thích Locket rồi bấm "✏️ Đổi tên web"!'; return; }
+        if (bt) bt.textContent = nm;
+        safeSet('pro_app_title', nm);
+        if (inLocketCap) inLocketCap.value = '';
+        if (uniqueStatus) uniqueStatus.textContent = `✏️ Đã đổi tên web thành: "${nm}"`;
+      };
+      setInterval(() => {
+        const ct = document.querySelector('[data-ctab="chat"]');
+        if (ct) ct.textContent = state.roomConnected ? '🟢 Chat' : '💬 Chat';
+      }, 2000);
+      window.addEventListener('keydown', (e) => {
+        const tag = (e.target && e.target.tagName) || '';
+        if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+        const k = e.key.toLowerCase();
+        if (k === ' ') { e.preventDefault(); if (btnUmbrella && btnUmbrella.onclick) btnUmbrella.onclick(); }
+        else if (k === 'm') { if (btnToggleHud && btnToggleHud.onclick) btnToggleHud.onclick(); }
+        else if (k === 'h') { if (typeof triggerMissYouBurst === 'function') triggerMissYouBurst(); }
+        else if (e.key === 'ArrowRight' && selMap && selMap.options && selMap.options.length) {
+          const opts = [...selMap.options].map(o => o.value);
+          const nx = opts[(opts.indexOf(state.mapMode) + 1) % opts.length];
+          selMap.value = nx; if (selMap.onchange) selMap.onchange({ target: { value: nx } });
+        }
+      });
     })();
   </script>
 </body>
