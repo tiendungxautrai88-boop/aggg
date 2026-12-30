@@ -519,6 +519,7 @@
           <div style="font-size:12px;color:#cbd5e1">Email / SĐT đăng ký sao lưu (không bắt buộc)</div>
           <input id="authBackupId" type="text" maxlength="40" class="chat-in" style="padding:9px 11px;font-size:13px" placeholder="VD: ten@gmail.com hoặc mã riêng..." />
           <button id="btnAuthLogin" type="button" class="btn-sm btn-amber" style="width:100%;padding:10px;font-size:13px;font-weight:700;margin-top:4px">Bắt đầu</button>
+          <a href="/api/tiktok-login" class="btn-sm" style="width:100%;padding:9px;font-size:12.5px;text-align:center;text-decoration:none;background:#010101;border-color:rgba(255,255,255,0.28);color:#fff;margin-top:2px">🎵 Đăng nhập / Liên kết TikTok</a>
           </div>
           <div id="authMsg" style="font-size:12px;color:#fda4af;min-height:16px"></div>
         </div>
@@ -623,6 +624,9 @@
             <option value="paris">🗼 Paris (Tháp Eiffel)</option>
             <option value="seoul">🇰🇷 Seoul (Tháp Namsan)</option>
             <option value="ny">🗽 New York (Đêm phố)</option>
+            <option value="meteor">🌠 Đêm Mưa Sao Băng</option>
+            <option value="planets">🪐 Dải Hành Tinh &amp; Vũ Trụ</option>
+            <option value="aurora_map">🌌 Đêm Cực Quang Bắc Cực</option>
           </select>
     </div>
         <div>
@@ -1299,6 +1303,27 @@
         renderAuthUI();
       };
       if ($('btnAuthLogout')) $('btnAuthLogout').onclick = () => { safeSet('demo_auth', ''); renderAuthUI(); };
+      // Handle TikTok Login Kit OAuth callback params
+      try {
+        const sp = new URLSearchParams(location.search);
+        const ttName = sp.get('tiktok_name');
+        const ttAvatar = sp.get('tiktok_avatar');
+        const ttErr = sp.get('tiktok_err');
+        if (ttName) {
+          const cur = JSON.parse(safeGet('demo_auth') || '{}');
+          safeSet('demo_auth', JSON.stringify({
+            name: ttName.slice(0, 24),
+            gender: cur.gender || 'Khác',
+            birthYear: cur.birthYear || 2000,
+            loveDate: cur.loveDate || '',
+            pin: cur.pin || '',
+            avatar: ttAvatar || cur.avatar || ''
+          }));
+          try { history.replaceState({}, '', location.pathname); } catch (er) {}
+        } else if (ttErr && $('authMsg')) {
+          $('authMsg').textContent = `TikTok: ${ttErr}`;
+        }
+      } catch (e) {}
       setTimeout(renderAuthUI, 0);
       if (btnRotate) {
         btnRotate.onclick = async () => {
@@ -1322,24 +1347,28 @@
       // 5. Unique Signature Upgrade: Synced Shooting Star Wish!
       const launchShootingStar = (wish) => {
         const w = canvas.clientWidth || 640, h = canvas.clientHeight || 360;
+        if (!Array.isArray(state.shootingStars)) state.shootingStars = [];
         state.shootingStars.push({
-          x: Math.random() * w * 0.4,
-          y: 28 + Math.random() * (h * 0.25),
-          vx: 260 + Math.random() * 120,
-          vy: 75 + Math.random() * 45,
-          life: 0, maxLife: 1.5
+          x: Math.random() * w * 0.35 + 20,
+          y: 26 + Math.random() * (h * 0.24),
+          vx: 190 + Math.random() * 90,
+          vy: 55 + Math.random() * 35,
+          life: 0, maxLife: 2.4
         });
+        if (state.shootingStars.length > 16) state.shootingStars.splice(0, state.shootingStars.length - 16);
         if (wish) { state.wishText = wish; state.wishTimer = 6.5; }
       };
       if (btnWish) btnWish.onclick = () => {
+        launchShootingStar('');
         if (!extraBox) return;
         extraBox.classList.remove('hidden');
-        extraBox.innerHTML = `<div style="display:flex;gap:6px;align-items:center"><input id="inWish" type="text" class="chat-in" maxlength="60" placeholder="🌠 Viết điều ước..." /><button id="btnSendWish" class="btn-sm btn-amber" type="button">Thả</button></div>`;
+        extraBox.innerHTML = `<div style="display:flex;gap:6px;align-items:center"><input id="inWish" type="text" class="chat-in" maxlength="60" placeholder="🌠 Viết điều ước rồi bấm Thả..." /><button id="btnSendWish" class="btn-sm btn-amber" type="button">Thả</button></div><div id="wishSt" style="font-size:11px;color:#fde68a;margin-top:4px">🌠 Đã thả 1 sao băng! Viết thêm điều ước nếu muốn.</div>`;
         const sw = $('btnSendWish'), iw = $('inWish');
         const fire = () => {
-          const tx = (iw.value || '').trim() || 'Mong hai ta luôn bình yên & hạnh phúc ✨';
+          const tx = (iw && iw.value ? iw.value.trim() : '') || 'Mong hai ta luôn bình yên & hạnh phúc ✨';
           launchShootingStar(tx);
-          iw.value = '';
+          if (iw) iw.value = '';
+          const ws = $('wishSt'); if (ws) ws.textContent = `🌠 Đã thả sao băng: "${tx}"`;
           if (state.roomConnected) {
             fetch(`${state.fbBaseUrl}/rooms/${encodeURIComponent(state.roomId)}.json`, {
               method: 'PATCH',
@@ -1348,8 +1377,8 @@
             }).catch(() => {});
           }
         };
-        sw.onclick = fire;
-        iw.onkeydown = (e) => { if (e.key === 'Enter') fire(); };
+        if (sw) sw.onclick = fire;
+        if (iw) iw.onkeydown = (e) => { if (e.key === 'Enter') fire(); };
       };
 
       // 1. Export Memory Snapshot (PNG)
@@ -1667,6 +1696,16 @@
           if (src) {
             toggleLofi(false); bgAudio.pause();
             showEmbedPlayer(src, 165, '🔴 YouTube — Đang phát');
+            btnPlayMusic.textContent = '⏸ Đang mở';
+            return true;
+          }
+        }
+        if (u.includes('tiktok.com/')) {
+          const m = u.match(/\/video\/(\d+)/);
+          if (m) {
+            const src = `https://www.tiktok.com/embed/v2/${m[1]}`;
+            toggleLofi(false); bgAudio.pause();
+            showEmbedPlayer(src, 420, '🎵 TikTok — Đang mở video');
             btnPlayMusic.textContent = '⏸ Đang mở';
             return true;
           }
@@ -3889,11 +3928,12 @@
       }
 
       // Main Animation Loop
+      setInterval(() => { if (state.kmWalked) safeSet('pro_km', state.kmWalked.toFixed(3)); }, 10000);
       let slowFrameCount = 0;
       function render(now) {
         if (document.hidden) { state.lastTime = now; requestAnimationFrame(render); return; }
         const rawDt = (now - state.lastTime) / 1000;
-        const dt = Math.min(0.05, Math.max(0.001, rawDt)); state.lastTime = now;
+        const dt = Math.min(0.033, Math.max(0.001, rawDt)); state.lastTime = now;
         if (perfMode === 'auto' && perfTier > 0 && rawDt > 0.036 && rawDt < 0.25) {
           slowFrameCount++;
           if (slowFrameCount > 36) { perfTier--; slowFrameCount = 0; syncPerfClass(); resizeCanvas(); }
@@ -3911,12 +3951,11 @@
           state.walkPhase += dt * (state.pose === 'run' ? 10.5 : (state.pose === 'skip' ? 8.2 : (isFastAct ? 7.2 : 3.7)));
           state.worldOffset = (state.worldOffset + dt * (state.pose === 'run' ? 110 : (isFastAct ? 68 : 32))) % 720;
           state.kmWalked = (state.kmWalked || 0) + dt * (state.pose === 'run' ? 0.075 : (isFastAct ? 0.045 : 0.02));
-          if (Math.random() < 0.01) safeSet('pro_km', state.kmWalked.toFixed(3));
         }
         ctx.clearRect(0, 0, w, h);
 
         const sky = ctx.createLinearGradient(0, 0, 0, groundY);
-        if (isFW || state.isNightLive || state.mapMode === 'cafe' || state.mapMode === 'hoian' || state.mapMode === 'ny' || state.mapMode === 'seoul') { sky.addColorStop(0, '#070b1c'); sky.addColorStop(0.45, '#131838'); sky.addColorStop(1, '#3b2454'); }
+        if (isFW || state.isNightLive || state.mapMode === 'cafe' || state.mapMode === 'hoian' || state.mapMode === 'ny' || state.mapMode === 'seoul' || state.mapMode === 'meteor' || state.mapMode === 'planets' || state.mapMode === 'aurora_map') { sky.addColorStop(0, '#040714'); sky.addColorStop(0.48, '#101536'); sky.addColorStop(1, '#2b1b4d'); }
         else if (state.mapMode === 'tokyo') { sky.addColorStop(0, '#2563eb'); sky.addColorStop(0.5, '#93c5fd'); sky.addColorStop(1, '#fbcfe8'); }
         else if (state.mapMode === 'paris') { sky.addColorStop(0, '#311042'); sky.addColorStop(0.48, '#be185d'); sky.addColorStop(1, '#fdba74'); }
         else if (state.mapMode === 'beach') { sky.addColorStop(0, '#4c1d95'); sky.addColorStop(0.42, '#db2777'); sky.addColorStop(0.75, '#fb923c'); sky.addColorStop(1, '#fef08a'); }
@@ -4274,6 +4313,36 @@
               ctx.fillStyle = 'rgba(253,224,71,0.65)';
               for (let wy = groundY - bh + 12; wy < groundY - 18; wy += 16)
                 for (let wx = bx + 8; wx < bx + bw - 10; wx += 14) ctx.fillRect(wx, wy, 6, 8);
+            }
+          } else if (state.mapMode === 'meteor') {
+            // Meteor Shower Night Hills + Continuous Shooting Stars
+            drawStreetLamp(b + 160, groundY - 6); drawStreetLamp(b + 560, groundY - 6);
+            if (Math.random() < 0.04 && state.shootingStars.length < 10) {
+              state.shootingStars.push({ x: Math.random() * w * 0.65, y: 18 + Math.random() * 70, vx: 210 + Math.random() * 90, vy: 65 + Math.random() * 35, life: 0, maxLife: 1.9 });
+            }
+          } else if (state.mapMode === 'planets') {
+            // Cosmic Planets (Saturn with rings + glowing blue planet)
+            const sx = b + 240, sy = groundY - 145;
+            ctx.fillStyle = '#f59e0b'; ctx.beginPath(); ctx.arc(sx, sy, 26, 0, Math.PI * 2); ctx.fill();
+            ctx.strokeStyle = 'rgba(253,224,71,0.75)'; ctx.lineWidth = 4;
+            ctx.beginPath(); ctx.ellipse(sx, sy, 46, 11, -0.25, 0, Math.PI * 2); ctx.stroke();
+            const px2 = b + 520, py2 = groundY - 120;
+            ctx.fillStyle = '#38bdf8'; ctx.beginPath(); ctx.arc(px2, py2, 18, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = 'rgba(168,85,247,0.22)'; ctx.beginPath(); ctx.arc(px2, py2, 34, 0, Math.PI * 2); ctx.fill();
+          } else if (state.mapMode === 'aurora_map') {
+            // Arctic Aurora Ribbons + Pine Trees
+            ctx.save();
+            const ag2 = ctx.createLinearGradient(0, 20, w, groundY * 0.65);
+            ag2.addColorStop(0, 'rgba(16,185,129,0.0)'); ag2.addColorStop(0.35, 'rgba(52,211,153,0.34)');
+            ag2.addColorStop(0.65, 'rgba(167,139,250,0.32)'); ag2.addColorStop(1, 'rgba(56,189,248,0.0)');
+            ctx.fillStyle = ag2;
+            ctx.beginPath(); ctx.moveTo(b, groundY * 0.35);
+            for (let x = 0; x <= cycle; x += 40) ctx.lineTo(b + x, groundY * 0.28 + Math.sin((x + now * 0.04) * 0.015) * 26);
+            ctx.lineTo(b + cycle, groundY * 0.62); ctx.lineTo(b, groundY * 0.62); ctx.closePath(); ctx.fill();
+            ctx.restore();
+            for (const tx of [b + 120, b + 360, b + 600]) {
+              ctx.fillStyle = '#064e3b';
+              ctx.beginPath(); ctx.moveTo(tx, groundY - 88); ctx.lineTo(tx - 22, groundY - 6); ctx.lineTo(tx + 22, groundY - 6); ctx.closePath(); ctx.fill();
             }
           } else {
             drawBareTree(b + 35, groundY - 10, 82, 1.05, 0.72); drawShopFront(b + 85, groundY - 6, '#be123c');
