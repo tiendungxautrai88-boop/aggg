@@ -987,6 +987,7 @@
           <button id="btnHeartGame" type="button" class="q-btn">🎮 Bắt tim 20s</button>
           <button id="btnCleanMode" type="button" class="q-btn">🎬 Chế độ quay clip</button>
           <button id="btnSyncSongNow" type="button" class="q-btn">🎵 Gửi nhạc phòng</button>
+          <button id="btnTikTokHub" type="button" class="q-btn" style="background:#010101;border-color:rgba(255,255,255,0.28)">🎵 TikTok</button>
           <button id="btnFeedPet" type="button" class="q-btn" style="grid-column:span 2">🐾 Cho thú cưng ăn (+thân thiết)</button>
         </div>
         <div style="display:flex;align-items:center;gap:8px;margin-top:8px;font-size:11.5px;color:#cbd5e1">
@@ -2658,6 +2659,21 @@
           });
           if (uniqueStatus) uniqueStatus.textContent = '🎵 Đã gửi bài nhạc sang máy người ấy!';
         } catch (e) { if (uniqueStatus) uniqueStatus.textContent = '❌ Lỗi gửi nhạc phòng.'; }
+      };
+      // 6. Dedicated TikTok Hub inside App
+      if ($('btnTikTokHub')) $('btnTikTokHub').onclick = () => {
+        if (!uniqueStatus) return;
+        uniqueStatus.innerHTML = `<div style="display:flex;flex-direction:column;gap:6px;margin-top:4px">
+          <a href="/api/tiktok-login" class="btn-sm" style="text-align:center;text-decoration:none;background:#010101;border-color:rgba(255,255,255,0.28);color:#fff;padding:8px">🎵 Liên kết tài khoản TikTok</a>
+          <div style="display:flex;gap:5px">
+            <input id="ttVidIn" type="text" class="chat-in" placeholder="Dán link video TikTok..." style="flex:1;padding:7px 9px;font-size:12px" />
+            <button id="btnTtPlay" type="button" class="btn-sm btn-amber">▶ Xem</button>
+          </div>
+        </div>`;
+        if ($('btnTtPlay')) $('btnTtPlay').onclick = () => {
+          const u = ($('ttVidIn') && $('ttVidIn').value.trim()) || '';
+          if (u && typeof playAnyMusicInput === 'function') playAnyMusicInput(u);
+        };
       };
       // 5. Feed Pet Affinity
       if ($('btnFeedPet')) $('btnFeedPet').onclick = () => {
