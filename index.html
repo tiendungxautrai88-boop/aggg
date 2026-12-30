@@ -883,6 +883,9 @@
         <button id="btnSnap" type="button" class="q-btn">📸 Chụp ảnh</button>
         <button id="btnMissYou" type="button" class="q-btn" style="background:linear-gradient(135deg,#f43f5e,#ec4899);border-color:rgba(251,113,133,0.5)">💌 Nhớ bạn</button>
         <button id="btnCapsule" type="button" class="q-btn">⏳ Thư hẹn</button>
+        <button id="btnOpenMe" type="button" class="q-btn" style="background:linear-gradient(135deg,#fff1f2,#ffe4e6);color:#be123c;border-color:rgba(244,63,94,0.45)">🌷 Lời nhắn</button>
+        <button id="btnSkyName" type="button" class="q-btn" style="background:linear-gradient(135deg,#f59e0b,#ec4899);border-color:rgba(251,191,36,0.5)">🎆 Pháo hoa Tên</button>
+        <button id="btnPinLock" type="button" class="q-btn">🔒 Khóa đôi</button>
         <button id="btnTarot" type="button" class="q-btn">🔮 Bói vui</button>
         <button id="btnWish" type="button" class="q-btn" style="grid-column:span 2;background:linear-gradient(135deg,#4f46e5,#0ea5e9);border-color:rgba(125,211,252,0.5)">🌠 Sao băng</button>
         <button id="btnProHub" type="button" class="q-btn" style="grid-column:span 2;background:linear-gradient(135deg,#a855f7,#ec4899);border-color:rgba(244,114,182,0.5)">✨ 42 Tính năng</button>
@@ -1480,6 +1483,209 @@
           btnCapsule.click();
         };
       };
+
+      // 3b. Open Me Later (Lời nhắn kèm hoa + nhạc SoundCloud/Spotify)
+      (function initOpenMeLater() {
+        const btnOpenMe = $('btnOpenMe');
+        if (!btnOpenMe) return;
+        const modal = document.createElement('div');
+        modal.id = 'openMeModal';
+        modal.className = 'hidden';
+        modal.style.cssText = 'position:fixed;inset:0;z-index:10050;background:rgba(15,23,42,0.72);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:16px';
+        modal.innerHTML = `
+          <div style="width:min(420px,94vw);max-height:90vh;overflow-y:auto;background:#ffffff;color:#0f172a;border-radius:20px;box-shadow:0 24px 60px rgba(0,0,0,0.45);display:flex;flex-direction:column">
+            <div style="display:flex;align-items:center;justify-content:space-between;padding:14px 18px;border-bottom:1px solid #f1f5f9">
+              <button id="omEditBtn" type="button" title="Viết lời nhắn mới" style="border:none;background:transparent;font-size:18px;cursor:pointer;color:#475569;padding:4px 8px">•••</button>
+              <b style="font-size:16px;font-weight:700;color:#0f172a">Lời nhắn</b>
+              <button id="omCloseTop" type="button" style="border:none;background:transparent;font-size:18px;cursor:pointer;color:#475569;padding:4px 8px">✕</button>
+            </div>
+            <div id="omViewPane" style="padding:22px 22px 18px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px">
+              <div id="omFlower" style="font-size:48px;line-height:1">🌷</div>
+              <div style="display:flex;align-items:center;gap:8px;justify-content:center">
+                <div id="omFrom" style="font-size:14px;font-weight:700;color:#1e293b">Từ Bạn</div>
+                <span id="omSealBadge" style="font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;background:#f43f5e;color:#fff;letter-spacing:0.04em">D ♥ Q</span>
+              </div>
+              <div id="omText" style="font-size:14px;line-height:1.55;color:#334155;white-space:pre-wrap;max-width:340px"></div>
+              <div id="omMusicBox" style="width:100%;max-width:320px;margin-top:4px"></div>
+              <button id="omDoneBtn" type="button" style="width:100%;max-width:320px;margin-top:8px;padding:13px 18px;border-radius:999px;border:none;background:#0f172a;color:#ffffff;font-size:14px;font-weight:700;cursor:pointer">Xong</button>
+            </div>
+            <div id="omEditPane" class="hidden" style="padding:18px 20px;display:flex;flex-direction:column;gap:10px">
+              <div style="display:flex;gap:6px;justify-content:center">
+                <button type="button" class="om-flw-btn" data-flw="🌷" style="font-size:22px;padding:6px 10px;border-radius:10px;border:1px solid #cbd5e1;background:#fff;cursor:pointer">🌷</button>
+                <button type="button" class="om-flw-btn" data-flw="🌹" style="font-size:22px;padding:6px 10px;border-radius:10px;border:1px solid #cbd5e1;background:#fff;cursor:pointer">🌹</button>
+                <button type="button" class="om-flw-btn" data-flw="🌸" style="font-size:22px;padding:6px 10px;border-radius:10px;border:1px solid #cbd5e1;background:#fff;cursor:pointer">🌸</button>
+                <button type="button" class="om-flw-btn" data-flw="🌻" style="font-size:22px;padding:6px 10px;border-radius:10px;border:1px solid #cbd5e1;background:#fff;cursor:pointer">🌻</button>
+                <button type="button" class="om-flw-btn" data-flw="💐" style="font-size:22px;padding:6px 10px;border-radius:10px;border:1px solid #cbd5e1;background:#fff;cursor:pointer">💐</button>
+              </div>
+              <input id="omInFrom" type="text" placeholder="Từ ai? (vd: noah, anh, em...)" style="padding:10px 12px;border-radius:10px;border:1px solid #cbd5e1;font-size:13px;outline:none" />
+              <div style="display:flex;gap:8px">
+                <input id="omInSeal" type="text" maxlength="10" placeholder="Dấu sáp (vd: D ♥ Q)" style="flex:1;padding:10px 12px;border-radius:10px;border:1px solid #cbd5e1;font-size:13px;outline:none" />
+                <select id="omInSealColor" style="padding:10px 8px;border-radius:10px;border:1px solid #cbd5e1;font-size:13px;background:#fff">
+                  <option value="#f43f5e">❤️ Đỏ</option>
+                  <option value="#a855f7">💜 Tím</option>
+                  <option value="#f59e0b">💛 Vàng</option>
+                  <option value="#0ea5e9">💙 Xanh</option>
+                </select>
+              </div>
+              <select id="omInMood" style="padding:10px 12px;border-radius:10px;border:1px solid #cbd5e1;font-size:13px;background:#fff">
+                <option value="">🗺️ Hộp nhạc kỷ niệm: Giữ map hiện tại</option>
+                <option value="tokyo">🌸 Đổi sang Hoa Anh Đào</option>
+                <option value="aurora">🌌 Đổi sang Cực Quang</option>
+                <option value="meteor">🌠 Đổi sang Mưa Sao Băng</option>
+                <option value="winter">❄️ Đổi sang Đêm Tuyết Rơi</option>
+              </select>
+              <textarea id="omInText" rows="3" placeholder="Viết lời nhắn gửi người thương..." style="padding:10px 12px;border-radius:10px;border:1px solid #cbd5e1;font-size:13px;resize:vertical;outline:none;font-family:inherit"></textarea>
+              <input id="omInMusic" type="url" placeholder="Link SoundCloud hoặc Spotify (không bắt buộc)" style="padding:10px 12px;border-radius:10px;border:1px solid #cbd5e1;font-size:13px;outline:none" />
+              <div style="display:flex;gap:8px;margin-top:4px">
+                <button id="omCancelEdit" type="button" style="flex:1;padding:10px;border-radius:999px;border:1px solid #cbd5e1;background:#f8fafc;color:#334155;font-weight:600;cursor:pointer">Hủy</button>
+                <button id="omSaveBtn" type="button" style="flex:1;padding:10px;border-radius:999px;border:none;background:#0f172a;color:#fff;font-weight:700;cursor:pointer">Lưu & Gửi</button>
+              </div>
+            </div>
+            <div style="padding:10px 16px;border-top:1px solid #f1f5f9;text-align:center;font-size:11px;color:#64748b">💊 Open Me Later</div>
+          </div>`;
+        document.body.appendChild(modal);
+
+        let chosenFlower = '🌷';
+        const getSaved = () => {
+          try {
+            const raw = safeGet('open_me_later');
+            if (raw) return JSON.parse(raw);
+          } catch (e) {}
+          return {
+            flower: '🌷',
+            from: (state.maleName || 'Bạn'),
+            sealText: 'D ♥ Q',
+            sealColor: '#f43f5e',
+            moodMap: '',
+            text: 'Nhớ là luôn có người ở bên cạnh nha, cùng nhau đi thật nhiều nơi nữa nhé!',
+            music: ''
+          };
+        };
+        const renderView = () => {
+          const d = getSaved();
+          $('omFlower').textContent = d.flower || '🌷';
+          $('omFrom').textContent = 'Từ ' + (d.from || 'Bạn');
+          const sb = $('omSealBadge');
+          if (sb) {
+            sb.textContent = d.sealText || 'D ♥ Q';
+            sb.style.background = d.sealColor || '#f43f5e';
+          }
+          state.sealText = d.sealText || 'D ♥ Q';
+          state.sealColor = d.sealColor || '#f43f5e';
+          $('omText').textContent = d.text || '';
+          const mb = $('omMusicBox');
+          const url = (d.music || '').trim();
+          if (url && /soundcloud\.com/i.test(url)) {
+            const enc = encodeURIComponent(url);
+            mb.innerHTML = `<iframe width="100%" height="145" scrolling="no" frameborder="no" allow="autoplay" style="border-radius:12px;overflow:hidden" src="https://w.soundcloud.com/player/?url=${enc}&color=%23ff5500&auto_play=false&hide_related=true&show_comments=false&show_user=true&show_reposts=false&show_teaser=false"></iframe>`;
+          } else if (url) {
+            mb.innerHTML = `<a href="${url.replace(/"/g, '&quot;')}" target="_blank" rel="noopener" style="display:block;padding:10px 14px;border-radius:12px;background:#0f172a;color:#fff;text-decoration:none;font-size:13px;font-weight:600">🎵 Mở bài hát đính kèm</a>`;
+          } else {
+            mb.innerHTML = '';
+          }
+          $('omViewPane').classList.remove('hidden');
+          $('omEditPane').classList.add('hidden');
+        };
+        const closeModal = () => modal.classList.add('hidden');
+        $('omCloseTop').onclick = closeModal;
+        $('omDoneBtn').onclick = closeModal;
+        modal.onclick = (e) => { if (e.target === modal) closeModal(); };
+        $('omEditBtn').onclick = () => {
+          const d = getSaved();
+          chosenFlower = d.flower || '🌷';
+          $('omInFrom').value = d.from || '';
+          $('omInSeal').value = d.sealText || 'D ♥ Q';
+          $('omInSealColor').value = d.sealColor || '#f43f5e';
+          $('omInMood').value = d.moodMap || '';
+          $('omInText').value = d.text || '';
+          $('omInMusic').value = d.music || '';
+          $('omViewPane').classList.add('hidden');
+          $('omEditPane').classList.remove('hidden');
+        };
+        $('omCancelEdit').onclick = renderView;
+        modal.querySelectorAll('.om-flw-btn').forEach(b => {
+          b.onclick = () => { chosenFlower = b.dataset.flw || '🌷'; };
+        });
+        $('omSaveBtn').onclick = () => {
+          const from = $('omInFrom').value.trim() || (state.maleName || 'Bạn');
+          const sealText = $('omInSeal').value.trim() || 'D ♥ Q';
+          const sealColor = $('omInSealColor').value || '#f43f5e';
+          const moodMap = $('omInMood').value || '';
+          const text = $('omInText').value.trim();
+          const music = $('omInMusic').value.trim();
+          if (!text) return;
+          safeSet('open_me_later', JSON.stringify({ flower: chosenFlower, from, sealText, sealColor, moodMap, text, music }));
+          state.sealText = sealText;
+          state.sealColor = sealColor;
+          state.chatPetalTimer = Math.max(state.chatPetalTimer, 4.5);
+          state.capsuleFlyTimer = 4.2;
+          if (typeof triggerMissYouBurst === 'function') triggerMissYouBurst();
+          renderView();
+        };
+        btnOpenMe.onclick = () => {
+          const d = getSaved();
+          if (d.moodMap && typeof setMapMode === 'function') {
+            setMapMode(d.moodMap);
+          }
+          renderView();
+          modal.classList.remove('hidden');
+          state.chatPetalTimer = Math.max(state.chatPetalTimer, 3.0);
+        };
+        window.openSecretNote = () => btnOpenMe.onclick();
+      })();
+
+      // 3c. Pháo hoa Tên đôi trên bầu trời
+      const btnSkyName = $('btnSkyName');
+      if (btnSkyName) btnSkyName.onclick = () => {
+        state.skyText = `${state.maleName || 'Bạn nam'} ♥ ${state.femaleName || 'Bạn nữ'}`;
+        state.skyTextTimer = 6.0;
+        if (typeof triggerMissYouBurst === 'function') triggerMissYouBurst();
+        if (typeof launchShootingStar === 'function') launchShootingStar('🎆 ' + state.skyText);
+      };
+
+      // 3d. Chế độ "Chỉ 2 đứa mình" (Khóa PIN 4 số DDMM)
+      (function initCoupleLock() {
+        const btnPinLock = $('btnPinLock');
+        const showLockScreen = (pin) => {
+          if ($('coupleLockOverlay')) return;
+          const ov = document.createElement('div');
+          ov.id = 'coupleLockOverlay';
+          ov.style.cssText = 'position:fixed;inset:0;z-index:20000;background:linear-gradient(160deg,#090d16,#1e1b4b);display:flex;align-items:center;justify-content:center;padding:20px;color:#fff';
+          ov.innerHTML = `
+            <div style="width:min(320px,92vw);background:rgba(255,255,255,0.08);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,0.16);border-radius:22px;padding:24px 20px;text-align:center;display:flex;flex-direction:column;gap:12px">
+              <div style="font-size:36px">🔐</div>
+              <b style="font-size:17px">Chỉ 2 đứa mình</b>
+              <div style="font-size:12px;color:#cbd5e1">Nhập mã PIN 4 số (ngày quen DDMM) để vào công viên</div>
+              <input id="pinUnlockIn" type="password" inputmode="numeric" maxlength="4" placeholder="••••" style="text-align:center;font-size:22px;letter-spacing:0.35em;padding:10px;border-radius:12px;border:1px solid rgba(255,255,255,0.22);background:rgba(0,0,0,0.35);color:#fff;outline:none" />
+              <div id="pinErr" style="font-size:12px;color:#fda4af;min-height:16px"></div>
+              <button id="pinUnlockBtn" type="button" style="padding:11px;border-radius:999px;border:none;background:linear-gradient(135deg,#f43f5e,#ec4899);color:#fff;font-weight:700;cursor:pointer">Mở khóa</button>
+            </div>`;
+          document.body.appendChild(ov);
+          const tryUnlock = () => {
+            if ($('pinUnlockIn').value.trim() === pin) ov.remove();
+            else $('pinErr').textContent = 'Sai mã PIN rồi, thử lại nhé!';
+          };
+          $('pinUnlockBtn').onclick = tryUnlock;
+          $('pinUnlockIn').onkeydown = (e) => { if (e.key === 'Enter') tryUnlock(); };
+        };
+        const readPin = () => { try { return localStorage.getItem('couple_pin') || ''; } catch (e) { return ''; } };
+        const writePin = (v) => { try { if (v) localStorage.setItem('couple_pin', v); else localStorage.removeItem('couple_pin'); } catch (e) {} };
+        const savedPin = readPin();
+        if (savedPin && /^\d{4}$/.test(savedPin)) showLockScreen(savedPin);
+        if (btnPinLock) btnPinLock.onclick = () => {
+          const cur = readPin();
+          if (cur) {
+            writePin('');
+            if (extraBox) { extraBox.classList.remove('hidden'); extraBox.innerHTML = '🔓 Đã tắt khóa PIN 2 đứa mình.'; }
+          } else {
+            const p = prompt('Nhập mã PIN 4 số (ví dụ ngày quen DDMM):', '1402');
+            if (p && /^\d{4}$/.test(p.trim())) {
+              writePin(p.trim());
+              if (extraBox) { extraBox.classList.remove('hidden'); extraBox.innerHTML = '🔒 Đã bật khóa PIN 4 số cho lần mở sau!'; }
+            }
+          }
+        };
+      })();
 
       // 4. Lighthearted Couple Fortune (only for fun!)
       const TAROT_MSGS = [
@@ -4857,14 +5063,36 @@
           }
           ctx.restore();
         }
-        // 8. Chat Rose Petals
+        // 8. Chat Rose Petals (5-petal glowing blossoms)
         if (state.chatPetalTimer > 0) {
           state.chatPetalTimer = Math.max(0, state.chatPetalTimer - dt);
-          ctx.save(); ctx.fillStyle = 'rgba(244,63,94,0.75)';
-          for (let i = 0; i < 8; i++) {
-            const rx = w * 0.32 + ((i * 38 + tS * 26) % (w * 0.36));
-            const ry = h * 0.25 + ((tS * 48 + i * 29) % (groundY - h * 0.25));
-            ctx.beginPath(); ctx.ellipse(rx, ry, 4, 2.2, tS * 2 + i, 0, Math.PI * 2); ctx.fill();
+          ctx.save();
+          const petalCount = perfTier === 0 ? 6 : 10;
+          for (let i = 0; i < petalCount; i++) {
+            const rx = w * 0.28 + ((i * 44 + tS * 26 + Math.sin(tS * 1.4 + i) * 14) % (w * 0.44));
+            const ry = h * 0.22 + ((tS * 44 + i * 33) % (groundY - h * 0.22));
+            const rot = tS * 1.8 + i * 1.1;
+            const sc = 0.85 + (i % 3) * 0.2;
+            ctx.save();
+            ctx.translate(rx, ry);
+            ctx.rotate(rot);
+            ctx.scale(sc, sc);
+            if (perfTier > 0) {
+              ctx.fillStyle = 'rgba(251,113,133,0.18)';
+              ctx.beginPath(); ctx.arc(0, 0, 10, 0, Math.PI * 2); ctx.fill();
+            }
+            ctx.fillStyle = i % 2 === 0 ? 'rgba(244,63,94,0.88)' : 'rgba(251,113,133,0.88)';
+            for (let p = 0; p < 5; p++) {
+              ctx.save();
+              ctx.rotate((p * Math.PI * 2) / 5);
+              ctx.beginPath();
+              ctx.ellipse(0, -4.2, 2.6, 4.4, 0, 0, Math.PI * 2);
+              ctx.fill();
+              ctx.restore();
+            }
+            ctx.fillStyle = '#fde047';
+            ctx.beginPath(); ctx.arc(0, 0, 1.8, 0, Math.PI * 2); ctx.fill();
+            ctx.restore();
           }
           ctx.restore();
         }
@@ -4878,15 +5106,94 @@
           state.capsuleFlyTimer = Math.max(0, state.capsuleFlyTimer - dt);
           const p = 1 - state.capsuleFlyTimer / 4.2;
           const ex = w * 0.5 + Math.sin(p * 8) * 28, ey = groundY - 60 - p * (h * 0.65);
-          ctx.save(); ctx.globalAlpha = Math.min(1, state.capsuleFlyTimer);
-          ctx.font = '26px system-ui'; ctx.textAlign = 'center';
-          ctx.fillText('✉️✨', ex, ey);
+          ctx.save();
+          ctx.globalAlpha = Math.min(1, state.capsuleFlyTimer);
+          // Trailing stardust & petals
+          const trailCount = perfTier === 0 ? 4 : 6;
+          for (let i = 1; i <= trailCount; i++) {
+            const tp = Math.max(0, p - i * 0.032);
+            const tx = w * 0.5 + Math.sin(tp * 8) * 28 + Math.sin(tS * 6 + i) * 4;
+            const ty = groundY - 60 - tp * (h * 0.65);
+            ctx.fillStyle = i % 2 === 0 ? `rgba(253,224,71,${0.75 - i * 0.1})` : `rgba(251,113,133,${0.8 - i * 0.1})`;
+            ctx.beginPath();
+            ctx.arc(tx, ty, Math.max(1.5, 4.5 - i * 0.5), 0, Math.PI * 2);
+            ctx.fill();
+          }
+          // Glowing envelope with heart wax seal
+          ctx.translate(ex, ey);
+          ctx.rotate(Math.sin(p * 8) * 0.14);
+          if (perfTier > 0) {
+            const eg = ctx.createRadialGradient(0, 0, 4, 0, 0, 34);
+            eg.addColorStop(0, 'rgba(251,113,133,0.45)');
+            eg.addColorStop(1, 'rgba(251,113,133,0)');
+            ctx.fillStyle = eg;
+            ctx.beginPath(); ctx.arc(0, 0, 34, 0, Math.PI * 2); ctx.fill();
+          }
+          ctx.fillStyle = '#fff1f2';
+          ctx.strokeStyle = '#fbbf24';
+          ctx.lineWidth = 1.6;
+          ctx.beginPath();
+          if (ctx.roundRect) ctx.roundRect(-18, -12, 36, 24, 4);
+          else ctx.rect(-18, -12, 36, 24);
+          ctx.fill();
+          ctx.stroke();
+          // Flap
+          ctx.beginPath();
+          ctx.moveTo(-17, -11); ctx.lineTo(0, 2); ctx.lineTo(17, -11);
+          ctx.strokeStyle = '#fda4af';
+          ctx.lineWidth = 1.4;
+          ctx.stroke();
+          // Heart wax seal (customizable Couple Seal)
+          ctx.fillStyle = state.sealColor || '#f43f5e';
+          ctx.beginPath(); ctx.arc(0, 2, 5.2, 0, Math.PI * 2); ctx.fill();
+          if (state.sealText) {
+            ctx.fillStyle = '#fff';
+            ctx.font = 'bold 5.5px system-ui';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(state.sealText.slice(0, 5), 0, 2.2);
+          }
+          ctx.restore();
+        }
+        // 10. Custom Fireworks Sky Text & Constellation Star Map
+        if (state.skyTextTimer > 0) {
+          state.skyTextTimer = Math.max(0, state.skyTextTimer - dt);
+          ctx.save();
+          ctx.globalAlpha = Math.min(1, state.skyTextTimer * 0.9);
+          ctx.font = 'bold 22px system-ui';
+          ctx.textAlign = 'center';
+          if (perfTier > 0) { ctx.shadowColor = '#fb7185'; ctx.shadowBlur = 16; }
+          ctx.fillStyle = '#fde047';
+          ctx.fillText(state.skyText || '', w * 0.5, h * 0.24 + Math.sin(tS * 2) * 3);
+          ctx.restore();
+        }
+        if (state.mapMode === 'winter' || state.mapMode === 'aurora' || state.mapMode === 'galaxy' || state.mapMode === 'meteor') {
+          ctx.save();
+          const pts = [[0.18,0.16],[0.24,0.12],[0.31,0.15],[0.36,0.11],[0.42,0.17],[0.35,0.22],[0.26,0.21]];
+          ctx.strokeStyle = 'rgba(186,230,253,0.24)';
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          pts.forEach((pt, idx) => {
+            const px = w * pt[0], py = h * pt[1];
+            if (idx === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+          });
+          ctx.stroke();
+          pts.forEach((pt, idx) => {
+            const px = w * pt[0], py = h * pt[1];
+            const tw = 0.6 + 0.4 * Math.sin(tS * 2.5 + idx);
+            ctx.fillStyle = idx === 3 ? `rgba(253,224,71,${tw})` : `rgba(224,242,254,${tw * 0.85})`;
+            ctx.beginPath(); ctx.arc(px, py, idx === 3 ? 3.2 : 1.8, 0, Math.PI * 2); ctx.fill();
+          });
           ctx.restore();
         }
         if (state.romance || state.burstTimer > 0) {
           for (const ht of state.hearts) {
             ht.y -= ht.vy * dt; ht.phase += dt * 2.2;
             if (ht.y < h * 0.15) { ht.y = groundY - 25; ht.x = w * 0.38 + Math.random() * w * 0.24; }
+            if (perfTier > 0) {
+              ctx.fillStyle = `rgba(251,113,133,${(ht.alpha * 0.22).toFixed(3)})`;
+              ctx.beginPath(); ctx.arc(ht.x + Math.sin(ht.phase) * 8, ht.y, 9, 0, Math.PI * 2); ctx.fill();
+            }
             ctx.fillStyle = `rgba(251,113,133,${ht.alpha})`;
             drawHeartShape(ht.x + Math.sin(ht.phase) * 10, ht.y, ht.size);
           }
