@@ -367,8 +367,11 @@
       color: #fff;
       box-shadow: 0 4px 14px rgba(236, 72, 153, 0.28);
     }
-    .ctrl-pane { display: flex; flex-direction: column; gap: 8px; }
+    .ctrl-pane { display: flex; flex-direction: column; gap: 8px; max-height: 38vh; overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; padding-right: 2px; }
     .ctrl-pane.hidden { display: none !important; }
+    html, body { overscroll-behavior: none; }
+    button, a, label, select, summary { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+    body.low-fx .top-hud, body.low-fx .ctrl-panel { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
 
     /* Subtle Liquid Glass UI & App-like Mobile Polish */
     .top-hud {
@@ -880,16 +883,22 @@
       </div>
       <div class="ctrl-pane hidden" data-cpane="extra">
       <div class="quick-btns" style="padding-top:2px">
+        <button id="btnOpenMe" type="button" class="q-btn" style="background:linear-gradient(135deg,#fff1f2,#ffe4e6);color:#be123c;border-color:rgba(244,63,94,0.45)">🌷 Lời nhắn</button>
         <button id="btnSnap" type="button" class="q-btn">📸 Chụp ảnh</button>
         <button id="btnMissYou" type="button" class="q-btn" style="background:linear-gradient(135deg,#f43f5e,#ec4899);border-color:rgba(251,113,133,0.5)">💌 Nhớ bạn</button>
-        <button id="btnCapsule" type="button" class="q-btn">⏳ Thư hẹn</button>
-        <button id="btnOpenMe" type="button" class="q-btn" style="background:linear-gradient(135deg,#fff1f2,#ffe4e6);color:#be123c;border-color:rgba(244,63,94,0.45)">🌷 Lời nhắn</button>
         <button id="btnSkyName" type="button" class="q-btn" style="background:linear-gradient(135deg,#f59e0b,#ec4899);border-color:rgba(251,191,36,0.5)">🎆 Pháo hoa Tên</button>
-        <button id="btnPinLock" type="button" class="q-btn">🔒 Khóa đôi</button>
-        <button id="btnTarot" type="button" class="q-btn">🔮 Bói vui</button>
-        <button id="btnWish" type="button" class="q-btn" style="grid-column:span 2;background:linear-gradient(135deg,#4f46e5,#0ea5e9);border-color:rgba(125,211,252,0.5)">🌠 Sao băng</button>
-        <button id="btnProHub" type="button" class="q-btn" style="grid-column:span 2;background:linear-gradient(135deg,#a855f7,#ec4899);border-color:rgba(244,114,182,0.5)">✨ 42 Tính năng</button>
       </div>
+      <details style="border:1px solid rgba(255,255,255,0.14);border-radius:12px;padding:6px 10px;background:rgba(255,255,255,0.04)">
+        <summary style="cursor:pointer;font-size:12px;font-weight:700;color:#cbd5e1">🎛️ Tiện ích mở rộng</summary>
+        <div class="quick-btns" style="padding-top:8px">
+          <button id="btnCapsule" type="button" class="q-btn">⏳ Thư hẹn</button>
+          <button id="btnRealWeather" type="button" class="q-btn">🌤️ Thời tiết thật</button>
+          <button id="btnPinLock" type="button" class="q-btn">🔒 Khóa đôi</button>
+          <button id="btnTarot" type="button" class="q-btn">🔮 Bói vui</button>
+          <button id="btnWish" type="button" class="q-btn" style="grid-column:span 2;background:linear-gradient(135deg,#4f46e5,#0ea5e9);border-color:rgba(125,211,252,0.5)">🌠 Sao băng</button>
+          <button id="btnProHub" type="button" class="q-btn" style="grid-column:span 2;background:linear-gradient(135deg,#a855f7,#ec4899);border-color:rgba(244,114,182,0.5)">✨ 42 Tính năng</button>
+        </div>
+      </details>
       <div id="proHub" class="hidden" style="position:fixed;inset:0;z-index:9999;background:rgba(4,7,15,0.62);backdrop-filter:blur(4px);display:flex;justify-content:flex-end">
         <div style="width:min(340px,88vw);height:100%;background:linear-gradient(180deg,#0f172a,#0b1120);border-left:1px solid rgba(255,255,255,0.1);padding:16px 14px;display:flex;flex-direction:column;gap:10px;color:#f8fafc;box-shadow:-12px 0 40px rgba(0,0,0,0.55);overflow-y:auto">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding-bottom:6px;border-bottom:1px solid rgba(255,255,255,0.08)">
@@ -955,6 +964,7 @@
         <label class="btn-sm btn-amber" style="padding:8px 10px;text-align:center;cursor:pointer;white-space:nowrap">📸 Gửi Locket<input id="inLocketFile" type="file" accept="image/*" class="hidden" /></label>
         <input id="inLocketCap" type="text" class="chat-in" maxlength="50" placeholder="Chú thích Locket..." />
         <button id="btnToggleLocket" type="button" class="btn-sm">Xem</button>
+        <a id="btnOpenLocketApp" href="locket://" class="btn-sm" style="text-decoration:none;white-space:nowrap;background:rgba(245,158,11,0.18);border-color:rgba(245,158,11,0.5);color:#fde68a" title="Mở app Locket" onclick="setTimeout(function(){if(!document.hidden){window.open('https://locket.camera/','_blank','noopener');}},1200);">💛 Mở Locket</a>
       </div>
       <div id="locketCard" class="hidden" style="display:flex;align-items:center;gap:10px;padding:8px;border-radius:14px;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.18)">
         <img id="locketImg" alt="" style="width:68px;height:68px;border-radius:14px;object-fit:cover;border:2px solid #f59e0b;flex-shrink:0;cursor:pointer" title="Bấm để phóng to" />
@@ -1507,7 +1517,11 @@
               </div>
               <div id="omText" style="font-size:14px;line-height:1.55;color:#334155;white-space:pre-wrap;max-width:340px"></div>
               <div id="omMusicBox" style="width:100%;max-width:320px;margin-top:4px"></div>
-              <button id="omDoneBtn" type="button" style="width:100%;max-width:320px;margin-top:8px;padding:13px 18px;border-radius:999px;border:none;background:#0f172a;color:#ffffff;font-size:14px;font-weight:700;cursor:pointer">Xong</button>
+              <div id="omPlaceBox" style="width:100%;max-width:320px"></div>
+              <div style="display:flex;gap:8px;width:100%;max-width:320px;margin-top:6px">
+                <button id="omDoneBtn" type="button" style="flex:1;padding:12px 14px;border-radius:999px;border:none;background:#0f172a;color:#ffffff;font-size:14px;font-weight:700;cursor:pointer">Xong</button>
+                <button id="omCalBtn" type="button" title="Thêm nhắc lịch (.ics)" style="padding:12px 14px;border-radius:999px;border:1px solid #cbd5e1;background:#fff;color:#0f172a;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap">📅 Lịch</button>
+              </div>
               <button id="omShareBtn" type="button" style="width:100%;max-width:320px;padding:10px 16px;border-radius:999px;border:1px solid #e2e8f0;background:#f8fafc;color:#0f172a;font-size:13px;font-weight:600;cursor:pointer">🔗 Copy link gửi người kia</button>
               <div id="omShareMsg" style="font-size:12px;color:#16a34a;min-height:14px"></div>
             </div>
@@ -1537,7 +1551,17 @@
                 <option value="winter">❄️ Đổi sang Đêm Tuyết Rơi</option>
               </select>
               <textarea id="omInText" rows="3" placeholder="Viết lời nhắn gửi người thương..." style="padding:10px 12px;border-radius:10px;border:1px solid #cbd5e1;font-size:13px;resize:vertical;outline:none;font-family:inherit"></textarea>
-              <input id="omInMusic" type="url" placeholder="Link SoundCloud hoặc Spotify (không bắt buộc)" style="padding:10px 12px;border-radius:10px;border:1px solid #cbd5e1;font-size:13px;outline:none" />
+              <input id="omInMusic" type="text" placeholder="Nhập tên bài hát hoặc dán link Spotify / YouTube / SoundCloud" style="padding:10px 12px;border-radius:10px;border:1px solid #cbd5e1;font-size:13px;outline:none" />
+              <div style="display:flex;gap:6px">
+                <button id="omFindYT" type="button" style="flex:1;padding:6px 8px;border-radius:8px;border:1px solid #fecaca;background:#fef2f2;color:#b91c1c;font-size:11.5px;font-weight:600;cursor:pointer">🔍 YouTube</button>
+                <button id="omFindSP" type="button" style="flex:1;padding:6px 8px;border-radius:8px;border:1px solid #bbf7d0;background:#f0fdf4;color:#15803d;font-size:11.5px;font-weight:600;cursor:pointer">🔍 Spotify</button>
+                <button id="omFindSC" type="button" style="flex:1;padding:6px 8px;border-radius:8px;border:1px solid #fed7aa;background:#fff7ed;color:#c2410c;font-size:11.5px;font-weight:600;cursor:pointer">🔍 SoundCloud</button>
+              </div>
+              <div id="omYtResults" style="display:flex;flex-direction:column;gap:5px;max-height:175px;overflow-y:auto"></div>
+              <div style="display:flex;gap:6px">
+                <input id="omInPlace" type="text" placeholder="📍 Địa điểm hẹn hoặc link Google Maps" style="flex:1;padding:10px 12px;border-radius:10px;border:1px solid #cbd5e1;font-size:13px;outline:none" />
+                <button id="omGetGps" type="button" title="Lấy vị trí hiện tại" style="padding:10px 12px;border-radius:10px;border:1px solid #bfdbfe;background:#eff6ff;color:#1d4ed8;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap">📍 GPS</button>
+              </div>
               <div style="display:flex;gap:8px;margin-top:4px">
                 <button id="omCancelEdit" type="button" style="flex:1;padding:10px;border-radius:999px;border:1px solid #cbd5e1;background:#f8fafc;color:#334155;font-weight:600;cursor:pointer">Hủy</button>
                 <button id="omSaveBtn" type="button" style="flex:1;padding:10px;border-radius:999px;border:none;background:#0f172a;color:#fff;font-weight:700;cursor:pointer">Lưu & Gửi</button>
@@ -1577,13 +1601,33 @@
           $('omText').textContent = d.text || '';
           const mb = $('omMusicBox');
           const url = (d.music || '').trim();
+          const ytMatch = url.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/embed\/)([A-Za-z0-9_-]{6,})/i);
+          const spMatch = url.match(/open\.spotify\.com\/(track|album|playlist)\/([A-Za-z0-9]+)/i);
           if (url && /soundcloud\.com/i.test(url)) {
             const enc = encodeURIComponent(url);
             mb.innerHTML = `<iframe width="100%" height="145" scrolling="no" frameborder="no" allow="autoplay" style="border-radius:12px;overflow:hidden" src="https://w.soundcloud.com/player/?url=${enc}&color=%23ff5500&auto_play=false&hide_related=true&show_comments=false&show_user=true&show_reposts=false&show_teaser=false"></iframe>`;
-          } else if (url) {
+          } else if (ytMatch) {
+            mb.innerHTML = `<iframe width="100%" height="175" frameborder="0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen style="border-radius:12px;overflow:hidden" src="https://www.youtube.com/embed/${ytMatch[1]}"></iframe>`;
+          } else if (spMatch) {
+            mb.innerHTML = `<iframe width="100%" height="152" frameborder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" style="border-radius:12px;overflow:hidden" src="https://open.spotify.com/embed/${spMatch[1]}/${spMatch[2]}"></iframe>`;
+          } else if (url && /^https?:\/\//i.test(url)) {
             mb.innerHTML = `<a href="${url.replace(/"/g, '&quot;')}" target="_blank" rel="noopener" style="display:block;padding:10px 14px;border-radius:12px;background:#0f172a;color:#fff;text-decoration:none;font-size:13px;font-weight:600">🎵 Mở bài hát đính kèm</a>`;
+          } else if (url) {
+            const q = encodeURIComponent(url);
+            mb.innerHTML = `<div style="display:flex;flex-direction:column;gap:6px;padding:10px;border-radius:12px;background:#f8fafc;border:1px solid #e2e8f0"><div style="font-size:12px;font-weight:700;color:#0f172a">🎵 ${url.replace(/[<>]/g, '')}</div><div style="display:flex;gap:6px"><a href="https://www.youtube.com/results?search_query=${q}" target="_blank" rel="noopener" style="flex:1;padding:7px;border-radius:8px;background:#ef4444;color:#fff;text-decoration:none;font-size:11.5px;font-weight:600">YouTube</a><a href="https://open.spotify.com/search/${q}" target="_blank" rel="noopener" style="flex:1;padding:7px;border-radius:8px;background:#16a34a;color:#fff;text-decoration:none;font-size:11.5px;font-weight:600">Spotify</a><a href="https://soundcloud.com/search?q=${q}" target="_blank" rel="noopener" style="flex:1;padding:7px;border-radius:8px;background:#f97316;color:#fff;text-decoration:none;font-size:11.5px;font-weight:600">SoundCloud</a></div></div>`;
           } else {
             mb.innerHTML = '';
+          }
+          const pb = $('omPlaceBox');
+          const pl = (d.place || '').trim();
+          if (pb) {
+            if (pl) {
+              const mapUrl = /^https?:\/\//i.test(pl) ? pl : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(pl)}`;
+              const label = /^https?:\/\//i.test(pl) ? 'Mở Google Maps chỉ đường' : `Chỉ đường: ${pl.replace(/[<>]/g, '')}`;
+              pb.innerHTML = `<a href="${mapUrl.replace(/"/g, '&quot;')}" target="_blank" rel="noopener" style="display:block;padding:9px 12px;border-radius:12px;background:#eff6ff;border:1px solid #bfdbfe;color:#1d4ed8;text-decoration:none;font-size:12.5px;font-weight:600">📍 ${label}</a>`;
+            } else {
+              pb.innerHTML = '';
+            }
           }
           $('omViewPane').classList.remove('hidden');
           $('omEditPane').classList.add('hidden');
@@ -1601,8 +1645,69 @@
           $('omInMood').value = d.moodMap || '';
           $('omInText').value = d.text || '';
           $('omInMusic').value = d.music || '';
+          if ($('omInPlace')) $('omInPlace').value = d.place || '';
           $('omViewPane').classList.add('hidden');
           $('omEditPane').classList.remove('hidden');
+        };
+        const openMusicSearch = (base) => {
+          const q = ($('omInMusic').value || '').trim();
+          if (!q) { $('omInMusic').focus(); return; }
+          window.open(base + encodeURIComponent(q), '_blank', 'noopener');
+        };
+        if ($('omFindYT')) $('omFindYT').onclick = async () => {
+          const q = ($('omInMusic').value || '').trim();
+          const box = $('omYtResults');
+          if (!q) { $('omInMusic').focus(); return; }
+          if (!box) { openMusicSearch('https://www.youtube.com/results?search_query='); return; }
+          box.innerHTML = '<div style="font-size:11.5px;color:#64748b;padding:4px 2px">⏳ Đang tìm bài hát trên YouTube...</div>';
+          try {
+            const res = await fetch('/api/yt-search?q=' + encodeURIComponent(q));
+            const data = await res.json();
+            if (!res.ok || !Array.isArray(data.items) || !data.items.length) throw new Error(data.error || 'empty');
+            box.innerHTML = data.items.map(it =>
+              `<button type="button" data-ytid="${it.id}" style="display:flex;align-items:center;gap:8px;text-align:left;padding:6px 8px;border-radius:9px;border:1px solid #e2e8f0;background:#f8fafc;cursor:pointer;width:100%">` +
+              (it.thumb ? `<img src="${it.thumb}" alt="" style="width:42px;height:32px;object-fit:cover;border-radius:5px;flex-shrink:0" />` : '') +
+              `<span style="font-size:11.5px;line-height:1.25;color:#0f172a;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1"><b>${it.title.replace(/[<>]/g,'')}</b><br/><span style="color:#64748b;font-size:10.5px">${it.channel.replace(/[<>]/g,'')}</span></span></button>`
+            ).join('');
+            box.querySelectorAll('button[data-ytid]').forEach(btn => {
+              btn.onclick = () => {
+                $('omInMusic').value = 'https://www.youtube.com/watch?v=' + btn.dataset.ytid;
+                box.innerHTML = '<div style="font-size:11.5px;color:#16a34a;padding:3px 2px">✅ Đã chọn bài hát! Bấm Lưu &amp; Gửi để phát trong thẻ.</div>';
+              };
+            });
+          } catch (e) {
+            box.innerHTML = `<div style="font-size:11.5px;color:#b91c1c;padding:4px 2px">Chưa gọi được /api/yt-search (${e.message}). <a href="https://www.youtube.com/results?search_query=${encodeURIComponent(q)}" target="_blank" rel="noopener" style="color:#1d4ed8">Mở YouTube</a></div>`;
+          }
+        };
+        if ($('omFindSP')) $('omFindSP').onclick = () => openMusicSearch('https://open.spotify.com/search/');
+        if ($('omFindSC')) $('omFindSC').onclick = () => openMusicSearch('https://soundcloud.com/search?q=');
+        const omGetGps = $('omGetGps');
+        if (omGetGps) omGetGps.onclick = () => {
+          if (!navigator.geolocation) { alert('Trình duyệt không hỗ trợ định vị GPS.'); return; }
+          omGetGps.textContent = '⏳...';
+          navigator.geolocation.getCurrentPosition((pos) => {
+            const lat = pos.coords.latitude.toFixed(6), lng = pos.coords.longitude.toFixed(6);
+            if ($('omInPlace')) $('omInPlace').value = `https://www.google.com/maps?q=${lat},${lng}`;
+            omGetGps.textContent = '✅ GPS';
+          }, () => {
+            omGetGps.textContent = '📍 GPS';
+            alert('Không lấy được vị trí. Bạn nhớ bật quyền vị trí cho trình duyệt nhé!');
+          }, { enableHighAccuracy: true, timeout: 10000 });
+        };
+        const omCalBtn = $('omCalBtn');
+        if (omCalBtn) omCalBtn.onclick = () => {
+          const d = getSaved();
+          const dt = new Date(Date.now() + 86400000);
+          const ds = dt.toISOString().slice(0, 10).replace(/-/g, '');
+          const summary = (`Lời nhắn từ ${d.from || 'người thương'}`).replace(/\n/g, ' ');
+          const desc = (d.text || '').replace(/\n/g, '\\n');
+          const loc = (d.place || '').replace(/\n/g, ' ');
+          const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//CouplePark//VI', 'BEGIN:VEVENT', `DTSTART;VALUE=DATE:${ds}`, `SUMMARY:${summary}`, `DESCRIPTION:${desc}`, loc ? `LOCATION:${loc}` : '', 'END:VEVENT', 'END:VCALENDAR'].filter(Boolean).join('\r\n');
+          const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+          const a = document.createElement('a');
+          a.href = URL.createObjectURL(blob);
+          a.download = 'hen-nhau-ky-niem.ics';
+          a.click();
         };
         $('omCancelEdit').onclick = renderView;
         modal.querySelectorAll('.om-flw-btn').forEach(b => {
@@ -1615,8 +1720,14 @@
           const moodMap = $('omInMood').value || '';
           const text = $('omInText').value.trim();
           const music = $('omInMusic').value.trim();
+          const place = $('omInPlace') ? $('omInPlace').value.trim() : '';
           if (!text) return;
-          safeSet('open_me_later', JSON.stringify({ flower: chosenFlower, from, sealText, sealColor, moodMap, text, music }));
+          safeSet('open_me_later', JSON.stringify({ flower: chosenFlower, from, sealText, sealColor, moodMap, text, music, place }));
+          if (typeof window.notifyDiscord === 'function') window.notifyDiscord(`🌷 Lời nhắn từ ${from}`, text + (place ? `\n📍 ${place}` : ''));
+          try {
+            fetch('/api/push', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ title: `🌷 Lời nhắn từ ${from}`, text }) }).catch(() => {});
+            fetch('/api/notion-log', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ from, text, place, music }) }).catch(() => {});
+          } catch (e) {}
           state.sealText = sealText;
           state.sealColor = sealColor;
           state.chatPetalTimer = Math.max(state.chatPetalTimer, 4.5);
@@ -1674,6 +1785,51 @@
         state.skyTextTimer = 6.0;
         if (typeof triggerMissYouBurst === 'function') triggerMissYouBurst();
         if (typeof launchShootingStar === 'function') launchShootingStar('🎆 ' + state.skyText);
+      };
+
+      // 3e. Helpers: Discord Webhook, ImgBB Cloud & OpenWeatherMap
+      window.notifyDiscord = (title, text) => {
+        try {
+          fetch('/api/notify', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ title, text })
+          }).catch(() => {});
+        } catch (e) {}
+      };
+      window.uploadLocketCloud = async (dataUrl) => {
+        const r = await fetch('/api/upload-image', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ image: dataUrl })
+        });
+        const d = await r.json();
+        if (!r.ok || !d.url) throw new Error(d.error || 'Upload lỗi');
+        return d.url;
+      };
+      const btnRealWeather = $('btnRealWeather');
+      if (btnRealWeather) btnRealWeather.onclick = () => {
+        if (!extraBox) return;
+        extraBox.classList.remove('hidden');
+        if (!navigator.geolocation) { extraBox.innerHTML = 'Trình duyệt không hỗ trợ GPS.'; return; }
+        extraBox.innerHTML = '⏳ Đang lấy thời tiết theo vị trí của bạn...';
+        navigator.geolocation.getCurrentPosition(async (pos) => {
+          try {
+            const lat = pos.coords.latitude.toFixed(4), lon = pos.coords.longitude.toFixed(4);
+            const r = await fetch(`/api/weather?lat=${lat}&lon=${lon}`);
+            const d = await r.json();
+            if (!r.ok) throw new Error(d.error || 'Chưa cấu hình OPENWEATHER_API_KEY');
+            const m = String(d.main || '').toLowerCase();
+            if (m.includes('rain') || m.includes('drizzle') || m.includes('thunder')) {
+              if (typeof setMapMode === 'function') setMapMode('rain');
+            } else if (m.includes('snow')) {
+              if (typeof setMapMode === 'function') setMapMode('winter');
+            }
+            extraBox.innerHTML = `🌤️ <b>${d.city || 'Chỗ bạn'}:</b> ${d.temp}°C • ${d.desc || d.main}`;
+          } catch (e) {
+            extraBox.innerHTML = `⚠️ ${e.message}`;
+          }
+        }, () => { extraBox.innerHTML = '⚠️ Bạn chưa cho phép quyền vị trí GPS.'; }, { timeout: 10000 });
       };
 
       // 3d. Chế độ "Chỉ 2 đứa mình" (Khóa PIN 4 số DDMM)
