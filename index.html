@@ -791,6 +791,7 @@
       </div>
       </div>
       <div class="ctrl-pane hidden" data-cpane="style">
+      <button id="btnAnimeStyle" type="button" class="q-btn" style="margin-bottom:4px">🌸 Phong cách: Thường</button>
       <div class="row-custom">
         <div>
           <span class="sel-lbl">Tóc nam (Kiểu)</span>
@@ -893,6 +894,10 @@
         <div class="quick-btns" style="padding-top:8px">
           <button id="btnCapsule" type="button" class="q-btn">⏳ Thư hẹn</button>
           <button id="btnRealWeather" type="button" class="q-btn">🌤️ Thời tiết thật</button>
+          <button id="btnSafetyTrip" type="button" class="q-btn" style="background:linear-gradient(135deg,#059669,#10b981);border-color:rgba(52,211,153,0.5)">🛵 Đi đường &amp; An toàn</button>
+          <button id="btnExpense" type="button" class="q-btn">💰 Quỹ chung</button>
+          <button id="btnDateCount" type="button" class="q-btn">⏰ Đếm ngược hẹn</button>
+          <button id="btnChecklist" type="button" class="q-btn">📝 Checklist</button>
           <button id="btnPinLock" type="button" class="q-btn">🔒 Khóa đôi</button>
           <button id="btnTarot" type="button" class="q-btn">🔮 Bói vui</button>
           <button id="btnWish" type="button" class="q-btn" style="grid-column:span 2;background:linear-gradient(135deg,#4f46e5,#0ea5e9);border-color:rgba(125,211,252,0.5)">🌠 Sao băng</button>
@@ -964,7 +969,7 @@
         <label class="btn-sm btn-amber" style="padding:8px 10px;text-align:center;cursor:pointer;white-space:nowrap">📸 Gửi Locket<input id="inLocketFile" type="file" accept="image/*" class="hidden" /></label>
         <input id="inLocketCap" type="text" class="chat-in" maxlength="50" placeholder="Chú thích Locket..." />
         <button id="btnToggleLocket" type="button" class="btn-sm">Xem</button>
-        <a id="btnOpenLocketApp" href="locket://" class="btn-sm" style="text-decoration:none;white-space:nowrap;background:rgba(245,158,11,0.18);border-color:rgba(245,158,11,0.5);color:#fde68a" title="Mở app Locket" onclick="setTimeout(function(){if(!document.hidden){window.open('https://locket.camera/','_blank','noopener');}},1200);">💛 Mở Locket</a>
+        <a id="btnOpenLocketApp" href="https://locket.camera/" target="_blank" rel="noopener" class="btn-sm" style="text-decoration:none;white-space:nowrap;background:rgba(245,158,11,0.18);border-color:rgba(245,158,11,0.5);color:#fde68a" title="Mở app Locket" onclick="if(/Android/i.test(navigator.userAgent)){event.preventDefault();window.location.href='intent://locket.camera/#Intent;scheme=https;package=com.locket.Locket;S.browser_fallback_url=https%3A%2F%2Flocket.camera%2F;end';}">💛 Mở Locket</a>
       </div>
       <div id="locketCard" class="hidden" style="display:flex;align-items:center;gap:10px;padding:8px;border-radius:14px;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.18)">
         <img id="locketImg" alt="" style="width:68px;height:68px;border-radius:14px;object-fit:cover;border:2px solid #f59e0b;flex-shrink:0;cursor:pointer" title="Bấm để phóng to" />
@@ -1098,11 +1103,15 @@
         };
       }
       const canvas = document.getElementById('parkCanvas');
-      const ctx = canvas.getContext('2d');
+      const ctx = canvas.getContext('2d', { alpha: false }) || canvas.getContext('2d');
       if (ctx && !ctx.roundRect) {
         ctx.roundRect = function (x, y, w, h) { if (this.rect) this.rect(x, y, w, h); };
       }
       const $ = (id) => document.getElementById(id);
+      const esc = (s) => String(s || '').replace(/[<>]/g, '');
+      const _memStore = {};
+      const safeGet = (k) => { try { return localStorage.getItem(k) || _memStore[k] || ''; } catch (e) { return _memStore[k] || ''; } };
+      const safeSet = (k, v) => { _memStore[k] = String(v ?? ''); try { localStorage.setItem(k, _memStore[k]); } catch (e) {} };
 
       // Hardware tier detection: 0 = Low-end, 1 = Mid-range, 2 = High-end
       const detectAutoTier = () => {
@@ -1546,9 +1555,9 @@
               <select id="omInMood" style="padding:10px 12px;border-radius:10px;border:1px solid #cbd5e1;font-size:13px;background:#fff">
                 <option value="">🗺️ Hộp nhạc kỷ niệm: Giữ map hiện tại</option>
                 <option value="tokyo">🌸 Đổi sang Hoa Anh Đào</option>
-                <option value="aurora">🌌 Đổi sang Cực Quang</option>
+                <option value="aurora_map">🌌 Đổi sang Cực Quang</option>
                 <option value="meteor">🌠 Đổi sang Mưa Sao Băng</option>
-                <option value="winter">❄️ Đổi sang Đêm Tuyết Rơi</option>
+                <option value="park">❄️ Đổi sang Đêm Tuyết Rơi</option>
               </select>
               <textarea id="omInText" rows="3" placeholder="Viết lời nhắn gửi người thương..." style="padding:10px 12px;border-radius:10px;border:1px solid #cbd5e1;font-size:13px;resize:vertical;outline:none;font-family:inherit"></textarea>
               <input id="omInMusic" type="text" placeholder="Nhập tên bài hát hoặc dán link Spotify / YouTube / SoundCloud" style="padding:10px 12px;border-radius:10px;border:1px solid #cbd5e1;font-size:13px;outline:none" />
@@ -1737,8 +1746,8 @@
         };
         btnOpenMe.onclick = () => {
           const d = getSaved();
-          if (d.moodMap && typeof setMapMode === 'function') {
-            setMapMode(d.moodMap);
+          if (d.moodMap && typeof window.setMapMode === 'function') {
+            window.setMapMode(d.moodMap);
           }
           renderView();
           modal.classList.remove('hidden');
@@ -1766,7 +1775,7 @@
               const obj = decodeNote(decodeURIComponent(h.slice(6)));
               if (obj && obj.text) {
                 localStorage.setItem('open_me_later', JSON.stringify(obj));
-                if (obj.moodMap && typeof setMapMode === 'function') setMapMode(obj.moodMap);
+                if (obj.moodMap && typeof window.setMapMode === 'function') window.setMapMode(obj.moodMap);
                 renderView();
                 modal.classList.remove('hidden');
                 state.chatPetalTimer = Math.max(state.chatPetalTimer, 4.0);
@@ -1776,6 +1785,22 @@
           } catch (e) {}
         }, 300);
         window.openSecretNote = () => btnOpenMe.onclick();
+        const btnAnime = $('btnAnimeStyle');
+        if (btnAnime) {
+          setTimeout(() => {
+            try {
+              if (localStorage.getItem('anime_style') === '1' && typeof state !== 'undefined') {
+                state.animeStyle = true;
+                btnAnime.textContent = '✨ Phong cách: Anime';
+              }
+            } catch (e) {}
+          }, 0);
+          btnAnime.onclick = () => {
+            state.animeStyle = !state.animeStyle;
+            try { localStorage.setItem('anime_style', state.animeStyle ? '1' : '0'); } catch (e) {}
+            btnAnime.textContent = state.animeStyle ? '✨ Phong cách: Anime' : '🌸 Phong cách: Thường';
+          };
+        }
       })();
 
       // 3c. Pháo hoa Tên đôi trên bầu trời
@@ -1821,9 +1846,9 @@
             if (!r.ok) throw new Error(d.error || 'Chưa cấu hình OPENWEATHER_API_KEY');
             const m = String(d.main || '').toLowerCase();
             if (m.includes('rain') || m.includes('drizzle') || m.includes('thunder')) {
-              if (typeof setMapMode === 'function') setMapMode('rain');
+              state.weather = 'rain'; state.useUmbrella = true; if (typeof syncUmbrellaBtn === 'function') syncUmbrellaBtn();
             } else if (m.includes('snow')) {
-              if (typeof setMapMode === 'function') setMapMode('winter');
+              if (typeof window.setMapMode === 'function') window.setMapMode('park');
             }
             extraBox.innerHTML = `🌤️ <b>${d.city || 'Chỗ bạn'}:</b> ${d.temp}°C • ${d.desc || d.main}`;
           } catch (e) {
@@ -1831,6 +1856,162 @@
           }
         }, () => { extraBox.innerHTML = '⚠️ Bạn chưa cho phép quyền vị trí GPS.'; }, { timeout: 10000 });
       };
+
+      // 3f. 4 Tính năng thực tế: Đi đường & An toàn, Quỹ chung, Đếm ngược hẹn, Checklist
+      (function initPracticalSuite() {
+        let watchId = null, tripPts = [], tripKm = 0;
+        const haversine = (a, b) => {
+          const R = 6371, dLat = (b.lat - a.lat) * Math.PI / 180, dLon = (b.lon - a.lon) * Math.PI / 180;
+          const x = Math.sin(dLat / 2) ** 2 + Math.cos(a.lat * Math.PI / 180) * Math.cos(b.lat * Math.PI / 180) * Math.sin(dLon / 2) ** 2;
+          return R * 2 * Math.atan2(Math.sqrt(x), Math.sqrt(1 - x));
+        };
+        const pushAlert = (title, text) => {
+          if (typeof window.notifyDiscord === 'function') window.notifyDiscord(title, text);
+          fetch('/api/push', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ title, text }) }).catch(() => {});
+        };
+        const btnSafety = $('btnSafetyTrip');
+        if (btnSafety) btnSafety.onclick = () => {
+          if (!extraBox) return;
+          extraBox.classList.remove('hidden');
+          const renderTrip = (spd = 0) => {
+            const p0 = tripPts[0], p1 = tripPts[tripPts.length - 1];
+            const routeLink = p0 && p1 ? `https://www.google.com/maps/dir/?api=1&origin=${p0.lat},${p0.lon}&destination=${p1.lat},${p1.lon}` : '';
+            extraBox.innerHTML = `
+              <div style="display:flex;flex-direction:column;gap:6px">
+                <div>🛵 <b>Theo dõi đi đường:</b> <b>${spd.toFixed(1)} km/h</b> • Đã đi <b>${tripKm.toFixed(2)} km</b></div>
+                <div style="display:flex;gap:6px;flex-wrap:wrap">
+                  <button id="btnStartTrip" class="btn-sm btn-amber" type="button">${watchId ? '⏸️ Tạm dừng' : '▶️ Bắt đầu đi'}</button>
+                  <button id="btnArrivedSafe" class="btn-sm" type="button" style="background:#059669;color:#fff;border-color:#10b981">🏠 Về tới nhà an toàn</button>
+                  ${routeLink ? `<a href="${routeLink}" target="_blank" rel="noopener" class="btn-sm" style="text-decoration:none">🗺️ Xem đường đi</a>` : ''}
+                </div>
+              </div>`;
+            const bs = $('btnStartTrip'), ba = $('btnArrivedSafe');
+            if (bs) bs.onclick = () => {
+              if (watchId) { navigator.geolocation.clearWatch(watchId); watchId = null; renderTrip(0); return; }
+              if (!navigator.geolocation) return;
+              tripPts = []; tripKm = 0;
+              pushAlert('🛵 Bắt đầu di chuyển', `${state.maleName || 'Mình'} đang trên đường đi!`);
+              watchId = navigator.geolocation.watchPosition((pos) => {
+                const pt = { lat: pos.coords.latitude, lon: pos.coords.longitude, t: Date.now() };
+                let spdKm = pos.coords.speed != null && pos.coords.speed >= 0 ? pos.coords.speed * 3.6 : 0;
+                if (tripPts.length) {
+                  const prev = tripPts[tripPts.length - 1];
+                  const dk = haversine(prev, pt);
+                  if (dk > 0.005) {
+                    tripKm += dk;
+                    if (!spdKm) spdKm = dk / Math.max(0.0003, (pt.t - prev.t) / 3600000);
+                    tripPts.push(pt);
+                  }
+                } else tripPts.push(pt);
+                renderTrip(spdKm);
+              }, () => {}, { enableHighAccuracy: true, maximumAge: 3000 });
+              renderTrip(0);
+            };
+            if (ba) ba.onclick = () => {
+              if (watchId) { navigator.geolocation.clearWatch(watchId); watchId = null; }
+              const p0b = tripPts[0], p1b = tripPts[tripPts.length - 1];
+              const link = p0b && p1b ? `\n🗺️ Đường đi: https://www.google.com/maps/dir/?api=1&origin=${p0b.lat},${p0b.lon}&destination=${p1b.lat},${p1b.lon}` : '';
+              pushAlert('🏠 Về tới nhà an toàn', `Đã về tới nơi an toàn! Quãng đường: ${tripKm.toFixed(2)} km.${link}`);
+              extraBox.innerHTML = '✅ Đã gửi báo an toàn về tới nhà!';
+            };
+          };
+          renderTrip(0);
+        };
+
+        const btnExp = $('btnExpense');
+        if (btnExp) btnExp.onclick = () => {
+          if (!extraBox) return;
+          extraBox.classList.remove('hidden');
+          const load = () => { try { return JSON.parse(localStorage.getItem('couple_expenses') || '[]'); } catch (e) { return []; } };
+          const render = () => {
+            const list = load();
+            const total = list.reduce((s, x) => s + Number(x.amt || 0), 0);
+            extraBox.innerHTML = `
+              <div style="display:flex;flex-direction:column;gap:6px">
+                <div>💰 <b>Quỹ chung đôi:</b> Tổng <b>${total.toLocaleString('vi-VN')}đ</b> (${list.length} khoản)</div>
+                <div style="display:flex;gap:5px">
+                  <input id="expNote" class="chat-in" placeholder="Ăn/Uống gì..." style="flex:1" />
+                  <input id="expAmt" type="number" class="chat-in" placeholder="Số tiền (k)" style="width:92px" />
+                  <button id="expAdd" class="btn-sm btn-amber" type="button">+</button>
+                </div>
+                <div style="max-height:90px;overflow-y:auto;font-size:11px;color:#cbd5e1">${list.slice(-5).reverse().map(x => `• ${x.note}: <b>${Number(x.amt).toLocaleString('vi-VN')}đ</b>`).join('<br/>')}</div>
+              </div>`;
+            const ea = $('expAdd');
+            if (ea) ea.onclick = () => {
+              const note = ($('expNote').value || '').trim(), amt = Number($('expAmt').value || 0) * 1000;
+              if (!note || amt <= 0) return;
+              const next = [...load(), { note, amt, t: Date.now() }];
+              localStorage.setItem('couple_expenses', JSON.stringify(next));
+              fetch('/api/notion-log', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ from: 'Quỹ chung', text: `${note}: ${amt.toLocaleString('vi-VN')}đ` }) }).catch(() => {});
+              render();
+            };
+          };
+          render();
+        };
+
+        const btnDC = $('btnDateCount');
+        if (btnDC) btnDC.onclick = () => {
+          if (!extraBox) return;
+          extraBox.classList.remove('hidden');
+          const cur = localStorage.getItem('next_date_iso') || '';
+          let msg = 'Chưa đặt ngày hẹn tiếp theo.';
+          if (cur) {
+            const diff = new Date(cur).getTime() - Date.now();
+            if (diff > 0) {
+              const d = Math.floor(diff / 86400000), h = Math.floor((diff % 86400000) / 3600000), m = Math.floor((diff % 3600000) / 60000);
+              msg = `⏰ Còn <b>${d} ngày ${h} giờ ${m} phút</b> nữa gặp nhau!`;
+            } else msg = '🎉 Đã tới ngày hẹn rồi!';
+          }
+          extraBox.innerHTML = `
+            <div style="display:flex;flex-direction:column;gap:6px">
+              <div>${msg}</div>
+              <div style="display:flex;gap:6px">
+                <input id="dcIn" type="datetime-local" class="chat-in" value="${cur}" style="flex:1" />
+                <button id="dcSave" class="btn-sm btn-amber" type="button">Lưu</button>
+              </div>
+            </div>`;
+          const ds = $('dcSave');
+          if (ds) ds.onclick = () => {
+            const v = $('dcIn').value; if (!v) return;
+            localStorage.setItem('next_date_iso', v);
+            btnDC.click();
+          };
+        };
+
+        const btnCL = $('btnChecklist');
+        if (btnCL) btnCL.onclick = () => {
+          if (!extraBox) return;
+          extraBox.classList.remove('hidden');
+          const load = () => { try { return JSON.parse(localStorage.getItem('couple_checklist') || '[]'); } catch (e) { return []; } };
+          const render = () => {
+            const list = load();
+            extraBox.innerHTML = `
+              <div style="display:flex;flex-direction:column;gap:6px">
+                <div>📝 <b>Checklist đi chơi</b></div>
+                <div style="display:flex;gap:5px">
+                  <input id="clIn" class="chat-in" placeholder="Đồ cần mang / quán muốn đi..." style="flex:1" />
+                  <button id="clAdd" class="btn-sm btn-amber" type="button">+</button>
+                </div>
+                <div style="max-height:110px;overflow-y:auto;display:flex;flex-direction:column;gap:4px">${list.map((it, i) => `<label style="font-size:11.5px;display:flex;align-items:center;gap:6px;cursor:pointer"><input type="checkbox" data-ci="${i}" ${it.done ? 'checked' : ''} /><span style="${it.done ? 'text-decoration:line-through;color:#94a3b8' : ''}">${it.text.replace(/[<>]/g, '')}</span></label>`).join('')}</div>
+              </div>`;
+            const ca = $('clAdd');
+            if (ca) ca.onclick = () => {
+              const t = ($('clIn').value || '').trim(); if (!t) return;
+              localStorage.setItem('couple_checklist', JSON.stringify([...load(), { text: t, done: false }]));
+              render();
+            };
+            extraBox.querySelectorAll('input[data-ci]').forEach(cb => {
+              cb.onchange = () => {
+                const l = load(); const idx = Number(cb.dataset.ci);
+                if (l[idx]) l[idx].done = cb.checked;
+                localStorage.setItem('couple_checklist', JSON.stringify(l));
+                render();
+              };
+            });
+          };
+          render();
+        };
+      })();
 
       // 3d. Chế độ "Chỉ 2 đứa mình" (Khóa PIN 4 số DDMM)
       (function initCoupleLock() {
@@ -1891,9 +2072,6 @@
         extraBox.innerHTML = `<b>${title}</b><br/>${act}<div style="font-size:10px;color:#cbd5e1;margin-top:3px">*(Chỉ để giải trí)*</div>`;
       };
 
-      const _memStore = {};
-      const safeGet = (k) => { try { return localStorage.getItem(k) || _memStore[k] || ''; } catch (e) { return _memStore[k] || ''; } };
-      const safeSet = (k, v) => { _memStore[k] = String(v ?? ''); try { localStorage.setItem(k, _memStore[k]); } catch (e) {} };
       const updateLoveDays = () => {
         const val = inLoveDate ? (inLoveDate.value || '').trim() : '';
         safeSet('love_start_date', val || '');
@@ -2437,6 +2615,13 @@
           state.weather = 'clear'; state.useUmbrella = false; syncUmbrellaBtn();
         }
       };
+      window.setMapMode = (mode) => {
+        if (!selMap || !mode) return;
+        const ok = [...(selMap.options || [])].some(o => o.value === mode);
+        if (!ok && selMap.options && selMap.options.length) return;
+        selMap.value = mode;
+        if (selMap.onchange) selMap.onchange({ target: { value: mode } });
+      };
       if (selWeather) selWeather.onchange = (e) => { state.weather = e.target.value; };
       selOutfit.onchange = (e) => { state.outfit = e.target.value; };
       selChars.onchange = (e) => { state.charMode = e.target.value; syncHeightUI(); };
@@ -2809,7 +2994,11 @@
           const u = JSON.parse(safeGet('demo_auth') || '{}');
           const from = u.name || state.femaleName || 'Bạn';
           const ts = Date.now();
-          const payload = { img: dataUrl, cap, from, ts };
+          let finalImg = dataUrl;
+          if (typeof window.uploadLocketCloud === 'function') {
+            try { finalImg = await window.uploadLocketCloud(dataUrl); } catch (er) {}
+          }
+          const payload = { img: finalImg, cap, from, ts };
           state.lastLocketTs = ts;
           safeSet('last_locket', JSON.stringify(payload));
           renderLocketObj(payload, state.roomConnected ? 'Đang gửi lên phòng...' : '✅ Đã lưu trên máy (chưa nối phòng)');
@@ -3350,15 +3539,19 @@
         state.hearts = Array.from({ length: Math.max(10, Math.round(16 * mult)) }, () => ({ x: w * 0.36 + Math.random() * w * 0.28, y: h * 0.35 + Math.random() * h * 0.45, vy: 15 + Math.random() * 16, size: 4 + Math.random() * 4.5, phase: Math.random() * 6.28, alpha: 0.35 + Math.random() * 0.45 }));
       }
 
-      function resizeCanvas() {
+      let viewW = 0, viewH = 0, lastDpr = 0;
+      function resizeCanvas(force) {
         const r = canvas.getBoundingClientRect();
-        if (!r.width || !r.height) return;
+        const rw = Math.round(r.width), rh = Math.round(r.height);
+        if (!rw || !rh) return;
         const maxDpr = perfTier === 0 ? 1.0 : (perfTier === 1 ? 1.35 : 1.75);
         const dpr = Math.min(window.devicePixelRatio || 1, maxDpr);
-        canvas.width = Math.round(r.width * dpr);
-        canvas.height = Math.round(r.height * dpr);
+        if (!force && rw === viewW && rh === viewH && dpr === lastDpr) return;
+        viewW = rw; viewH = rh; lastDpr = dpr;
+        canvas.width = Math.round(rw * dpr);
+        canvas.height = Math.round(rh * dpr);
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        initParticles(r.width, r.height);
+        initParticles(rw, rh);
       }
       const btnPerf = $('btnPerf');
       if (btnPerf) btnPerf.onclick = () => {
@@ -3366,7 +3559,7 @@
         else if (perfMode === 'low') { perfMode = 'high'; perfTier = 2; btnPerf.textContent = '✨ Đồ họa: Đầy đủ'; }
         else { perfMode = 'auto'; perfTier = detectAutoTier(); btnPerf.textContent = '⚡ Đồ họa: Tự động'; }
         syncPerfClass();
-        resizeCanvas();
+        resizeCanvas(true);
       };
       let resizeRaf = 0;
       window.addEventListener('resize', () => {
@@ -4054,7 +4247,7 @@
 
         if (isKissing || isHugging || isLeaning) {
           const s = (isKissing ? 7.8 : 6.2) * (1 + Math.sin(performance.now() * 0.006) * 0.14);
-          ctx.save(); ctx.fillStyle = '#fb7185'; ctx.shadowColor = '#f43f5e'; ctx.shadowBlur = 10;
+          ctx.save(); ctx.fillStyle = '#fb7185'; if (perfTier > 1) { ctx.shadowColor = '#f43f5e'; ctx.shadowBlur = 10; }
           drawHeartShape(centerX, Math.min(fHeadY - fHeadR, mHeadY - mHeadR) - 16, s); ctx.restore();
         }
 
@@ -4254,8 +4447,8 @@
         const mHeadY = isKissing ? rawMY * 0.45 + midY * 0.55 : rawMY;
         const fHeadX = femaleX + 1 + (isLeaning ? 5.5 : (isKissing ? 3.5 : (isHugging ? 3 : 0)));
         const mFaceX = maleX + mDir + (isKissing ? -3.5 : (isHugging ? -2.5 : 0));
-        const fHipY = groundY - femaleH * 0.34 - femaleBob, mHipY = groundY - maleH * 0.37 - maleBob;
         const isSummerFit = state.outfit === 'summer' || state.outfit === 'sun';
+        const fHipY = groundY - femaleH * (isSummerFit ? 0.36 : 0.34) - femaleBob, mHipY = groundY - maleH * (isSummerFit ? 0.45 : 0.37) - maleBob;
         const fCoatTopY = fHeadY + fHeadR - 2, fCoatBotY = groundY - femaleH * (isSummerFit ? 0.34 : 0.23) - femaleBob;
         const mCoatTopY = mHeadY + mHeadR - 2, mCoatBotY = groundY - maleH * (isSummerFit ? 0.44 : 0.25) - maleBob;
 
@@ -4265,13 +4458,32 @@
           ctx.fillStyle = '#9e2a2b'; ctx.beginPath(); ctx.roundRect(fHeadX - fHeadR - 3, fHeadY - 2, fHeadR * 1.35, fHeadR * 1.65, 9); ctx.fill();
           if (!isHugging && !isKissing) {
             const armSw = -Math.sin(phase) * 9 * strideAmp;
-            ctx.strokeStyle = pal.fCoat2; ctx.lineWidth = 7.8; ctx.lineCap = 'round';
-            ctx.beginPath(); ctx.moveTo(femaleX - 4, femaleShoulderY + 4); ctx.quadraticCurveTo(femaleX - 12 + armSw * 0.4, femaleShoulderY + 18, femaleX - 14 + armSw, femaleShoulderY + 29); ctx.stroke();
-            ctx.fillStyle = '#9d174d'; ctx.beginPath(); ctx.arc(femaleX - 14 + armSw, femaleShoulderY + 30, 4, 0, Math.PI * 2); ctx.fill();
+            const fArmX = femaleX - 14 + armSw, fArmY = femaleShoulderY + 29;
+            ctx.lineCap = 'round';
+            if (isSummerFit) {
+              ctx.strokeStyle = '#ffe2d1'; ctx.lineWidth = 6.8;
+              ctx.beginPath(); ctx.moveTo(femaleX - 4, femaleShoulderY + 4); ctx.quadraticCurveTo(femaleX - 12 + armSw * 0.4, femaleShoulderY + 18, fArmX, fArmY); ctx.stroke();
+              ctx.strokeStyle = pal.fCoat2; ctx.lineWidth = 8.4;
+              ctx.beginPath(); ctx.moveTo(femaleX - 4, femaleShoulderY + 4); ctx.lineTo(femaleX - 9 + armSw * 0.25, femaleShoulderY + 15); ctx.stroke();
+              ctx.fillStyle = '#ffe2d1'; ctx.beginPath(); ctx.arc(fArmX, fArmY + 1, 3.8, 0, Math.PI * 2); ctx.fill();
+            } else {
+              ctx.strokeStyle = pal.fCoat2; ctx.lineWidth = 7.8;
+              ctx.beginPath(); ctx.moveTo(femaleX - 4, femaleShoulderY + 4); ctx.quadraticCurveTo(femaleX - 12 + armSw * 0.4, femaleShoulderY + 18, fArmX, fArmY); ctx.stroke();
+              ctx.fillStyle = '#9d174d'; ctx.beginPath(); ctx.arc(fArmX, fArmY + 1, 4, 0, Math.PI * 2); ctx.fill();
+            }
             if (!isBoth) {
-              ctx.strokeStyle = pal.fCoat1; ctx.lineWidth = 7.6;
-              ctx.beginPath(); ctx.moveTo(femaleX + 5, femaleShoulderY + 4); ctx.quadraticCurveTo(femaleX + 12 - armSw * 0.4, femaleShoulderY + 18, femaleX + 13 - armSw, femaleShoulderY + 29); ctx.stroke();
-              ctx.fillStyle = '#9d174d'; ctx.beginPath(); ctx.arc(femaleX + 13 - armSw, femaleShoulderY + 30, 4, 0, Math.PI * 2); ctx.fill();
+              const fArm2X = femaleX + 13 - armSw, fArm2Y = femaleShoulderY + 29;
+              if (isSummerFit) {
+                ctx.strokeStyle = '#ffe2d1'; ctx.lineWidth = 6.8;
+                ctx.beginPath(); ctx.moveTo(femaleX + 5, femaleShoulderY + 4); ctx.quadraticCurveTo(femaleX + 12 - armSw * 0.4, femaleShoulderY + 18, fArm2X, fArm2Y); ctx.stroke();
+                ctx.strokeStyle = pal.fCoat1; ctx.lineWidth = 8.2;
+                ctx.beginPath(); ctx.moveTo(femaleX + 5, femaleShoulderY + 4); ctx.lineTo(femaleX + 9 - armSw * 0.25, femaleShoulderY + 15); ctx.stroke();
+                ctx.fillStyle = '#ffe2d1'; ctx.beginPath(); ctx.arc(fArm2X, fArm2Y + 1, 3.8, 0, Math.PI * 2); ctx.fill();
+              } else {
+                ctx.strokeStyle = pal.fCoat1; ctx.lineWidth = 7.6;
+                ctx.beginPath(); ctx.moveTo(femaleX + 5, femaleShoulderY + 4); ctx.quadraticCurveTo(femaleX + 12 - armSw * 0.4, femaleShoulderY + 18, fArm2X, fArm2Y); ctx.stroke();
+                ctx.fillStyle = '#9d174d'; ctx.beginPath(); ctx.arc(fArm2X, fArm2Y + 1, 4, 0, Math.PI * 2); ctx.fill();
+              }
             }
           }
           for (const [legSw, lCol, bCol] of [[-sw, '#3f334d', '#6d3b47'], [sw, '#4c3d5e', '#884957']]) {
@@ -4296,6 +4508,10 @@
             ctx.fillStyle = 'rgba(244,114,133,0.5)'; ctx.beginPath(); ctx.ellipse(fHeadX + fHeadR * 0.44, fHeadY + 3.2, 3.8, 2.3, 0, 0, Math.PI * 2); ctx.fill();
             if (isKissing || isHugging) {
               ctx.strokeStyle = '#2b1d28'; ctx.lineWidth = 1.6; ctx.beginPath(); ctx.arc(fHeadX + fHeadR * 0.44, fHeadY - 1, 2.5, 0.1 * Math.PI, 0.9 * Math.PI); ctx.stroke();
+            } else if (state.animeStyle) {
+              ctx.fillStyle = '#31102f'; ctx.beginPath(); ctx.ellipse(fHeadX + fHeadR * 0.44, fHeadY - 1.5, 2.7, 3.6, 0, 0, Math.PI * 2); ctx.fill();
+              ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(fHeadX + fHeadR * 0.48, fHeadY - 2.8, 1.15, 0, Math.PI * 2); ctx.fill();
+              ctx.fillStyle = 'rgba(251,113,133,0.75)'; ctx.beginPath(); ctx.arc(fHeadX + fHeadR * 0.42, fHeadY - 0.1, 1.2, 0, Math.PI * 2); ctx.fill();
             } else {
               ctx.fillStyle = '#2b1d28'; ctx.beginPath(); ctx.arc(fHeadX + fHeadR * 0.44, fHeadY - 1.5, 2, 0, Math.PI * 2); ctx.fill();
             }
@@ -4326,7 +4542,7 @@
             ctx.drawImage(state.customImgF, fHeadX - sz * 0.5, fHeadY - sz * 0.72, sz, sz);
           }
 
-          ctx.fillStyle = pal.fScarf; ctx.beginPath(); ctx.roundRect(femaleX - 11, fCoatTopY - 1, 22, 8, 4); ctx.fill();
+          if (!isSummerFit) { ctx.fillStyle = pal.fScarf; ctx.beginPath(); ctx.roundRect(femaleX - 11, fCoatTopY - 1, 22, 8, 4); ctx.fill(); }
           ctx.restore();
         }
 
@@ -4335,12 +4551,28 @@
           ctx.save();
           const sw = Math.sin(phase + Math.PI) * 14 * strideAmp;
           if (!isKissing && !isHugging) {
-            ctx.strokeStyle = pal.mCoat2; ctx.lineWidth = 8.8; ctx.lineCap = 'round';
-            ctx.beginPath(); ctx.moveTo(maleX - 5 * mDir, maleShoulderY + 5); ctx.quadraticCurveTo(maleX - 12 * mDir, maleShoulderY + 19, mUmbHandX, mUmbHandY); ctx.stroke();
+            ctx.lineCap = 'round';
+            if (isSummerFit) {
+              ctx.strokeStyle = '#ffe2d1'; ctx.lineWidth = 7.4;
+              ctx.beginPath(); ctx.moveTo(maleX - 5 * mDir, maleShoulderY + 5); ctx.quadraticCurveTo(maleX - 12 * mDir, maleShoulderY + 19, mUmbHandX, mUmbHandY); ctx.stroke();
+              ctx.strokeStyle = pal.mCoat2; ctx.lineWidth = 9.2;
+              ctx.beginPath(); ctx.moveTo(maleX - 5 * mDir, maleShoulderY + 5); ctx.lineTo(maleX - 8 * mDir, maleShoulderY + 14); ctx.stroke();
+            } else {
+              ctx.strokeStyle = pal.mCoat2; ctx.lineWidth = 8.8;
+              ctx.beginPath(); ctx.moveTo(maleX - 5 * mDir, maleShoulderY + 5); ctx.quadraticCurveTo(maleX - 12 * mDir, maleShoulderY + 19, mUmbHandX, mUmbHandY); ctx.stroke();
+            }
           }
           if (showFemale && !isKissing && !isHugging) {
-            ctx.strokeStyle = pal.fCoat1; ctx.lineWidth = 8; ctx.lineCap = 'round';
-            ctx.beginPath(); ctx.moveTo(femaleX + 5, femaleShoulderY + 6); ctx.quadraticCurveTo((femaleX + mUmbHandX) * 0.5 + 2, femaleShoulderY + 21, mUmbHandX - 2, mUmbHandY + 3); ctx.stroke();
+            ctx.lineCap = 'round';
+            if (isSummerFit) {
+              ctx.strokeStyle = '#ffe2d1'; ctx.lineWidth = 7;
+              ctx.beginPath(); ctx.moveTo(femaleX + 5, femaleShoulderY + 6); ctx.quadraticCurveTo((femaleX + mUmbHandX) * 0.5 + 2, femaleShoulderY + 21, mUmbHandX - 2, mUmbHandY + 3); ctx.stroke();
+              ctx.strokeStyle = pal.fCoat1; ctx.lineWidth = 8.4;
+              ctx.beginPath(); ctx.moveTo(femaleX + 5, femaleShoulderY + 6); ctx.lineTo(femaleX + 10, femaleShoulderY + 15); ctx.stroke();
+            } else {
+              ctx.strokeStyle = pal.fCoat1; ctx.lineWidth = 8;
+              ctx.beginPath(); ctx.moveTo(femaleX + 5, femaleShoulderY + 6); ctx.quadraticCurveTo((femaleX + mUmbHandX) * 0.5 + 2, femaleShoulderY + 21, mUmbHandX - 2, mUmbHandY + 3); ctx.stroke();
+            }
             ctx.fillStyle = '#fde2d2'; ctx.beginPath(); ctx.arc(mUmbHandX - 1, mUmbHandY + 2, 4.8, 0, Math.PI * 2); ctx.fill();
           }
           for (const [legSw, pCol, bCol] of [[-sw, '#1e293b', '#272030'], [sw, '#29384d', '#352b40']]) {
@@ -4363,14 +4595,31 @@
             ctx.fillStyle = '#b45309'; ctx.beginPath(); ctx.arc(femaleX - 4, femaleShoulderY + 18, 4.4, 0, Math.PI * 2); ctx.fill();
           } else {
             const armSw = Math.sin(phase) * 10 * strideAmp, hx = maleX + 9 + armSw, hy = maleShoulderY + 33;
-            ctx.strokeStyle = pal.mCoat1; ctx.lineWidth = 9; ctx.lineCap = 'round';
-            ctx.beginPath(); ctx.moveTo(maleX + 3, maleShoulderY + 6); ctx.quadraticCurveTo(maleX + 8 + armSw * 0.5, maleShoulderY + 20, hx, hy); ctx.stroke();
-            ctx.fillStyle = '#b45309'; ctx.beginPath(); ctx.arc(hx, hy, 4.5, 0, Math.PI * 2); ctx.fill();
+            ctx.lineCap = 'round';
+            if (isSummerFit) {
+              ctx.strokeStyle = '#ffe0ce'; ctx.lineWidth = 7.4;
+              ctx.beginPath(); ctx.moveTo(maleX + 3, maleShoulderY + 6); ctx.quadraticCurveTo(maleX + 8 + armSw * 0.5, maleShoulderY + 20, hx, hy); ctx.stroke();
+              ctx.strokeStyle = pal.mCoat1; ctx.lineWidth = 9.2;
+              ctx.beginPath(); ctx.moveTo(maleX + 3, maleShoulderY + 6); ctx.lineTo(maleX + 6 + armSw * 0.25, maleShoulderY + 15); ctx.stroke();
+              ctx.fillStyle = '#ffe0ce'; ctx.beginPath(); ctx.arc(hx, hy, 4.2, 0, Math.PI * 2); ctx.fill();
+            } else {
+              ctx.strokeStyle = pal.mCoat1; ctx.lineWidth = 9;
+              ctx.beginPath(); ctx.moveTo(maleX + 3, maleShoulderY + 6); ctx.quadraticCurveTo(maleX + 8 + armSw * 0.5, maleShoulderY + 20, hx, hy); ctx.stroke();
+              ctx.fillStyle = '#b45309'; ctx.beginPath(); ctx.arc(hx, hy, 4.5, 0, Math.PI * 2); ctx.fill();
+            }
             if (!isBoth && !state.useUmbrella) {
               const lhx = maleX - 11 - armSw, lhy = maleShoulderY + 32;
-              ctx.strokeStyle = pal.mCoat1; ctx.lineWidth = 9; ctx.lineCap = 'round';
-              ctx.beginPath(); ctx.moveTo(maleX - 5, maleShoulderY + 6); ctx.quadraticCurveTo(maleX - 10 - armSw * 0.5, maleShoulderY + 20, lhx, lhy); ctx.stroke();
-              ctx.fillStyle = '#b45309'; ctx.beginPath(); ctx.arc(lhx, lhy, 4.5, 0, Math.PI * 2); ctx.fill();
+              if (isSummerFit) {
+                ctx.strokeStyle = '#ffe0ce'; ctx.lineWidth = 7.4;
+                ctx.beginPath(); ctx.moveTo(maleX - 5, maleShoulderY + 6); ctx.quadraticCurveTo(maleX - 10 - armSw * 0.5, maleShoulderY + 20, lhx, lhy); ctx.stroke();
+                ctx.strokeStyle = pal.mCoat1; ctx.lineWidth = 9.2;
+                ctx.beginPath(); ctx.moveTo(maleX - 5, maleShoulderY + 6); ctx.lineTo(maleX - 8 - armSw * 0.25, maleShoulderY + 15); ctx.stroke();
+                ctx.fillStyle = '#ffe0ce'; ctx.beginPath(); ctx.arc(lhx, lhy, 4.2, 0, Math.PI * 2); ctx.fill();
+              } else {
+                ctx.strokeStyle = pal.mCoat1; ctx.lineWidth = 9;
+                ctx.beginPath(); ctx.moveTo(maleX - 5, maleShoulderY + 6); ctx.quadraticCurveTo(maleX - 10 - armSw * 0.5, maleShoulderY + 20, lhx, lhy); ctx.stroke();
+                ctx.fillStyle = '#b45309'; ctx.beginPath(); ctx.arc(lhx, lhy, 4.5, 0, Math.PI * 2); ctx.fill();
+              }
             }
           }
 
@@ -4383,6 +4632,10 @@
             ctx.fillStyle = 'rgba(244,114,133,0.4)'; ctx.beginPath(); ctx.ellipse(mFaceX + mDir * mHeadR * 0.44, mHeadY + 3.4, 3.4, 2, 0, 0, Math.PI * 2); ctx.fill();
             if (isKissing || isHugging) {
               ctx.strokeStyle = '#1f1924'; ctx.lineWidth = 1.6; ctx.beginPath(); ctx.arc(mFaceX + mDir * mHeadR * 0.44, mHeadY - 1.2, 2.5, 0.1 * Math.PI, 0.9 * Math.PI); ctx.stroke();
+            } else if (state.animeStyle) {
+              ctx.fillStyle = '#1e1b4b'; ctx.beginPath(); ctx.ellipse(mFaceX + mDir * mHeadR * 0.46, mHeadY - 1.5, 2.5, 3.3, 0, 0, Math.PI * 2); ctx.fill();
+              ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(mFaceX + mDir * mHeadR * 0.5, mHeadY - 2.7, 1.1, 0, Math.PI * 2); ctx.fill();
+              ctx.fillStyle = 'rgba(56,189,248,0.75)'; ctx.beginPath(); ctx.arc(mFaceX + mDir * mHeadR * 0.44, mHeadY - 0.2, 1.1, 0, Math.PI * 2); ctx.fill();
             } else {
               ctx.fillStyle = '#1f1924'; ctx.beginPath(); ctx.arc(mFaceX + mDir * mHeadR * 0.46, mHeadY - 1.5, 2, 0, Math.PI * 2); ctx.fill();
             }
@@ -4433,13 +4686,13 @@
             ctx.drawImage(state.customImgM, mFaceX - sz * 0.5, mHeadY - sz * 0.72, sz, sz);
           }
 
-          ctx.fillStyle = pal.mScarf; ctx.beginPath(); ctx.roundRect(maleX - 12, mCoatTopY - 1, 24, 8.5, 4); ctx.fill();
+          if (!isSummerFit) { ctx.fillStyle = pal.mScarf; ctx.beginPath(); ctx.roundRect(maleX - 12, mCoatTopY - 1, 24, 8.5, 4); ctx.fill(); }
           ctx.restore();
         }
 
         if (isKissing || isHugging) {
           const s = 7.5 * (1 + Math.sin(performance.now() * 0.006) * 0.14);
-          ctx.save(); ctx.fillStyle = '#fb7185'; ctx.shadowColor = '#f43f5e'; ctx.shadowBlur = 10;
+          ctx.save(); ctx.fillStyle = '#fb7185'; if (perfTier > 1) { ctx.shadowColor = '#f43f5e'; ctx.shadowBlur = 10; }
           drawHeartShape(centerX, Math.min(fHeadY - fHeadR, mHeadY - mHeadR) - 16, s); ctx.restore();
         }
 
@@ -4450,7 +4703,7 @@
         const umbActive = Boolean(state.useUmbrella && (showMale || showFemale));
         if (umbActive) drawUmbrellaCanopy(umbX, umbCY, umbR, isKissing || isHugging ? topCrown - 4 : umbHandY + 4, umbTopY, !isKissing && !isHugging);
 
-        const isCold = state.mapMode !== 'tet' || state.weather === 'snow' || state.weather === 'snow_rain';
+        const isCold = !isSummerFit && state.seasonMode !== 'summer' && state.mapMode !== 'beach' && (state.mapMode !== 'tet' || state.weather === 'snow' || state.weather === 'snow_rain');
         const bInt = state.speedMode === 'fast' ? 1.4 : 2.2;
         state.breathTimerFemale += dt; state.breathTimerMale += dt;
         const addPuff = (x, y, dx) => {
@@ -4482,11 +4735,11 @@
         const dt = Math.min(0.033, Math.max(0.001, rawDt)); state.lastTime = now;
         if (perfMode === 'auto' && perfTier > 0 && rawDt > 0.036 && rawDt < 0.25) {
           slowFrameCount++;
-          if (slowFrameCount > 36) { perfTier--; slowFrameCount = 0; syncPerfClass(); resizeCanvas(); }
+          if (slowFrameCount > 36) { perfTier--; slowFrameCount = 0; syncPerfClass(); resizeCanvas(true); }
         } else if (slowFrameCount > 0) {
           slowFrameCount--;
         }
-        const w = canvas.clientWidth, h = canvas.clientHeight;
+        const w = viewW || canvas.clientWidth, h = viewH || canvas.clientHeight;
         if (!w || !h) { requestAnimationFrame(render); return; }
 
         const groundY = h * 0.85;
@@ -4620,7 +4873,7 @@
         // 24. Glowing Sky Name Signature
         if (state.skySignText) {
           ctx.save(); ctx.font = '700 18px system-ui'; ctx.textAlign = 'center';
-          ctx.fillStyle = '#fef08a'; ctx.shadowColor = '#f59e0b'; ctx.shadowBlur = 12;
+          ctx.fillStyle = '#fef08a'; if (perfTier > 1) { ctx.shadowColor = '#f59e0b'; ctx.shadowBlur = 12; }
           ctx.fillText(`✨ ${state.skySignText} ✨`, w * 0.5, Math.min(h * 0.28, 118));
           ctx.restore();
         }
@@ -5351,12 +5604,12 @@
           ctx.globalAlpha = Math.min(1, state.skyTextTimer * 0.9);
           ctx.font = 'bold 22px system-ui';
           ctx.textAlign = 'center';
-          if (perfTier > 0) { ctx.shadowColor = '#fb7185'; ctx.shadowBlur = 16; }
+          if (perfTier > 1) { ctx.shadowColor = '#fb7185'; ctx.shadowBlur = 16; }
           ctx.fillStyle = '#fde047';
           ctx.fillText(state.skyText || '', w * 0.5, h * 0.24 + Math.sin(tS * 2) * 3);
           ctx.restore();
         }
-        if (state.mapMode === 'winter' || state.mapMode === 'aurora' || state.mapMode === 'galaxy' || state.mapMode === 'meteor') {
+        if (state.mapMode === 'park' || state.mapMode === 'aurora_map' || state.mapMode === 'planets' || state.mapMode === 'meteor') {
           ctx.save();
           const pts = [[0.18,0.16],[0.24,0.12],[0.31,0.15],[0.36,0.11],[0.42,0.17],[0.35,0.22],[0.26,0.21]];
           ctx.strokeStyle = 'rgba(186,230,253,0.24)';
@@ -5439,7 +5692,6 @@
         return asmrOn;
       };
 
-      const esc = (s) => String(s || '').replace(/[<>]/g, '');
       const proActions = {
         mood: () => {
           const list = JSON.parse(safeGet('pro_moods') || '[]');
