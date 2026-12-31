@@ -467,7 +467,7 @@
       <!-- Top Floating HUD -->
       <div class="top-hud">
         <div class="brand">
-          <div class="brand-icon">❄</div>
+          <a href="index.html" class="brand-icon" title="Về trang chủ" style="text-decoration:none">🏠</a>
           <div>
             <div class="brand-title">Chiều Đông & Giao Thừa 2D</div>
             <div id="diffBadge" class="brand-sub">Bạn nam cao hơn Bạn nữ 9 cm</div>
@@ -5062,7 +5062,19 @@
           for (let rx = 18; rx < w; rx += 36) { ctx.moveTo(rx, groundY - 27); ctx.lineTo(rx, groundY - 5); }
           ctx.stroke();
         } else {
-          const hillCol = state.seasonMode === 'spring' ? '#86b38b' : (state.seasonMode === 'summer' ? '#4d9b5d' : (state.seasonMode === 'autumn' ? '#c27a48' : (isWarmTet ? '#6b364e' : '#f2d3d2')));
+          let hillCol = '#f2d3d2';
+          if (state.mapMode === 'hoian') hillCol = '#2a1834';
+          else if (state.mapMode === 'cafe') hillCol = '#1e1633';
+          else if (state.mapMode === 'dalat') hillCol = '#1b3b36';
+          else if (state.mapMode === 'sakura' || state.mapMode === 'tokyo') hillCol = '#84a98c';
+          else if (state.mapMode === 'paris' || state.mapMode === 'ferris') hillCol = '#4a2040';
+          else if (state.mapMode === 'seoul' || state.mapMode === 'ny') hillCol = '#1e293b';
+          else if (state.mapMode === 'meteor' || state.mapMode === 'planets' || state.mapMode === 'aurora_map') hillCol = '#0f172a';
+          else if (state.mapMode === 'pixel') hillCol = '#312e81';
+          else if (state.seasonMode === 'spring') hillCol = '#86b38b';
+          else if (state.seasonMode === 'summer') hillCol = '#4d9b5d';
+          else if (state.seasonMode === 'autumn') hillCol = '#c27a48';
+          else if (isWarmTet) hillCol = '#6b364e';
           ctx.fillStyle = hillCol;
           ctx.beginPath(); ctx.moveTo(0, groundY);
           for (let x = 0; x <= w + 20; x += 20) ctx.lineTo(x, groundY - 28 - Math.cos((x + state.worldOffset * 0.55) * 0.017) * 7);
@@ -5255,7 +5267,19 @@
         const pg = ctx.createLinearGradient(0, groundY - 8, 0, h);
         if (isFW) { pg.addColorStop(0, '#473c66'); pg.addColorStop(1, '#2a2244'); }
         else if (state.mapMode === 'beach') { pg.addColorStop(0, '#fde68a'); pg.addColorStop(1, '#d97706'); }
+        else if (state.mapMode === 'hoian') { pg.addColorStop(0, '#1e3a5f'); pg.addColorStop(0.32, '#172554'); pg.addColorStop(0.35, '#422006'); pg.addColorStop(1, '#271303'); }
+        else if (state.mapMode === 'cafe') { pg.addColorStop(0, '#332744'); pg.addColorStop(1, '#1a1426'); }
+        else if (state.mapMode === 'dalat') { pg.addColorStop(0, '#3f6212'); pg.addColorStop(1, '#1a2e05'); }
+        else if (state.mapMode === 'sakura' || state.mapMode === 'tokyo') { pg.addColorStop(0, '#fbcfe8'); pg.addColorStop(1, '#c08497'); }
+        else if (state.mapMode === 'paris' || state.mapMode === 'ferris') { pg.addColorStop(0, '#4c355c'); pg.addColorStop(1, '#271b33'); }
+        else if (state.mapMode === 'seoul' || state.mapMode === 'ny') { pg.addColorStop(0, '#334155'); pg.addColorStop(1, '#0f172a'); }
+        else if (state.mapMode === 'pixel') { pg.addColorStop(0, '#22c55e'); pg.addColorStop(0.25, '#15803d'); pg.addColorStop(0.26, '#78350f'); pg.addColorStop(1, '#451a03'); }
+        else if (state.mapMode === 'meteor' || state.mapMode === 'planets') { pg.addColorStop(0, '#1e1b4b'); pg.addColorStop(1, '#090d16'); }
+        else if (state.mapMode === 'aurora_map') { pg.addColorStop(0, '#dbeafe'); pg.addColorStop(1, '#93c5fd'); }
         else if (isWarmTet) { pg.addColorStop(0, '#8c5358'); pg.addColorStop(1, '#4a2936'); }
+        else if (state.seasonMode === 'spring') { pg.addColorStop(0, '#bbf7d0'); pg.addColorStop(1, '#65a30d'); }
+        else if (state.seasonMode === 'summer') { pg.addColorStop(0, '#86efac'); pg.addColorStop(1, '#15803d'); }
+        else if (state.seasonMode === 'autumn') { pg.addColorStop(0, '#fed7aa'); pg.addColorStop(1, '#b45309'); }
         else { pg.addColorStop(0, '#fff5f2'); pg.addColorStop(1, '#dcc2cf'); }
         ctx.fillStyle = pg; ctx.fillRect(0, groundY - 6, w, h - groundY + 6);
 
@@ -5419,12 +5443,7 @@
             ctx.beginPath(); ctx.ellipse(bx - 3, by, wing, 2.5, -0.4, 0, Math.PI * 2); ctx.ellipse(bx + 3, by, wing, 2.5, 0.4, 0, Math.PI * 2); ctx.fill();
           }
         }
-        // 11. Cold Winter Breath Puff
-        if (state.seasonMode === 'winter' && (tS % 4) < 1.2) {
-          const bp = (tS % 4) / 1.2;
-          ctx.fillStyle = `rgba(255,255,255,${(1 - bp) * 0.35})`;
-          ctx.beginPath(); ctx.arc(w * 0.5 + 18 + bp * 16, groundY - 82 - bp * 8, 4 + bp * 5, 0, Math.PI * 2); ctx.fill();
-        }
+        // 11. Cold Winter Breath Puff (removed hardcoded circle; drawCouple already renders positioned character breath)
         // 17. Gentle Wind Streak
         if ((tS % 5) < 1.1) {
           const wp = (tS % 5) / 1.1, wy = h * 0.35;
@@ -5547,16 +5566,7 @@
           ctx.restore();
         }
         // === 10 ROMANTIC & VISUAL POLISH EFFECTS ===
-        // 1. Far Parallax Ridge Silhouette
-        if (!isFW && perfTier > 0) {
-          ctx.save();
-          ctx.fillStyle = isNightAny ? 'rgba(15,23,42,0.32)' : 'rgba(91,33,182,0.09)';
-          const pOff = (state.worldOffset * 0.15) % w;
-          ctx.beginPath(); ctx.moveTo(0, groundY - 40);
-          for (let x = 0; x <= w + 40; x += 40) ctx.lineTo(x, groundY - 72 - Math.sin((x + pOff) * 0.008) * 16);
-          ctx.lineTo(w, groundY - 40); ctx.closePath(); ctx.fill();
-          ctx.restore();
-        }
+        // 1. Far Parallax Ridge Silhouette (removed from foreground so it never overlays characters)
         // 2. Warm Night Lamp & Window Glow
         if (isNightAny && perfTier > 0) {
           const ng = ctx.createRadialGradient(w * 0.5, groundY - 45, 20, w * 0.5, groundY - 45, w * 0.45);
