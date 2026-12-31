@@ -3588,8 +3588,11 @@
         if (showHandle) {
           ctx.strokeStyle = '#92400e';
           ctx.lineWidth = 3.2;
+          ctx.lineCap = 'round';
           ctx.beginPath();
-          ctx.arc(umbX - 4.2, shaftStartY + 2, 4.2, 0, Math.PI);
+          ctx.moveTo(umbX, shaftStartY - 5);
+          ctx.lineTo(umbX, shaftStartY);
+          ctx.arc(umbX - 4.2, shaftStartY, 4.2, 0, Math.PI);
           ctx.stroke();
         }
 
