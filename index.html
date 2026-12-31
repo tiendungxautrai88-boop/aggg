@@ -64,6 +64,9 @@
     .relative { position: relative; }
     .absolute { position: absolute; }
     .fixed { position: fixed; }
+    .sticky { position: sticky; }
+    html.scroll-smooth { scroll-behavior: smooth; }
+    ::selection { background: rgba(244, 63, 94, 0.38); color: #fff; }
     .inset-0 { inset: 0; }
     .top-0 { top: 0; } .top-2 { top: 0.5rem; } .top-3 { top: 0.75rem; }
     .right-0 { right: 0; } .right-2 { right: 0.5rem; } .right-4 { right: 1rem; }
@@ -91,6 +94,7 @@
     .max-w-\[330px\] { max-width: 440px; }
     .max-w-\[430px\] { max-width: min(96vw, 580px); }
     .h-\[2px\] { height: 2px; }
+    .h-11 { height: 2.75rem; }
     .h-12 { height: 3rem; }
     .h-32 { height: 8rem; }
     .h-full { height: 100%; }
@@ -150,6 +154,8 @@
     .bg-sky-400\/20 { background-color: rgba(56,189,248,0.2); }
     .bg-rose-400\/20 { background-color: rgba(251,113,133,0.2); }
     .bg-\[\#0c0818\]\/80 { background-color: rgba(12,8,24,0.82); }
+    .bg-\[\#0c0818\]\/85 { background-color: rgba(12,8,24,0.86); }
+    .bg-\[\#0c0818\]\/90 { background-color: rgba(12,8,24,0.92); }
     .bg-\[\#0c0818\]\/95 { background-color: rgba(12,8,24,0.95); }
     .bg-\[\#0e0a1d\]\/90 { background-color: rgba(14,10,29,0.92); }
     .bg-\[\#120d24\] { background-color: #120d24; }
@@ -164,8 +170,18 @@
     .shadow-2xl { box-shadow: 0 25px 50px -12px rgba(0,0,0,0.65); }
 
     .text-center { text-align: center; }
+    .text-\[9px\] { font-size: 9px; }
     .text-\[10px\] { font-size: 10px; }
     .text-\[11px\] { font-size: 11px; }
+    .text-\[24px\] { font-size: 24px; }
+    .leading-\[1\.24\] { line-height: 1.24; }
+    .tracking-\[-0\.02em\] { letter-spacing: -0.02em; }
+    .hover\:text-white:hover { color: #FFFFFF; }
+    .placeholder-slate-400::placeholder { color: #94A3B8; }
+    .focus\:outline-none:focus { outline: none; }
+    .focus\:border-rose-400:focus { border-color: #FB7185; }
+    .focus\:border-sky-400:focus { border-color: #38BDF8; }
+    .focus\:border-amber-400:focus { border-color: #FBBF24; }
     .text-xs { font-size: 0.75rem; line-height: 1rem; }
     .text-sm { font-size: 0.875rem; line-height: 1.25rem; }
     .text-base { font-size: 1rem; line-height: 1.5rem; }
@@ -1608,10 +1624,8 @@
 
         function update() {
           const y = window.scrollY;
-          header.classList.toggle('bg-[#0c0818]/85', y > 40);
-          header.classList.toggle('backdrop-blur-xl', y > 40);
-          header.classList.toggle('border-white/10', y > 40);
-          header.classList.toggle('border-transparent', y <= 40);
+          header.classList.toggle('bg-[#0c0818]/95', y > 24);
+          header.classList.toggle('bg-[#0c0818]/90', y <= 24);
 
           const maxS = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
           bar.style.width = `${Math.min(100, Math.max(0, (y / maxS) * 100)).toFixed(1)}%`;
