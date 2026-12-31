@@ -4461,33 +4461,19 @@
           ctx.fillStyle = '#9e2a2b'; ctx.beginPath(); ctx.roundRect(fHeadX - fHeadR - 3, fHeadY - 2, fHeadR * 1.35, fHeadR * 1.65, 9); ctx.fill();
           if (!isHugging && !isKissing) {
             const armSw = -Math.sin(phase) * 9 * strideAmp;
-            const fArmX = femaleX - 14 + armSw, fArmY = femaleShoulderY + 29;
+            const fArmX = !isBoth && !state.useUmbrella ? femaleX + 12 - armSw : femaleX - 13 + (state.useUmbrella && !isBoth ? armSw * 0.55 : armSw);
+            const fArmY = femaleShoulderY + 29;
             ctx.lineCap = 'round';
             if (isSummerFit) {
               ctx.strokeStyle = '#ffe2d1'; ctx.lineWidth = 6.8;
-              ctx.beginPath(); ctx.moveTo(femaleX - 4, femaleShoulderY + 4); ctx.quadraticCurveTo(femaleX - 12 + armSw * 0.4, femaleShoulderY + 18, fArmX, fArmY); ctx.stroke();
+              ctx.beginPath(); ctx.moveTo(femaleX - 2, femaleShoulderY + 4); ctx.quadraticCurveTo((femaleX + fArmX) * 0.5, femaleShoulderY + 18, fArmX, fArmY); ctx.stroke();
               ctx.strokeStyle = pal.fCoat2; ctx.lineWidth = 8.4;
-              ctx.beginPath(); ctx.moveTo(femaleX - 4, femaleShoulderY + 4); ctx.lineTo(femaleX - 9 + armSw * 0.25, femaleShoulderY + 15); ctx.stroke();
+              ctx.beginPath(); ctx.moveTo(femaleX - 2, femaleShoulderY + 4); ctx.lineTo(femaleX + (fArmX - femaleX) * 0.35, femaleShoulderY + 14); ctx.stroke();
               ctx.fillStyle = '#ffe2d1'; ctx.beginPath(); ctx.arc(fArmX, fArmY + 1, 3.8, 0, Math.PI * 2); ctx.fill();
             } else {
               ctx.strokeStyle = pal.fCoat2; ctx.lineWidth = 7.8;
-              ctx.beginPath(); ctx.moveTo(femaleX - 4, femaleShoulderY + 4); ctx.quadraticCurveTo(femaleX - 12 + armSw * 0.4, femaleShoulderY + 18, fArmX, fArmY); ctx.stroke();
+              ctx.beginPath(); ctx.moveTo(femaleX - 2, femaleShoulderY + 4); ctx.quadraticCurveTo((femaleX + fArmX) * 0.5, femaleShoulderY + 18, fArmX, fArmY); ctx.stroke();
               ctx.fillStyle = '#9d174d'; ctx.beginPath(); ctx.arc(fArmX, fArmY + 1, 4, 0, Math.PI * 2); ctx.fill();
-            }
-            if (!isBoth && !state.useUmbrella) {
-              const fArm2X = femaleX + 13 - armSw;
-              const fArm2Y = femaleShoulderY + 29;
-              if (isSummerFit) {
-                ctx.strokeStyle = '#ffe2d1'; ctx.lineWidth = 6.8;
-                ctx.beginPath(); ctx.moveTo(femaleX + 5, femaleShoulderY + 4); ctx.quadraticCurveTo(femaleX + 11, femaleShoulderY + 18, fArm2X, fArm2Y); ctx.stroke();
-                ctx.strokeStyle = pal.fCoat1; ctx.lineWidth = 8.2;
-                ctx.beginPath(); ctx.moveTo(femaleX + 5, femaleShoulderY + 4); ctx.lineTo(femaleX + 9, femaleShoulderY + 13); ctx.stroke();
-                ctx.fillStyle = '#ffe2d1'; ctx.beginPath(); ctx.arc(fArm2X, fArm2Y + 1, 3.8, 0, Math.PI * 2); ctx.fill();
-              } else {
-                ctx.strokeStyle = pal.fCoat1; ctx.lineWidth = 7.6;
-                ctx.beginPath(); ctx.moveTo(femaleX + 5, femaleShoulderY + 4); ctx.quadraticCurveTo(femaleX + 11, femaleShoulderY + 18, fArm2X, fArm2Y); ctx.stroke();
-                ctx.fillStyle = '#9d174d'; ctx.beginPath(); ctx.arc(fArm2X, fArm2Y + 1, 4, 0, Math.PI * 2); ctx.fill();
-              }
             }
           }
           for (const [legSw, lCol, bCol] of [[-sw, '#3f334d', '#6d3b47'], [sw, '#4c3d5e', '#884957']]) {
@@ -4546,24 +4532,57 @@
             ctx.drawImage(state.customImgF, fHeadX - sz * 0.5, fHeadY - sz * 0.72, sz, sz);
           }
 
+          if (!isBoth && !state.useUmbrella && !isHugging && !isKissing) {
+            const armSwF = Math.sin(phase) * 9 * strideAmp;
+            const fx2 = femaleX - 2 + armSwF, fy2 = femaleShoulderY + 29;
+            ctx.lineCap = 'round';
+            if (isSummerFit) {
+              ctx.strokeStyle = '#ffe2d1'; ctx.lineWidth = 6.8;
+              ctx.beginPath(); ctx.moveTo(femaleX - 1, femaleShoulderY + 5); ctx.quadraticCurveTo(femaleX - 2 + armSwF * 0.5, femaleShoulderY + 18, fx2, fy2); ctx.stroke();
+              ctx.strokeStyle = pal.fCoat1; ctx.lineWidth = 8.4;
+              ctx.beginPath(); ctx.moveTo(femaleX - 1, femaleShoulderY + 5); ctx.lineTo(femaleX - 1 + armSwF * 0.25, femaleShoulderY + 14); ctx.stroke();
+              ctx.fillStyle = '#ffe2d1'; ctx.beginPath(); ctx.arc(fx2, fy2 + 1, 3.8, 0, Math.PI * 2); ctx.fill();
+            } else {
+              ctx.strokeStyle = pal.fCoat1; ctx.lineWidth = 7.8;
+              ctx.beginPath(); ctx.moveTo(femaleX - 1, femaleShoulderY + 5); ctx.quadraticCurveTo(femaleX - 2 + armSwF * 0.5, femaleShoulderY + 18, fx2, fy2); ctx.stroke();
+              ctx.fillStyle = '#9d174d'; ctx.beginPath(); ctx.arc(fx2, fy2 + 1, 4, 0, Math.PI * 2); ctx.fill();
+            }
+          }
           if (!isSummerFit) { ctx.fillStyle = pal.fScarf; ctx.beginPath(); ctx.roundRect(femaleX - 11, fCoatTopY - 1, 22, 8, 4); ctx.fill(); }
           ctx.restore();
         }
 
-        const mUmbHandX = isBoth ? (femaleX + maleX) * 0.5 + 2 : maleX + 16, mUmbHandY = maleShoulderY + 15;
+        const mUmbHandX = isBoth ? (femaleX + maleX) * 0.5 + 2 : maleX + 15, mUmbHandY = maleShoulderY + 16;
         if (showMale) {
           ctx.save();
           const sw = Math.sin(phase + Math.PI) * 14 * strideAmp;
+          const mArmSw = Math.sin(phase) * 10 * strideAmp;
           if (!isKissing && !isHugging) {
             ctx.lineCap = 'round';
-            if (isSummerFit) {
-              ctx.strokeStyle = '#ffe2d1'; ctx.lineWidth = 7.4;
-              ctx.beginPath(); ctx.moveTo(maleX - 5 * mDir, maleShoulderY + 5); ctx.quadraticCurveTo(maleX - 12 * mDir, maleShoulderY + 19, mUmbHandX, mUmbHandY); ctx.stroke();
-              ctx.strokeStyle = pal.mCoat2; ctx.lineWidth = 9.2;
-              ctx.beginPath(); ctx.moveTo(maleX - 5 * mDir, maleShoulderY + 5); ctx.lineTo(maleX - 8 * mDir, maleShoulderY + 14); ctx.stroke();
+            if (isBoth) {
+              if (isSummerFit) {
+                ctx.strokeStyle = '#ffe2d1'; ctx.lineWidth = 7.4;
+                ctx.beginPath(); ctx.moveTo(maleX - 5 * mDir, maleShoulderY + 5); ctx.quadraticCurveTo(maleX - 12 * mDir, maleShoulderY + 19, mUmbHandX, mUmbHandY); ctx.stroke();
+                ctx.strokeStyle = pal.mCoat2; ctx.lineWidth = 9.2;
+                ctx.beginPath(); ctx.moveTo(maleX - 5 * mDir, maleShoulderY + 5); ctx.lineTo(maleX - 8 * mDir, maleShoulderY + 14); ctx.stroke();
+              } else {
+                ctx.strokeStyle = pal.mCoat2; ctx.lineWidth = 8.8;
+                ctx.beginPath(); ctx.moveTo(maleX - 5 * mDir, maleShoulderY + 5); ctx.quadraticCurveTo(maleX - 12 * mDir, maleShoulderY + 19, mUmbHandX, mUmbHandY); ctx.stroke();
+              }
             } else {
-              ctx.strokeStyle = pal.mCoat2; ctx.lineWidth = 8.8;
-              ctx.beginPath(); ctx.moveTo(maleX - 5 * mDir, maleShoulderY + 5); ctx.quadraticCurveTo(maleX - 12 * mDir, maleShoulderY + 19, mUmbHandX, mUmbHandY); ctx.stroke();
+              const lhx = state.useUmbrella ? maleX - 12 - mArmSw * 0.55 : maleX + 12 - mArmSw;
+              const lhy = maleShoulderY + 31;
+              if (isSummerFit) {
+                ctx.strokeStyle = '#ffe0ce'; ctx.lineWidth = 7.2;
+                ctx.beginPath(); ctx.moveTo(maleX - 1, maleShoulderY + 6); ctx.quadraticCurveTo((maleX + lhx) * 0.5, maleShoulderY + 19, lhx, lhy); ctx.stroke();
+                ctx.strokeStyle = pal.mCoat2; ctx.lineWidth = 9;
+                ctx.beginPath(); ctx.moveTo(maleX - 1, maleShoulderY + 6); ctx.lineTo(maleX + (lhx - maleX) * 0.35, maleShoulderY + 15); ctx.stroke();
+                ctx.fillStyle = '#ffe0ce'; ctx.beginPath(); ctx.arc(lhx, lhy, 4.1, 0, Math.PI * 2); ctx.fill();
+              } else {
+                ctx.strokeStyle = pal.mCoat2; ctx.lineWidth = 8.6;
+                ctx.beginPath(); ctx.moveTo(maleX - 1, maleShoulderY + 6); ctx.quadraticCurveTo((maleX + lhx) * 0.5, maleShoulderY + 19, lhx, lhy); ctx.stroke();
+                ctx.fillStyle = '#9a3412'; ctx.beginPath(); ctx.arc(lhx, lhy, 4.3, 0, Math.PI * 2); ctx.fill();
+              }
             }
           }
           if (showFemale && !isKissing && !isHugging) {
@@ -4597,36 +4616,20 @@
             ctx.strokeStyle = pal.fCoat1; ctx.lineWidth = 7.8; ctx.beginPath(); ctx.moveTo(femaleX + 4, femaleShoulderY + 7); ctx.quadraticCurveTo(centerX, femaleShoulderY + 16, maleX - 2, maleShoulderY + 14); ctx.stroke();
             ctx.strokeStyle = pal.mCoat1; ctx.lineWidth = 8.8; ctx.beginPath(); ctx.moveTo(maleX - 2, maleShoulderY + 7); ctx.quadraticCurveTo(centerX + 1, maleShoulderY + 20, femaleX - 3, femaleShoulderY + 18); ctx.stroke();
             ctx.fillStyle = '#b45309'; ctx.beginPath(); ctx.arc(femaleX - 4, femaleShoulderY + 18, 4.4, 0, Math.PI * 2); ctx.fill();
-          } else {
-            const armSw = Math.sin(phase) * 10 * strideAmp;
-            const holdSoloUmb = !isBoth && state.useUmbrella;
-            const hx = holdSoloUmb ? mUmbHandX : maleX + 9 + armSw;
-            const hy = holdSoloUmb ? mUmbHandY : maleShoulderY + 33;
+          } else if (isBoth || !state.useUmbrella) {
+            const hx = (isBoth ? maleX + 9 : maleX - 1) + mArmSw, hy = maleShoulderY + 32;
+            const shX = isBoth ? maleX + 3 : maleX - 1;
             ctx.lineCap = 'round';
             if (isSummerFit) {
               ctx.strokeStyle = '#ffe0ce'; ctx.lineWidth = 7.4;
-              ctx.beginPath(); ctx.moveTo(maleX + 3, maleShoulderY + 6); ctx.quadraticCurveTo(maleX + 8 + (holdSoloUmb ? 2 : armSw * 0.5), maleShoulderY + (holdSoloUmb ? 14 : 20), hx, hy); ctx.stroke();
+              ctx.beginPath(); ctx.moveTo(shX, maleShoulderY + 6); ctx.quadraticCurveTo(shX + mArmSw * 0.5, maleShoulderY + 20, hx, hy); ctx.stroke();
               ctx.strokeStyle = pal.mCoat1; ctx.lineWidth = 9.2;
-              ctx.beginPath(); ctx.moveTo(maleX + 3, maleShoulderY + 6); ctx.lineTo(maleX + 6 + (holdSoloUmb ? 2 : armSw * 0.25), maleShoulderY + 14); ctx.stroke();
+              ctx.beginPath(); ctx.moveTo(shX, maleShoulderY + 6); ctx.lineTo(shX + mArmSw * 0.25, maleShoulderY + 15); ctx.stroke();
               ctx.fillStyle = '#ffe0ce'; ctx.beginPath(); ctx.arc(hx, hy, 4.2, 0, Math.PI * 2); ctx.fill();
             } else {
               ctx.strokeStyle = pal.mCoat1; ctx.lineWidth = 9;
-              ctx.beginPath(); ctx.moveTo(maleX + 3, maleShoulderY + 6); ctx.quadraticCurveTo(maleX + 8 + (holdSoloUmb ? 2 : armSw * 0.5), maleShoulderY + (holdSoloUmb ? 14 : 20), hx, hy); ctx.stroke();
+              ctx.beginPath(); ctx.moveTo(shX, maleShoulderY + 6); ctx.quadraticCurveTo(shX + mArmSw * 0.5, maleShoulderY + 20, hx, hy); ctx.stroke();
               ctx.fillStyle = '#b45309'; ctx.beginPath(); ctx.arc(hx, hy, 4.5, 0, Math.PI * 2); ctx.fill();
-            }
-            if (!isBoth) {
-              const lhx = maleX - 11 - armSw, lhy = maleShoulderY + 32;
-              if (isSummerFit) {
-                ctx.strokeStyle = '#ffe0ce'; ctx.lineWidth = 7.4;
-                ctx.beginPath(); ctx.moveTo(maleX - 5, maleShoulderY + 6); ctx.quadraticCurveTo(maleX - 10 - armSw * 0.5, maleShoulderY + 20, lhx, lhy); ctx.stroke();
-                ctx.strokeStyle = pal.mCoat1; ctx.lineWidth = 9.2;
-                ctx.beginPath(); ctx.moveTo(maleX - 5, maleShoulderY + 6); ctx.lineTo(maleX - 8 - armSw * 0.25, maleShoulderY + 15); ctx.stroke();
-                ctx.fillStyle = '#ffe0ce'; ctx.beginPath(); ctx.arc(lhx, lhy, 4.2, 0, Math.PI * 2); ctx.fill();
-              } else {
-                ctx.strokeStyle = pal.mCoat1; ctx.lineWidth = 9;
-                ctx.beginPath(); ctx.moveTo(maleX - 5, maleShoulderY + 6); ctx.quadraticCurveTo(maleX - 10 - armSw * 0.5, maleShoulderY + 20, lhx, lhy); ctx.stroke();
-                ctx.fillStyle = '#b45309'; ctx.beginPath(); ctx.arc(lhx, lhy, 4.5, 0, Math.PI * 2); ctx.fill();
-              }
             }
           }
 
@@ -4703,24 +4706,40 @@
           drawHeartShape(centerX, Math.min(fHeadY - fHeadR, mHeadY - mHeadR) - 16, s); ctx.restore();
         }
 
-        const umbX = isBoth ? centerX : (showMale ? maleX + 16 : femaleX + 16);
-        const umbHandY = showMale ? mUmbHandY : femaleShoulderY + 14;
+        const umbX = isBoth ? centerX : (showMale ? maleX + 15 : femaleX + 15);
+        const umbHandY = showMale ? mUmbHandY : femaleShoulderY + 15;
         const topCrown = Math.min(showFemale ? fHeadY - fHeadR : 9999, showMale ? mHeadY - mHeadR : 9999);
         const umbTopY = topCrown - 42, umbR = 84, umbCY = umbTopY + 25;
         const umbActive = Boolean(state.useUmbrella && (showMale || showFemale));
         if (umbActive) drawUmbrellaCanopy(umbX, umbCY, umbR, isKissing || isHugging ? topCrown - 4 : umbHandY + 4, umbTopY, !isKissing && !isHugging);
-        if (umbActive && !isBoth && showFemale) {
-          ctx.save(); ctx.lineCap = 'round';
-          if (isSummerFit) {
-            ctx.strokeStyle = '#ffe2d1'; ctx.lineWidth = 6.8;
-            ctx.beginPath(); ctx.moveTo(femaleX + 5, femaleShoulderY + 4); ctx.quadraticCurveTo(femaleX + 13, femaleShoulderY + 11, umbX, umbHandY); ctx.stroke();
-            ctx.strokeStyle = pal.fCoat1; ctx.lineWidth = 8.2;
-            ctx.beginPath(); ctx.moveTo(femaleX + 5, femaleShoulderY + 4); ctx.lineTo(femaleX + 9, femaleShoulderY + 12); ctx.stroke();
-            ctx.fillStyle = '#ffe2d1'; ctx.beginPath(); ctx.arc(umbX, umbHandY + 1, 4.1, 0, Math.PI * 2); ctx.fill();
-          } else {
-            ctx.strokeStyle = pal.fCoat1; ctx.lineWidth = 7.8;
-            ctx.beginPath(); ctx.moveTo(femaleX + 5, femaleShoulderY + 4); ctx.quadraticCurveTo(femaleX + 13, femaleShoulderY + 11, umbX, umbHandY); ctx.stroke();
-            ctx.fillStyle = '#9d174d'; ctx.beginPath(); ctx.arc(umbX, umbHandY + 1, 4.2, 0, Math.PI * 2); ctx.fill();
+        if (umbActive && !isBoth) {
+          ctx.save(); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+          if (showFemale) {
+            const shX = femaleX - 1, shY = femaleShoulderY + 5, elX = femaleX + 2, elY = femaleShoulderY + 20;
+            if (isSummerFit) {
+              ctx.strokeStyle = '#ffe2d1'; ctx.lineWidth = 6.8;
+              ctx.beginPath(); ctx.moveTo(shX, shY); ctx.quadraticCurveTo(elX, elY, umbX, umbHandY); ctx.stroke();
+              ctx.strokeStyle = pal.fCoat1; ctx.lineWidth = 8.4;
+              ctx.beginPath(); ctx.moveTo(shX, shY); ctx.lineTo(shX + 1.5, shY + 9); ctx.stroke();
+              ctx.fillStyle = '#ffe2d1'; ctx.beginPath(); ctx.arc(umbX, umbHandY, 4.2, 0, Math.PI * 2); ctx.fill();
+            } else {
+              ctx.strokeStyle = pal.fCoat1; ctx.lineWidth = 7.8;
+              ctx.beginPath(); ctx.moveTo(shX, shY); ctx.quadraticCurveTo(elX, elY, umbX, umbHandY); ctx.stroke();
+              ctx.fillStyle = '#9d174d'; ctx.beginPath(); ctx.arc(umbX, umbHandY, 4.3, 0, Math.PI * 2); ctx.fill();
+            }
+          } else if (showMale) {
+            const shX = maleX - 1, shY = maleShoulderY + 6, elX = maleX + 2, elY = maleShoulderY + 22;
+            if (isSummerFit) {
+              ctx.strokeStyle = '#ffe0ce'; ctx.lineWidth = 7.4;
+              ctx.beginPath(); ctx.moveTo(shX, shY); ctx.quadraticCurveTo(elX, elY, umbX, umbHandY); ctx.stroke();
+              ctx.strokeStyle = pal.mCoat1; ctx.lineWidth = 9.2;
+              ctx.beginPath(); ctx.moveTo(shX, shY); ctx.lineTo(shX + 1.5, shY + 9); ctx.stroke();
+              ctx.fillStyle = '#ffe0ce'; ctx.beginPath(); ctx.arc(umbX, umbHandY, 4.4, 0, Math.PI * 2); ctx.fill();
+            } else {
+              ctx.strokeStyle = pal.mCoat1; ctx.lineWidth = 8.8;
+              ctx.beginPath(); ctx.moveTo(shX, shY); ctx.quadraticCurveTo(elX, elY, umbX, umbHandY); ctx.stroke();
+              ctx.fillStyle = '#b45309'; ctx.beginPath(); ctx.arc(umbX, umbHandY, 4.6, 0, Math.PI * 2); ctx.fill();
+            }
           }
           ctx.restore();
         }
