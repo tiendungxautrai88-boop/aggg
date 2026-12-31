@@ -6103,7 +6103,15 @@
       if (maleRange) maleRange.addEventListener('change', saveCoupleNames);
       if (femaleRange) femaleRange.addEventListener('change', saveCoupleNames);
       document.querySelectorAll('[data-qsig]').forEach(b => b.onclick = () => {
-        if (chatF) chatF.value = b.dataset.qsig;
+        let isMaleSender = state.charMode === 'male';
+        if (!isMaleSender && state.charMode !== 'female') {
+          try {
+            const u = JSON.parse(safeGet('demo_auth') || '{}');
+            if (u.gender === 'Nam') isMaleSender = true;
+          } catch (e) {}
+        }
+        if (isMaleSender && chatM) chatM.value = b.dataset.qsig;
+        else if (chatF) chatF.value = b.dataset.qsig;
         sendChat();
       });
       document.querySelectorAll('[data-qstk]').forEach(b => b.onclick = () => {
