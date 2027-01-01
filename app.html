@@ -53,9 +53,11 @@
       gap: 6px;
       padding: 5px 10px;
       border-radius: 12px;
-      background: rgba(24, 18, 42, 0.58);
-      backdrop-filter: blur(10px);
-      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: linear-gradient(135deg, rgba(22, 18, 42, 0.56), rgba(14, 12, 28, 0.44));
+      backdrop-filter: blur(18px) saturate(160%);
+      -webkit-backdrop-filter: blur(18px) saturate(160%);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow: 0 8px 26px rgba(0, 0, 0, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.24);
     }
     .brand { display: flex; align-items: center; gap: 7px; min-width: 0; }
     .brand-icon {
@@ -100,8 +102,11 @@
     /* Bottom Control Panel */
     .ctrl-panel {
       padding: 10px 12px;
-      background: rgba(31, 24, 48, 0.95);
-      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      background: linear-gradient(180deg, rgba(22, 18, 42, 0.76), rgba(12, 10, 26, 0.86));
+      backdrop-filter: blur(22px) saturate(165%);
+      -webkit-backdrop-filter: blur(22px) saturate(165%);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.22);
       display: flex;
       flex-direction: column;
       gap: 8px;
@@ -377,7 +382,7 @@
       font-size: 12px;
       font-weight: 600;
       cursor: pointer;
-      transition: all 0.15s ease;
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), background 0.25s ease, box-shadow 0.25s ease, border-color 0.2s ease;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -387,28 +392,14 @@
       border-color: rgba(251, 191, 36, 0.6);
       color: #fff;
       box-shadow: 0 4px 14px rgba(236, 72, 153, 0.28);
+      transform: translateY(-1px) scale(1.02);
     }
     .ctrl-pane { display: flex; flex-direction: column; gap: 8px; max-height: 38vh; overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; padding-right: 2px; }
-    .ctrl-pane.hidden { display: none !important; }
+    .ctrl-pane.hidden { display: none; }
     html, body { overscroll-behavior: none; }
     button, a, label, select, summary { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
-    body.low-fx .top-hud, body.low-fx .ctrl-panel { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
 
     /* Subtle Liquid Glass UI & App-like Mobile Polish */
-    .top-hud {
-      background: linear-gradient(135deg, rgba(22, 18, 42, 0.56), rgba(14, 12, 28, 0.44)) !important;
-      backdrop-filter: blur(18px) saturate(160%) !important;
-      -webkit-backdrop-filter: blur(18px) saturate(160%) !important;
-      border: 1px solid rgba(255, 255, 255, 0.18) !important;
-      box-shadow: 0 8px 26px rgba(0, 0, 0, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.24) !important;
-    }
-    .ctrl-panel {
-      background: linear-gradient(180deg, rgba(22, 18, 42, 0.76), rgba(12, 10, 26, 0.86)) !important;
-      backdrop-filter: blur(22px) saturate(165%) !important;
-      -webkit-backdrop-filter: blur(22px) saturate(165%) !important;
-      border: 1px solid rgba(255, 255, 255, 0.18) !important;
-      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.22) !important;
-    }
     .ctrl-sel, .q-btn, .btn-sm {
       transition: transform 0.12s ease, border-color 0.15s ease, background 0.15s ease;
     }
@@ -432,16 +423,10 @@
     .ctrl-pane:not(.hidden) {
       animation: paneSlideIn 0.24s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .ctrl-tab {
-      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), background 0.25s ease, box-shadow 0.25s ease, border-color 0.2s ease !important;
-    }
-    .ctrl-tab.active {
-      transform: translateY(-1px) scale(1.02);
-    }
     @media (max-width: 768px) {
       .ctrl-panel {
-        border-radius: 20px 20px 12px 12px !important;
-        padding: 12px 10px !important;
+        border-radius: 20px 20px 12px 12px;
+        padding: 12px 10px;
       }
       .ctrl-tab { min-height: 38px; font-size: 12px; }
       .ctrl-sel, .q-btn, .btn-sm { min-height: 38px; }
@@ -451,12 +436,12 @@
     body.low-fx .auth-liquid-card,
     body.low-fx .auth-liquid-card .chat-in,
     body.low-fx #proHub {
-      backdrop-filter: none !important;
-      -webkit-backdrop-filter: none !important;
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
     }
-    body.low-fx .top-hud { background: rgba(16, 14, 30, 0.92) !important; }
-    body.low-fx .ctrl-panel { background: rgba(15, 13, 28, 0.96) !important; }
-    body.low-fx .auth-orb { display: none !important; }
+    body.low-fx .top-hud { background: rgba(16, 14, 30, 0.92); }
+    body.low-fx .ctrl-panel { background: rgba(15, 13, 28, 0.96); }
+    body.low-fx .auth-orb { display: none; }
   </style>
 </head>
 <body>
@@ -543,7 +528,7 @@
           <div style="font-size:12px;color:#cbd5e1">Email / SĐT đăng ký sao lưu (không bắt buộc)</div>
           <input id="authBackupId" type="text" maxlength="40" class="chat-in" style="padding:9px 11px;font-size:13px" placeholder="VD: ten@gmail.com hoặc mã riêng..." />
           <button id="btnAuthLogin" type="button" class="btn-sm btn-amber" style="width:100%;padding:10px;font-size:13px;font-weight:700;margin-top:4px">Bắt đầu</button>
-          <a href="/api/tiktok-login" class="btn-sm" style="width:100%;padding:9px;font-size:12.5px;text-align:center;text-decoration:none;background:#010101;border-color:rgba(255,255,255,0.28);color:#fff;margin-top:2px">🎵 Đăng nhập / Liên kết TikTok</a>
+          <a href="/api/tiktok-login" data-tt-link="1" class="btn-sm" style="width:100%;padding:9px;font-size:12.5px;text-align:center;text-decoration:none;background:#010101;border-color:rgba(255,255,255,0.28);color:#fff;margin-top:2px">🎵 Đăng nhập / Liên kết TikTok</a>
           </div>
           <div id="authMsg" style="font-size:12px;color:#fda4af;min-height:16px"></div>
         </div>
@@ -651,6 +636,15 @@
             <option value="meteor">🌠 Đêm Mưa Sao Băng</option>
             <option value="planets">🪐 Dải Hành Tinh &amp; Vũ Trụ</option>
             <option value="aurora_map">🌌 Đêm Cực Quang Bắc Cực</option>
+          </select>
+    </div>
+        <div>
+          <span class="sel-lbl">Thời tiết</span>
+          <select id="selWeather" class="ctrl-sel">
+            <option value="clear">☀️ Quang đãng</option>
+            <option value="rain">🌧️ Mưa</option>
+            <option value="snow">❄️ Tuyết</option>
+            <option value="snow_rain">🌨️ Mưa tuyết</option>
           </select>
     </div>
         <div>
@@ -1129,10 +1123,50 @@
         ctx.roundRect = function (x, y, w, h) { if (this.rect) this.rect(x, y, w, h); };
       }
       const $ = (id) => document.getElementById(id);
-      const esc = (s) => String(s || '').replace(/[<>]/g, '');
+      const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
       const _memStore = {};
       const safeGet = (k) => { try { return localStorage.getItem(k) || _memStore[k] || ''; } catch (e) { return _memStore[k] || ''; } };
-      const safeSet = (k, v) => { _memStore[k] = String(v ?? ''); try { localStorage.setItem(k, _memStore[k]); } catch (e) {} };
+      const safeSet = (k, v) => {
+        const val = String(v ?? '');
+        if (val) { _memStore[k] = val; try { localStorage.setItem(k, val); } catch (e) {} }
+        else { delete _memStore[k]; try { localStorage.removeItem(k); } catch (e) {} }
+      };
+      const safeJsonParse = (str, fallback) => {
+        if (!str) return fallback;
+        try { const v = JSON.parse(str); return v === null || v === undefined ? fallback : v; } catch (e) { return fallback; }
+      };
+      const PIN_SALT = 'chungdoi2d::pin::v1::';
+      const isHashedPin = (p) => typeof p === 'string' && p.startsWith('sha256:');
+      const hashPin = async (pin) => {
+        const raw = String(pin || '').trim();
+        if (!raw) return '';
+        if (isHashedPin(raw)) return raw;
+        try {
+          if (window.crypto && crypto.subtle) {
+            const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(PIN_SALT + raw));
+            return 'sha256:' + Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+          }
+        } catch (e) {}
+        let h = 2166136261;
+        const s = PIN_SALT + raw;
+        for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); }
+        return 'sha256:fnv' + (h >>> 0).toString(16);
+      };
+      const verifyPinValue = async (inputPin, storedPin) => {
+        if (!storedPin) return true;
+        const clean = String(inputPin || '').trim();
+        if (isHashedPin(storedPin)) return (await hashPin(clean)) === storedPin;
+        return clean === storedPin;
+      };
+      const isLocalFile = () => location.protocol === 'file:';
+      if ($('authBirthYear')) $('authBirthYear').max = String(new Date().getFullYear());
+      document.addEventListener('click', (ev) => {
+        const a = ev.target && ev.target.closest ? ev.target.closest('a[href^="/api/tiktok-login"]') : null;
+        if (a && isLocalFile()) {
+          ev.preventDefault();
+          alert('Tính năng liên kết TikTok cần mở trên bản Web Online (https://aggg-mu.vercel.app/app.html), không hoạt động khi mở file cục bộ.');
+        }
+      });
 
       // Hardware tier detection: 0 = Low-end, 1 = Mid-range, 2 = High-end
       const detectAutoTier = () => {
@@ -1182,14 +1216,27 @@
         if (!y || y < 1920 || y > new Date().getFullYear()) return -1;
         return new Date().getFullYear() - y;
       };
+      const getUnifiedPin = () => {
+        const u = safeJsonParse(safeGet('demo_auth'), {});
+        return u.pin || safeGet('couple_pin') || '';
+      };
+      const setUnifiedPin = async (rawPin) => {
+        const clean = String(rawPin || '').trim();
+        const hashed = clean ? await hashPin(clean) : '';
+        safeSet('couple_pin', hashed);
+        const u = safeJsonParse(safeGet('demo_auth'), null);
+        if (u && typeof u === 'object') {
+          u.pin = hashed;
+          safeSet('demo_auth', JSON.stringify(u));
+        }
+        return hashed;
+      };
       const isAuthed = () => {
-        try {
-          const u = JSON.parse(safeGet('demo_auth') || 'null');
-          return Boolean(u && u.name && calcAgeFromYear(u.birthYear) >= 18);
-        } catch (e) { return false; }
+        const u = safeJsonParse(safeGet('demo_auth'), null);
+        return Boolean(u && u.name && calcAgeFromYear(u.birthYear) >= 18);
       };
       const renderAuthUI = () => {
-        const u = JSON.parse(safeGet('demo_auth') || 'null');
+        const u = safeJsonParse(safeGet('demo_auth'), null);
         const outBox = $('authLoggedOut'), inBox = $('authLoggedIn'), info = $('authInfo');
         if (!outBox || !inBox) return;
         const ok = Boolean(u && u.name && calcAgeFromYear(u.birthYear) >= 18);
@@ -1199,7 +1246,8 @@
           if (authModal) authModal.style.opacity = '0.97';
           const age = calcAgeFromYear(u.birthYear);
           const loveTxt = u.loveDate ? `<br/><b>Ngày quen nhau:</b> ${esc(u.loveDate)}` : '';
-          if (info) info.innerHTML = `<b>Tên:</b> ${esc(u.name)}<br/><b>Giới tính:</b> ${esc(u.gender || 'Nữ')} • <b>Năm sinh:</b> ${u.birthYear} (${age} tuổi)${loveTxt}<br/><b>Mã khóa:</b> ${u.pin ? '•••• (Đã đặt)' : 'Không đặt'}`;
+          const hasPin = Boolean(u.pin || safeGet('couple_pin'));
+          if (info) info.innerHTML = `<b>Tên:</b> ${esc(u.name)}<br/><b>Giới tính:</b> ${esc(u.gender || 'Nữ')} • <b>Năm sinh:</b> ${esc(u.birthYear)} (${age} tuổi)${loveTxt}<br/><b>Mã khóa:</b> ${hasPin ? '•••• (Đã đặt)' : 'Không đặt'}`;
           if ($('editAuthName')) $('editAuthName').value = u.name || '';
           if ($('editAuthGender')) $('editAuthGender').value = u.gender || 'Nữ';
           const avPrev = $('authAvatarPreview');
@@ -1209,10 +1257,10 @@
           }
           if (btnAuth) {
             btnAuth.innerHTML = u.avatar
-              ? `<img src="${u.avatar}" alt="" style="width:20px;height:20px;border-radius:999px;object-fit:cover;border:1.5px solid rgba(255,255,255,0.7)"/> ${esc(u.name)}`
+              ? `<img src="${esc(u.avatar)}" alt="" style="width:20px;height:20px;border-radius:999px;object-fit:cover;border:1.5px solid rgba(255,255,255,0.7)"/> ${esc(u.name)}`
               : `👤 ${esc(u.name)}`;
-            if (u.avatar) {
-              btnAuth.style.backgroundImage = `linear-gradient(rgba(15,12,28,0.52),rgba(15,12,28,0.72)), url("${u.avatar}")`;
+            if (u.avatar && /^(data:image\/|https?:\/\/)/i.test(u.avatar)) {
+              btnAuth.style.backgroundImage = `linear-gradient(rgba(15,12,28,0.52),rgba(15,12,28,0.72)), url("${u.avatar.replace(/"/g, '%22')}")`;
               btnAuth.style.backgroundSize = 'cover';
               btnAuth.style.backgroundPosition = 'center';
             } else {
@@ -1259,8 +1307,9 @@
           if (!data || !data.store || !data.store.demo_auth) {
             $('authMsg').textContent = 'Không tìm thấy tài khoản đã đăng ký với mã này.'; return;
           }
-          const savedAuth = JSON.parse(data.store.demo_auth);
-          if (savedAuth.pin && savedAuth.pin !== pinIn) {
+          const savedAuth = safeJsonParse(data.store.demo_auth, {});
+          const storedPin = savedAuth.pin || data.store.couple_pin || '';
+          if (storedPin && !(await verifyPinValue(pinIn, storedPin))) {
             $('authMsg').textContent = 'Sai mã khóa 4 số!'; return;
           }
           restoreBackupData(data);
@@ -1271,51 +1320,86 @@
           $('authMsg').textContent = 'Lỗi kết nối máy chủ.';
         }
       };
-      if ($('btnAuthLogin')) $('btnAuthLogin').onclick = () => {
+      if ($('btnAuthLogin')) $('btnAuthLogin').onclick = async () => {
         const name = ($('authName').value || '').trim();
         const gender = ($('authGender') && $('authGender').value) || 'Nữ';
         const birthYear = ($('authBirthYear') && $('authBirthYear').value || '').trim();
         const loveDate = ($('authLoveDate') && $('authLoveDate').value) || '';
-        const pin = ($('authPinInit') && $('authPinInit').value || '').trim().slice(0, 4);
+        const rawPin = ($('authPinInit') && $('authPinInit').value || '').trim().slice(0, 4);
         const backupId = ($('authBackupId') && $('authBackupId').value || '').trim();
         if (!name) { $('authMsg').textContent = 'Vui lòng nhập tên đăng nhập.'; return; }
         if (calcAgeFromYear(birthYear) < 18) { $('authMsg').textContent = 'Yêu cầu năm sinh từ 18 tuổi trở lên mới được sử dụng web app.'; return; }
+        if (rawPin && !/^\d{4}$/.test(rawPin)) { $('authMsg').textContent = 'Mã khóa PIN phải gồm đúng 4 chữ số.'; return; }
+        const pin = rawPin ? await hashPin(rawPin) : '';
         safeSet('demo_auth', JSON.stringify({ name, gender, birthYear: Number(birthYear), loveDate, pin, backupId }));
+        safeSet('couple_pin', pin);
         if (backupId && $('backupKey')) $('backupKey').value = backupId;
         applyLoveDate(loveDate);
         $('authMsg').textContent = ''; renderAuthUI();
         if (authModal) authModal.classList.add('hidden');
       };
-      const collectBackupData = () => {
-        const keys = ['demo_auth','love_start_date','pro_mood','pro_dq','pro_bucket','pro_qz_custom','pro_dates','pro_jar','pro_ev','pro_presets'];
+      const BACKUP_KEYS = [
+        'demo_auth','couple_pin','love_start_date','pro_moods','pro_dq','pro_dq_idx','pro_bucket','pro_qz_custom','pro_qz_idx',
+        'pro_dates','pro_jar','pro_ev','pro_presets','couple_expenses','couple_checklist','next_date_iso','open_me_later',
+        'time_capsule','pro_chat_log','pro_couple_names','pro_saved_songs','pro_ny_letters','pro_pet_love','pro_km',
+        'pro_default_look','pro_map_songs','pro_cinema','pro_app_title','pro_spin_opts','pro_star_score','pro_hg_best','anime_style','last_locket'
+      ];
+      const collectBackupDataAsync = async () => {
         const store = {};
-        keys.forEach(k => { const v = safeGet(k); if (v) store[k] = v; });
-        return { v: 1, savedAt: new Date().toISOString(), roomId: state.roomId, msgF: state.msgF, msgM: state.msgM, store };
+        BACKUP_KEYS.forEach(k => { const v = safeGet(k); if (v) store[k] = v; });
+        if (store.demo_auth) {
+          const u = safeJsonParse(store.demo_auth, null);
+          if (u && u.pin && !isHashedPin(u.pin)) {
+            u.pin = await hashPin(u.pin);
+            store.demo_auth = JSON.stringify(u);
+            safeSet('demo_auth', store.demo_auth);
+          }
+        }
+        if (store.couple_pin && !isHashedPin(store.couple_pin)) {
+          store.couple_pin = await hashPin(store.couple_pin);
+          safeSet('couple_pin', store.couple_pin);
+        }
+        return { v: 2, savedAt: new Date().toISOString(), roomId: state.roomId, msgF: state.msgF, msgM: state.msgM, store };
       };
       const restoreBackupData = (payload) => {
         if (!payload || !payload.store) return false;
-        Object.entries(payload.store).forEach(([k, v]) => safeSet(k, v));
+        if (payload.store.pro_mood && !payload.store.pro_moods) payload.store.pro_moods = payload.store.pro_mood;
+        Object.entries(payload.store).forEach(([k, v]) => { if (k !== 'pro_mood') safeSet(k, v); });
+        const u = safeJsonParse(safeGet('demo_auth'), null);
+        const syncedPin = (u && u.pin) || safeGet('couple_pin') || '';
+        if (syncedPin) {
+          safeSet('couple_pin', syncedPin);
+          if (u && !u.pin) { u.pin = syncedPin; safeSet('demo_auth', JSON.stringify(u)); }
+        }
         if (payload.msgF) state.msgF = payload.msgF;
         if (payload.msgM) state.msgM = payload.msgM;
-        if (payload.store.love_start_date) applyLoveDate(payload.store.love_start_date);
+        if (payload.store.love_start_date !== undefined) applyLoveDate(payload.store.love_start_date);
+        else if (u && u.loveDate) applyLoveDate(u.loveDate);
+        if (payload.store.anime_style !== undefined) {
+          state.animeStyle = payload.store.anime_style === '1';
+          if ($('btnAnimeStyle')) $('btnAnimeStyle').textContent = state.animeStyle ? '✨ Phong cách: Anime' : '🌸 Phong cách: Thường';
+        }
+        const savedLook = safeJsonParse(safeGet('pro_default_look'), null);
+        if (savedLook && typeof window._applyLookToUI === 'function') window._applyLookToUI(savedLook);
         renderAuthUI();
         return true;
       };
       if ($('btnCloudBackup')) $('btnCloudBackup').onclick = async () => {
-        const u = JSON.parse(safeGet('demo_auth') || '{}');
+        const u = safeJsonParse(safeGet('demo_auth'), {});
         const rawKey = ($('backupKey') && $('backupKey').value.trim()) || u.backupId || u.name || 'default';
         const key = rawKey.toLowerCase().replace(/[^a-z0-9]/g, '_').slice(0, 32);
         const st = $('backupStatus');
         if (st) st.textContent = 'Đang sao lưu...';
         try {
+          const backupBody = await collectBackupDataAsync();
           const r = await fetch(`${state.fbBaseUrl}/backups/${encodeURIComponent(key)}.json`, {
-            method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(collectBackupData())
+            method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(backupBody)
           });
           if (st) st.textContent = r.ok ? `✅ Đã sao lưu (Mã: ${rawKey})` : '❌ Lỗi quyền ghi máy chủ.';
         } catch (e) { if (st) st.textContent = '❌ Lỗi kết nối mạng.'; }
       };
       if ($('btnCloudRestore')) $('btnCloudRestore').onclick = async () => {
-        const u = JSON.parse(safeGet('demo_auth') || '{}');
+        const u = safeJsonParse(safeGet('demo_auth'), {});
         const rawKey = ($('backupKey') && $('backupKey').value.trim()) || u.backupId || u.name || 'default';
         const key = rawKey.toLowerCase().replace(/[^a-z0-9]/g, '_').slice(0, 32);
         const st = $('backupStatus');
@@ -1327,48 +1411,63 @@
           else { if (st) st.textContent = '⚠️ Không tìm thấy bản sao lưu với mã này.'; }
         } catch (e) { if (st) st.textContent = '❌ Lỗi kết nối mạng.'; }
       };
-      if ($('btnExportJson')) $('btnExportJson').onclick = () => {
-        const blob = new Blob([JSON.stringify(collectBackupData(), null, 2)], { type: 'application/json' });
-        const a = document.createElement('a'); a.href = URL.createObjectURL(blob);
+      if ($('btnExportJson')) $('btnExportJson').onclick = async () => {
+        const data = await collectBackupDataAsync();
+        const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+        const objUrl = URL.createObjectURL(blob);
+        const a = document.createElement('a'); a.href = objUrl;
         a.download = `chungdoi-backup-${new Date().toISOString().slice(0, 10)}.json`; a.click();
+        setTimeout(() => { try { URL.revokeObjectURL(objUrl); } catch (e) {} }, 1000);
         if ($('backupStatus')) $('backupStatus').textContent = '💾 Đã tải file sao lưu .json!';
       };
       if ($('inImportJson')) $('inImportJson').onchange = (e) => {
         const file = e.target.files && e.target.files[0]; if (!file) return;
         const rd = new FileReader();
         rd.onload = () => {
-          try {
-            const ok = restoreBackupData(JSON.parse(rd.result));
-            if ($('backupStatus')) $('backupStatus').textContent = ok ? '✅ Đã khôi phục từ file!' : '❌ File không hợp lệ.';
-          } catch (err) { if ($('backupStatus')) $('backupStatus').textContent = '❌ Lỗi đọc file JSON.'; }
+          const parsed = safeJsonParse(rd.result, null);
+          const ok = restoreBackupData(parsed);
+          if ($('backupStatus')) $('backupStatus').textContent = ok ? '✅ Đã khôi phục từ file!' : '❌ File JSON không hợp lệ.';
         };
         rd.readAsText(file);
       };
       if ($('btnSaveProf')) $('btnSaveProf').onclick = () => {
-        const u = JSON.parse(safeGet('demo_auth') || '{}');
+        const u = safeJsonParse(safeGet('demo_auth'), {});
         const n = ($('editAuthName').value || '').trim();
         if (n) u.name = n;
         u.gender = ($('editAuthGender') && $('editAuthGender').value) || u.gender || 'Nữ';
         safeSet('demo_auth', JSON.stringify(u)); renderAuthUI();
       };
-      if ($('btnSavePin')) $('btnSavePin').onclick = () => { const u = JSON.parse(safeGet('demo_auth') || '{}'); u.pin = ($('authPin').value || '').trim().slice(0, 4); safeSet('demo_auth', JSON.stringify(u)); $('authPin').value = ''; renderAuthUI(); };
+      if ($('btnSavePin')) $('btnSavePin').onclick = async () => {
+        const raw = ($('authPin').value || '').trim();
+        if (raw && !/^\d{4}$/.test(raw)) {
+          if ($('backupStatus')) $('backupStatus').textContent = '⚠️ Mã PIN phải đúng 4 chữ số (để trống nếu muốn tắt PIN).';
+          return;
+        }
+        await setUnifiedPin(raw);
+        $('authPin').value = '';
+        if ($('backupStatus')) $('backupStatus').textContent = raw ? '🔒 Đã lưu mã khóa PIN 4 số!' : '🔓 Đã xóa mã khóa PIN.';
+        renderAuthUI();
+      };
       if ($('inAuthAvatar')) $('inAuthAvatar').onchange = (e) => {
         const f = e.target.files && e.target.files[0]; if (!f) return;
         const img = new Image();
+        const objUrl = URL.createObjectURL(f);
         img.onload = () => {
+          try { URL.revokeObjectURL(objUrl); } catch (er) {}
           const c = document.createElement('canvas'); c.width = 128; c.height = 128;
           const g = c.getContext('2d');
           const s = Math.min(img.width, img.height);
           g.drawImage(img, (img.width - s) / 2, (img.height - s) / 2, s, s, 0, 0, 128, 128);
-          const u = JSON.parse(safeGet('demo_auth') || '{}');
+          const u = safeJsonParse(safeGet('demo_auth'), {});
           u.avatar = c.toDataURL('image/jpeg', 0.82);
           safeSet('demo_auth', JSON.stringify(u));
           renderAuthUI();
         };
-        img.src = URL.createObjectURL(f);
+        img.onerror = () => { try { URL.revokeObjectURL(objUrl); } catch (er) {} };
+        img.src = objUrl;
       };
       if ($('btnClearAvatar')) $('btnClearAvatar').onclick = () => {
-        const u = JSON.parse(safeGet('demo_auth') || '{}');
+        const u = safeJsonParse(safeGet('demo_auth'), {});
         delete u.avatar;
         safeSet('demo_auth', JSON.stringify(u));
         renderAuthUI();
@@ -1381,13 +1480,13 @@
         const ttAvatar = sp.get('tiktok_avatar');
         const ttErr = sp.get('tiktok_err');
         if (ttName) {
-          const cur = JSON.parse(safeGet('demo_auth') || '{}');
+          const cur = safeJsonParse(safeGet('demo_auth'), {});
           safeSet('demo_auth', JSON.stringify({
             name: ttName.slice(0, 24),
             gender: cur.gender || 'Khác',
             birthYear: cur.birthYear || 2000,
-            loveDate: cur.loveDate || '',
-            pin: cur.pin || '',
+            loveDate: cur.loveDate || safeGet('love_start_date') || '',
+            pin: cur.pin || safeGet('couple_pin') || '',
             avatar: ttAvatar || cur.avatar || ''
           }));
           try { history.replaceState({}, '', location.pathname); } catch (er) {}
@@ -1441,10 +1540,12 @@
           if (iw) iw.value = '';
           const ws = $('wishSt'); if (ws) ws.textContent = `🌠 Đã thả sao băng: "${tx}"`;
           if (state.roomConnected) {
+            const ts = Date.now();
+            state.lastWishTs = ts;
             fetch(`${state.fbBaseUrl}/rooms/${encodeURIComponent(state.roomId)}.json`, {
               method: 'PATCH',
               headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({ wishText: tx, wishTs: Date.now() })
+              body: JSON.stringify({ wishText: tx, wishTs: ts })
             }).catch(() => {});
           }
         };
@@ -1483,10 +1584,12 @@
       if (btnMissYou) btnMissYou.onclick = () => {
         triggerMissYouBurst();
         if (state.roomConnected) {
+          const ts = Date.now();
+          state.lastMissTs = ts;
           fetch(`${state.fbBaseUrl}/rooms/${encodeURIComponent(state.roomId)}.json`, {
             method: 'PATCH',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ missTs: Date.now() })
+            body: JSON.stringify({ missTs: ts })
           }).catch(() => {});
         }
       };
@@ -1495,21 +1598,18 @@
       if (btnCapsule) btnCapsule.onclick = () => {
         if (!extraBox) return;
         extraBox.classList.remove('hidden');
-        const saved = safeGet('time_capsule');
-        if (saved) {
-          try {
-            const obj = JSON.parse(saved);
-            const openAt = new Date(`${obj.date}T00:00:00`).getTime();
-            const leftD = Math.ceil((openAt - Date.now()) / 86400000);
-            if (leftD > 0) {
-              extraBox.innerHTML = `⏳ <b>Thư đang khóa</b> — mở vào <b>${obj.date}</b> (còn <b>${leftD} ngày</b>). <button id="btnDelCap" class="btn-sm" style="margin-left:6px">Xóa</button>`;
-            } else {
-              extraBox.innerHTML = `🎉 <b>Thư đã mở (${obj.date}):</b><br/>"${obj.text.replace(/[<>]/g, '')}" <button id="btnDelCap" class="btn-sm" style="margin-left:6px">Xóa</button>`;
-            }
-            const dc = $('btnDelCap');
-            if (dc) dc.onclick = () => { safeSet('time_capsule', ''); btnCapsule.click(); };
-            return;
-          } catch (e) {}
+        const obj = safeJsonParse(safeGet('time_capsule'), null);
+        if (obj && obj.date) {
+          const openAt = new Date(`${obj.date}T00:00:00`).getTime();
+          const leftD = Math.ceil((openAt - Date.now()) / 86400000);
+          if (leftD > 0) {
+            extraBox.innerHTML = `⏳ <b>Thư đang khóa</b> — mở vào <b>${esc(obj.date)}</b> (còn <b>${leftD} ngày</b>). <button id="btnDelCap" class="btn-sm" style="margin-left:6px">Xóa</button>`;
+          } else {
+            extraBox.innerHTML = `🎉 <b>Thư đã mở (${esc(obj.date)}):</b><br/>"${esc(obj.text)}" <button id="btnDelCap" class="btn-sm" style="margin-left:6px">Xóa</button>`;
+          }
+          const dc = $('btnDelCap');
+          if (dc) dc.onclick = () => { safeSet('time_capsule', ''); btnCapsule.click(); };
+          return;
         }
         extraBox.innerHTML = `<div style="display:flex;flex-direction:column;gap:5px"><b>⏳ Viết thư gửi tương lai</b><input id="capDate" type="date" class="chat-in" /><input id="capText" type="text" class="chat-in" maxlength="120" placeholder="Lời nhắn gửi cho ngày ấy..." /><button id="btnSaveCap" class="btn-sm btn-amber" type="button">Khóa thư</button></div>`;
         const sc = $('btnSaveCap');
@@ -1603,10 +1703,8 @@
 
         let chosenFlower = '🌷';
         const getSaved = () => {
-          try {
-            const raw = safeGet('open_me_later');
-            if (raw) return JSON.parse(raw);
-          } catch (e) {}
+          const parsed = safeJsonParse(safeGet('open_me_later'), null);
+          if (parsed && typeof parsed === 'object') return parsed;
           return {
             flower: '🌷',
             from: (state.maleName || 'Bạn'),
@@ -1641,10 +1739,10 @@
           } else if (spMatch) {
             mb.innerHTML = `<iframe width="100%" height="152" frameborder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" style="border-radius:12px;overflow:hidden" src="https://open.spotify.com/embed/${spMatch[1]}/${spMatch[2]}"></iframe>`;
           } else if (url && /^https?:\/\//i.test(url)) {
-            mb.innerHTML = `<a href="${url.replace(/"/g, '&quot;')}" target="_blank" rel="noopener" style="display:block;padding:10px 14px;border-radius:12px;background:#0f172a;color:#fff;text-decoration:none;font-size:13px;font-weight:600">🎵 Mở bài hát đính kèm</a>`;
+            mb.innerHTML = `<a href="${esc(url)}" target="_blank" rel="noopener" style="display:block;padding:10px 14px;border-radius:12px;background:#0f172a;color:#fff;text-decoration:none;font-size:13px;font-weight:600">🎵 Mở bài hát đính kèm</a>`;
           } else if (url) {
             const q = encodeURIComponent(url);
-            mb.innerHTML = `<div style="display:flex;flex-direction:column;gap:6px;padding:10px;border-radius:12px;background:#f8fafc;border:1px solid #e2e8f0"><div style="font-size:12px;font-weight:700;color:#0f172a">🎵 ${url.replace(/[<>]/g, '')}</div><div style="display:flex;gap:6px"><a href="https://www.youtube.com/results?search_query=${q}" target="_blank" rel="noopener" style="flex:1;padding:7px;border-radius:8px;background:#ef4444;color:#fff;text-decoration:none;font-size:11.5px;font-weight:600">YouTube</a><a href="https://open.spotify.com/search/${q}" target="_blank" rel="noopener" style="flex:1;padding:7px;border-radius:8px;background:#16a34a;color:#fff;text-decoration:none;font-size:11.5px;font-weight:600">Spotify</a><a href="https://soundcloud.com/search?q=${q}" target="_blank" rel="noopener" style="flex:1;padding:7px;border-radius:8px;background:#f97316;color:#fff;text-decoration:none;font-size:11.5px;font-weight:600">SoundCloud</a></div></div>`;
+            mb.innerHTML = `<div style="display:flex;flex-direction:column;gap:6px;padding:10px;border-radius:12px;background:#f8fafc;border:1px solid #e2e8f0"><div style="font-size:12px;font-weight:700;color:#0f172a">🎵 ${esc(url)}</div><div style="display:flex;gap:6px"><a href="https://www.youtube.com/results?search_query=${q}" target="_blank" rel="noopener" style="flex:1;padding:7px;border-radius:8px;background:#ef4444;color:#fff;text-decoration:none;font-size:11.5px;font-weight:600">YouTube</a><a href="https://open.spotify.com/search/${q}" target="_blank" rel="noopener" style="flex:1;padding:7px;border-radius:8px;background:#16a34a;color:#fff;text-decoration:none;font-size:11.5px;font-weight:600">Spotify</a><a href="https://soundcloud.com/search?q=${q}" target="_blank" rel="noopener" style="flex:1;padding:7px;border-radius:8px;background:#f97316;color:#fff;text-decoration:none;font-size:11.5px;font-weight:600">SoundCloud</a></div></div>`;
           } else {
             mb.innerHTML = '';
           }
@@ -1653,8 +1751,8 @@
           if (pb) {
             if (pl) {
               const mapUrl = /^https?:\/\//i.test(pl) ? pl : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(pl)}`;
-              const label = /^https?:\/\//i.test(pl) ? 'Mở Google Maps chỉ đường' : `Chỉ đường: ${pl.replace(/[<>]/g, '')}`;
-              pb.innerHTML = `<a href="${mapUrl.replace(/"/g, '&quot;')}" target="_blank" rel="noopener" style="display:block;padding:9px 12px;border-radius:12px;background:#eff6ff;border:1px solid #bfdbfe;color:#1d4ed8;text-decoration:none;font-size:12.5px;font-weight:600">📍 ${label}</a>`;
+              const label = /^https?:\/\//i.test(pl) ? 'Mở Google Maps chỉ đường' : `Chỉ đường: ${esc(pl)}`;
+              pb.innerHTML = `<a href="${esc(mapUrl)}" target="_blank" rel="noopener" style="display:block;padding:9px 12px;border-radius:12px;background:#eff6ff;border:1px solid #bfdbfe;color:#1d4ed8;text-decoration:none;font-size:12.5px;font-weight:600">📍 ${label}</a>`;
             } else {
               pb.innerHTML = '';
             }
@@ -1689,15 +1787,19 @@
           const box = $('omYtResults');
           if (!q) { $('omInMusic').focus(); return; }
           if (!box) { openMusicSearch('https://www.youtube.com/results?search_query='); return; }
+          if (isLocalFile()) {
+            box.innerHTML = `<div style="font-size:11.5px;color:#b45309;padding:4px 2px">💡 Bạn đang mở file cục bộ nên chưa kết nối máy chủ tìm kiếm. <a href="https://www.youtube.com/results?search_query=${encodeURIComponent(q)}" target="_blank" rel="noopener" style="color:#1d4ed8;font-weight:600">Mở YouTube tìm ngay ↗</a></div>`;
+            return;
+          }
           box.innerHTML = '<div style="font-size:11.5px;color:#64748b;padding:4px 2px">⏳ Đang tìm bài hát trên YouTube...</div>';
           try {
             const res = await fetch('/api/yt-search?q=' + encodeURIComponent(q));
             const data = await res.json();
             if (!res.ok || !Array.isArray(data.items) || !data.items.length) throw new Error(data.error || 'empty');
             box.innerHTML = data.items.map(it =>
-              `<button type="button" data-ytid="${it.id}" style="display:flex;align-items:center;gap:8px;text-align:left;padding:6px 8px;border-radius:9px;border:1px solid #e2e8f0;background:#f8fafc;cursor:pointer;width:100%">` +
-              (it.thumb ? `<img src="${it.thumb}" alt="" style="width:42px;height:32px;object-fit:cover;border-radius:5px;flex-shrink:0" />` : '') +
-              `<span style="font-size:11.5px;line-height:1.25;color:#0f172a;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1"><b>${it.title.replace(/[<>]/g,'')}</b><br/><span style="color:#64748b;font-size:10.5px">${it.channel.replace(/[<>]/g,'')}</span></span></button>`
+              `<button type="button" data-ytid="${esc(it.id)}" style="display:flex;align-items:center;gap:8px;text-align:left;padding:6px 8px;border-radius:9px;border:1px solid #e2e8f0;background:#f8fafc;cursor:pointer;width:100%">` +
+              (it.thumb ? `<img src="${esc(it.thumb)}" alt="" style="width:42px;height:32px;object-fit:cover;border-radius:5px;flex-shrink:0" />` : '') +
+              `<span style="font-size:11.5px;line-height:1.25;color:#0f172a;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1"><b>${esc(it.title)}</b><br/><span style="color:#64748b;font-size:10.5px">${esc(it.channel)}</span></span></button>`
             ).join('');
             box.querySelectorAll('button[data-ytid]').forEach(btn => {
               btn.onclick = () => {
@@ -1706,7 +1808,7 @@
               };
             });
           } catch (e) {
-            box.innerHTML = `<div style="font-size:11.5px;color:#b91c1c;padding:4px 2px">Chưa gọi được /api/yt-search (${e.message}). <a href="https://www.youtube.com/results?search_query=${encodeURIComponent(q)}" target="_blank" rel="noopener" style="color:#1d4ed8">Mở YouTube</a></div>`;
+            box.innerHTML = `<div style="font-size:11.5px;color:#b45309;padding:4px 2px">Chưa kết nối được tìm kiếm YouTube trực tiếp. <a href="https://www.youtube.com/results?search_query=${encodeURIComponent(q)}" target="_blank" rel="noopener" style="color:#1d4ed8;font-weight:600">Mở YouTube tìm bài hát ↗</a></div>`;
           }
         };
         if ($('omFindSP')) $('omFindSP').onclick = () => openMusicSearch('https://open.spotify.com/search/');
@@ -1727,17 +1829,29 @@
         const omCalBtn = $('omCalBtn');
         if (omCalBtn) omCalBtn.onclick = () => {
           const d = getSaved();
-          const dt = new Date(Date.now() + 86400000);
-          const ds = dt.toISOString().slice(0, 10).replace(/-/g, '');
-          const summary = (`Lời nhắn từ ${d.from || 'người thương'}`).replace(/\n/g, ' ');
-          const desc = (d.text || '').replace(/\n/g, '\\n');
-          const loc = (d.place || '').replace(/\n/g, ' ');
-          const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//CouplePark//VI', 'BEGIN:VEVENT', `DTSTART;VALUE=DATE:${ds}`, `SUMMARY:${summary}`, `DESCRIPTION:${desc}`, loc ? `LOCATION:${loc}` : '', 'END:VEVENT', 'END:VCALENDAR'].filter(Boolean).join('\r\n');
+          const dtStart = new Date(Date.now() + 86400000);
+          const dtEnd = new Date(dtStart.getTime() + 86400000);
+          const ds = dtStart.toISOString().slice(0, 10).replace(/-/g, '');
+          const de = dtEnd.toISOString().slice(0, 10).replace(/-/g, '');
+          const stamp = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d{3}Z$/, 'Z');
+          const uid = `chungdoi-${Date.now()}-${Math.random().toString(36).slice(2, 8)}@chungdoi2d`;
+          const summary = (`Lời nhắn từ ${d.from || 'người thương'}`).replace(/[\r\n,;]/g, ' ');
+          const desc = (d.text || '').replace(/\\/g, '\\\\').replace(/\r?\n/g, '\\n').replace(/[,;]/g, '\\$&');
+          const loc = (d.place || '').replace(/[\r\n,;]/g, ' ');
+          const ics = [
+            'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//CouplePark//VI', 'CALSCALE:GREGORIAN',
+            'BEGIN:VEVENT', `UID:${uid}`, `DTSTAMP:${stamp}`,
+            `DTSTART;VALUE=DATE:${ds}`, `DTEND;VALUE=DATE:${de}`,
+            `SUMMARY:${summary}`, `DESCRIPTION:${desc}`, loc ? `LOCATION:${loc}` : '',
+            'END:VEVENT', 'END:VCALENDAR'
+          ].filter(Boolean).join('\r\n');
           const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+          const objUrl = URL.createObjectURL(blob);
           const a = document.createElement('a');
-          a.href = URL.createObjectURL(blob);
+          a.href = objUrl;
           a.download = 'hen-nhau-ky-niem.ics';
           a.click();
+          setTimeout(() => { try { URL.revokeObjectURL(objUrl); } catch (e) {} }, 1000);
         };
         $('omCancelEdit').onclick = renderView;
         modal.querySelectorAll('.om-flw-btn').forEach(b => {
@@ -1754,10 +1868,10 @@
           if (!text) return;
           safeSet('open_me_later', JSON.stringify({ flower: chosenFlower, from, sealText, sealColor, moodMap, text, music, place }));
           if (typeof window.notifyDiscord === 'function') window.notifyDiscord(`🌷 Lời nhắn từ ${from}`, text + (place ? `\n📍 ${place}` : ''));
-          try {
+          if (!isLocalFile()) {
             fetch('/api/push', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ title: `🌷 Lời nhắn từ ${from}`, text }) }).catch(() => {});
             fetch('/api/notion-log', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ from, text, place, music }) }).catch(() => {});
-          } catch (e) {}
+          }
           state.sealText = sealText;
           state.sealColor = sealColor;
           state.chatPetalTimer = Math.max(state.chatPetalTimer, 4.5);
@@ -1774,8 +1888,18 @@
           modal.classList.remove('hidden');
           state.chatPetalTimer = Math.max(state.chatPetalTimer, 3.0);
         };
-        const encodeNote = (obj) => btoa(unescape(encodeURIComponent(JSON.stringify(obj))));
-        const decodeNote = (str) => JSON.parse(decodeURIComponent(escape(atob(str))));
+        const encodeNote = (obj) => {
+          const bytes = new TextEncoder().encode(JSON.stringify(obj));
+          let bin = '';
+          for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+          return btoa(bin);
+        };
+        const decodeNote = (str) => {
+          const bin = atob(str);
+          const bytes = new Uint8Array(bin.length);
+          for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+          return safeJsonParse(new TextDecoder().decode(bytes), null);
+        };
         const omShareBtn = $('omShareBtn');
         if (omShareBtn) omShareBtn.onclick = () => {
           const d = getSaved();
@@ -1795,7 +1919,7 @@
             if (h.startsWith('#note=')) {
               const obj = decodeNote(decodeURIComponent(h.slice(6)));
               if (obj && obj.text) {
-                localStorage.setItem('open_me_later', JSON.stringify(obj));
+                safeSet('open_me_later', JSON.stringify(obj));
                 if (obj.moodMap && typeof window.setMapMode === 'function') window.setMapMode(obj.moodMap);
                 renderView();
                 modal.classList.remove('hidden');
@@ -1809,16 +1933,14 @@
         const btnAnime = $('btnAnimeStyle');
         if (btnAnime) {
           setTimeout(() => {
-            try {
-              if (localStorage.getItem('anime_style') === '1' && typeof state !== 'undefined') {
-                state.animeStyle = true;
-                btnAnime.textContent = '✨ Phong cách: Anime';
-              }
-            } catch (e) {}
+            if (safeGet('anime_style') === '1' && typeof state !== 'undefined') {
+              state.animeStyle = true;
+              btnAnime.textContent = '✨ Phong cách: Anime';
+            }
           }, 0);
           btnAnime.onclick = () => {
             state.animeStyle = !state.animeStyle;
-            try { localStorage.setItem('anime_style', state.animeStyle ? '1' : '0'); } catch (e) {}
+            safeSet('anime_style', state.animeStyle ? '1' : '0');
             btnAnime.textContent = state.animeStyle ? '✨ Phong cách: Anime' : '🌸 Phong cách: Thường';
           };
         }
@@ -1835,22 +1957,22 @@
 
       // 3e. Helpers: Discord Webhook, ImgBB Cloud & OpenWeatherMap
       window.notifyDiscord = (title, text) => {
-        try {
-          fetch('/api/notify', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ title, text })
-          }).catch(() => {});
-        } catch (e) {}
+        if (isLocalFile()) return;
+        fetch('/api/notify', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ title, text })
+        }).catch(() => {});
       };
       window.uploadLocketCloud = async (dataUrl) => {
+        if (isLocalFile()) throw new Error('Đang mở file cục bộ — ảnh Locket sẽ được lưu trực tiếp trên máy.');
         const r = await fetch('/api/upload-image', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ image: dataUrl })
         });
         const d = await r.json();
-        if (!r.ok || !d.url) throw new Error(d.error || 'Upload lỗi');
+        if (!r.ok || !d.url) throw new Error(d.error || 'Chưa kết nối được dịch vụ lưu ảnh đám mây.');
         return d.url;
       };
       const btnRealWeather = $('btnRealWeather');
@@ -1862,18 +1984,33 @@
         navigator.geolocation.getCurrentPosition(async (pos) => {
           try {
             const lat = pos.coords.latitude.toFixed(4), lon = pos.coords.longitude.toFixed(4);
-            const r = await fetch(`/api/weather?lat=${lat}&lon=${lon}`);
-            const d = await r.json();
-            if (!r.ok) throw new Error(d.error || 'Chưa cấu hình OPENWEATHER_API_KEY');
-            const m = String(d.main || '').toLowerCase();
-            if (m.includes('rain') || m.includes('drizzle') || m.includes('thunder')) {
-              state.weather = 'rain'; state.useUmbrella = true; if (typeof syncUmbrellaBtn === 'function') syncUmbrellaBtn();
-            } else if (m.includes('snow')) {
-              if (typeof window.setMapMode === 'function') window.setMapMode('park');
+            if (!isLocalFile()) {
+              const r = await fetch(`/api/weather?lat=${lat}&lon=${lon}`).catch(() => null);
+              if (r && r.ok) {
+                const d = await r.json();
+                const m = String(d.main || '').toLowerCase();
+                if (m.includes('rain') || m.includes('drizzle') || m.includes('thunder')) {
+                  state.weather = 'rain'; if (selWeather) selWeather.value = 'rain'; state.useUmbrella = true; if (typeof syncUmbrellaBtn === 'function') syncUmbrellaBtn();
+                } else if (m.includes('snow')) {
+                  if (typeof window.setMapMode === 'function') window.setMapMode('park');
+                }
+                extraBox.innerHTML = `🌤️ <b>${esc(d.city || 'Chỗ bạn')}:</b> ${esc(d.temp)}°C • ${esc(d.desc || d.main)}`;
+                return;
+              }
             }
-            extraBox.innerHTML = `🌤️ <b>${d.city || 'Chỗ bạn'}:</b> ${d.temp}°C • ${d.desc || d.main}`;
+            const om = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,weather_code&timezone=auto`);
+            if (!om.ok) throw new Error('offline');
+            const od = await om.json();
+            const cur = od.current || {};
+            const code = Number(cur.weather_code ?? 0);
+            if ((code >= 51 && code <= 67) || (code >= 80 && code <= 82) || code >= 95) {
+              state.weather = 'rain'; if (selWeather) selWeather.value = 'rain'; state.useUmbrella = true; if (typeof syncUmbrellaBtn === 'function') syncUmbrellaBtn();
+            } else if (code >= 71 && code <= 86) {
+              state.weather = 'snow'; if (selWeather) selWeather.value = 'snow';
+            }
+            extraBox.innerHTML = `🌤️ <b>Vị trí hiện tại:</b> ${Math.round(cur.temperature_2m ?? 22)}°C (Đồng bộ trực tiếp)`;
           } catch (e) {
-            extraBox.innerHTML = `⚠️ ${e.message}`;
+            extraBox.innerHTML = '💡 Chưa kết nối được dịch vụ thời tiết trực tuyến (hãy kiểm tra mạng hoặc mở trên Web Online).';
           }
         }, () => { extraBox.innerHTML = '⚠️ Bạn chưa cho phép quyền vị trí GPS.'; }, { timeout: 10000 });
       };
@@ -1888,7 +2025,7 @@
         };
         const pushAlert = (title, text) => {
           if (typeof window.notifyDiscord === 'function') window.notifyDiscord(title, text);
-          fetch('/api/push', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ title, text }) }).catch(() => {});
+          if (!isLocalFile()) fetch('/api/push', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ title, text }) }).catch(() => {});
         };
         const btnSafety = $('btnSafetyTrip');
         if (btnSafety) btnSafety.onclick = () => {
@@ -1943,7 +2080,7 @@
         if (btnExp) btnExp.onclick = () => {
           if (!extraBox) return;
           extraBox.classList.remove('hidden');
-          const load = () => { try { return JSON.parse(localStorage.getItem('couple_expenses') || '[]'); } catch (e) { return []; } };
+          const load = () => safeJsonParse(safeGet('couple_expenses'), []);
           const render = () => {
             const list = load();
             const total = list.reduce((s, x) => s + Number(x.amt || 0), 0);
@@ -1955,15 +2092,15 @@
                   <input id="expAmt" type="number" class="chat-in" placeholder="Số tiền (k)" style="width:92px" />
                   <button id="expAdd" class="btn-sm btn-amber" type="button">+</button>
                 </div>
-                <div style="max-height:90px;overflow-y:auto;font-size:11px;color:#cbd5e1">${list.slice(-5).reverse().map(x => `• ${x.note}: <b>${Number(x.amt).toLocaleString('vi-VN')}đ</b>`).join('<br/>')}</div>
+                <div style="max-height:90px;overflow-y:auto;font-size:11px;color:#cbd5e1">${list.slice(-5).reverse().map(x => `• ${esc(x.note)}: <b>${Number(x.amt).toLocaleString('vi-VN')}đ</b>`).join('<br/>')}</div>
               </div>`;
             const ea = $('expAdd');
             if (ea) ea.onclick = () => {
               const note = ($('expNote').value || '').trim(), amt = Number($('expAmt').value || 0) * 1000;
               if (!note || amt <= 0) return;
               const next = [...load(), { note, amt, t: Date.now() }];
-              localStorage.setItem('couple_expenses', JSON.stringify(next));
-              fetch('/api/notion-log', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ from: 'Quỹ chung', text: `${note}: ${amt.toLocaleString('vi-VN')}đ` }) }).catch(() => {});
+              safeSet('couple_expenses', JSON.stringify(next));
+              if (!isLocalFile()) fetch('/api/notion-log', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ from: 'Quỹ chung', text: `${note}: ${amt.toLocaleString('vi-VN')}đ` }) }).catch(() => {});
               render();
             };
           };
@@ -1974,7 +2111,7 @@
         if (btnDC) btnDC.onclick = () => {
           if (!extraBox) return;
           extraBox.classList.remove('hidden');
-          const cur = localStorage.getItem('next_date_iso') || '';
+          const cur = safeGet('next_date_iso');
           let msg = 'Chưa đặt ngày hẹn tiếp theo.';
           if (cur) {
             const diff = new Date(cur).getTime() - Date.now();
@@ -1987,14 +2124,14 @@
             <div style="display:flex;flex-direction:column;gap:6px">
               <div>${msg}</div>
               <div style="display:flex;gap:6px">
-                <input id="dcIn" type="datetime-local" class="chat-in" value="${cur}" style="flex:1" />
+                <input id="dcIn" type="datetime-local" class="chat-in" value="${esc(cur)}" style="flex:1" />
                 <button id="dcSave" class="btn-sm btn-amber" type="button">Lưu</button>
               </div>
             </div>`;
           const ds = $('dcSave');
           if (ds) ds.onclick = () => {
             const v = $('dcIn').value; if (!v) return;
-            localStorage.setItem('next_date_iso', v);
+            safeSet('next_date_iso', v);
             btnDC.click();
           };
         };
@@ -2003,7 +2140,7 @@
         if (btnCL) btnCL.onclick = () => {
           if (!extraBox) return;
           extraBox.classList.remove('hidden');
-          const load = () => { try { return JSON.parse(localStorage.getItem('couple_checklist') || '[]'); } catch (e) { return []; } };
+          const load = () => safeJsonParse(safeGet('couple_checklist'), []);
           const render = () => {
             const list = load();
             extraBox.innerHTML = `
@@ -2013,19 +2150,19 @@
                   <input id="clIn" class="chat-in" placeholder="Đồ cần mang / quán muốn đi..." style="flex:1" />
                   <button id="clAdd" class="btn-sm btn-amber" type="button">+</button>
                 </div>
-                <div style="max-height:110px;overflow-y:auto;display:flex;flex-direction:column;gap:4px">${list.map((it, i) => `<label style="font-size:11.5px;display:flex;align-items:center;gap:6px;cursor:pointer"><input type="checkbox" data-ci="${i}" ${it.done ? 'checked' : ''} /><span style="${it.done ? 'text-decoration:line-through;color:#94a3b8' : ''}">${it.text.replace(/[<>]/g, '')}</span></label>`).join('')}</div>
+                <div style="max-height:110px;overflow-y:auto;display:flex;flex-direction:column;gap:4px">${list.map((it, i) => `<label style="font-size:11.5px;display:flex;align-items:center;gap:6px;cursor:pointer"><input type="checkbox" data-ci="${i}" ${it.done ? 'checked' : ''} /><span style="${it.done ? 'text-decoration:line-through;color:#94a3b8' : ''}">${esc(it.text)}</span></label>`).join('')}</div>
               </div>`;
             const ca = $('clAdd');
             if (ca) ca.onclick = () => {
               const t = ($('clIn').value || '').trim(); if (!t) return;
-              localStorage.setItem('couple_checklist', JSON.stringify([...load(), { text: t, done: false }]));
+              safeSet('couple_checklist', JSON.stringify([...load(), { text: t, done: false }]));
               render();
             };
             extraBox.querySelectorAll('input[data-ci]').forEach(cb => {
               cb.onchange = () => {
                 const l = load(); const idx = Number(cb.dataset.ci);
                 if (l[idx]) l[idx].done = cb.checked;
-                localStorage.setItem('couple_checklist', JSON.stringify(l));
+                safeSet('couple_checklist', JSON.stringify(l));
                 render();
               };
             });
@@ -2034,11 +2171,11 @@
         };
       })();
 
-      // 3d. Chế độ "Chỉ 2 đứa mình" (Khóa PIN 4 số DDMM)
+      // 3d. Chế độ "Chỉ 2 đứa mình" (Khóa PIN 4 số thống nhất)
       (function initCoupleLock() {
         const btnPinLock = $('btnPinLock');
-        const showLockScreen = (pin) => {
-          if ($('coupleLockOverlay')) return;
+        const showLockScreen = (storedPin) => {
+          if (!storedPin || $('coupleLockOverlay')) return;
           const ov = document.createElement('div');
           ov.id = 'coupleLockOverlay';
           ov.style.cssText = 'position:fixed;inset:0;z-index:20000;background:linear-gradient(160deg,#090d16,#1e1b4b);display:flex;align-items:center;justify-content:center;padding:20px;color:#fff';
@@ -2046,33 +2183,60 @@
             <div style="width:min(320px,92vw);background:rgba(255,255,255,0.08);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,0.16);border-radius:22px;padding:24px 20px;text-align:center;display:flex;flex-direction:column;gap:12px">
               <div style="font-size:36px">🔐</div>
               <b style="font-size:17px">Chỉ 2 đứa mình</b>
-              <div style="font-size:12px;color:#cbd5e1">Nhập mã PIN 4 số (ngày quen DDMM) để vào công viên</div>
+              <div style="font-size:12px;color:#cbd5e1">Nhập mã PIN 4 số để mở khóa màn hình</div>
               <input id="pinUnlockIn" type="password" inputmode="numeric" maxlength="4" placeholder="••••" style="text-align:center;font-size:22px;letter-spacing:0.35em;padding:10px;border-radius:12px;border:1px solid rgba(255,255,255,0.22);background:rgba(0,0,0,0.35);color:#fff;outline:none" />
               <div id="pinErr" style="font-size:12px;color:#fda4af;min-height:16px"></div>
               <button id="pinUnlockBtn" type="button" style="padding:11px;border-radius:999px;border:none;background:linear-gradient(135deg,#f43f5e,#ec4899);color:#fff;font-weight:700;cursor:pointer">Mở khóa</button>
             </div>`;
           document.body.appendChild(ov);
-          const tryUnlock = () => {
-            if ($('pinUnlockIn').value.trim() === pin) ov.remove();
-            else $('pinErr').textContent = 'Sai mã PIN rồi, thử lại nhé!';
+          const tryUnlock = async () => {
+            const val = $('pinUnlockIn').value.trim();
+            if (await verifyPinValue(val, storedPin)) ov.remove();
+            else $('pinErr').textContent = 'Sai mã PIN 4 số rồi, thử lại nhé!';
           };
           $('pinUnlockBtn').onclick = tryUnlock;
           $('pinUnlockIn').onkeydown = (e) => { if (e.key === 'Enter') tryUnlock(); };
+          setTimeout(() => { if ($('pinUnlockIn')) $('pinUnlockIn').focus(); }, 30);
         };
-        const readPin = () => { try { return localStorage.getItem('couple_pin') || ''; } catch (e) { return ''; } };
-        const writePin = (v) => { try { if (v) localStorage.setItem('couple_pin', v); else localStorage.removeItem('couple_pin'); } catch (e) {} };
-        const savedPin = readPin();
-        if (savedPin && /^\d{4}$/.test(savedPin)) showLockScreen(savedPin);
-        if (btnPinLock) btnPinLock.onclick = () => {
-          const cur = readPin();
+        window.openCoupleLockScreen = () => {
+          const cur = getUnifiedPin();
+          if (!cur) return false;
+          showLockScreen(cur);
+          return true;
+        };
+        // Migrate any legacy plain-text PIN into unified hashed PIN
+        (async () => {
+          const u = safeJsonParse(safeGet('demo_auth'), null);
+          const legacyPin = (u && u.pin) || safeGet('couple_pin') || '';
+          if (legacyPin) {
+            const finalPin = isHashedPin(legacyPin) ? legacyPin : await setUnifiedPin(legacyPin);
+            if (isHashedPin(legacyPin)) {
+              safeSet('couple_pin', finalPin);
+              if (u && u.pin !== finalPin) { u.pin = finalPin; safeSet('demo_auth', JSON.stringify(u)); }
+            }
+            showLockScreen(finalPin);
+          }
+        })();
+        if (btnPinLock) btnPinLock.onclick = async () => {
+          const cur = getUnifiedPin();
           if (cur) {
-            writePin('');
+            const check = prompt('Nhập mã PIN 4 số hiện tại để tắt khóa:');
+            if (check === null) return;
+            if (!(await verifyPinValue(check.trim(), cur))) {
+              if (extraBox) { extraBox.classList.remove('hidden'); extraBox.innerHTML = '⚠️ Mã PIN không đúng, chưa tắt khóa.'; }
+              return;
+            }
+            await setUnifiedPin('');
+            renderAuthUI();
             if (extraBox) { extraBox.classList.remove('hidden'); extraBox.innerHTML = '🔓 Đã tắt khóa PIN 2 đứa mình.'; }
           } else {
             const p = prompt('Nhập mã PIN 4 số (ví dụ ngày quen DDMM):', '1402');
             if (p && /^\d{4}$/.test(p.trim())) {
-              writePin(p.trim());
-              if (extraBox) { extraBox.classList.remove('hidden'); extraBox.innerHTML = '🔒 Đã bật khóa PIN 4 số cho lần mở sau!'; }
+              await setUnifiedPin(p.trim());
+              renderAuthUI();
+              if (extraBox) { extraBox.classList.remove('hidden'); extraBox.innerHTML = '🔒 Đã đặt khóa PIN 4 số (đồng bộ cả Hồ sơ & Khóa màn hình)!'; }
+            } else if (p !== null && extraBox) {
+              extraBox.classList.remove('hidden'); extraBox.innerHTML = '⚠️ Mã PIN cần gồm đúng 4 chữ số.';
             }
           }
         };
@@ -2093,9 +2257,18 @@
         extraBox.innerHTML = `<b>${title}</b><br/>${act}<div style="font-size:10px;color:#cbd5e1;margin-top:3px">*(Chỉ để giải trí)*</div>`;
       };
 
-      const updateLoveDays = () => {
+      const syncLoveDateToProfile = (val) => {
+        const u = safeJsonParse(safeGet('demo_auth'), null);
+        if (u && typeof u === 'object' && (u.loveDate || '') !== (val || '')) {
+          u.loveDate = val || '';
+          safeSet('demo_auth', JSON.stringify(u));
+          renderAuthUI();
+        }
+      };
+      const updateLoveDays = (syncProfile = false) => {
         const val = inLoveDate ? (inLoveDate.value || '').trim() : '';
         safeSet('love_start_date', val || '');
+        if (syncProfile) syncLoveDateToProfile(val);
         if (!val || !/^\d{4}-\d{2}-\d{2}$/.test(val)) {
           if (loveBadge) loveBadge.textContent = '💕 Thêm ngày quen nhau';
           return;
@@ -2113,11 +2286,12 @@
         if (loveBadge) loveBadge.textContent = `💕 ${d} ngày ${h}g${m}p • ${next}`;
       };
       if (inLoveDate) {
-        inLoveDate.value = safeGet('love_start_date');
-        inLoveDate.onchange = updateLoveDays;
-        if (btnClearDate) btnClearDate.onclick = () => { inLoveDate.value = ''; updateLoveDays(); };
-        updateLoveDays();
-        setInterval(updateLoveDays, 15000);
+        const initDate = safeGet('love_start_date') || (safeJsonParse(safeGet('demo_auth'), {}).loveDate || '');
+        inLoveDate.value = initDate;
+        inLoveDate.onchange = () => updateLoveDays(true);
+        if (btnClearDate) btnClearDate.onclick = () => { inLoveDate.value = ''; updateLoveDays(true); };
+        updateLoveDays(false);
+        setInterval(() => updateLoveDays(false), 15000);
       }
       const musicQuery = $('musicQuery'), btnSearchMusic = $('btnSearchMusic'), btnClearMusicRes = $('btnClearMusicRes'), musicResults = $('musicResults');
 
@@ -2163,7 +2337,7 @@
         }
         try {
           const [spRes, itRes] = await Promise.allSettled([
-            fetch(`/api/spotify?q=${encodeURIComponent(q)}`).then(r => r.ok ? r.json() : null).catch(() => null),
+            isLocalFile() ? Promise.resolve(null) : fetch(`/api/spotify?q=${encodeURIComponent(q)}`).then(r => r.ok ? r.json() : null).catch(() => null),
             fetch(`https://itunes.apple.com/search?term=${encodeURIComponent(q)}&country=VN&media=music&entity=song&limit=8`).then(r => r.ok ? r.json() : null).catch(() => null)
           ]);
           const spItems = (spRes.status === 'fulfilled' && spRes.value && spRes.value.items) ? spRes.value.items : [];
@@ -2209,8 +2383,8 @@
             for (const item of combined.slice(0, 8)) {
               const row = document.createElement('div');
               row.style.cssText = 'display:flex;align-items:center;gap:6px;width:100%;padding:5px 7px;border-radius:8px;border:1px solid rgba(255,255,255,0.12);background:rgba(255,255,255,0.06);color:#fff;font-size:11px';
-              const safeT = String(item.title || '').replace(/[<>]/g, ''), safeA = String(item.artist || '').replace(/[<>]/g, '');
-              row.innerHTML = `<img src="${item.cover}" style="width:28px;height:28px;border-radius:5px;object-fit:cover;flex-shrink:0" /><div style="min-width:0;flex:1;cursor:pointer"><div style="font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${safeT}</div><div style="color:#cbd5e1;font-size:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${safeA} • <span style="color:#86efac">${item.badge}</span></div></div><button type="button" class="btn-sm" data-save-song="1" title="Lưu bài này">❤️</button><button type="button" class="btn-sm btn-amber" data-play-song="1">▶</button>`;
+              const safeT = String(item.title || '').trim(), safeA = String(item.artist || '').trim();
+              row.innerHTML = `<img src="${esc(item.cover)}" style="width:28px;height:28px;border-radius:5px;object-fit:cover;flex-shrink:0" /><div style="min-width:0;flex:1;cursor:pointer"><div style="font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(safeT)}</div><div style="color:#cbd5e1;font-size:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(safeA)} • <span style="color:#86efac">${esc(item.badge)}</span></div></div><button type="button" class="btn-sm" data-save-song="1" title="Lưu bài này">❤️</button><button type="button" class="btn-sm btn-amber" data-play-song="1">▶</button>`;
               const playThis = () => {
                 toggleLofi(false);
                 if (item.embed) {
@@ -2226,7 +2400,7 @@
               row.children[1].onclick = playThis;
               row.querySelector('[data-play-song]').onclick = playThis;
               row.querySelector('[data-save-song]').onclick = (ev) => {
-                const list = JSON.parse(safeGet('pro_saved_songs') || '[]');
+                const list = safeJsonParse(safeGet('pro_saved_songs'), []);
                 if (!list.some(x => x.title === safeT && x.artist === safeA)) {
                   list.unshift({ title: safeT, artist: safeA, cover: item.cover || '', embed: item.embed || '', preview: item.preview || '', badge: item.badge || 'Saved' });
                   safeSet('pro_saved_songs', JSON.stringify(list.slice(0, 30)));
@@ -2265,7 +2439,7 @@
         btn.onclick = () => { searchITunes(btn.dataset.mq, false); };
       });
       if ($('btnSavedSongs')) $('btnSavedSongs').onclick = () => {
-        const list = JSON.parse(safeGet('pro_saved_songs') || '[]');
+        const list = safeJsonParse(safeGet('pro_saved_songs'), []);
         if (!musicResults) return;
         musicResults.classList.remove('hidden');
         if (!list.length) {
@@ -2276,7 +2450,7 @@
         list.forEach((item, idx) => {
           const row = document.createElement('div');
           row.style.cssText = 'display:flex;align-items:center;gap:6px;width:100%;padding:5px 7px;border-radius:8px;border:1px solid rgba(255,255,255,0.12);background:rgba(255,255,255,0.06);color:#fff;font-size:11px';
-          row.innerHTML = `<img src="${item.cover || ''}" style="width:28px;height:28px;border-radius:5px;object-fit:cover;flex-shrink:0" /><div style="min-width:0;flex:1;cursor:pointer"><div style="font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${item.title}</div><div style="color:#cbd5e1;font-size:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${item.artist}</div></div><button type="button" class="btn-sm" data-del-song="${idx}">🗑️</button><button type="button" class="btn-sm btn-amber" data-play-saved="${idx}">▶</button>`;
+          row.innerHTML = `<img src="${esc(item.cover || '')}" style="width:28px;height:28px;border-radius:5px;object-fit:cover;flex-shrink:0" /><div style="min-width:0;flex:1;cursor:pointer"><div style="font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(item.title)}</div><div style="color:#cbd5e1;font-size:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(item.artist)}</div></div><button type="button" class="btn-sm" data-del-song="${idx}">🗑️</button><button type="button" class="btn-sm btn-amber" data-play-saved="${idx}">▶</button>`;
           const playSaved = () => {
             toggleLofi(false);
             if (item.embed) { bgAudio.pause(); showEmbedPlayer(item.embed, 152, `🟢 ${item.title} - ${item.artist}`); btnPlayMusic.textContent = '⏸ Đang mở'; }
@@ -2374,11 +2548,13 @@
         // 4. Zing MP3, NhacCuaTui, on.soundcloud.com, TikTok, or any other webpage URL!
         btnPlayMusic.textContent = '⏳ Đang mở...';
         let slugQuery = extractQueryFromMusicUrl(u);
-        try {
-          const rr = await fetch(`/api/resolve-music?url=${encodeURIComponent(u)}`).then(r => r.ok ? r.json() : null).catch(() => null);
-          if (rr && rr.finalUrl && rr.finalUrl !== u && tryEmbedUrl(rr.finalUrl)) return true;
-          if (rr && rr.title) slugQuery = rr.title;
-        } catch (e) {}
+        if (!isLocalFile()) {
+          try {
+            const rr = await fetch(`/api/resolve-music?url=${encodeURIComponent(u)}`).then(r => r.ok ? r.json() : null).catch(() => null);
+            if (rr && rr.finalUrl && rr.finalUrl !== u && tryEmbedUrl(rr.finalUrl)) return true;
+            if (rr && rr.title) slugQuery = rr.title;
+          } catch (e) {}
+        }
 
         if (slugQuery) {
           const ok = await searchITunes(slugQuery, true);
@@ -2478,12 +2654,12 @@
         msgF: '', msgM: '', msgTimerF: 0, msgTimerM: 0,
         lastTsF: 0, lastTsM: 0, roomConnected: false, roomId: 'yeu', fbBaseUrl: 'https://thudi-8e8d2-default-rtdb.firebaseio.com',
         shootingStars: [], wishText: '', wishTimer: 0,
-        auroraOn: false, skySignText: '', lanterns: [], stickers: [], poemText: '', poemTimer: 0, polaroidOn: false, sleepDim: false, timelapseOn: false,
+        auroraOn: false, skySignText: '', lanterns: [], stickers: [], poemText: '', poemTimer: 0, polaroidOn: false, sleepDim: false,
         bdayOn: false, ripplesOn: false, fireflyOn: false, swapSides: false, ptrX: -1, ptrY: -1,
         liveInfo: '', seasonMode: 'auto', isNightLive: false,
         walkPhase: 0, worldOffset: 0, lastTime: performance.now(),
         breathTimerMale: 0.2, breathTimerFemale: 1.1, fireworkTimer: 0.15,
-        breaths: [], snowflakes: [], raindrops: [], hearts: [], rockets: [], fireworks: [], stars: []
+        breaths: [], snowflakes: [], seasonParticles: [], raindrops: [], hearts: [], rockets: [], fireworks: [], stars: []
       };
 
       function updateSpeedButtons() {
@@ -2618,7 +2794,7 @@
             bgAudio.src = window._mapBlobSongs[state.mapMode];
             bgAudio.play().then(syncMusicBtn).catch(() => {});
           } else {
-            const ms = JSON.parse(safeGet('pro_map_songs') || '{}');
+            const ms = safeJsonParse(safeGet('pro_map_songs'), {});
             if (ms[state.mapMode] && typeof playAnyMusicInput === 'function') playAnyMusicInput(ms[state.mapMode]);
           }
         } catch (err) {}
@@ -2631,9 +2807,9 @@
           if (state.weather === 'snow_rain' || state.weather === 'snow') { state.weather = 'clear'; if (selWeather) selWeather.value = 'clear'; }
           state.useUmbrella = false; syncUmbrellaBtn();
         } else if (state.mapMode === 'park') {
-          state.weather = 'snow'; state.useUmbrella = true; syncUmbrellaBtn();
+          state.weather = 'snow'; if (selWeather) selWeather.value = 'snow'; state.useUmbrella = true; syncUmbrellaBtn();
         } else {
-          state.weather = 'clear'; state.useUmbrella = false; syncUmbrellaBtn();
+          state.weather = 'clear'; if (selWeather) selWeather.value = 'clear'; state.useUmbrella = false; syncUmbrellaBtn();
         }
       };
       window.setMapMode = (mode) => {
@@ -2653,6 +2829,9 @@
       selSeason.onchange = (e) => {
         const v = e.target.value;
         state.bdayOn = false;
+        if (v !== 'midautumn' && v !== 'newyear' && v !== 'geo') {
+          state.isNightLive = false;
+        }
         if (v === 'auto') {
           const m = new Date().getMonth() + 1;
           state.seasonMode = (m >= 3 && m <= 5) ? 'spring' : (m >= 6 && m <= 8) ? 'summer' : (m >= 9 && m <= 11) ? 'autumn' : 'winter';
@@ -2661,7 +2840,7 @@
         } else if (['spring', 'summer', 'autumn', 'winter'].includes(v)) {
           state.seasonMode = v;
         } else if (v === 'rain') {
-          state.seasonMode = 'summer'; state.weather = 'rain'; state.ripplesOn = true;
+          state.seasonMode = 'summer'; state.weather = 'rain'; if (selWeather) selWeather.value = 'rain'; state.ripplesOn = true;
         } else if (v === 'tet') {
           state.seasonMode = 'spring'; state.mapMode = 'tet'; if (selMap) selMap.value = 'tet';
           state.outfit = 'tet'; if (selOutfit) selOutfit.value = 'tet'; return;
@@ -2678,7 +2857,7 @@
             if (state.lanterns.length > 24) state.lanterns.splice(0, state.lanterns.length - 24);
           }
         } else if (v === 'xmas') {
-          state.seasonMode = 'winter'; state.weather = 'snow_rain'; state.outfit = 'xmas'; if (selOutfit) selOutfit.value = 'xmas'; return;
+          state.seasonMode = 'winter'; state.weather = 'snow_rain'; if (selWeather) selWeather.value = 'snow_rain'; state.outfit = 'xmas'; if (selOutfit) selOutfit.value = 'xmas'; return;
         } else if (v === 'newyear') {
           state.seasonMode = 'winter'; state.mapMode = 'fireworks'; if (selMap) selMap.value = 'fireworks'; return;
         } else if (v === 'birthday') {
@@ -2771,13 +2950,31 @@
         } catch (e) {}
       };
 
+      let isFirstPoll = true;
       const pollFirebaseRoom = async () => {
         if (!state.roomConnected) return;
         try {
           const res = await fetch(`${state.fbBaseUrl}/rooms/${encodeURIComponent(state.roomId)}.json`);
           if (!res.ok) return;
           const data = await res.json();
-          if (!data) return;
+          if (!data) { isFirstPoll = false; return; }
+          const memEl = $('roomMembers');
+          if (memEl) {
+            const list = data.members ? Object.values(data.members).filter(Boolean) : [];
+            memEl.textContent = list.length ? `Trong phòng (${list.length}): ${list.join(', ')}` : 'Trong phòng: —';
+          }
+          if (isFirstPoll) {
+            isFirstPoll = false;
+            if (data.tsF) state.lastTsF = data.tsF;
+            if (data.tsM) state.lastTsM = data.tsM;
+            if (data.missTs) state.lastMissTs = data.missTs;
+            if (data.wishTs) state.lastWishTs = data.wishTs;
+            if (data.hbTs) state.lastHbTs = data.hbTs;
+            if (data.voice && data.voice.ts) state.lastVoiceTs = data.voice.ts;
+            if (data.locket && data.locket.ts) state.lastLocketTs = data.locket.ts;
+            if (data.song && data.song.ts) state.lastSongTs = data.song.ts;
+            return;
+          }
           if (data.msgF && data.tsF && data.tsF > state.lastTsF) {
             state.lastTsF = data.tsF;
             state.msgF = data.msgF;
@@ -2795,11 +2992,6 @@
           if (data.wishTs && data.wishTs > (state.lastWishTs || 0)) {
             state.lastWishTs = data.wishTs;
             launchShootingStar(data.wishText || '');
-          }
-          const memEl = $('roomMembers');
-          if (memEl) {
-            const list = data.members ? Object.values(data.members).filter(Boolean) : [];
-            memEl.textContent = list.length ? `Trong phòng (${list.length}): ${list.join(', ')}` : 'Trong phòng: —';
           }
           if (data.voice && data.voice.ts && data.voice.ts > (state.lastVoiceTs || 0) && data.voice.data) {
             state.lastVoiceTs = data.voice.ts;
@@ -2905,6 +3097,7 @@
           }
           if (ok) {
             state.roomConnected = true;
+            isFirstPoll = true;
             btnSyncRoom.textContent = '🟢 Ngắt nối';
             roomStatus.textContent = `Phòng: ${rid}`;
             pollFirebaseRoom();
@@ -2990,15 +3183,16 @@
           if (lst) lst.textContent = statusText || (obj.ts ? `🕒 ${new Date(obj.ts).toLocaleTimeString('vi-VN')}` : '');
         }
       };
-      try {
-        const savedL = JSON.parse(safeGet('last_locket') || 'null');
-        if (savedL && savedL.img) { state.lastLocketTs = savedL.ts || 0; renderLocketObj(savedL, 'Đã lưu trên máy'); }
-      } catch (e) {}
+      const savedL = safeJsonParse(safeGet('last_locket'), null);
+      if (savedL && savedL.img) { state.lastLocketTs = savedL.ts || 0; renderLocketObj(savedL, 'Đã lưu trên máy'); }
       if ($('locketImg')) $('locketImg').onclick = () => {
         const s = $('locketImg').src; if (!s) return;
         const ov = document.createElement('div');
         ov.style.cssText = 'position:fixed;inset:0;z-index:10001;background:rgba(0,0,0,0.88);display:flex;align-items:center;justify-content:center;padding:16px;cursor:pointer';
-        ov.innerHTML = `<img src="${s}" style="max-width:92vw;max-height:82vh;border-radius:18px;border:2px solid #f59e0b" />`;
+        const fullImg = document.createElement('img');
+        fullImg.src = s;
+        fullImg.style.cssText = 'max-width:92vw;max-height:82vh;border-radius:18px;border:2px solid #f59e0b';
+        ov.appendChild(fullImg);
         ov.onclick = () => ov.remove();
         document.body.appendChild(ov);
       };
@@ -3012,7 +3206,7 @@
         if (lst) lst.textContent = 'Đang xử lý ảnh...';
         const handleDataUrl = async (dataUrl) => {
           const cap = (inLocketCap && inLocketCap.value.trim()) || '';
-          const u = JSON.parse(safeGet('demo_auth') || '{}');
+          const u = safeJsonParse(safeGet('demo_auth'), {});
           const from = u.name || state.femaleName || 'Bạn';
           const ts = Date.now();
           let finalImg = dataUrl;
@@ -3065,9 +3259,11 @@
         if (navigator.vibrate) try { navigator.vibrate([60, 80, 60, 260, 60, 80, 60]); } catch (e) {}
         if (uniqueStatus) uniqueStatus.textContent = '💓 Đã phát nhịp tim & rung nhẹ!' + (state.roomConnected ? ' (Đã đồng bộ sang máy kia)' : '');
         if (state.roomConnected) {
+          const ts = Date.now();
+          state.lastHbTs = ts;
           fetch(`${state.fbBaseUrl}/rooms/${encodeURIComponent(state.roomId)}.json`, {
             method: 'PATCH', headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ hbTs: Date.now() })
+            body: JSON.stringify({ hbTs: ts })
           }).catch(() => {});
         }
       };
@@ -3083,7 +3279,7 @@
       };
       if ($('btnBindMapSong')) $('btnBindMapSong').onclick = () => {
         const url = (audioUrl && audioUrl.value.trim()) || (tabMusicUrl && tabMusicUrl.value.trim()) || '';
-        const mapSongs = JSON.parse(safeGet('pro_map_songs') || '{}');
+        const mapSongs = safeJsonParse(safeGet('pro_map_songs'), {});
         if (!url) { if (uniqueStatus) uniqueStatus.textContent = 'Hãy dán link nhạc vào ô nhạc hoặc bấm "📂 Nhạc ngoài Map"!'; return; }
         mapSongs[state.mapMode] = url;
         safeSet('pro_map_songs', JSON.stringify(mapSongs));
@@ -3092,6 +3288,9 @@
       if ($('inMapSongFile')) $('inMapSongFile').onchange = (e) => {
         const f = e.target.files && e.target.files[0]; if (!f) return;
         window._mapBlobSongs = window._mapBlobSongs || {};
+        if (window._mapBlobSongs[state.mapMode]) {
+          try { URL.revokeObjectURL(window._mapBlobSongs[state.mapMode]); } catch (er) {}
+        }
         const url = URL.createObjectURL(f);
         window._mapBlobSongs[state.mapMode] = url;
         toggleLofi(false);
@@ -3102,7 +3301,12 @@
         e.target.value = '';
       };
       if ($('btnSleepPair')) $('btnSleepPair').onclick = () => {
-        if (sleepPairTimer) { clearInterval(sleepPairTimer); sleepPairTimer = null; state.sleepDim = false; if (uniqueStatus) uniqueStatus.textContent = '☀️ Đã tắt hẹn giờ ngủ chung.'; return; }
+        if (sleepPairTimer) {
+          clearInterval(sleepPairTimer); sleepPairTimer = null;
+          state.sleepDim = false; state.isNightLive = false;
+          if (uniqueStatus) uniqueStatus.textContent = '☀️ Đã tắt hẹn giờ ngủ chung & trả lại bầu trời bình thường.';
+          return;
+        }
         state.stance = 'sit'; state.pose = 'lean'; state.isNightLive = true; state.sleepDim = true;
         if (selStance) selStance.value = 'sit';
         if (selPose) selPose.value = 'lean';
@@ -3146,10 +3350,22 @@
         safeSet('pro_default_look', JSON.stringify(look));
         if (uniqueStatus) uniqueStatus.textContent = '💾 Đã lưu giao diện mặc định! Mở lại app sẽ tự nhớ.';
       };
-      if ($('btnLockNow')) $('btnLockNow').onclick = () => {
-        if (controlPanel) controlPanel.classList.add('hidden');
-        if (btnToggleHud) btnToggleHud.textContent = '☰ Menu';
-        if (authModal) authModal.classList.remove('hidden');
+      if ($('btnLockNow')) $('btnLockNow').onclick = async () => {
+        if (typeof window.openCoupleLockScreen === 'function' && window.openCoupleLockScreen()) {
+          if (controlPanel) controlPanel.classList.add('hidden');
+          if (btnToggleHud) btnToggleHud.textContent = '☰ Menu';
+          return;
+        }
+        const p = prompt('Bạn chưa đặt mã PIN 4 số. Nhập mã PIN 4 số để khóa màn hình ngay (VD: 1402):', '');
+        if (p && /^\d{4}$/.test(p.trim())) {
+          await setUnifiedPin(p.trim());
+          renderAuthUI();
+          if (controlPanel) controlPanel.classList.add('hidden');
+          if (btnToggleHud) btnToggleHud.textContent = '☰ Menu';
+          if (typeof window.openCoupleLockScreen === 'function') window.openCoupleLockScreen();
+        } else if (p !== null && uniqueStatus) {
+          uniqueStatus.textContent = '⚠️ Hãy đặt mã PIN đúng 4 chữ số (ở Hồ sơ hoặc nút Khóa đôi) trước khi khóa màn hình.';
+        }
       };
       // 1. Love ID Card
       if ($('btnLoveId')) $('btnLoveId').onclick = () => {
@@ -3194,7 +3410,7 @@
       };
       // 4. Locket Collage Story
       if ($('btnCollage')) $('btnCollage').onclick = () => {
-        const saved = JSON.parse(safeGet('last_locket') || 'null');
+        const saved = safeJsonParse(safeGet('last_locket'), null);
         const c2 = document.createElement('canvas'); c2.width = 540; c2.height = 680;
         const g = c2.getContext('2d');
         g.fillStyle = '#fffaf0'; g.fillRect(0, 0, 540, 680);
@@ -3220,7 +3436,7 @@
       };
       // 1. Letter for Last Day Before New Year (2027 Mascot 🐐 Delivery)
       if ($('btnNextYear')) $('btnNextYear').onclick = () => {
-        const list = JSON.parse(safeGet('pro_ny_letters') || '[]');
+        const list = safeJsonParse(safeGet('pro_ny_letters'), []);
         const msg = (inLocketCap && inLocketCap.value.trim()) || '';
         const today = new Date().toISOString().slice(0, 10);
         const nyEve = `${new Date().getFullYear()}-12-31`;
@@ -3241,17 +3457,31 @@
           }
         }
       };
-      // 2. Heart Catching Mini-game (20s)
+      // 2. Heart Catching Mini-game (20s) with Early Exit Button
       if ($('btnHeartGame')) $('btnHeartGame').onclick = () => {
-        let score = 0, left = 20;
+        let score = 0, left = 20, sp = null, tm = null;
         const best = Number(safeGet('pro_hg_best') || 0);
         const ov = document.createElement('div');
         ov.style.cssText = 'position:fixed;inset:0;z-index:10002;background:rgba(12,8,24,0.65);overflow:hidden';
         const hud = document.createElement('div');
-        hud.style.cssText = 'position:fixed;top:14px;left:50%;transform:translateX(-50%);background:#1e1b2e;color:#fde68a;padding:8px 16px;border-radius:999px;font-weight:700;font-size:14px;border:1px solid rgba(255,255,255,0.2);z-index:10003';
+        hud.style.cssText = 'position:fixed;top:14px;left:50%;transform:translateX(-50%);background:#1e1b2e;color:#fde68a;padding:8px 16px;border-radius:999px;font-weight:700;font-size:14px;border:1px solid rgba(255,255,255,0.2);z-index:10003;white-space:nowrap';
         hud.textContent = `💖 0 điểm • ${left}s (Kỷ lục: ${best})`;
-        ov.appendChild(hud); document.body.appendChild(ov);
-        const sp = setInterval(() => {
+        const exitBtn = document.createElement('button');
+        exitBtn.type = 'button';
+        exitBtn.textContent = '✕ Thoát';
+        exitBtn.style.cssText = 'position:fixed;top:14px;right:14px;z-index:10004;background:rgba(225,29,72,0.88);color:#fff;padding:8px 14px;border-radius:999px;font-weight:700;font-size:12.5px;border:1px solid rgba(255,255,255,0.3);cursor:pointer';
+        const finishGame = (early) => {
+          if (sp) { clearInterval(sp); sp = null; }
+          if (tm) { clearInterval(tm); tm = null; }
+          if (ov.parentNode) ov.remove();
+          if (score > best) safeSet('pro_hg_best', String(score));
+          if (uniqueStatus) uniqueStatus.textContent = early
+            ? `🎮 Đã thoát game! Bạn bắt được ${score} tim (Kỷ lục: ${Math.max(best, score)}).`
+            : `🎮 Hết giờ! Bạn bắt được ${score} tim (Kỷ lục: ${Math.max(best, score)}).`;
+        };
+        exitBtn.onclick = () => finishGame(true);
+        ov.appendChild(hud); ov.appendChild(exitBtn); document.body.appendChild(ov);
+        sp = setInterval(() => {
           const h = document.createElement('button');
           h.type = 'button'; h.textContent = Math.random() > 0.3 ? '💗' : '💖';
           h.style.cssText = `position:absolute;left:${8 + Math.random() * 82}%;top:${12 + Math.random() * 72}%;font-size:32px;background:none;border:0;cursor:pointer;transition:transform 0.15s`;
@@ -3259,14 +3489,10 @@
           ov.appendChild(h);
           setTimeout(() => { if (h.parentNode) h.remove(); }, 1200);
         }, 550);
-        const tm = setInterval(() => {
+        tm = setInterval(() => {
           left--;
           hud.textContent = `💖 ${score} điểm • ${left}s (Kỷ lục: ${Math.max(best, score)})`;
-          if (left <= 0) {
-            clearInterval(sp); clearInterval(tm); ov.remove();
-            if (score > best) safeSet('pro_hg_best', String(score));
-            if (uniqueStatus) uniqueStatus.textContent = `🎮 Hết giờ! Bạn bắt được ${score} tim (Kỷ lục: ${Math.max(best, score)}).`;
-          }
+          if (left <= 0) finishGame(false);
         }, 1000);
       };
       // 3. Clean TikTok / Reels Recording Mode
@@ -3331,9 +3557,11 @@
           if ($('btnShareApp')) $('btnShareApp').textContent = '✅ Đã copy link chia sẻ!';
         };
       };
+      let sfxCtx = null;
       const playTing = () => {
         try {
-          const ac = new (window.AudioContext || window.webkitAudioContext)();
+          const ac = lofiCtx || sfxCtx || (sfxCtx = new (window.AudioContext || window.webkitAudioContext)());
+          if (ac.state === 'suspended') ac.resume().catch(() => {});
           const o = ac.createOscillator(), g = ac.createGain();
           o.type = 'sine'; o.frequency.setValueAtTime(880, ac.currentTime);
           o.frequency.exponentialRampToValueAtTime(1320, ac.currentTime + 0.12);
@@ -3361,7 +3589,7 @@
       state.locketBgImg = null;
       if ($('btnLocketBg')) $('btnLocketBg').onclick = () => {
         if (state.locketBgImg) { state.locketBgImg = null; if (uniqueStatus) uniqueStatus.textContent = '🖼️ Đã tắt ảnh Locket làm nền.'; return; }
-        const saved = JSON.parse(safeGet('last_locket') || 'null');
+        const saved = safeJsonParse(safeGet('last_locket'), null);
         if (!saved || !saved.img) { if (uniqueStatus) uniqueStatus.textContent = 'Chưa có ảnh Locket nào để đặt làm nền!'; return; }
         const im = new Image();
         im.onload = () => { state.locketBgImg = im; if (uniqueStatus) uniqueStatus.textContent = '🖼️ Đã đặt ảnh Locket làm nền nghệ thuật!'; };
@@ -3406,16 +3634,22 @@
           window.open('https://www.tiktok.com/upload', '_blank');
         }
       };
+      window._applyLookToUI = (look) => {
+        if (!look || typeof look !== 'object') return;
+        Object.assign(state, look);
+        if (selMap && look.mapMode) selMap.value = look.mapMode;
+        if (selOutfit && look.outfit) selOutfit.value = look.outfit;
+        if (selPose && look.pose) selPose.value = look.pose;
+        if (selStance && look.stance) selStance.value = look.stance;
+        if (selPet && look.petMode) selPet.value = look.petMode;
+        if (selHairM && look.hairM) selHairM.value = look.hairM;
+        if (colHairM && look.hairColM) colHairM.value = look.hairColM;
+        if (selHairF && look.hairF) selHairF.value = look.hairF;
+        if (colHairF && look.hairColF) colHairF.value = look.hairColF;
+      };
       try {
-        const savedLook = JSON.parse(safeGet('pro_default_look') || 'null');
-        if (savedLook && savedLook.mapMode) {
-          Object.assign(state, savedLook);
-          if (selMap) selMap.value = savedLook.mapMode;
-          if (selOutfit && savedLook.outfit) selOutfit.value = savedLook.outfit;
-          if (selPose && savedLook.pose) selPose.value = savedLook.pose;
-          if (selStance && savedLook.stance) selStance.value = savedLook.stance;
-          if (selPet && savedLook.petMode) selPet.value = savedLook.petMode;
-        }
+        const savedLook = safeJsonParse(safeGet('pro_default_look'), null);
+        if (savedLook && savedLook.mapMode) window._applyLookToUI(savedLook);
         const savedCinema = safeGet('pro_cinema');
         if (savedCinema && $('selCinema')) {
           $('selCinema').value = savedCinema;
@@ -3425,7 +3659,7 @@
 
       const sendChat = () => {
         const tf = chatF.value.trim(), tm = chatM.value.trim();
-        const hist = JSON.parse(safeGet('pro_chat_log') || '[]');
+        const hist = safeJsonParse(safeGet('pro_chat_log'), []);
         if (tf) { state.msgF = tf; state.msgTimerF = 8.0; state.lastTsF = Date.now(); chatF.value = ''; state.chatPetalTimer = 3.5; hist.push(`${state.femaleName}: ${tf}`); pushChatToFirebase('F', tf); }
         if (tm) { state.msgM = tm; state.msgTimerM = 8.0; state.lastTsM = Date.now(); chatM.value = ''; state.chatPetalTimer = 3.5; hist.push(`${state.maleName}: ${tm}`); pushChatToFirebase('M', tm); }
         if (tf || tm) {
@@ -3441,8 +3675,13 @@
       const loadCustomImg = (file, targetKey) => {
         if (!file) return;
         const img = new Image();
-        img.onload = () => { state[targetKey] = img; };
-        img.src = URL.createObjectURL(file);
+        const objUrl = URL.createObjectURL(file);
+        img.onload = () => {
+          try { URL.revokeObjectURL(objUrl); } catch (er) {}
+          state[targetKey] = img;
+        };
+        img.onerror = () => { try { URL.revokeObjectURL(objUrl); } catch (er) {} };
+        img.src = objUrl;
       };
       upAccM.onchange = (e) => loadCustomImg(e.target.files && e.target.files[0], 'customImgM');
       upAccF.onchange = (e) => loadCustomImg(e.target.files && e.target.files[0], 'customImgF');
@@ -3497,11 +3736,15 @@
       }
 
       const syncMusicBtn = () => { btnPlayMusic.textContent = (bgAudio.paused && !lofiPlaying) ? '▶ Phát' : '⏸ Dừng'; };
+      let currentAudioBlobUrl = '';
       audioFile.onchange = (e) => {
         const f = e.target.files && e.target.files[0];
         if (!f) return;
         toggleLofi(false);
-        bgAudio.src = URL.createObjectURL(f);
+        if (embedWrap) { embedWrap.classList.add('hidden'); if (embedFrame) embedFrame.src = ''; }
+        if (currentAudioBlobUrl) { try { URL.revokeObjectURL(currentAudioBlobUrl); } catch (er) {} }
+        currentAudioBlobUrl = URL.createObjectURL(f);
+        bgAudio.src = currentAudioBlobUrl;
         bgAudio.play().then(syncMusicBtn).catch(() => {});
       };
       const unlockAudioForIOS = () => {
@@ -3538,6 +3781,12 @@
       };
       btnPlayMusic.onclick = () => {
         unlockAudioForIOS();
+        if (embedWrap && !embedWrap.classList.contains('hidden')) {
+          if (embedFrame) embedFrame.src = '';
+          embedWrap.classList.add('hidden');
+          btnPlayMusic.textContent = '▶ Phát';
+          return;
+        }
         const u = (audioUrl && audioUrl.value.trim()) || (tabMusicUrl && tabMusicUrl.value.trim()) || '';
         if (u) {
           if (!bgAudio.paused && lastPlayedDirectUrl === u) { bgAudio.pause(); syncMusicBtn(); return; }
@@ -3556,6 +3805,7 @@
         const mult = perfTier === 0 ? 0.42 : (perfTier === 1 ? 0.72 : 1);
         state.stars = Array.from({ length: Math.max(16, Math.round(48 * mult)) }, () => ({ x: Math.random() * w, y: Math.random() * h * 0.52, r: 0.7 + Math.random() * 1.5, twinkle: Math.random() * 6.28 }));
         state.snowflakes = Array.from({ length: Math.max(26, Math.round(75 * mult)) }, () => ({ x: Math.random() * w, y: Math.random() * h, r: 1.3 + Math.random() * 2.5, vy: 18 + Math.random() * 24, vx: -8 - Math.random() * 12, drift: Math.random() * 6.28, alpha: 0.45 + Math.random() * 0.5 }));
+        state.seasonParticles = Array.from({ length: 24 }, () => ({ x: Math.random() * w, y: Math.random() * h, r: 1.3 + Math.random() * 2.3, vy: 16 + Math.random() * 22, vx: -7 - Math.random() * 11, drift: Math.random() * 6.28 }));
         state.raindrops = Array.from({ length: Math.max(36, Math.round(95 * mult)) }, () => ({ x: Math.random() * (w + 100), y: Math.random() * h, len: 14 + Math.random() * 14, vy: 350 + Math.random() * 160, vx: -65 - Math.random() * 35, alpha: 0.22 + Math.random() * 0.26 }));
         state.hearts = Array.from({ length: Math.max(10, Math.round(16 * mult)) }, () => ({ x: w * 0.36 + Math.random() * w * 0.28, y: h * 0.35 + Math.random() * h * 0.45, vy: 15 + Math.random() * 16, size: 4 + Math.random() * 4.5, phase: Math.random() * 6.28, alpha: 0.35 + Math.random() * 0.45 }));
       }
@@ -3706,75 +3956,6 @@
         ctx.beginPath(); ctx.moveTo(x + 22, groundY - 45); ctx.quadraticCurveTo(x + 42, groundY - 38, x + 60, groundY - 4); ctx.stroke();
         ctx.strokeStyle = '#fef08a'; ctx.lineWidth = 2.2;
         ctx.beginPath(); ctx.moveTo(x + 22, groundY - 47); ctx.quadraticCurveTo(x + 42, groundY - 40, x + 60, groundY - 6); ctx.stroke();
-        ctx.restore();
-      }
-
-      function drawParkLake(x, groundY, now) {
-        ctx.save();
-        const lw = 148, lh = 22, ly = groundY - 8;
-        const lg = ctx.createLinearGradient(x, ly - lh, x, ly + 4);
-        lg.addColorStop(0, '#38bdf8'); lg.addColorStop(1, '#0369a1');
-        ctx.fillStyle = lg;
-        ctx.beginPath(); ctx.ellipse(x + lw * 0.5, ly - 4, lw * 0.5, lh * 0.55, 0, 0, Math.PI * 2); ctx.fill();
-        // Gentle water ripples
-        ctx.strokeStyle = 'rgba(255,255,255,0.55)'; ctx.lineWidth = 1.4;
-        for (let i = 0; i < 3; i++) {
-          const rx = x + 32 + i * 42 + Math.sin(now * 0.002 + i) * 5;
-          const ry = ly - 6 + (i % 2) * 5;
-          ctx.beginPath(); ctx.moveTo(rx - 10, ry); ctx.lineTo(rx + 10, ry); ctx.stroke();
-        }
-        // Protective safety railing around the lake
-        ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 2; ctx.lineCap = 'round';
-        ctx.beginPath();
-        ctx.moveTo(x - 4, groundY - 19); ctx.lineTo(x + lw + 4, groundY - 19);
-        ctx.moveTo(x - 4, groundY - 11); ctx.lineTo(x + lw + 4, groundY - 11);
-        for (let rx = x; rx <= x + lw; rx += 24) {
-          ctx.moveTo(rx, groundY - 21); ctx.lineTo(rx, groundY - 2);
-        }
-        ctx.stroke();
-        ctx.restore();
-      }
-
-      function drawParkPeople(base, groundY) {
-        const drawSeatedPerson = (px, h, col, scarf, hairCol, cane) => {
-          ctx.save();
-          const seatY = groundY - 14;
-          // Legs bent down from bench seat
-          ctx.strokeStyle = '#1e293b'; ctx.lineWidth = 3.2; ctx.lineCap = 'round';
-          ctx.beginPath(); ctx.moveTo(px - 3, seatY); ctx.lineTo(px - 3, groundY); ctx.moveTo(px + 3, seatY); ctx.lineTo(px + 3, groundY); ctx.stroke();
-          // Seated torso on bench
-          ctx.fillStyle = col; ctx.beginPath(); ctx.roundRect(px - h * 0.14, seatY - h * 0.44, h * 0.28, h * 0.44, 4); ctx.fill();
-          ctx.fillStyle = scarf; ctx.fillRect(px - h * 0.13, seatY - h * 0.45, h * 0.26, 3.2);
-          // Head with tiny eyes looking toward the couple walking by
-          const hy = seatY - h * 0.56;
-          ctx.fillStyle = '#ffe0ce'; ctx.beginPath(); ctx.arc(px, hy, h * 0.125, 0, Math.PI * 2); ctx.fill();
-          ctx.fillStyle = hairCol; ctx.beginPath(); ctx.arc(px, hy - 1.5, h * 0.128, Math.PI, 0, false); ctx.fill();
-          ctx.fillStyle = '#1e1b2e'; ctx.beginPath(); ctx.arc(px - 2, hy + 0.5, 0.9, 0, Math.PI * 2); ctx.arc(px + 2, hy + 0.5, 0.9, 0, Math.PI * 2); ctx.fill();
-          if (cane) {
-            ctx.strokeStyle = '#78350f'; ctx.lineWidth = 2;
-            ctx.beginPath(); ctx.moveTo(px + 9, seatY - 10); ctx.lineTo(px + 11, groundY); ctx.stroke();
-          }
-          ctx.restore();
-        };
-        // Elderly person & adult sitting on the park bench (at base + 350, width 74) watching the couple
-        drawSeatedPerson(base + 371, 48, '#475569', '#f59e0b', '#e2e8f0', true);
-        drawSeatedPerson(base + 402, 54, '#0f766e', '#fde68a', '#292524', false);
-      }
-
-      function drawSlideChild(x, groundY) {
-        // Child sitting right on top of the blue ladder platform ready to slide
-        const cx = x + 15, cy = groundY - 52;
-        ctx.save();
-        // Little legs sitting forward on the blue deck
-        ctx.strokeStyle = '#1e293b'; ctx.lineWidth = 3; ctx.lineCap = 'round';
-        ctx.beginPath(); ctx.moveTo(cx + 2, cy + 5); ctx.lineTo(cx + 11, cy + 6); ctx.stroke();
-        // Pink jacket torso
-        ctx.fillStyle = '#ec4899'; ctx.beginPath(); ctx.roundRect(cx - 5.5, cy - 8, 11, 13, 4); ctx.fill();
-        ctx.fillStyle = '#fef08a'; ctx.fillRect(cx - 4.5, cy - 9, 9, 2.8);
-        // Happy head facing right toward the slide chute
-        ctx.fillStyle = '#ffe0ce'; ctx.beginPath(); ctx.arc(cx, cy - 13.5, 5.2, 0, Math.PI * 2); ctx.fill();
-        ctx.fillStyle = '#451a03'; ctx.beginPath(); ctx.arc(cx - 0.5, cy - 15, 5.4, Math.PI * 0.9, Math.PI * 2.1); ctx.fill();
-        ctx.fillStyle = '#1e1b2e'; ctx.beginPath(); ctx.arc(cx + 2, cy - 13.5, 0.85, 0, Math.PI * 2); ctx.fill();
         ctx.restore();
       }
 
@@ -4058,8 +4239,10 @@
           });
           ctx.restore();
         };
-        if (info.showFemale) drawOne(state.msgF, state.msgTimerF, info.femaleX, info.fHeadY, -1, '#fb7185');
-        if (info.showMale) drawOne(state.msgM, state.msgTimerM, info.maleX, info.mHeadY, 1, '#38bdf8');
+        const fSide = (info.showFemale && info.showMale) ? (info.femaleX <= info.maleX ? -1 : 1) : -1;
+        const mSide = (info.showFemale && info.showMale) ? -fSide : 1;
+        if (info.showFemale) drawOne(state.msgF, state.msgTimerF, info.femaleX, info.fHeadY, fSide, '#fb7185');
+        if (info.showMale) drawOne(state.msgM, state.msgTimerM, info.maleX, info.mHeadY, mSide, '#38bdf8');
       }
 
       // Smart Umbrella-Avoiding Name Badges
@@ -4101,9 +4284,11 @@
           return { label, boxW, lx, ly, ax, ay, accent, sideDir, leader };
         };
 
+        const fSide = (showFemale && showMale) ? (femaleX <= maleX ? -1 : 1) : -1;
+        const mSide = (showFemale && showMale) ? -fSide : 1;
         const pills = [];
-        if (showFemale) pills.push(buildPill(state.femaleName, state.femaleCm, '#fb7185', -1, femaleX, fHeadY, fHeadR, fShoulderY));
-        if (showMale) pills.push(buildPill(state.maleName, state.maleCm, '#38bdf8', 1, maleX, mHeadY, mHeadR, mShoulderY));
+        if (showFemale) pills.push(buildPill(state.femaleName, state.femaleCm, '#fb7185', fSide, femaleX, fHeadY, fHeadR, fShoulderY));
+        if (showMale) pills.push(buildPill(state.maleName, state.maleCm, '#38bdf8', mSide, maleX, mHeadY, mHeadR, mShoulderY));
 
         for (const p of pills) {
           if (p.leader) {
@@ -4121,18 +4306,225 @@
         ctx.restore();
       }
 
+      function drawFemaleHairSide(cx, cy, hr, dir, hs, col) {
+        const hf = state.hairF || 'shoulder';
+        ctx.save();
+        ctx.translate(cx, cy);
+        if (dir < 0) ctx.scale(-1, 1);
+        ctx.fillStyle = col || '#c1292e';
+        if (hf === 'bun') {
+          ctx.beginPath(); ctx.arc(-hr * 0.85, -hr * 0.65, hr * 0.48, 0, Math.PI * 2); ctx.fill();
+          ctx.strokeStyle = '#fb7185'; ctx.lineWidth = 2;
+          ctx.beginPath(); ctx.arc(-hr * 0.62, -hr * 0.48, hr * 0.24, 0, Math.PI * 2); ctx.stroke();
+          ctx.beginPath(); ctx.arc(0, -0.5, hr + 0.6, Math.PI * 0.8, Math.PI * 2.05); ctx.fill();
+        } else if (hf === 'ponytail') {
+          ctx.beginPath(); ctx.arc(0, -0.5, hr + 0.6, Math.PI * 0.82, Math.PI * 2.04); ctx.fill();
+          ctx.beginPath();
+          ctx.moveTo(-hr * 0.82, -hr * 0.35);
+          ctx.quadraticCurveTo(-hr * 1.65 - hs * 0.4, -hr * 0.72, -hr * 1.72 - hs, hr * 0.55);
+          ctx.quadraticCurveTo(-hr * 1.55 - hs, hr * 1.38, -hr * 1.15 - hs * 0.6, hr * 1.28);
+          ctx.quadraticCurveTo(-hr * 1.18, hr * 0.35, -hr * 0.75, -hr * 0.05);
+          ctx.closePath(); ctx.fill();
+          ctx.fillStyle = '#fb7185';
+          ctx.beginPath(); ctx.arc(-hr * 0.88, -hr * 0.22, 2.7, 0, Math.PI * 2); ctx.fill();
+        } else if (hf === 'twintail') {
+          ctx.beginPath(); ctx.arc(0, -0.5, hr + 0.6, Math.PI * 0.82, Math.PI * 2.04); ctx.fill();
+          // Back pigtail
+          ctx.beginPath();
+          ctx.moveTo(-hr * 0.85, -hr * 0.15);
+          ctx.quadraticCurveTo(-hr * 1.52 - hs * 0.5, hr * 0.1, -hr * 1.48 - hs, hr * 1.45);
+          ctx.quadraticCurveTo(-hr * 1.18 - hs, hr * 1.62, -hr * 0.96 - hs * 0.5, hr * 1.35);
+          ctx.quadraticCurveTo(-hr * 0.95, hr * 0.45, -hr * 0.72, hr * 0.08);
+          ctx.closePath(); ctx.fill();
+          // Near-side pigtail
+          ctx.beginPath();
+          ctx.moveTo(-hr * 0.22, -hr * 0.08);
+          ctx.quadraticCurveTo(-hr * 0.58 - hs * 0.4, hr * 0.5, -hr * 0.46 - hs * 0.8, hr * 1.58);
+          ctx.quadraticCurveTo(-hr * 0.15 - hs * 0.6, hr * 1.72, hr * 0.02 - hs * 0.4, hr * 1.45);
+          ctx.quadraticCurveTo(-hr * 0.05, hr * 0.55, -hr * 0.04, hr * 0.05);
+          ctx.closePath(); ctx.fill();
+          ctx.fillStyle = '#fb7185';
+          ctx.beginPath(); ctx.arc(-hr * 0.86, -hr * 0.06, 2.4, 0, Math.PI * 2); ctx.arc(-hr * 0.18, -hr * 0.04, 2.5, 0, Math.PI * 2); ctx.fill();
+        } else if (hf === 'wavy') {
+          const extraH = 25;
+          ctx.beginPath();
+          ctx.arc(0, 0, hr + 0.8, Math.PI * 0.9, Math.PI * 1.92, false);
+          ctx.quadraticCurveTo(hr * 0.42, -hr * 0.22, -2, -hr * 0.22);
+          ctx.bezierCurveTo(3, hr * 0.35, -5 - hs * 0.4, hr * 0.85, 1 - hs * 0.5, hr + extraH * 0.55);
+          ctx.bezierCurveTo(5 - hs * 0.6, hr + extraH * 0.82, -2 - hs * 0.6, hr + extraH, -hr * 0.35 - hs * 0.7, hr + extraH + 4);
+          ctx.quadraticCurveTo(-hr * 0.78 - hs * 0.9, hr + extraH + 6, -hr * 1.22 - hs, hr + extraH);
+          ctx.bezierCurveTo(-hr * 1.52 - hs * 0.8, hr + extraH * 0.7, -hr * 0.95, hr * 0.75, -hr * 1.32, hr * 0.35);
+          ctx.quadraticCurveTo(-hr * 1.25, -hr * 0.05, -hr * 1.02, -hr * 0.3);
+          ctx.closePath(); ctx.fill();
+        } else if (hf === 'short') {
+          ctx.beginPath();
+          ctx.arc(0, 0, hr + 0.8, Math.PI * 0.88, Math.PI * 1.94, false);
+          ctx.quadraticCurveTo(hr * 0.42, -hr * 0.22, -1.5, -hr * 0.2);
+          ctx.quadraticCurveTo(1.5, hr * 0.38, -2 - hs * 0.3, hr * 0.86);
+          ctx.quadraticCurveTo(-hr * 0.55, hr * 1.05, -hr * 1.08 - hs * 0.4, hr * 0.78);
+          ctx.quadraticCurveTo(-hr * 1.22, hr * 0.25, -hr * 1.02, -hr * 0.3);
+          ctx.closePath(); ctx.fill();
+        } else {
+          // shoulder (11) or long (28)
+          const extraH = hf === 'long' ? 28 : 11;
+          ctx.beginPath();
+          ctx.arc(0, 0, hr + 0.8, Math.PI * 0.9, Math.PI * 1.92, false);
+          ctx.quadraticCurveTo(hr * 0.42, -hr * 0.22, -2, -hr * 0.22);
+          ctx.quadraticCurveTo(1, hr * 0.35, -1 - hs * 0.5, hr + extraH);
+          ctx.quadraticCurveTo(-hr * 0.4, hr + extraH + 4, -hr * 1.14 - hs, hr + extraH);
+          ctx.quadraticCurveTo(-hr * 1.28, hr + extraH * 0.25, -hr * 1.02, -hr * 0.3);
+          ctx.closePath(); ctx.fill();
+        }
+        ctx.strokeStyle = '#fef3c7'; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(-3, -4); ctx.lineTo(3, -6); ctx.stroke();
+        ctx.restore();
+      }
+
+      function drawFemaleHairRear(hx, hy, hr, col) {
+        const hf = state.hairF || 'shoulder';
+        const baseCol = col || '#c1292e';
+        ctx.save();
+        ctx.fillStyle = baseCol;
+        if (hf === 'bun') {
+          ctx.beginPath(); ctx.arc(hx, hy - 0.5, hr + 0.8, 0, Math.PI * 2); ctx.fill();
+          ctx.beginPath(); ctx.arc(hx, hy - hr * 0.95, hr * 0.5, 0, Math.PI * 2); ctx.fill();
+          ctx.strokeStyle = '#fb7185'; ctx.lineWidth = 2;
+          ctx.beginPath(); ctx.arc(hx, hy - hr * 0.85, hr * 0.46, 0.1 * Math.PI, 0.9 * Math.PI); ctx.stroke();
+        } else if (hf === 'ponytail') {
+          ctx.beginPath(); ctx.arc(hx, hy - 0.5, hr + 0.8, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#fb7185'; ctx.beginPath(); ctx.arc(hx, hy - hr * 0.15, 3, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = baseCol;
+          ctx.beginPath();
+          ctx.moveTo(hx - 4, hy - hr * 0.1);
+          ctx.quadraticCurveTo(hx - 8, hy + hr * 0.8, hx - 5, hy + hr + 16);
+          ctx.quadraticCurveTo(hx, hy + hr + 20, hx + 5, hy + hr + 16);
+          ctx.quadraticCurveTo(hx + 8, hy + hr * 0.8, hx + 4, hy - hr * 0.1);
+          ctx.closePath(); ctx.fill();
+        } else if (hf === 'twintail') {
+          ctx.beginPath(); ctx.arc(hx, hy - 0.5, hr + 0.8, 0, Math.PI * 2); ctx.fill();
+          for (const s of [-1, 1]) {
+            ctx.fillStyle = baseCol;
+            ctx.beginPath();
+            ctx.moveTo(hx + s * hr * 0.72, hy - 2);
+            ctx.quadraticCurveTo(hx + s * (hr + 7), hy + hr * 0.5, hx + s * (hr + 5), hy + hr + 15);
+            ctx.quadraticCurveTo(hx + s * (hr + 1), hy + hr + 18, hx + s * (hr - 2), hy + hr + 13);
+            ctx.quadraticCurveTo(hx + s * (hr - 1), hy + hr * 0.5, hx + s * hr * 0.55, hy + 2);
+            ctx.closePath(); ctx.fill();
+            ctx.fillStyle = '#fb7185';
+            ctx.beginPath(); ctx.arc(hx + s * hr * 0.78, hy - 1, 2.5, 0, Math.PI * 2); ctx.fill();
+          }
+        } else if (hf === 'wavy') {
+          const ext = 24;
+          ctx.beginPath(); ctx.arc(hx, hy - 0.5, hr + 0.8, Math.PI, 0, false);
+          ctx.bezierCurveTo(hx + hr + 5, hy + hr * 0.5, hx + hr - 2, hy + hr + 6, hx + hr + 3, hy + hr + ext);
+          ctx.quadraticCurveTo(hx, hy + hr + ext + 6, hx - hr - 3, hy + hr + ext);
+          ctx.bezierCurveTo(hx - hr + 2, hy + hr + 6, hx - hr - 5, hy + hr * 0.5, hx - hr - 0.8, hy - 0.5);
+          ctx.closePath(); ctx.fill();
+        } else if (hf === 'short') {
+          ctx.beginPath(); ctx.arc(hx, hy - 0.5, hr + 0.8, Math.PI, 0, false);
+          ctx.quadraticCurveTo(hx + hr + 1.5, hy + hr * 0.55, hx + hr * 0.92, hy + hr * 0.9);
+          ctx.quadraticCurveTo(hx, hy + hr * 1.08, hx - hr * 0.92, hy + hr * 0.9);
+          ctx.quadraticCurveTo(hx - hr - 1.5, hy + hr * 0.55, hx - hr - 0.8, hy - 0.5);
+          ctx.closePath(); ctx.fill();
+        } else {
+          const ext = hf === 'long' ? 26 : 10;
+          ctx.beginPath(); ctx.arc(hx, hy - 0.5, hr + 0.8, Math.PI, 0, false);
+          ctx.quadraticCurveTo(hx + hr + 2.5, hy + hr * 0.75, hx + hr + 1, hy + hr + ext);
+          ctx.quadraticCurveTo(hx, hy + hr + ext + 4, hx - hr - 1, hy + hr + ext);
+          ctx.quadraticCurveTo(hx - hr - 2.5, hy + hr * 0.75, hx - hr - 0.8, hy - 0.5);
+          ctx.closePath(); ctx.fill();
+        }
+        ctx.strokeStyle = '#fef3c7'; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(hx + 5, hy - 2); ctx.lineTo(hx + 11, hy - 4); ctx.stroke();
+        ctx.restore();
+      }
+
+      function drawMaleHairSide(mx, my, mr, mDir, col) {
+        const hm = state.hairM || 'short';
+        ctx.fillStyle = col || '#2d1e1c';
+        if (hm === 'spiky') {
+          ctx.beginPath(); ctx.arc(mx, my - 2, mr * 1.02, Math.PI * 0.9, Math.PI * 2.05); ctx.fill();
+          for (const sx of [-10, -3, 4, 11]) {
+            ctx.beginPath(); ctx.moveTo(mx + sx - 5, my - mr * 0.7); ctx.lineTo(mx + sx, my - mr * 1.48); ctx.lineTo(mx + sx + 5, my - mr * 0.7); ctx.closePath(); ctx.fill();
+          }
+        } else if (hm === 'curly') {
+          for (let a = Math.PI * 0.85; a <= Math.PI * 2.15; a += 0.38) {
+            ctx.beginPath(); ctx.arc(mx + Math.cos(a) * mr * 0.9, my + Math.sin(a) * mr * 0.9, 6.2, 0, Math.PI * 2); ctx.fill();
+          }
+        } else if (hm === 'longm') {
+          const rx = mDir > 0 ? mx - mr * 1.15 : mx + mr * 0.2;
+          ctx.beginPath(); ctx.roundRect(rx, my - mr * 0.3, mr * 0.95, mr * 1.9, 8); ctx.fill();
+          ctx.beginPath(); ctx.arc(mx, my - 2, mr * 1.03, Math.PI * 0.82, Math.PI * 2.08); ctx.fill();
+        } else if (hm === 'undercut') {
+          ctx.beginPath(); ctx.arc(mx + mDir * 2, my - 4, mr * 0.98, Math.PI * 1.08, Math.PI * 1.98); ctx.fill();
+          ctx.beginPath(); ctx.ellipse(mx + mDir * 5, my - mr * 0.95, mr * 0.82, 5.5, mDir * -0.1, 0, Math.PI * 2); ctx.fill();
+        } else if (hm === 'part') {
+          ctx.beginPath(); ctx.arc(mx, my - 2, mr * 1.04, Math.PI * 0.85, Math.PI * 2.08); ctx.fill();
+          ctx.strokeStyle = 'rgba(255,255,255,0.28)'; ctx.lineWidth = 1.6;
+          ctx.beginPath(); ctx.moveTo(mx - mDir * 2, my - mr * 0.98); ctx.lineTo(mx + mDir * 4, my - mr * 0.45); ctx.stroke();
+        } else {
+          const topMult = hm === 'fluffy' ? 1.44 : 1.24;
+          ctx.beginPath(); ctx.moveTo(mx + mDir * mr * 0.94, my - mr * 0.32);
+          ctx.quadraticCurveTo(mx + mDir * mr * 0.65, my - mr * topMult, mx - mDir * mr * 0.25, my - mr * (topMult - 0.06));
+          ctx.quadraticCurveTo(mx - mDir * mr * 1.18, my - mr * 0.98, mx - mDir * mr * 1.1, my + mr * 0.15);
+          ctx.quadraticCurveTo(mx - mDir * mr * 0.92, my + mr * 0.55, mx - mDir * mr * 0.55, my + mr * 0.42);
+          ctx.quadraticCurveTo(mx - mDir * mr * 0.35, my - mr * 0.15, mx + mDir * mr * 0.15, my - mr * 0.26);
+          ctx.quadraticCurveTo(mx + mDir * mr * 0.58, my - mr * 0.16, mx + mDir * mr * 0.94, my - mr * 0.32); ctx.closePath(); ctx.fill();
+        }
+      }
+
+      function drawMaleHairRear(mx, my, mr, col) {
+        const hm = state.hairM || 'short';
+        const baseCol = col || '#2d1e1c';
+        ctx.fillStyle = '#ffe0ce';
+        ctx.beginPath(); ctx.roundRect(mx - 6, my + mr * 0.45, 12, 8, 3); ctx.fill();
+        ctx.beginPath(); ctx.arc(mx - mr * 0.92, my + 1.5, 2.6, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(mx + mr * 0.92, my + 1.5, 2.6, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = baseCol;
+        if (hm === 'spiky') {
+          ctx.beginPath(); ctx.arc(mx, my - 0.5, mr + 0.4, 0, Math.PI * 2); ctx.fill();
+          for (const sx of [-10, -3, 4, 11]) {
+            ctx.beginPath(); ctx.moveTo(mx + sx - 5, my - mr * 0.65); ctx.lineTo(mx + sx, my - mr * 1.45); ctx.lineTo(mx + sx + 5, my - mr * 0.65); ctx.closePath(); ctx.fill();
+          }
+        } else if (hm === 'curly') {
+          ctx.beginPath(); ctx.arc(mx, my - 0.5, mr, 0, Math.PI * 2); ctx.fill();
+          for (let a = 0; a < Math.PI * 2; a += 0.52) {
+            ctx.beginPath(); ctx.arc(mx + Math.cos(a) * mr * 0.78, my - 0.5 + Math.sin(a) * mr * 0.78, 5.4, 0, Math.PI * 2); ctx.fill();
+          }
+        } else if (hm === 'longm') {
+          ctx.beginPath(); ctx.arc(mx, my - 0.5, mr + 0.6, 0, Math.PI * 2); ctx.fill();
+          ctx.beginPath(); ctx.roundRect(mx - mr * 0.95, my, mr * 1.9, mr * 1.45, 7); ctx.fill();
+        } else if (hm === 'undercut') {
+          ctx.fillStyle = 'rgba(30,25,35,0.45)';
+          ctx.beginPath(); ctx.arc(mx, my + 1, mr * 0.96, 0, Math.PI); ctx.fill();
+          ctx.fillStyle = baseCol;
+          ctx.beginPath(); ctx.arc(mx, my - 2, mr + 0.4, Math.PI * 0.92, Math.PI * 2.08); ctx.fill();
+          ctx.beginPath(); ctx.ellipse(mx, my - 1, mr + 0.3, mr * 0.68, 0, 0, Math.PI * 2); ctx.fill();
+        } else if (hm === 'fluffy') {
+          ctx.beginPath(); ctx.arc(mx, my - 1.5, mr + 1.8, 0, Math.PI * 2); ctx.fill();
+        } else {
+          ctx.beginPath(); ctx.arc(mx, my - 0.5, mr + 0.4, 0, Math.PI * 2); ctx.fill();
+          if (hm === 'part') {
+            ctx.strokeStyle = 'rgba(255,255,255,0.24)'; ctx.lineWidth = 1.4;
+            ctx.beginPath(); ctx.moveTo(mx - 3, my - mr * 0.95); ctx.lineTo(mx - 1, my - mr * 0.2); ctx.stroke();
+          }
+        }
+      }
+
       // Rear Scenic View (Sitting on Park Bench & Watching Fireworks Side-by-Side)
-      function drawRearScenicCouple(w, groundY) {
+      function drawRearScenicCouple(w, groundY, dt) {
         const pal = OUTFITS[state.outfit] || OUTFITS.winter;
         const showFemale = state.charMode !== 'male', showMale = state.charMode !== 'female', isBoth = state.charMode === 'both';
         const isSitting = state.stance === 'sit';
         const isKissing = isBoth && state.pose === 'kiss', isHugging = isBoth && state.pose === 'hug', isLeaning = isBoth && state.pose === 'lean';
+        const swapped = Boolean(isBoth && state.swapSides);
+        const fInDir = swapped ? -1 : 1; // direction from female toward male
 
         const pxPerCm = Math.min(1.16, (groundY * 0.64) / 185);
         const femaleH = state.femaleCm * pxPerCm, maleH = state.maleCm * pxPerCm;
         const centerX = w * 0.5;
         const gap = isKissing ? 16 : (isHugging ? 14 : (isLeaning ? 17 : 21));
-        const femaleX = isBoth ? centerX - gap : centerX, maleX = isBoth ? centerX + gap : centerX;
+        const femaleX = isBoth ? centerX - fInDir * gap : centerX, maleX = isBoth ? centerX + fInDir * gap : centerX;
 
         const seatY = groundY - 34, sitDrop = isSitting ? 24 : 0, breath = Math.sin(performance.now() * 0.0024) * 0.9;
         const fHeadR = Math.max(15, femaleH * 0.104), mHeadR = Math.max(15.6, maleH * 0.102);
@@ -4141,8 +4533,8 @@
         const midY = (rawFY + rawMY) * 0.5;
         const fHeadY = isKissing ? rawFY * 0.6 + midY * 0.4 : rawFY;
         const mHeadY = isKissing ? rawMY * 0.42 + midY * 0.58 : rawMY;
-        const fHeadX = femaleX + (isLeaning ? 7.5 : (isKissing ? 3 : (isHugging ? 2.5 : 0)));
-        const mHeadX = maleX - (isKissing ? 3 : (isHugging ? 2 : (isLeaning ? 1 : 0)));
+        const fHeadX = femaleX + fInDir * (isLeaning ? 7.5 : (isKissing ? 3 : (isHugging ? 2.5 : 0)));
+        const mHeadX = maleX - fInDir * (isKissing ? 3 : (isHugging ? 2 : (isLeaning ? 1 : 0)));
         const fShoulderY = fHeadY + fHeadR + 2, mShoulderY = mHeadY + mHeadR + 2;
         const fBotY = isSitting ? seatY + 3 : groundY - femaleH * 0.23;
         const mBotY = isSitting ? seatY + 3 : groundY - maleH * 0.25;
@@ -4174,18 +4566,18 @@
         if (isBoth && !isHugging && !isKissing) {
           const hx = (femaleX + maleX) * 0.5, hy = Math.max(fShoulderY, mShoulderY) + 25;
           ctx.lineCap = 'round';
-          ctx.strokeStyle = pal.fCoat2; ctx.lineWidth = 7.5; ctx.beginPath(); ctx.moveTo(femaleX + 11, fShoulderY + 6); ctx.lineTo(hx - 1, hy); ctx.stroke();
-          ctx.strokeStyle = pal.mCoat2; ctx.lineWidth = 8.2; ctx.beginPath(); ctx.moveTo(maleX - 12, mShoulderY + 6); ctx.lineTo(hx + 1, hy); ctx.stroke();
+          ctx.strokeStyle = pal.fCoat2; ctx.lineWidth = 7.5; ctx.beginPath(); ctx.moveTo(femaleX + fInDir * 11, fShoulderY + 6); ctx.lineTo(hx - fInDir, hy); ctx.stroke();
+          ctx.strokeStyle = pal.mCoat2; ctx.lineWidth = 8.2; ctx.beginPath(); ctx.moveTo(maleX - fInDir * 12, mShoulderY + 6); ctx.lineTo(hx + fInDir, hy); ctx.stroke();
           ctx.fillStyle = '#fde2d2'; ctx.beginPath(); ctx.arc(hx, hy + 1, 4.5, 0, Math.PI * 2); ctx.fill();
         }
 
         if (showFemale) {
           ctx.save();
-          if (isLeaning) { ctx.translate(femaleX, fBotY); ctx.rotate(0.11); ctx.translate(-femaleX, -fBotY); }
+          if (isLeaning) { ctx.translate(femaleX, fBotY); ctx.rotate(0.11 * fInDir); ctx.translate(-femaleX, -fBotY); }
           if (!isKissing) {
             ctx.strokeStyle = pal.fCoat2; ctx.lineWidth = 7.5; ctx.lineCap = 'round';
-            ctx.beginPath(); ctx.moveTo(femaleX - 11, fShoulderY + 6); ctx.quadraticCurveTo(femaleX - 18, fShoulderY + 18, femaleX - 15, fShoulderY + 30); ctx.stroke();
-            ctx.fillStyle = '#9d174d'; ctx.beginPath(); ctx.arc(femaleX - 15, fShoulderY + 31, 4, 0, Math.PI * 2); ctx.fill();
+            ctx.beginPath(); ctx.moveTo(femaleX - fInDir * 11, fShoulderY + 6); ctx.quadraticCurveTo(femaleX - fInDir * 18, fShoulderY + 18, femaleX - fInDir * 15, fShoulderY + 30); ctx.stroke();
+            ctx.fillStyle = '#9d174d'; ctx.beginPath(); ctx.arc(femaleX - fInDir * 15, fShoulderY + 31, 4, 0, Math.PI * 2); ctx.fill();
           }
           const fg = ctx.createLinearGradient(femaleX, fShoulderY, femaleX, fBotY);
           fg.addColorStop(0, pal.fCoat1); fg.addColorStop(1, pal.fCoat2); ctx.fillStyle = fg;
@@ -4197,28 +4589,23 @@
           if (isKissing) {
             const kx = fHeadX, ky = fHeadY;
             ctx.fillStyle = '#ffe2d1'; ctx.beginPath(); ctx.arc(kx, ky, fHeadR, 0, Math.PI * 2); ctx.fill();
-            ctx.fillStyle = 'rgba(244,114,133,0.58)'; ctx.beginPath(); ctx.ellipse(kx + fHeadR * 0.42, ky + 3.2, 3.6, 2.1, 0, 0, Math.PI * 2); ctx.fill();
-            ctx.strokeStyle = '#2b1d28'; ctx.lineWidth = 1.6; ctx.beginPath(); ctx.arc(kx + fHeadR * 0.44, ky - 0.8, 2.4, 0.12 * Math.PI, 0.88 * Math.PI); ctx.stroke();
-            ctx.strokeStyle = '#be123c'; ctx.lineWidth = 1.4; ctx.lineCap = 'round';
-            ctx.beginPath(); ctx.arc(kx + fHeadR * 0.72, ky + 3.6, 1.8, 0.2 * Math.PI, 0.85 * Math.PI); ctx.stroke();
-            ctx.fillStyle = '#c1292e';
-            ctx.beginPath();
-            ctx.arc(kx, ky, fHeadR + 0.8, Math.PI * 0.9, Math.PI * 1.92, false);
-            ctx.quadraticCurveTo(kx + fHeadR * 0.42, ky - fHeadR * 0.22, kx - 2, ky - fHeadR * 0.22);
-            ctx.quadraticCurveTo(kx + 1, ky + fHeadR * 0.3, kx, ky + fHeadR + 10);
-            ctx.quadraticCurveTo(kx - fHeadR * 0.4, ky + fHeadR + 14, kx - fHeadR * 1.12, ky + fHeadR + 10);
-            ctx.quadraticCurveTo(kx - fHeadR * 1.26, ky + fHeadR * 0.25, kx - fHeadR * 1.02, ky - fHeadR * 0.3);
-            ctx.closePath(); ctx.fill();
-            ctx.strokeStyle = '#fef3c7'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(kx - 3, ky - 4); ctx.lineTo(kx + 3, ky - 6); ctx.stroke();
+            if (state.customFaceF) {
+              ctx.save(); ctx.beginPath(); ctx.arc(kx, ky, fHeadR, 0, Math.PI * 2); ctx.clip();
+              ctx.drawImage(state.customFaceF, kx - fHeadR, ky - fHeadR, fHeadR * 2, fHeadR * 2); ctx.restore();
+            } else {
+              ctx.fillStyle = 'rgba(244,114,133,0.58)'; ctx.beginPath(); ctx.ellipse(kx + fInDir * fHeadR * 0.42, ky + 3.2, 3.6, 2.1, 0, 0, Math.PI * 2); ctx.fill();
+              ctx.strokeStyle = '#2b1d28'; ctx.lineWidth = 1.6; ctx.beginPath(); ctx.arc(kx + fInDir * fHeadR * 0.44, ky - 0.8, 2.4, 0.12 * Math.PI, 0.88 * Math.PI); ctx.stroke();
+              ctx.strokeStyle = '#be123c'; ctx.lineWidth = 1.4; ctx.lineCap = 'round';
+              ctx.beginPath(); ctx.arc(kx + fInDir * fHeadR * 0.72, ky + 3.6, 1.8, 0.2 * Math.PI, 0.85 * Math.PI); ctx.stroke();
+              drawFemaleHairSide(kx, ky, fHeadR, fInDir, 0, state.hairColF || '#c1292e');
+            }
+            drawAccessory(kx, ky, fHeadR, state.accF, fInDir);
+            if (state.customImgF) { const sz = fHeadR * 2.9; ctx.drawImage(state.customImgF, kx - sz * 0.5, ky - sz * 0.72, sz, sz); }
           } else {
-            const hx = femaleX + (isHugging ? 2 : 0), hy = fHeadY;
-            const hg = ctx.createLinearGradient(hx, hy - fHeadR, hx, hy + fHeadR + 12);
-            hg.addColorStop(0, '#dc454a'); hg.addColorStop(1, '#941c21'); ctx.fillStyle = hg;
-            ctx.beginPath(); ctx.arc(hx, hy - 0.5, fHeadR + 0.8, Math.PI, 0, false);
-            ctx.quadraticCurveTo(hx + fHeadR + 2.5, hy + fHeadR * 0.75, hx + fHeadR + 1, hy + fHeadR + 9);
-            ctx.quadraticCurveTo(hx, hy + fHeadR + 13, hx - fHeadR - 1, hy + fHeadR + 9);
-            ctx.quadraticCurveTo(hx - fHeadR - 2.5, hy + fHeadR * 0.75, hx - fHeadR - 0.8, hy - 0.5); ctx.closePath(); ctx.fill();
-            ctx.strokeStyle = '#fef3c7'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(hx + 5, hy - 2); ctx.lineTo(hx + 11, hy - 4); ctx.stroke();
+            const hx = femaleX + (isHugging ? fInDir * 2 : 0), hy = fHeadY;
+            drawFemaleHairRear(hx, hy, fHeadR, state.hairColF || '#c1292e');
+            if (state.accF && state.accF !== 'glasses' && state.accF !== 'sunglasses' && state.accF !== 'mask') drawAccessory(hx, hy, fHeadR, state.accF, fInDir);
+            if (state.customImgF) { const sz = fHeadR * 2.9; ctx.drawImage(state.customImgF, hx - sz * 0.5, hy - sz * 0.72, sz, sz); }
           }
           ctx.restore();
         }
@@ -4227,8 +4614,8 @@
           ctx.save();
           if (!isKissing) {
             ctx.strokeStyle = pal.mCoat2; ctx.lineWidth = 8.8; ctx.lineCap = 'round';
-            ctx.beginPath(); ctx.moveTo(maleX + 13, mShoulderY + 6); ctx.quadraticCurveTo(maleX + 20, mShoulderY + 20, maleX + 16, mShoulderY + 33); ctx.stroke();
-            ctx.fillStyle = '#b45309'; ctx.beginPath(); ctx.arc(maleX + 16, mShoulderY + 34, 4.4, 0, Math.PI * 2); ctx.fill();
+            ctx.beginPath(); ctx.moveTo(maleX + fInDir * 13, mShoulderY + 6); ctx.quadraticCurveTo(maleX + fInDir * 20, mShoulderY + 20, maleX + fInDir * 16, mShoulderY + 33); ctx.stroke();
+            ctx.fillStyle = '#b45309'; ctx.beginPath(); ctx.arc(maleX + fInDir * 16, mShoulderY + 34, 4.4, 0, Math.PI * 2); ctx.fill();
           }
           const mg = ctx.createLinearGradient(maleX, mShoulderY, maleX, mBotY);
           mg.addColorStop(0, pal.mCoat1); mg.addColorStop(1, pal.mCoat2); ctx.fillStyle = mg;
@@ -4238,42 +4625,36 @@
           if (!isKissing) { ctx.fillStyle = pal.mScarfTail; ctx.beginPath(); ctx.roundRect(maleX + 2, mShoulderY + 4, 7.5, 19, 3); ctx.fill(); }
 
           if (isKissing) {
-            const kx = mHeadX, ky = mHeadY;
+            const kx = mHeadX, ky = mHeadY, mFaceDir = -fInDir;
             ctx.fillStyle = '#ffe0ce'; ctx.beginPath(); ctx.arc(kx, ky, mHeadR, 0, Math.PI * 2); ctx.fill();
-            ctx.fillStyle = 'rgba(244,114,133,0.48)'; ctx.beginPath(); ctx.ellipse(kx - mHeadR * 0.42, ky + 3.2, 3.3, 1.9, 0, 0, Math.PI * 2); ctx.fill();
-            ctx.strokeStyle = '#1f1924'; ctx.lineWidth = 1.6; ctx.beginPath(); ctx.arc(kx - mHeadR * 0.44, ky - 1, 2.4, 0.12 * Math.PI, 0.88 * Math.PI); ctx.stroke();
-            ctx.strokeStyle = '#9f1239'; ctx.lineWidth = 1.4; ctx.lineCap = 'round';
-            ctx.beginPath(); ctx.arc(kx - mHeadR * 0.72, ky + 3.6, 1.8, 0.15 * Math.PI, 0.8 * Math.PI); ctx.stroke();
-            ctx.fillStyle = '#2d1e1c';
-            ctx.beginPath();
-            ctx.arc(kx, ky, mHeadR + 0.8, Math.PI * 1.08, Math.PI * 2.12, false);
-            ctx.quadraticCurveTo(kx + mHeadR * 0.96, ky + mHeadR * 0.48, kx + mHeadR * 0.52, ky + mHeadR * 0.38);
-            ctx.quadraticCurveTo(kx + mHeadR * 0.32, ky - mHeadR * 0.14, kx - mHeadR * 0.18, ky - mHeadR * 0.24);
-            ctx.quadraticCurveTo(kx - mHeadR * 0.56, ky - mHeadR * 0.18, kx - mHeadR * 0.94, ky - mHeadR * 0.3);
-            ctx.closePath(); ctx.fill();
+            if (state.customFaceM) {
+              ctx.save(); ctx.beginPath(); ctx.arc(kx, ky, mHeadR, 0, Math.PI * 2); ctx.clip();
+              ctx.drawImage(state.customFaceM, kx - mHeadR, ky - mHeadR, mHeadR * 2, mHeadR * 2); ctx.restore();
+            } else {
+              ctx.fillStyle = 'rgba(244,114,133,0.48)'; ctx.beginPath(); ctx.ellipse(kx + mFaceDir * mHeadR * 0.42, ky + 3.2, 3.3, 1.9, 0, 0, Math.PI * 2); ctx.fill();
+              ctx.strokeStyle = '#1f1924'; ctx.lineWidth = 1.6; ctx.beginPath(); ctx.arc(kx + mFaceDir * mHeadR * 0.44, ky - 1, 2.4, 0.12 * Math.PI, 0.88 * Math.PI); ctx.stroke();
+              ctx.strokeStyle = '#9f1239'; ctx.lineWidth = 1.4; ctx.lineCap = 'round';
+              ctx.beginPath(); ctx.arc(kx + mFaceDir * mHeadR * 0.72, ky + 3.6, 1.8, 0.15 * Math.PI, 0.8 * Math.PI); ctx.stroke();
+              drawMaleHairSide(kx, ky, mHeadR, mFaceDir, state.hairColM || '#2d1e1c');
+            }
+            drawAccessory(kx, ky, mHeadR, state.accM, mFaceDir);
+            if (state.customImgM) { const sz = mHeadR * 2.9; ctx.drawImage(state.customImgM, kx - sz * 0.5, ky - sz * 0.72, sz, sz); }
           } else {
-            // Natural rear male head: soft ears + clean tapered nape (no white bottom halo)
-            ctx.fillStyle = '#ffe0ce';
-            ctx.beginPath(); ctx.roundRect(mHeadX - 6, mHeadY + mHeadR * 0.45, 12, 8, 3); ctx.fill();
-            ctx.beginPath(); ctx.arc(mHeadX - mHeadR * 0.92, mHeadY + 1.5, 2.6, 0, Math.PI * 2); ctx.fill();
-            ctx.beginPath(); ctx.arc(mHeadX + mHeadR * 0.92, mHeadY + 1.5, 2.6, 0, Math.PI * 2); ctx.fill();
-            const mhg = ctx.createLinearGradient(mHeadX, mHeadY - mHeadR, mHeadX, mHeadY + mHeadR);
-            mhg.addColorStop(0, '#3d2926'); mhg.addColorStop(1, '#221615');
-            ctx.fillStyle = mhg;
-            ctx.beginPath(); ctx.arc(mHeadX, mHeadY - 0.5, mHeadR + 0.4, 0, Math.PI * 2); ctx.fill();
+            drawMaleHairRear(mHeadX, mHeadY, mHeadR, state.hairColM || '#2d1e1c');
+            if (state.accM && state.accM !== 'glasses' && state.accM !== 'sunglasses' && state.accM !== 'mask') drawAccessory(mHeadX, mHeadY, mHeadR, state.accM, -fInDir);
+            if (state.customImgM) { const sz = mHeadR * 2.9; ctx.drawImage(state.customImgM, mHeadX - sz * 0.5, mHeadY - sz * 0.72, sz, sz); }
           }
           ctx.restore();
         }
 
         if (isBoth && (isHugging || isKissing)) {
           ctx.lineCap = 'round';
-          // Warm natural embrace arms around waist & back
           ctx.strokeStyle = pal.fCoat1; ctx.lineWidth = 7.2;
-          ctx.beginPath(); ctx.moveTo(femaleX + 6, fShoulderY + 10); ctx.quadraticCurveTo(centerX + 2, fShoulderY + 20, maleX + 10, mShoulderY + 22); ctx.stroke();
-          ctx.fillStyle = '#9d174d'; ctx.beginPath(); ctx.arc(maleX + 11, mShoulderY + 22, 3.6, 0, Math.PI * 2); ctx.fill();
+          ctx.beginPath(); ctx.moveTo(femaleX + fInDir * 6, fShoulderY + 10); ctx.quadraticCurveTo(centerX + fInDir * 2, fShoulderY + 20, maleX + fInDir * 10, mShoulderY + 22); ctx.stroke();
+          ctx.fillStyle = '#9d174d'; ctx.beginPath(); ctx.arc(maleX + fInDir * 11, mShoulderY + 22, 3.6, 0, Math.PI * 2); ctx.fill();
           ctx.strokeStyle = pal.mCoat1; ctx.lineWidth = 8.2;
-          ctx.beginPath(); ctx.moveTo(maleX - 8, mShoulderY + 8); ctx.quadraticCurveTo(centerX - 2, mShoulderY + 16, femaleX - 10, fShoulderY + 16); ctx.stroke();
-          ctx.fillStyle = '#b45309'; ctx.beginPath(); ctx.arc(femaleX - 11, fShoulderY + 16, 4, 0, Math.PI * 2); ctx.fill();
+          ctx.beginPath(); ctx.moveTo(maleX - fInDir * 8, mShoulderY + 8); ctx.quadraticCurveTo(centerX - fInDir * 2, mShoulderY + 16, femaleX - fInDir * 10, fShoulderY + 16); ctx.stroke();
+          ctx.fillStyle = '#b45309'; ctx.beginPath(); ctx.arc(femaleX - fInDir * 11, fShoulderY + 16, 4, 0, Math.PI * 2); ctx.fill();
         }
 
         if (isSitting) {
@@ -4295,6 +4676,7 @@
         if (umbActive) drawUmbrellaCanopy(umbX, umbCY, umbR, (showMale ? mShoulderY : fShoulderY) + 18, umbTopY, false);
 
         drawSmartNameBadges(w, canvas.clientHeight, groundY, { showFemale, showMale, femaleX, maleX, fHeadY, fHeadR, mHeadY, mHeadR, fShoulderY, mShoulderY, umbActive, umbX, umbCY, umbR });
+        drawSpeechBubbles(w, { showFemale, showMale, femaleX, maleX, fHeadY, mHeadY }, dt || 0.016);
         ctx.restore();
       }
 
@@ -4449,19 +4831,22 @@
       }
 
       function drawCouple(w, groundY, dt) {
-        if (state.mapMode === 'fireworks' || state.stance === 'sit') { drawRearScenicCouple(w, groundY); return; }
+        if (state.mapMode === 'fireworks' || state.stance === 'sit') { drawRearScenicCouple(w, groundY, dt); return; }
 
         const pal = OUTFITS[state.outfit] || OUTFITS.winter;
         const showFemale = state.charMode !== 'male', showMale = state.charMode !== 'female', isBoth = state.charMode === 'both';
         const isKissing = isBoth && state.pose === 'kiss', isHugging = isBoth && state.pose === 'hug', isLeaning = isBoth && state.pose === 'lean';
         const isStanding = isKissing || isHugging;
-        const mDir = (isKissing || isHugging) ? -1 : 1;
+        const swapped = Boolean(isBoth && state.swapSides);
+        const fInDir = swapped ? -1 : 1; // direction from female toward male
+        const fDir = (isKissing || isHugging) ? fInDir : 1;
+        const mDir = (isKissing || isHugging) ? -fInDir : 1;
 
         const pxPerCm = Math.min(1.16, (groundY * 0.64) / 185);
         const femaleH = state.femaleCm * pxPerCm, maleH = state.maleCm * pxPerCm;
         const centerX = w * 0.5;
         const gap = isKissing ? 16.5 : (isHugging ? 13.5 : (isLeaning ? 18 : 22));
-        const femaleX = isBoth ? centerX - gap : centerX, maleX = isBoth ? centerX + gap : centerX;
+        const femaleX = isBoth ? centerX - fInDir * gap : centerX, maleX = isBoth ? centerX + fInDir * gap : centerX;
 
         const phase = isStanding ? 0 : state.walkPhase;
         const isRun = state.pose === 'run', isSkip = state.pose === 'skip', isJump = state.pose === 'jump';
@@ -4482,8 +4867,8 @@
         const midY = (rawFY + rawMY) * 0.5;
         const fHeadY = isKissing ? rawFY * 0.65 + midY * 0.35 : rawFY;
         const mHeadY = isKissing ? rawMY * 0.45 + midY * 0.55 : rawMY;
-        const fHeadX = femaleX + 1 + (isLeaning ? 5.5 : (isKissing ? 3.5 : (isHugging ? 3 : 0)));
-        const mFaceX = maleX + mDir + (isKissing ? -3.5 : (isHugging ? -2.5 : 0));
+        const fHeadX = femaleX + fDir + fInDir * (isLeaning ? 5.5 : (isKissing ? 3.5 : (isHugging ? 3 : 0)));
+        const mFaceX = maleX + mDir - fInDir * (isKissing ? 3.5 : (isHugging ? 2.5 : 0));
         const isSummerFit = state.outfit === 'summer' || state.outfit === 'sun';
         const fHipY = groundY - femaleH * (isSummerFit ? 0.36 : 0.34) - femaleBob, mHipY = groundY - maleH * (isSummerFit ? 0.45 : 0.37) - maleBob;
         const fCoatTopY = fHeadY + fHeadR - 2, fCoatBotY = groundY - femaleH * (isSummerFit ? 0.34 : 0.23) - femaleBob;
@@ -4492,29 +4877,36 @@
         if (showFemale) {
           ctx.save();
           const sw = Math.sin(phase) * 13 * strideAmp;
-          ctx.fillStyle = '#9e2a2b'; ctx.beginPath(); ctx.roundRect(fHeadX - fHeadR - 3, fHeadY - 2, fHeadR * 1.35, fHeadR * 1.65, 9); ctx.fill();
+          const bHairCol = state.hairColF || '#c1292e';
+          if (state.hairF !== 'bun' && state.hairF !== 'ponytail' && state.hairF !== 'short') {
+            ctx.fillStyle = bHairCol;
+            const bx = fDir > 0 ? fHeadX - fHeadR - 3 : fHeadX - fHeadR * 0.35 + 3;
+            ctx.beginPath(); ctx.roundRect(bx, fHeadY - 2, fHeadR * 1.35, fHeadR * (state.hairF === 'long' || state.hairF === 'wavy' ? 2.1 : 1.55), 9); ctx.fill();
+          }
           if (!isHugging && !isKissing) {
             const armSw = -Math.sin(phase) * 9 * strideAmp;
-            const fArmX = !isBoth && !state.useUmbrella ? femaleX + 12 - armSw : femaleX - 13 + (state.useUmbrella && !isBoth ? armSw * 0.55 : armSw);
+            const fArmX = !isBoth && !state.useUmbrella ? femaleX + 12 - armSw : femaleX - fInDir * 13 + (state.useUmbrella && !isBoth ? armSw * 0.55 : armSw);
             const fArmY = femaleShoulderY + 29;
             ctx.lineCap = 'round';
             if (isSummerFit) {
               ctx.strokeStyle = '#ffe2d1'; ctx.lineWidth = 6.8;
-              ctx.beginPath(); ctx.moveTo(femaleX - 2, femaleShoulderY + 4); ctx.quadraticCurveTo((femaleX + fArmX) * 0.5, femaleShoulderY + 18, fArmX, fArmY); ctx.stroke();
+              ctx.beginPath(); ctx.moveTo(femaleX - fInDir * 2, femaleShoulderY + 4); ctx.quadraticCurveTo((femaleX + fArmX) * 0.5, femaleShoulderY + 18, fArmX, fArmY); ctx.stroke();
               ctx.strokeStyle = pal.fCoat2; ctx.lineWidth = 8.4;
-              ctx.beginPath(); ctx.moveTo(femaleX - 2, femaleShoulderY + 4); ctx.lineTo(femaleX + (fArmX - femaleX) * 0.35, femaleShoulderY + 14); ctx.stroke();
+              ctx.beginPath(); ctx.moveTo(femaleX - fInDir * 2, femaleShoulderY + 4); ctx.lineTo(femaleX + (fArmX - femaleX) * 0.35, femaleShoulderY + 14); ctx.stroke();
               ctx.fillStyle = '#ffe2d1'; ctx.beginPath(); ctx.arc(fArmX, fArmY + 1, 3.8, 0, Math.PI * 2); ctx.fill();
             } else {
               ctx.strokeStyle = pal.fCoat2; ctx.lineWidth = 7.8;
-              ctx.beginPath(); ctx.moveTo(femaleX - 2, femaleShoulderY + 4); ctx.quadraticCurveTo((femaleX + fArmX) * 0.5, femaleShoulderY + 18, fArmX, fArmY); ctx.stroke();
+              ctx.beginPath(); ctx.moveTo(femaleX - fInDir * 2, femaleShoulderY + 4); ctx.quadraticCurveTo((femaleX + fArmX) * 0.5, femaleShoulderY + 18, fArmX, fArmY); ctx.stroke();
               ctx.fillStyle = '#9d174d'; ctx.beginPath(); ctx.arc(fArmX, fArmY + 1, 4, 0, Math.PI * 2); ctx.fill();
             }
           }
           for (const [legSw, lCol, bCol] of [[-sw, '#3f334d', '#6d3b47'], [sw, '#4c3d5e', '#884957']]) {
             const fx = femaleX + legSw, fy = groundY - (legSw > 0 ? Math.max(0, Math.sin(phase)) * 3.5 : 0);
             ctx.strokeStyle = lCol; ctx.lineWidth = 7.5; ctx.lineCap = 'round';
-            ctx.beginPath(); ctx.moveTo(femaleX, fHipY); ctx.quadraticCurveTo(femaleX + legSw * 0.55 + 2, (fHipY + fy) * 0.5, fx, fy - 6); ctx.stroke();
-            ctx.fillStyle = bCol; ctx.beginPath(); ctx.roundRect(fx - 5, fy - 10.5, 14, 10.5, [4, 6, 3, 3]); ctx.fill();
+            ctx.beginPath(); ctx.moveTo(femaleX, fHipY); ctx.quadraticCurveTo(femaleX + legSw * 0.55 + 2 * fDir, (fHipY + fy) * 0.5, fx, fy - 6); ctx.stroke();
+            ctx.fillStyle = bCol; ctx.beginPath();
+            fDir > 0 ? ctx.roundRect(fx - 5, fy - 10.5, 14, 10.5, [4, 6, 3, 3]) : ctx.roundRect(fx - 9, fy - 10.5, 14, 10.5, [6, 4, 3, 3]);
+            ctx.fill();
             ctx.fillStyle = '#fff1f2'; ctx.beginPath(); ctx.roundRect(fx - 5.5, fy - 12.5, 11, 3.2, 2); ctx.fill();
           }
           const cg = ctx.createLinearGradient(femaleX, fCoatTopY, femaleX, fCoatBotY);
@@ -4529,40 +4921,26 @@
             ctx.drawImage(state.customFaceF, fHeadX - fHeadR, fHeadY - fHeadR, fHeadR * 2, fHeadR * 2);
             ctx.restore();
           } else {
-            ctx.fillStyle = 'rgba(244,114,133,0.5)'; ctx.beginPath(); ctx.ellipse(fHeadX + fHeadR * 0.44, fHeadY + 3.2, 3.8, 2.3, 0, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = 'rgba(244,114,133,0.5)'; ctx.beginPath(); ctx.ellipse(fHeadX + fDir * fHeadR * 0.44, fHeadY + 3.2, 3.8, 2.3, 0, 0, Math.PI * 2); ctx.fill();
             if (isKissing || isHugging) {
-              ctx.strokeStyle = '#2b1d28'; ctx.lineWidth = 1.6; ctx.beginPath(); ctx.arc(fHeadX + fHeadR * 0.44, fHeadY - 1, 2.5, 0.1 * Math.PI, 0.9 * Math.PI); ctx.stroke();
+              ctx.strokeStyle = '#2b1d28'; ctx.lineWidth = 1.6; ctx.beginPath(); ctx.arc(fHeadX + fDir * fHeadR * 0.44, fHeadY - 1, 2.5, 0.1 * Math.PI, 0.9 * Math.PI); ctx.stroke();
             } else if (state.animeStyle) {
-              ctx.fillStyle = '#31102f'; ctx.beginPath(); ctx.ellipse(fHeadX + fHeadR * 0.44, fHeadY - 1.5, 2.7, 3.6, 0, 0, Math.PI * 2); ctx.fill();
-              ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(fHeadX + fHeadR * 0.48, fHeadY - 2.8, 1.15, 0, Math.PI * 2); ctx.fill();
-              ctx.fillStyle = 'rgba(251,113,133,0.75)'; ctx.beginPath(); ctx.arc(fHeadX + fHeadR * 0.42, fHeadY - 0.1, 1.2, 0, Math.PI * 2); ctx.fill();
+              ctx.fillStyle = '#31102f'; ctx.beginPath(); ctx.ellipse(fHeadX + fDir * fHeadR * 0.44, fHeadY - 1.5, 2.7, 3.6, 0, 0, Math.PI * 2); ctx.fill();
+              ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(fHeadX + fDir * fHeadR * 0.48, fHeadY - 2.8, 1.15, 0, Math.PI * 2); ctx.fill();
+              ctx.fillStyle = 'rgba(251,113,133,0.75)'; ctx.beginPath(); ctx.arc(fHeadX + fDir * fHeadR * 0.42, fHeadY - 0.1, 1.2, 0, Math.PI * 2); ctx.fill();
             } else {
-              ctx.fillStyle = '#2b1d28'; ctx.beginPath(); ctx.arc(fHeadX + fHeadR * 0.44, fHeadY - 1.5, 2, 0, Math.PI * 2); ctx.fill();
+              ctx.fillStyle = '#2b1d28'; ctx.beginPath(); ctx.arc(fHeadX + fDir * fHeadR * 0.44, fHeadY - 1.5, 2, 0, Math.PI * 2); ctx.fill();
             }
             if (isKissing) {
               ctx.strokeStyle = '#be123c'; ctx.lineWidth = 1.4; ctx.lineCap = 'round';
-              ctx.beginPath(); ctx.arc(fHeadX + fHeadR * 0.72, fHeadY + 3.6, 1.8, 0.2 * Math.PI, 0.85 * Math.PI); ctx.stroke();
+              ctx.beginPath(); ctx.arc(fHeadX + fDir * fHeadR * 0.72, fHeadY + 3.6, 1.8, 0.2 * Math.PI, 0.85 * Math.PI); ctx.stroke();
             } else {
-              ctx.strokeStyle = '#a34857'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(fHeadX + fHeadR * 0.48, fHeadY + 4.2, 3.1, 0.15 * Math.PI, 0.78 * Math.PI); ctx.stroke();
+              ctx.strokeStyle = '#a34857'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(fHeadX + fDir * fHeadR * 0.48, fHeadY + 4.2, 3.1, 0.15 * Math.PI, 0.78 * Math.PI); ctx.stroke();
             }
           }
           const hs = Math.sin(phase) * 1.6;
-          ctx.fillStyle = state.hairColF || '#c1292e';
-          if (state.hairF === 'bun') {
-            ctx.beginPath(); ctx.arc(fHeadX - fHeadR * 0.85, fHeadY - fHeadR * 0.65, fHeadR * 0.48, 0, Math.PI * 2); ctx.fill();
-            ctx.beginPath(); ctx.arc(fHeadX, fHeadY - 0.5, fHeadR + 0.6, Math.PI * 0.8, Math.PI * 2.05); ctx.fill();
-          } else {
-            const extraH = state.hairF === 'long' ? 28 : (state.hairF === 'short' ? 0 : 10);
-            ctx.beginPath();
-            ctx.arc(fHeadX, fHeadY, fHeadR + 0.8, Math.PI * 0.9, Math.PI * 1.92, false);
-            ctx.quadraticCurveTo(fHeadX + fHeadR * 0.42, fHeadY - fHeadR * 0.22, fHeadX - 2, fHeadY - fHeadR * 0.22);
-            ctx.quadraticCurveTo(fHeadX + 1, fHeadY + fHeadR * 0.35, fHeadX - 1 - hs * 0.5, fHeadY + fHeadR + extraH);
-            ctx.quadraticCurveTo(fHeadX - fHeadR * 0.4, fHeadY + fHeadR + extraH + 4, fHeadX - fHeadR * 1.14 - hs, fHeadY + fHeadR + extraH);
-            ctx.quadraticCurveTo(fHeadX - fHeadR * 1.28, fHeadY + fHeadR * 0.25, fHeadX - fHeadR * 1.02, fHeadY - fHeadR * 0.3);
-            ctx.closePath(); ctx.fill();
-          }
-          ctx.strokeStyle = '#fef3c7'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(fHeadX - 3, fHeadY - 4); ctx.lineTo(fHeadX + 3, fHeadY - 6); ctx.stroke();
-          drawAccessory(fHeadX, fHeadY, fHeadR, state.accF, 1);
+          if (!state.customFaceF) drawFemaleHairSide(fHeadX, fHeadY, fHeadR, fDir, hs, bHairCol);
+          drawAccessory(fHeadX, fHeadY, fHeadR, state.accF, fDir);
           if (state.customImgF) {
             const sz = fHeadR * 2.9;
             ctx.drawImage(state.customImgF, fHeadX - sz * 0.5, fHeadY - sz * 0.72, sz, sz);
@@ -4588,7 +4966,7 @@
           ctx.restore();
         }
 
-        const mUmbHandX = isBoth ? (femaleX + maleX) * 0.5 + 2 : maleX + 15, mUmbHandY = maleShoulderY + 16;
+        const mUmbHandX = isBoth ? (femaleX + maleX) * 0.5 + 2 * fInDir : maleX + 15, mUmbHandY = maleShoulderY + 16;
         if (showMale) {
           ctx.save();
           const sw = Math.sin(phase + Math.PI) * 14 * strideAmp;
@@ -4598,12 +4976,12 @@
             if (isBoth) {
               if (isSummerFit) {
                 ctx.strokeStyle = '#ffe2d1'; ctx.lineWidth = 7.4;
-                ctx.beginPath(); ctx.moveTo(maleX - 5 * mDir, maleShoulderY + 5); ctx.quadraticCurveTo(maleX - 12 * mDir, maleShoulderY + 19, mUmbHandX, mUmbHandY); ctx.stroke();
+                ctx.beginPath(); ctx.moveTo(maleX - 5 * fInDir, maleShoulderY + 5); ctx.quadraticCurveTo(maleX - 12 * fInDir, maleShoulderY + 19, mUmbHandX, mUmbHandY); ctx.stroke();
                 ctx.strokeStyle = pal.mCoat2; ctx.lineWidth = 9.2;
-                ctx.beginPath(); ctx.moveTo(maleX - 5 * mDir, maleShoulderY + 5); ctx.lineTo(maleX - 8 * mDir, maleShoulderY + 14); ctx.stroke();
+                ctx.beginPath(); ctx.moveTo(maleX - 5 * fInDir, maleShoulderY + 5); ctx.lineTo(maleX - 8 * fInDir, maleShoulderY + 14); ctx.stroke();
               } else {
                 ctx.strokeStyle = pal.mCoat2; ctx.lineWidth = 8.8;
-                ctx.beginPath(); ctx.moveTo(maleX - 5 * mDir, maleShoulderY + 5); ctx.quadraticCurveTo(maleX - 12 * mDir, maleShoulderY + 19, mUmbHandX, mUmbHandY); ctx.stroke();
+                ctx.beginPath(); ctx.moveTo(maleX - 5 * fInDir, maleShoulderY + 5); ctx.quadraticCurveTo(maleX - 12 * fInDir, maleShoulderY + 19, mUmbHandX, mUmbHandY); ctx.stroke();
               }
             } else {
               const lhx = state.useUmbrella ? maleX - 12 - mArmSw * 0.55 : maleX + 12 - mArmSw;
@@ -4625,14 +5003,14 @@
             ctx.lineCap = 'round';
             if (isSummerFit) {
               ctx.strokeStyle = '#ffe2d1'; ctx.lineWidth = 7;
-              ctx.beginPath(); ctx.moveTo(femaleX + 5, femaleShoulderY + 6); ctx.quadraticCurveTo((femaleX + mUmbHandX) * 0.5 + 2, femaleShoulderY + 21, mUmbHandX - 2, mUmbHandY + 3); ctx.stroke();
+              ctx.beginPath(); ctx.moveTo(femaleX + 5 * fInDir, femaleShoulderY + 6); ctx.quadraticCurveTo((femaleX + mUmbHandX) * 0.5 + 2 * fInDir, femaleShoulderY + 21, mUmbHandX - 2 * fInDir, mUmbHandY + 3); ctx.stroke();
               ctx.strokeStyle = pal.fCoat1; ctx.lineWidth = 8.4;
-              ctx.beginPath(); ctx.moveTo(femaleX + 5, femaleShoulderY + 6); ctx.lineTo(femaleX + 10, femaleShoulderY + 15); ctx.stroke();
+              ctx.beginPath(); ctx.moveTo(femaleX + 5 * fInDir, femaleShoulderY + 6); ctx.lineTo(femaleX + 10 * fInDir, femaleShoulderY + 15); ctx.stroke();
             } else {
               ctx.strokeStyle = pal.fCoat1; ctx.lineWidth = 8;
-              ctx.beginPath(); ctx.moveTo(femaleX + 5, femaleShoulderY + 6); ctx.quadraticCurveTo((femaleX + mUmbHandX) * 0.5 + 2, femaleShoulderY + 21, mUmbHandX - 2, mUmbHandY + 3); ctx.stroke();
+              ctx.beginPath(); ctx.moveTo(femaleX + 5 * fInDir, femaleShoulderY + 6); ctx.quadraticCurveTo((femaleX + mUmbHandX) * 0.5 + 2 * fInDir, femaleShoulderY + 21, mUmbHandX - 2 * fInDir, mUmbHandY + 3); ctx.stroke();
             }
-            ctx.fillStyle = '#fde2d2'; ctx.beginPath(); ctx.arc(mUmbHandX - 1, mUmbHandY + 2, 4.8, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = '#fde2d2'; ctx.beginPath(); ctx.arc(mUmbHandX - fInDir, mUmbHandY + 2, 4.8, 0, Math.PI * 2); ctx.fill();
           }
           for (const [legSw, pCol, bCol] of [[-sw, '#1e293b', '#272030'], [sw, '#29384d', '#352b40']]) {
             const fx = maleX + legSw, fy = groundY - (legSw > 0 ? Math.max(0, Math.sin(phase + Math.PI)) * 3.8 : 0);
@@ -4649,12 +5027,12 @@
 
           if (showFemale && (isKissing || isHugging)) {
             ctx.lineCap = 'round';
-            ctx.strokeStyle = pal.fCoat1; ctx.lineWidth = 7.8; ctx.beginPath(); ctx.moveTo(femaleX + 4, femaleShoulderY + 7); ctx.quadraticCurveTo(centerX, femaleShoulderY + 16, maleX - 2, maleShoulderY + 14); ctx.stroke();
-            ctx.strokeStyle = pal.mCoat1; ctx.lineWidth = 8.8; ctx.beginPath(); ctx.moveTo(maleX - 2, maleShoulderY + 7); ctx.quadraticCurveTo(centerX + 1, maleShoulderY + 20, femaleX - 3, femaleShoulderY + 18); ctx.stroke();
-            ctx.fillStyle = '#b45309'; ctx.beginPath(); ctx.arc(femaleX - 4, femaleShoulderY + 18, 4.4, 0, Math.PI * 2); ctx.fill();
+            ctx.strokeStyle = pal.fCoat1; ctx.lineWidth = 7.8; ctx.beginPath(); ctx.moveTo(femaleX + fInDir * 4, femaleShoulderY + 7); ctx.quadraticCurveTo(centerX, femaleShoulderY + 16, maleX - fInDir * 2, maleShoulderY + 14); ctx.stroke();
+            ctx.strokeStyle = pal.mCoat1; ctx.lineWidth = 8.8; ctx.beginPath(); ctx.moveTo(maleX - fInDir * 2, maleShoulderY + 7); ctx.quadraticCurveTo(centerX + fInDir, maleShoulderY + 20, femaleX - fInDir * 3, femaleShoulderY + 18); ctx.stroke();
+            ctx.fillStyle = '#b45309'; ctx.beginPath(); ctx.arc(femaleX - fInDir * 4, femaleShoulderY + 18, 4.4, 0, Math.PI * 2); ctx.fill();
           } else if (isBoth || !state.useUmbrella) {
-            const hx = (isBoth ? maleX + 9 : maleX - 1) + mArmSw, hy = maleShoulderY + 32;
-            const shX = isBoth ? maleX + 3 : maleX - 1;
+            const hx = (isBoth ? maleX + fInDir * 9 : maleX - 1) + mArmSw, hy = maleShoulderY + 32;
+            const shX = isBoth ? maleX + fInDir * 3 : maleX - 1;
             ctx.lineCap = 'round';
             if (isSummerFit) {
               ctx.strokeStyle = '#ffe0ce'; ctx.lineWidth = 7.4;
@@ -4694,39 +5072,7 @@
             }
           }
 
-          if (!state.customFaceM) {
-            ctx.fillStyle = state.hairColM || '#2d1e1c';
-            const hm = state.hairM;
-            if (hm === 'spiky') {
-              ctx.beginPath(); ctx.arc(mFaceX, mHeadY - 2, mHeadR * 1.02, Math.PI * 0.9, Math.PI * 2.05); ctx.fill();
-              for (const sx of [-10, -3, 4, 11]) {
-                ctx.beginPath(); ctx.moveTo(mFaceX + sx - 5, mHeadY - mHeadR * 0.7); ctx.lineTo(mFaceX + sx, mHeadY - mHeadR * 1.48); ctx.lineTo(mFaceX + sx + 5, mHeadY - mHeadR * 0.7); ctx.closePath(); ctx.fill();
-              }
-            } else if (hm === 'curly') {
-              for (let a = Math.PI * 0.85; a <= Math.PI * 2.15; a += 0.38) {
-                ctx.beginPath(); ctx.arc(mFaceX + Math.cos(a) * mHeadR * 0.9, mHeadY + Math.sin(a) * mHeadR * 0.9, 6.2, 0, Math.PI * 2); ctx.fill();
-              }
-            } else if (hm === 'longm') {
-              ctx.beginPath(); ctx.roundRect(mFaceX - mHeadR * 1.15, mHeadY - mHeadR * 0.3, mHeadR * 0.95, mHeadR * 1.9, 8); ctx.fill();
-              ctx.beginPath(); ctx.arc(mFaceX, mHeadY - 2, mHeadR * 1.03, Math.PI * 0.82, Math.PI * 2.08); ctx.fill();
-            } else if (hm === 'undercut') {
-              ctx.beginPath(); ctx.arc(mFaceX + mDir * 2, mHeadY - 4, mHeadR * 0.98, Math.PI * 1.08, Math.PI * 1.98); ctx.fill();
-              ctx.beginPath(); ctx.ellipse(mFaceX + mDir * 5, mHeadY - mHeadR * 0.95, mHeadR * 0.82, 5.5, mDir * -0.1, 0, Math.PI * 2); ctx.fill();
-            } else if (hm === 'part') {
-              ctx.beginPath(); ctx.arc(mFaceX, mHeadY - 2, mHeadR * 1.04, Math.PI * 0.85, Math.PI * 2.08); ctx.fill();
-              ctx.strokeStyle = 'rgba(255,255,255,0.28)'; ctx.lineWidth = 1.6;
-              ctx.beginPath(); ctx.moveTo(mFaceX - mDir * 2, mHeadY - mHeadR * 0.98); ctx.lineTo(mFaceX + mDir * 4, mHeadY - mHeadR * 0.45); ctx.stroke();
-            } else {
-              // short & fluffy
-              const topMult = hm === 'fluffy' ? 1.44 : 1.24;
-              ctx.beginPath(); ctx.moveTo(mFaceX + mDir * mHeadR * 0.94, mHeadY - mHeadR * 0.32);
-              ctx.quadraticCurveTo(mFaceX + mDir * mHeadR * 0.65, mHeadY - mHeadR * topMult, mFaceX - mDir * mHeadR * 0.25, mHeadY - mHeadR * (topMult - 0.06));
-              ctx.quadraticCurveTo(mFaceX - mDir * mHeadR * 1.18, mHeadY - mHeadR * 0.98, mFaceX - mDir * mHeadR * 1.1, mHeadY + mHeadR * 0.15);
-              ctx.quadraticCurveTo(mFaceX - mDir * mHeadR * 0.92, mHeadY + mHeadR * 0.55, mFaceX - mDir * mHeadR * 0.55, mHeadY + mHeadR * 0.42);
-              ctx.quadraticCurveTo(mFaceX - mDir * mHeadR * 0.35, mHeadY - mHeadR * 0.15, mFaceX + mDir * mHeadR * 0.15, mHeadY - mHeadR * 0.26);
-              ctx.quadraticCurveTo(mFaceX + mDir * mHeadR * 0.58, mHeadY - mHeadR * 0.16, mFaceX + mDir * mHeadR * 0.94, mHeadY - mHeadR * 0.32); ctx.closePath(); ctx.fill();
-            }
-          }
+          if (!state.customFaceM) drawMaleHairSide(mFaceX, mHeadY, mHeadR, mDir, state.hairColM || '#2d1e1c');
           drawAccessory(mFaceX, mHeadY, mHeadR, state.accM, mDir);
           if (state.customImgM) {
             const sz = mHeadR * 2.9;
@@ -4788,7 +5134,7 @@
           for (let i = 0; i < 3; i++) state.breaths.push({ x: x + i * 2 * dx, y: y - i, vx: (9 + Math.random() * 8) * dx, vy: -10 - Math.random() * 7, r: 3.2 + i * 1.5, life: 0, maxLife: 1.35 });
         };
         if (!isKissing && isCold) {
-          if (showFemale && state.breathTimerFemale >= bInt) { state.breathTimerFemale = 0; addPuff(fHeadX + fHeadR * 0.9, fHeadY + 4, 1); }
+          if (showFemale && state.breathTimerFemale >= bInt) { state.breathTimerFemale = 0; addPuff(fHeadX + fDir * fHeadR * 0.9, fHeadY + 4, fDir); }
           if (showMale && state.breathTimerMale >= bInt) { state.breathTimerMale = 0; addPuff(mFaceX + mDir * mHeadR * 0.9, mHeadY + 4, mDir); }
         }
         for (let i = state.breaths.length - 1; i >= 0; i--) {
@@ -5540,8 +5886,8 @@
         if (state.seasonMode === 'spring' || state.seasonMode === 'autumn' || state.seasonMode === 'summer') {
           const pCol = state.seasonMode === 'spring' ? 'rgba(251,207,232,0.8)' : (state.seasonMode === 'autumn' ? 'rgba(251,146,60,0.8)' : 'rgba(254,240,138,0.65)');
           ctx.fillStyle = pCol;
-          for (let i = 0; i < 24; i++) {
-            const f = state.snowflakes[i];
+          for (let i = 0; i < state.seasonParticles.length; i++) {
+            const f = state.seasonParticles[i];
             if (!f) continue;
             f.y += (state.seasonMode === 'summer' ? -8 : f.vy * 0.85) * dt;
             f.x += (f.vx - (isStanding ? 0 : 12)) * dt + Math.sin(now * 0.002 + f.drift) * 0.45;
@@ -5796,12 +6142,14 @@
 
       const proActions = {
         mood: () => {
-          const list = JSON.parse(safeGet('pro_moods') || '[]');
-          proBody.innerHTML = `<b>1. Nhật ký cảm xúc</b><div style="display:flex;gap:4px;margin:5px 0">${['😊','🥰','😴','🥺','😤','🥳'].map(m=>`<button class="btn-sm" data-m="${m}">${m}</button>`).join('')}</div><input id="moodNote" class="chat-in" placeholder="Ghi chú hôm nay..." /><div id="moodList" style="margin-top:5px;color:#cbd5e1">${list.slice(-3).reverse().map(x=>`${x.d}: ${x.m} ${esc(x.n)}`).join('<br/>') || 'Chưa có ghi chép.'}</div>`;
+          const list = safeJsonParse(safeGet('pro_moods'), []);
+          const safeList = Array.isArray(list) ? list : [];
+          proBody.innerHTML = `<b>1. Nhật ký cảm xúc</b><div style="display:flex;gap:4px;margin:5px 0">${['😊','🥰','😴','🥺','😤','🥳'].map(m=>`<button class="btn-sm" data-m="${m}">${m}</button>`).join('')}</div><input id="moodNote" class="chat-in" placeholder="Ghi chú hôm nay..." /><div id="moodList" style="margin-top:5px;color:#cbd5e1">${safeList.slice(-3).reverse().map(x=>`${esc(x.d)}: ${esc(x.m)} ${esc(x.n)}`).join('<br/>') || 'Chưa có ghi chép.'}</div>`;
           proBody.querySelectorAll('[data-m]').forEach(b => b.onclick = () => {
-            const arr = JSON.parse(safeGet('pro_moods') || '[]');
-            arr.push({ d: new Date().toLocaleDateString('vi-VN'), m: b.dataset.m, n: ($('moodNote').value || '').trim() });
-            safeSet('pro_moods', JSON.stringify(arr.slice(-30)));
+            const arr = safeJsonParse(safeGet('pro_moods'), []);
+            const nextArr = Array.isArray(arr) ? arr : [];
+            nextArr.push({ d: new Date().toLocaleDateString('vi-VN'), m: b.dataset.m, n: ($('moodNote').value || '').trim() });
+            safeSet('pro_moods', JSON.stringify(nextArr.slice(-30)));
             proActions.mood();
           });
         },
@@ -5815,18 +6163,19 @@
           ];
           const idx = Number(safeGet('pro_dq_idx') ?? (new Date().getDate() % qs.length)) % qs.length;
           const q = qs[idx];
-          const a = JSON.parse(safeGet('pro_dq') || '{}');
+          const a = safeJsonParse(safeGet('pro_dq'), {}) || {};
           const reveal = a.f && a.m;
-          proBody.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;gap:6px"><b style="font-size:13.5px">2. Câu hỏi mỗi ngày (${idx + 1}/${qs.length})</b><button id="btnDqNext" type="button" class="btn-sm">Đổi câu</button></div><div style="margin:8px 0;padding:10px 12px;border-radius:10px;background:rgba(253,230,138,0.1);border:1px solid rgba(253,230,138,0.3);font-size:14.5px;font-weight:700;color:#fef08a;line-height:1.5">${q}</div><div style="display:grid;grid-template-columns:1fr;gap:6px;margin:8px 0"><input id="dqF" class="chat-in" style="font-size:13px;padding:9px 10px" placeholder="Bạn nữ trả lời..." value="${esc(a.f)}" /><input id="dqM" class="chat-in" style="font-size:13px;padding:9px 10px" placeholder="Bạn nam trả lời..." value="${esc(a.m)}" /></div><button id="btnDq" type="button" class="btn-sm btn-amber" style="width:100%;padding:9px;font-size:13px">Lưu câu trả lời</button><div style="margin-top:8px;padding:8px 10px;border-radius:8px;background:rgba(0,0,0,0.28);font-size:13px;color:${reveal?'#fde68a':'#cbd5e1'}">${reveal ? `🎉 Mở khóa!<br/><b>Nữ:</b> ${esc(a.f)}<br/><b>Nam:</b> ${esc(a.m)}` : '🔒 Cả hai trả lời xong mới mở!'}</div>`;
+          proBody.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;gap:6px"><b style="font-size:13.5px">2. Câu hỏi mỗi ngày (${idx + 1}/${qs.length})</b><button id="btnDqNext" type="button" class="btn-sm">Đổi câu</button></div><div style="margin:8px 0;padding:10px 12px;border-radius:10px;background:rgba(253,230,138,0.1);border:1px solid rgba(253,230,138,0.3);font-size:14.5px;font-weight:700;color:#fef08a;line-height:1.5">${esc(q)}</div><div style="display:grid;grid-template-columns:1fr;gap:6px;margin:8px 0"><input id="dqF" class="chat-in" style="font-size:13px;padding:9px 10px" placeholder="Bạn nữ trả lời..." value="${esc(a.f)}" /><input id="dqM" class="chat-in" style="font-size:13px;padding:9px 10px" placeholder="Bạn nam trả lời..." value="${esc(a.m)}" /></div><button id="btnDq" type="button" class="btn-sm btn-amber" style="width:100%;padding:9px;font-size:13px">Lưu câu trả lời</button><div style="margin-top:8px;padding:8px 10px;border-radius:8px;background:rgba(0,0,0,0.28);font-size:13px;color:${reveal?'#fde68a':'#cbd5e1'}">${reveal ? `🎉 Mở khóa!<br/><b>Nữ:</b> ${esc(a.f)}<br/><b>Nam:</b> ${esc(a.m)}` : '🔒 Cả hai trả lời xong mới mở!'}</div>`;
           $('btnDq').onclick = () => { safeSet('pro_dq', JSON.stringify({ f: $('dqF').value.trim(), m: $('dqM').value.trim() })); proActions.dailyq(); };
           $('btnDqNext').onclick = () => { safeSet('pro_dq_idx', String((idx + 1) % qs.length)); proActions.dailyq(); };
         },
         bucket: () => {
-          const items = JSON.parse(safeGet('pro_bucket') || '[{"t":"Ngắm pháo hoa cùng nhau","done":false},{"t":"Đi Đà Lạt săn mây","done":false}]');
-          const doneC = items.filter(i => i.done).length;
+          const rawItems = safeJsonParse(safeGet('pro_bucket'), [{"t":"Ngắm pháo hoa cùng nhau","done":false},{"t":"Đi Đà Lạt săn mây","done":false}]);
+          const items = Array.isArray(rawItems) ? rawItems : [];
+          const doneC = items.filter(i => i && i.done).length;
           proBody.innerHTML = `<b>3. 100 điều muốn làm (${doneC}/${items.length})</b><div style="display:flex;gap:5px;margin:5px 0"><input id="bkIn" class="chat-in" placeholder="Thêm điều mới..." /><button id="btnBkAdd" class="btn-sm btn-amber">+</button></div>${items.map((it,i)=>`<label style="display:flex;gap:6px;align-items:center;margin:2px 0"><input type="checkbox" data-bi="${i}" ${it.done?'checked':''}/> <span style="${it.done?'text-decoration:line-through;opacity:0.6':''}">${esc(it.t)}</span></label>`).join('')}`;
           $('btnBkAdd').onclick = () => { const v = $('bkIn').value.trim(); if(!v) return; items.push({ t: v, done: false }); safeSet('pro_bucket', JSON.stringify(items)); proActions.bucket(); };
-          proBody.querySelectorAll('[data-bi]').forEach(cb => cb.onchange = () => { items[+cb.dataset.bi].done = cb.checked; safeSet('pro_bucket', JSON.stringify(items)); proActions.bucket(); });
+          proBody.querySelectorAll('[data-bi]').forEach(cb => cb.onchange = () => { if (items[+cb.dataset.bi]) { items[+cb.dataset.bi].done = cb.checked; safeSet('pro_bucket', JSON.stringify(items)); proActions.bucket(); } });
         },
         hug: () => {
           triggerMissYouBurst();
@@ -5852,8 +6201,8 @@
             { q: 'Cuối tuần rảnh rỗi đối phương thích làm gì nhất?', opts: ['Đi dạo phố', 'Xem phim', 'Ngủ nướng', 'Ăn vặt'], custom: false },
             { q: 'Mùa nào trong năm đối phương thích nhất?', opts: ['Xuân', 'Hạ', 'Thu', 'Đông'], custom: false }
           ];
-          let customList = [];
-          try { customList = JSON.parse(safeGet('pro_qz_custom') || '[]'); } catch (e) { customList = []; }
+          const parsedCustom = safeJsonParse(safeGet('pro_qz_custom'), []);
+          const customList = Array.isArray(parsedCustom) ? parsedCustom.filter(it => it && typeof it.q === 'string' && Array.isArray(it.opts)) : [];
           const qlist = [...baseList, ...customList.map((it, i) => ({ ...it, custom: true, ci: i }))];
           const qi = Math.max(0, Number(safeGet('pro_qz_idx') || 0)) % qlist.length;
           const item = qlist[qi];
@@ -5900,17 +6249,22 @@
           const nowD = new Date(), mm = nowD.getMonth() + 1, dd = nowD.getDate();
           let msg = 'Hôm nay là ngày bình thường — bạn có thể tự chọn Phố Tết hoặc Giao thừa!';
           if (mm === 2 && dd === 14) { state.romance = true; msg = '💘 Chúc mừng Valentine 14/2! Đã bật chế độ Lãng mạn.'; }
-          else if ((mm === 3 && dd === 8) || (mm === 10 && dd === 20)) { state.seasonMode = 'spring'; msg = '🌸 Chúc mừng ngày Phụ nữ! Đã bật cảnh Hoa Xuân.'; }
+          else if ((mm === 3 && dd === 8) || (mm === 10 && dd === 20)) { state.seasonMode = 'spring'; state.isNightLive = false; msg = '🌸 Chúc mừng ngày Phụ nữ! Đã bật cảnh Hoa Xuân.'; }
           else if (mm === 12 && dd === 25) { state.outfit = 'xmas'; if (selOutfit) selOutfit.value = 'xmas'; msg = '🎄 Giáng sinh an lành! Đã đổi đồ Noel.'; }
           else if (mm === 1 && dd === 1) { state.mapMode = 'fireworks'; if (selMap) selMap.value = 'fireworks'; msg = '🎆 Chúc mừng Năm Mới! Đã bật Pháo hoa.'; }
           proBody.innerHTML = `<b>10. Kiểm tra ngày lễ (${dd}/${mm}):</b><br/>${msg}`;
         },
         theme: () => {
           proBody.innerHTML = `<b>11. Đổi nhanh màu cảnh:</b><div style="display:flex;gap:5px;margin-top:5px">${[['spring','Xuân'],['summer','Hạ'],['autumn','Thu'],['winter','Đông']].map(([k,l])=>`<button class="btn-sm" data-th="${k}">${l}</button>`).join('')}</div>`;
-          proBody.querySelectorAll('[data-th]').forEach(b => b.onclick = () => { state.seasonMode = b.dataset.th; if (selSeason) selSeason.value = b.dataset.th; });
+          proBody.querySelectorAll('[data-th]').forEach(b => b.onclick = () => {
+            state.seasonMode = b.dataset.th;
+            if (b.dataset.th !== 'winter') state.isNightLive = false;
+            if (selSeason) selSeason.value = b.dataset.th;
+          });
         },
         preset: () => {
-          const ps = JSON.parse(safeGet('pro_presets') || '[]');
+          const rawPs = safeJsonParse(safeGet('pro_presets'), []);
+          const ps = Array.isArray(rawPs) ? rawPs : [];
           proBody.innerHTML = `<b>12. Lưu bộ đồ yêu thích</b><div style="display:flex;gap:5px;margin:5px 0"><input id="prName" class="chat-in" placeholder="Tên bộ đồ..." /><button id="btnPrSave" class="btn-sm btn-amber">Lưu</button></div><div style="display:flex;flex-wrap:wrap;gap:4px">${ps.map((p,i)=>`<button class="btn-sm" data-pr="${i}">${esc(p.n)}</button>`).join('') || 'Chưa lưu bộ nào.'}</div>`;
           $('btnPrSave').onclick = () => {
             const n = $('prName').value.trim() || `Bộ ${ps.length + 1}`;
@@ -5919,8 +6273,11 @@
           };
           proBody.querySelectorAll('[data-pr]').forEach(b => b.onclick = () => {
             const p = ps[+b.dataset.pr]; if (!p) return;
-            Object.assign(state, { outfit: p.outfit, hairM: p.hairM, hairColM: p.hairColM, hairF: p.hairF, hairColF: p.hairColF });
-            if (selOutfit) selOutfit.value = p.outfit;
+            if (typeof window._applyLookToUI === 'function') window._applyLookToUI(p);
+            else {
+              Object.assign(state, { outfit: p.outfit, hairM: p.hairM, hairColM: p.hairColM, hairF: p.hairF, hairColF: p.hairColF });
+              if (selOutfit && p.outfit) selOutfit.value = p.outfit;
+            }
           });
         },
         aurora: () => {
@@ -5953,7 +6310,7 @@
           const poems = ['Đi chậm thôi để còn giữ tay nhau.', 'Trời càng lạnh, ở cạnh nhau càng ấm.', 'Thế giới rộng lớn, chỉ cần có bạn là đủ.', 'Dưới mưa hay tuyết, vẫn muốn chung một chiếc ô.'];
           state.poemText = poems[Math.floor(Math.random() * poems.length)];
           state.poemTimer = 9;
-          proBody.innerHTML = `<b>18. Thơ tình đang hiện trên trời:</b><br/>"${state.poemText}"`;
+          proBody.innerHTML = `<b>18. Thơ tình đang hiện trên trời:</b><br/>"${esc(state.poemText)}"`;
         },
         voucher: () => {
           const gifts = ['1 ly trà sữa full topping', '1 cái ôm thật chặt 30 giây', 'Được chọn quán ăn hôm nay', '1 buổi đi dạo cùng nhau', 'Miễn rửa bát / dọn dẹp 1 lần'];
@@ -5973,17 +6330,28 @@
         },
         ticket: () => {
           proBody.innerHTML = `<b>22. Vé gặp nhau 🎫</b><div style="display:grid;grid-template-columns:1fr 1fr;gap:5px;margin:5px 0"><input id="tkFrom" class="chat-in" placeholder="Nơi đi (vd: Hà Nội)" /><input id="tkTo" class="chat-in" placeholder="Nơi đến (vd: Đà Nẵng)" /></div><button id="btnTk" class="btn-sm btn-amber">Tạo vé</button><div id="tkOut" style="margin-top:5px;color:#fde68a"></div>`;
-          $('btnTk').onclick = () => { $('tkOut').textContent = `🎫 Vé: ${esc($('tkFrom').value || 'Hà Nội')} ✈️ ${esc($('tkTo').value || 'Đà Nẵng')} — ${state.femaleName} & ${state.maleName}`; };
+          $('btnTk').onclick = () => { $('tkOut').textContent = `🎫 Vé: ${$('tkFrom').value.trim() || 'Hà Nội'} ✈️ ${$('tkTo').value.trim() || 'Đà Nẵng'} — ${state.femaleName} & ${state.maleName}`; };
         },
         timelapse: () => {
+          if (window._timelapseTimer) {
+            clearInterval(window._timelapseTimer);
+            window._timelapseTimer = null;
+            proBody.innerHTML = `<b>23. Tua nhanh 4 mùa:</b> ⏹️ Đã dừng tua.`;
+            return;
+          }
           const seq = ['spring','summer','autumn','winter'];
           let idx = 0;
-          const id = setInterval(() => {
+          state.isNightLive = false;
+          window._timelapseTimer = setInterval(() => {
             state.seasonMode = seq[idx++];
+            if (state.seasonMode !== 'winter') state.isNightLive = false;
             if (selSeason) selSeason.value = state.seasonMode;
-            if (idx >= seq.length) clearInterval(id);
+            if (idx >= seq.length) {
+              clearInterval(window._timelapseTimer);
+              window._timelapseTimer = null;
+            }
           }, 1500);
-          proBody.innerHTML = `<b>23. Đang tua nhanh 4 mùa (Xuân → Hạ → Thu → Đông)!</b>`;
+          proBody.innerHTML = `<b>23. Đang tua nhanh 4 mùa (Xuân → Hạ → Thu → Đông)!</b> (bấm lại để dừng)`;
         },
         skysign: () => {
           proBody.innerHTML = `<b>24. Chữ ký ánh sáng trên trời</b><div style="display:flex;gap:5px;margin:5px 0"><input id="ssIn" class="chat-in" placeholder="VD: Dũng ♥ Quỳnh" value="${esc(state.skySignText)}" /><button id="btnSs" class="btn-sm btn-amber">Hiện</button></div>`;
@@ -6007,8 +6375,9 @@
           proBody.innerHTML = `<b>27. Gợn nước mưa dưới chân:</b> ${state.ripplesOn ? '🟢 Đang bật' : '⚪ Đã tắt'}`;
         },
         planner: () => {
-          const list = JSON.parse(safeGet('pro_dates') || '[]');
-          proBody.innerHTML = `<b>28. Ghi chú lịch hẹn</b><div style="display:grid;grid-template-columns:1fr 1fr;gap:4px;margin:5px 0"><input id="plD" type="date" class="chat-in"/><input id="plT" class="chat-in" placeholder="Địa điểm..."/></div><button id="btnPl" class="btn-sm btn-amber">Lưu lịch</button><div style="margin-top:5px;color:#cbd5e1">${list.slice(-3).reverse().map(x=>`📅 ${x.d}: ${esc(x.t)}`).join('<br/>') || 'Chưa có lịch hẹn.'}</div>`;
+          const rawList = safeJsonParse(safeGet('pro_dates'), []);
+          const list = Array.isArray(rawList) ? rawList : [];
+          proBody.innerHTML = `<b>28. Ghi chú lịch hẹn</b><div style="display:grid;grid-template-columns:1fr 1fr;gap:4px;margin:5px 0"><input id="plD" type="date" class="chat-in"/><input id="plT" class="chat-in" placeholder="Địa điểm..."/></div><button id="btnPl" class="btn-sm btn-amber">Lưu lịch</button><div style="margin-top:5px;color:#cbd5e1">${list.slice(-3).reverse().map(x=>`📅 ${esc(x.d)}: ${esc(x.t)}`).join('<br/>') || 'Chưa có lịch hẹn.'}</div>`;
           $('btnPl').onclick = () => {
             const d = $('plD').value, t = $('plT').value.trim(); if (!d || !t) return;
             list.push({ d, t }); safeSet('pro_dates', JSON.stringify(list.slice(-20))); proActions.planner();
@@ -6020,15 +6389,11 @@
         },
         swap: () => {
           state.swapSides = !state.swapSides;
-          const m = state.maleName, f = state.femaleName;
-          state.maleName = f; state.femaleName = m;
-          if (maleNameInput) maleNameInput.value = state.maleName;
-          if (femaleNameInput) femaleNameInput.value = state.femaleName;
-          syncHeightUI();
-          proBody.innerHTML = `<b>30. Đã đảo vị trí tên Nam ↔ Nữ!</b>`;
+          proBody.innerHTML = `<b>30. Đã đảo vị trí đứng Nam ↔ Nữ!</b> (${state.swapSides ? 'Nam trái • Nữ phải' : 'Nữ trái • Nam phải'})`;
         },
         spin: () => {
-          const opts = JSON.parse(safeGet('pro_spin_opts') || '["Đi ăn lẩu","Uống trà sữa","Xem phim","Dạo phố đêm","Cà phê trò chuyện"]');
+          const rawOpts = safeJsonParse(safeGet('pro_spin_opts'), ["Đi ăn lẩu","Uống trà sữa","Xem phim","Dạo phố đêm","Cà phê trò chuyện"]);
+          const opts = Array.isArray(rawOpts) && rawOpts.length ? rawOpts : ["Đi ăn lẩu","Uống trà sữa","Xem phim","Dạo phố đêm","Cà phê trò chuyện"];
           proBody.innerHTML = `<b>31. Vòng quay hẹn hò</b><div style="display:flex;gap:5px;margin:6px 0"><input id="spIn" class="chat-in" placeholder="Thêm lựa chọn..." /><button id="btnSpAdd" class="btn-sm">+</button></div><button id="btnSpGo" class="btn-sm btn-amber" style="width:100%;padding:8px">🎡 Quay ngay!</button><div id="spOut" style="margin-top:8px;font-size:14px;font-weight:700;color:#fef08a"></div>`;
           $('btnSpAdd').onclick = () => { const v = $('spIn').value.trim(); if (!v) return; opts.push(v); safeSet('pro_spin_opts', JSON.stringify(opts.slice(-20))); $('spIn').value = ''; $('spOut').textContent = `Đã thêm: ${v}`; };
           $('btnSpGo').onclick = () => { $('spOut').textContent = `👉 Hôm nay chọn: ${opts[Math.floor(Math.random() * opts.length)]}!`; };
@@ -6060,7 +6425,7 @@
         },
         rainbow: () => {
           state.rainbowOn = !state.rainbowOn;
-          if (state.rainbowOn) { state.seasonMode = 'summer'; }
+          if (state.rainbowOn) { state.seasonMode = 'summer'; state.isNightLive = false; }
           proBody.innerHTML = `<b>35. Cầu vồng sau mưa:</b> ${state.rainbowOn ? '🌈 Đang bật (kèm cảnh sáng dịu)!' : '⚪ Đã tắt'}`;
         },
         bubbles: () => {
@@ -6076,7 +6441,8 @@
           proBody.innerHTML = `<b>38. Vệt lấp lánh chạm tay:</b> ${state.fireflyOn ? '✨ Đang bật (chạm/kéo trên cảnh!)' : '⚪ Đã tắt'}`;
         },
         jar: () => {
-          const jars = JSON.parse(safeGet('pro_jar') || '["Hôm nay bạn cười rất xinh!","Cảm ơn vì đã luôn ở bên mình.","Mình rất trân trọng từng khoảnh khắc với bạn."]');
+          const rawJars = safeJsonParse(safeGet('pro_jar'), ["Hôm nay bạn cười rất xinh!","Cảm ơn vì đã luôn ở bên mình.","Mình rất trân trọng từng khoảnh khắc với bạn."]);
+          const jars = Array.isArray(rawJars) && rawJars.length ? rawJars : ["Hôm nay bạn cười rất xinh!","Cảm ơn vì đã luôn ở bên mình.","Mình rất trân trọng từng khoảnh khắc với bạn."];
           proBody.innerHTML = `<b>39. Hũ lời khen (${jars.length})</b><div style="display:flex;gap:5px;margin:6px 0"><input id="jrIn" class="chat-in" placeholder="Viết 1 lời khen..." /><button id="btnJrAdd" class="btn-sm">+</button></div><button id="btnJrPick" class="btn-sm btn-amber" style="width:100%;padding:8px">🫙 Rút 1 tờ giấy</button><div id="jrOut" style="margin-top:8px;font-size:13.5px;color:#fef08a;line-height:1.5"></div>`;
           $('btnJrAdd').onclick = () => { const v = $('jrIn').value.trim(); if (!v) return; jars.push(v); safeSet('pro_jar', JSON.stringify(jars.slice(-50))); $('jrIn').value = ''; $('jrOut').textContent = 'Đã bỏ vào hũ! 💌'; };
           $('btnJrPick').onclick = () => { $('jrOut').textContent = `"${jars[Math.floor(Math.random() * jars.length)]}"`; };
@@ -6092,7 +6458,7 @@
           $('btnPmStop').onclick = () => { clearInterval(window._pomoTimer); window._pomoTimer = null; proBody.innerHTML = `<b>40. Pomodoro đôi:</b> ⏹️ Đã dừng.`; };
         },
         evcount: () => {
-          const ev = JSON.parse(safeGet('pro_ev') || '{"n":"Kỷ niệm của tụi mình","d":""}');
+          const ev = safeJsonParse(safeGet('pro_ev'), {"n":"Kỷ niệm của tụi mình","d":""}) || {"n":"Kỷ niệm của tụi mình","d":""};
           let diffTxt = 'Chọn ngày để bắt đầu đếm ngược!';
           if (ev.d) { const diff = Math.ceil((new Date(ev.d + 'T00:00:00') - new Date()) / 86400000); diffTxt = diff >= 0 ? `Còn <b>${diff} ngày</b> đến ${esc(ev.n)}!` : `Đã qua <b>${Math.abs(diff)} ngày</b> kể từ ${esc(ev.n)}.`; }
           proBody.innerHTML = `<b>41. Đếm ngược sự kiện riêng</b><div style="display:grid;gap:5px;margin:6px 0"><input id="evN" class="chat-in" placeholder="Tên sự kiện..." value="${esc(ev.n)}" /><input id="evD" type="date" class="chat-in" value="${esc(ev.d)}" /></div><button id="btnEv" class="btn-sm btn-amber" style="width:100%;padding:8px">Lưu sự kiện</button><div style="margin-top:8px;font-size:13.5px;color:#fef08a">${diffTxt}</div>`;
@@ -6148,8 +6514,8 @@
       // 11 Upgrades: PWA SW, saved names/heights, chat log, quick signals, stickers, Wrapped, rename, keyboard shortcuts
       try { if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('/sw.js').catch(() => {}); } catch (e) {}
       try {
-        const np = JSON.parse(safeGet('pro_couple_names') || 'null');
-        if (np) {
+        const np = safeJsonParse(safeGet('pro_couple_names'), null);
+        if (np && typeof np === 'object') {
           if (np.mN) { state.maleName = np.mN; if (maleNameInput) maleNameInput.value = np.mN; }
           if (np.fN) { state.femaleName = np.fN; if (femaleNameInput) femaleNameInput.value = np.fN; }
           if (np.mC) { state.maleCm = np.mC; if (maleRange) maleRange.value = np.mC; }
@@ -6159,9 +6525,9 @@
         const savedTitle = safeGet('pro_app_title');
         const bt = document.querySelector('.brand-title');
         if (savedTitle && bt) bt.textContent = savedTitle;
-        const hist0 = JSON.parse(safeGet('pro_chat_log') || '[]');
+        const hist0 = safeJsonParse(safeGet('pro_chat_log'), []);
         const hb0 = $('chatHistoryBox');
-        if (hb0 && hist0.length) hb0.innerHTML = hist0.slice(-25).reverse().map(x => `<div>${esc(x)}</div>`).join('');
+        if (hb0 && Array.isArray(hist0) && hist0.length) hb0.innerHTML = hist0.slice(-25).reverse().map(x => `<div>${esc(x)}</div>`).join('');
       } catch (e) {}
       const saveCoupleNames = () => safeSet('pro_couple_names', JSON.stringify({ mN: state.maleName, fN: state.femaleName, mC: state.maleCm, fC: state.femaleCm }));
       if (maleNameInput) maleNameInput.addEventListener('change', saveCoupleNames);
@@ -6171,10 +6537,8 @@
       document.querySelectorAll('[data-qsig]').forEach(b => b.onclick = () => {
         let isMaleSender = state.charMode === 'male';
         if (!isMaleSender && state.charMode !== 'female') {
-          try {
-            const u = JSON.parse(safeGet('demo_auth') || '{}');
-            if (u.gender === 'Nam') isMaleSender = true;
-          } catch (e) {}
+          const u = safeJsonParse(safeGet('demo_auth'), {}) || {};
+          if (u.gender === 'Nam') isMaleSender = true;
         }
         if (isMaleSender && chatM) chatM.value = b.dataset.qsig;
         else if (chatF) chatF.value = b.dataset.qsig;
@@ -6197,7 +6561,8 @@
         g.fillText(`💕 ${days} ngày bên nhau`, 270, 270);
         g.fillText(`🗺️ ${(state.kmWalked || 0).toFixed(2)} km hành trình`, 270, 330);
         g.fillText(`🐾 ${Number(safeGet('pro_pet_love') || 0)} điểm thân thiết thú cưng`, 270, 390);
-        g.fillText(`❤️ ${JSON.parse(safeGet('pro_saved_songs') || '[]').length} bài hát đã lưu`, 270, 450);
+        const savedSongsList = safeJsonParse(safeGet('pro_saved_songs'), []);
+        g.fillText(`❤️ ${Array.isArray(savedSongsList) ? savedSongsList.length : 0} bài hát đã lưu`, 270, 450);
         const a = document.createElement('a'); a.download = 'chungdoi-wrapped.png'; a.href = c2.toDataURL('image/png'); a.click();
       };
       if ($('btnRenameApp')) $('btnRenameApp').onclick = () => {
