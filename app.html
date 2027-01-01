@@ -8,67 +8,305 @@
   <meta name="theme-color" content="#0c0818" />
   <title>Chiều Đông & Giao Thừa 2D - Hoạt Ảnh Cặp Đôi</title>
   <style>
+    :root {
+      --bg-deep: #0f0b1a;
+      --bg-card: #1a132b;
+      --glass-bg: linear-gradient(135deg, rgba(22, 18, 42, 0.58), rgba(14, 12, 28, 0.46));
+      --glass-border: rgba(255, 255, 255, 0.18);
+      --blur-md: blur(18px) saturate(160%);
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 22px;
+      --accent-amber: #f59e0b;
+      --accent-pink: #ec4899;
+      --text-main: #f8fafc;
+      --text-muted: #cbd5e1;
+    }
     * { box-sizing: border-box; user-select: none; }
     input, select { user-select: text; -webkit-user-select: text; font-family: inherit; }
     body {
       margin: 0;
-      padding: 10px;
-      min-height: 100vh;
+      padding: 0;
+      width: 100vw;
+      height: 100dvh;
+      min-height: 100dvh;
+      overflow: hidden;
       display: flex;
-      align-items: center;
+      align-items: stretch;
       justify-content: center;
-      background: #0f0b1a;
-      color: #f8fafc;
+      background: var(--bg-deep);
+      color: var(--text-main);
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     }
     .game-shell {
       position: relative;
       width: 100%;
-      max-width: 1040px;
-      border-radius: 22px;
+      max-width: 100%;
+      height: 100dvh;
+      min-height: 100dvh;
+      border-radius: 0;
       overflow: hidden;
-      background: #1a132b;
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65);
+      background: var(--bg-card);
+      border: none;
       display: flex;
       flex-direction: column;
     }
     .stage-wrap {
       position: relative;
       width: 100%;
-      aspect-ratio: 16 / 9;
-      min-height: 320px;
+      height: 100dvh;
+      flex: 1;
+      min-height: 220px;
       overflow: hidden;
     }
     canvas { width: 100%; height: 100%; display: block; }
 
-    /* Top Floating HUD - Ultra compact so it never covers the umbrella */
+    /* Top Dynamic Island HUD - 3 symmetric mirror wings, 30px height */
     .top-hud {
       position: absolute;
-      top: 8px; left: 8px; right: 8px;
-      z-index: 20;
+      top: max(10px, env(safe-area-inset-top, 10px));
+      left: max(12px, env(safe-area-inset-left, 12px));
+      right: max(12px, env(safe-area-inset-right, 12px));
+      margin: 0 auto;
+      width: fit-content;
+      max-width: min(100% - 20px, 820px);
+      z-index: 25;
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-      padding: 5px 10px;
-      border-radius: 12px;
-      background: linear-gradient(135deg, rgba(22, 18, 42, 0.56), rgba(14, 12, 28, 0.44));
-      backdrop-filter: blur(18px) saturate(160%);
-      -webkit-backdrop-filter: blur(18px) saturate(160%);
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      box-shadow: 0 8px 26px rgba(0, 0, 0, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.24);
+      justify-content: center;
+      gap: 8px;
+      padding: 4px 8px;
+      border-radius: 999px;
+      background: rgba(14, 11, 26, 0.62);
+      backdrop-filter: blur(26px) saturate(165%);
+      -webkit-backdrop-filter: blur(26px) saturate(165%);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+      user-select: none;
+      -webkit-user-select: none;
     }
-    .brand { display: flex; align-items: center; gap: 7px; min-width: 0; }
+    .top-hud, .top-hud * {
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .top-hud.expanded { overflow: visible; }
+    .hud-wing {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      height: 30px;
+      min-width: 0;
+      transition: max-width 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+                  opacity 0.26s ease,
+                  transform 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+                  padding 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .hud-wing-left { justify-content: flex-end; max-width: 240px; }
+    .hud-wing-right { justify-content: flex-start; max-width: 220px; }
+    .top-hud.collapsed { gap: 0; padding: 4px 6px; }
+    .top-hud.collapsed .hud-wing {
+      max-width: 0;
+      padding: 0;
+      opacity: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .top-hud.collapsed .hud-wing-left { transform: translateX(8px) scale(0.88); }
+    .top-hud.collapsed .hud-wing-right { transform: translateX(-8px) scale(0.88); }
+    .top-hud.expanded .hud-wing {
+      opacity: 1;
+      padding: 0 2px;
+      pointer-events: auto;
+      transform: translateX(0) scale(1);
+      overflow: visible;
+    }
+    .hud-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      border: none;
+      background: none;
+      padding: 0;
+    }
+    .hud-profile-pill {
+      height: 30px;
+      padding: 2px 10px 2px 3px;
+      border-radius: 999px;
+      border: 1px solid rgba(254, 215, 170, 0.34);
+      background: linear-gradient(135deg, rgba(251, 113, 133, 0.24), rgba(245, 158, 11, 0.22));
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: transform 0.14s ease, filter 0.15s ease;
+    }
+    .hud-profile-pill:hover { filter: brightness(1.12); }
+    .hud-avatar-ring {
+      width: 24px; height: 24px;
+      border-radius: 999px;
+      border: 1.5px solid rgba(255, 255, 255, 0.92);
+      overflow: hidden;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      background: linear-gradient(180deg, #4c1d95, #fb7185 72%, #fdba74);
+    }
+    .icon-btn {
+      width: 30px; height: 30px;
+      border-radius: 999px;
+      border: none;
+      background: transparent;
+      color: #e2e8f0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      padding: 0;
+      transition: background 0.15s ease, transform 0.12s ease, color 0.15s ease;
+      flex-shrink: 0;
+    }
+    .icon-btn:hover { background: rgba(255, 255, 255, 0.12); color: #fff; }
+    .icon-btn:active { transform: scale(0.92); }
+    #fabUmbrella.active {
+      background: rgba(56, 189, 248, 0.22);
+      color: #bae6fd;
+    }
+    #fabHeart { color: #fda4af; }
+    .brand {
+      height: 30px;
+      padding: 0 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      min-width: 0;
+      background: transparent;
+      border: none;
+      border-left: 1px solid transparent;
+      border-right: 1px solid transparent;
+      cursor: pointer;
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .top-hud.expanded .brand {
+      border-left: 1px solid rgba(255, 255, 255, 0.14);
+      border-right: 1px solid rgba(255, 255, 255, 0.14);
+    }
+    #moodDot {
+      width: 9px; height: 9px;
+      border-radius: 999px;
+      background: #4ade80;
+      box-shadow: 0 0 8px rgba(74, 222, 128, 0.72);
+      flex-shrink: 0;
+    }
+    #hudCoupleTitle {
+      font-size: 12px; font-weight: 700; color: #fff;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 170px;
+    }
+    #hudProfileName {
+      max-width: 72px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    #btnToggleMenu, .btn-menu-pill {
+      height: 30px;
+      padding: 0 12px;
+      border-radius: 999px;
+      border: none;
+      background: linear-gradient(135deg, #fb7185, #f59e0b);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      box-shadow: 0 4px 12px rgba(244, 63, 94, 0.34);
+    }
     .brand-icon {
       width: 24px; height: 24px; border-radius: 50%;
       display: flex; align-items: center; justify-content: center;
       background: rgba(125, 211, 252, 0.16);
-      border: 1px solid rgba(125, 211, 252, 0.35);
+      border: 1px solid rgba(125, 255, 252, 0.35);
       color: #bae6fd; flex-shrink: 0; font-size: 12px;
     }
     .brand-title { font-size: 12px; font-weight: 700; color: #fff; line-height: 1.15; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .brand-sub { font-size: 11px; font-weight: 600; color: #fde68a; line-height: 1.15; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    /* Bottom Full-Width Menu Sheet */
+    .menu-sheet, .ctrl-panel.menu-sheet {
+      position: fixed;
+      left: 0; right: 0; bottom: 0;
+      z-index: 30;
+      height: min(268px, 40dvh);
+      max-height: min(268px, 40dvh);
+      border-radius: 20px 20px 0 0;
+      background: rgba(12, 10, 22, 0.88);
+      backdrop-filter: blur(26px) saturate(165%);
+      -webkit-backdrop-filter: blur(26px) saturate(165%);
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 -14px 40px rgba(0, 0, 0, 0.55);
+      padding: 8px 0 0;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .menu-sheet.expanded, .ctrl-panel.menu-sheet.expanded, .ctrl-panel.sheet-expanded {
+      height: min(420px, 56dvh);
+      max-height: min(420px, 56dvh);
+    }
+    .menu-sheet .tab-scroll, .ctrl-panel.menu-sheet .ctrl-pane {
+      padding: 8px 16px 18px;
+      scroll-padding-top: 10px;
+      overflow-y: auto;
+      max-height: none;
+      flex: 1;
+    }
+    .card {
+      background: rgba(255, 255, 255, 0.038);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 12px;
+      padding: 10px;
+    }
+    .chip-btn.active, .q-btn.active {
+      background: rgba(244, 114, 182, 0.22);
+      border-color: rgba(251, 207, 232, 0.5);
+      color: #ffe4e6;
+    }
+    .sel, .ctrl-sel {
+      appearance: none;
+      -webkit-appearance: none;
+      padding-right: 28px;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23e2e8f0' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 10px center;
+      background-size: 12px 12px;
+    }
+    @media (min-width: 720px) {
+      .menu-sheet .pane:not(.hidden), .ctrl-panel.menu-sheet .ctrl-pane:not(.hidden) {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+        align-content: start;
+      }
+      .menu-sheet .pane:not(.hidden) > .row-top,
+      .menu-sheet .pane:not(.hidden) > .row-selectors,
+      .ctrl-panel.menu-sheet .ctrl-pane:not(.hidden) > .row-top,
+      .ctrl-panel.menu-sheet .ctrl-pane:not(.hidden) > .row-selectors {
+        grid-column: span 2;
+      }
+    }
 
     .music-bar { display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
     .btn-sm, .file-lbl {
@@ -180,9 +418,9 @@
     .sel-lbl { display: block; color: rgba(255, 255, 255, 0.65); margin-bottom: 3px; font-size: 10.5px; }
     .ctrl-sel {
       width: 100%;
-      padding: 4px 6px;
+      padding: 4px 28px 4px 8px;
       border-radius: 7px;
-      background: rgba(0, 0, 0, 0.42);
+      background-color: rgba(0, 0, 0, 0.42);
       color: #fff;
       border: 1px solid rgba(255, 255, 255, 0.16);
       font-size: 11px;
@@ -221,6 +459,16 @@
     }
     .chat-in:focus { border-color: #fb7185; }
 
+    .sheet-top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 2px 14px 4px;
+      gap: 8px;
+    }
+    .ctrl-panel.menu-sheet .ctrl-tabs {
+      padding: 0 14px 8px;
+    }
     @media (max-width: 780px) {
       .row-top { grid-template-columns: 1fr 1fr; }
       .quick-btns { grid-column: span 2; }
@@ -229,73 +477,51 @@
       .url-input { width: 88px; }
       .brand-title { display: none; }
     }
-    @media (max-width: 640px) and (orientation: portrait) {
-      body { padding: 0; align-items: stretch; }
-      .game-shell {
-        min-height: 100dvh;
-        border-radius: 0;
-        border: none;
-        box-shadow: none;
-      }
-      .stage-wrap {
-        flex: 1;
-        aspect-ratio: auto;
-        min-height: 48dvh;
-      }
-      .ctrl-panel {
-        padding-bottom: calc(12px + env(safe-area-inset-bottom, 0px)) !important;
-      }
+    @media (max-width: 660px) {
+      #btnToggleMenu { width: 32px; padding: 0; }
+      #btnToggleMenu .menu-lbl { display: none; }
     }
     @media (max-width: 560px) {
       .brand-sub, .url-input { display: none; }
-      .top-hud { gap: 4px; padding: 4px 6px; top: 6px; left: 6px; right: 6px; }
       .btn-sm, .file-lbl { padding: 5px 7px; font-size: 11px; }
       .row-chat { grid-template-columns: 1fr 1fr; }
       .row-chat > button { grid-column: span 2; }
     }
-
-    /* Mobile Landscape Mode: Fullscreen stage + compact side-docked control drawer */
+    @media (max-width: 500px) {
+      .menu-sheet, .ctrl-panel.menu-sheet {
+        height: min(300px, 44dvh);
+        max-height: min(300px, 44dvh);
+      }
+      .menu-sheet.expanded, .ctrl-panel.menu-sheet.expanded, .ctrl-panel.sheet-expanded {
+        height: min(420px, 56dvh);
+        max-height: min(420px, 56dvh);
+      }
+      #topHud.expanded #hudCoupleTitle { display: none; }
+      #topHud.expanded .brand { padding: 0 8px; }
+      .icon-btn { width: 31px; height: 31px; }
+    }
+    @media (max-width: 420px) {
+      #hudProfileName { display: none; }
+      .hud-profile-pill { padding: 2px; }
+    }
+    @media (max-width: 380px) {
+      .icon-btn { width: 28px; height: 28px; }
+    }
     @media (orientation: landscape) and (max-height: 540px) {
-      body { padding: 0; }
-      .game-shell {
-        max-width: 100vw;
-        width: 100vw;
-        height: 100dvh;
-        border-radius: 0;
-        border: none;
-        flex-direction: row;
+      .menu-sheet, .ctrl-panel.menu-sheet {
+        height: min(200px, 44dvh);
+        max-height: min(200px, 44dvh);
+        width: 100%;
+        left: 0; right: 0; bottom: 0;
+        border-left: none;
+        border-top: 1px solid rgba(255, 255, 255, 0.14);
+        border-radius: 18px 18px 0 0;
       }
-      .stage-wrap {
-        flex: 1;
-        height: 100dvh;
-        aspect-ratio: auto;
-        min-height: 0;
+      .menu-sheet.expanded, .ctrl-panel.menu-sheet.expanded, .ctrl-panel.sheet-expanded {
+        height: min(280px, 56dvh);
+        max-height: min(280px, 56dvh);
       }
-      .ctrl-panel {
-        width: 310px;
-        height: 100dvh;
-        overflow-y: auto;
-        border-top: none;
-        border-left: 1px solid rgba(255, 255, 255, 0.16);
-        padding: 10px;
-        gap: 10px;
-      }
-      .row-top {
-        grid-template-columns: 1fr;
-        gap: 8px;
-      }
-      .quick-btns {
-        grid-column: span 1;
-        grid-template-columns: repeat(2, 1fr);
-      }
-      .row-selectors {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 8px;
-      }
-      .ctrl-sel, .q-btn {
-        padding: 6px 8px;
-        font-size: 12px;
-      }
+      .ctrl-sel, .q-btn { padding: 6px 8px; font-size: 12px; }
       .name-input, .cm-pill { font-size: 12px; }
     }
     @keyframes authOrbFloat {
@@ -428,8 +654,89 @@
         border-radius: 20px 20px 12px 12px;
         padding: 12px 10px;
       }
-      .ctrl-tab { min-height: 38px; font-size: 12px; }
-      .ctrl-sel, .q-btn, .btn-sm { min-height: 38px; }
+      .ctrl-tab, .ctrl-sel, .q-btn, .btn-sm, .file-lbl {
+        min-height: 40px;
+        min-width: 40px;
+        font-size: 12px;
+      }
+    }
+    .btn-dot-on { position: relative; }
+    .btn-dot-on::after {
+      content: "";
+      position: absolute;
+      top: 3px; right: 3px;
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: #4ade80;
+      box-shadow: 0 0 8px #4ade80;
+    }
+    .chill-overlay {
+      position: absolute; inset: 0; z-index: 35;
+      display: flex; flex-direction: column; align-items: center; justify-content: flex-end;
+      padding-bottom: 24px; cursor: pointer;
+      background: radial-gradient(circle at center, transparent 55%, rgba(0,0,0,0.28) 100%);
+    }
+    .chill-overlay.hidden { display: none; }
+    .chill-clock {
+      font-size: clamp(28px, 6vw, 48px); font-weight: 800; letter-spacing: 0.06em;
+      color: rgba(255,255,255,0.92); text-shadow: 0 4px 20px rgba(0,0,0,0.55);
+      font-variant-numeric: tabular-nums;
+    }
+    .chill-hint { font-size: 11px; color: rgba(255,255,255,0.62); margin-top: 4px; }
+    .stage-wrap.drag-hover { outline: 2px dashed #fde047; outline-offset: -4px; }
+    .plat-badge {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 2px 7px; border-radius: 999px; font-size: 11px; font-weight: 700;
+      background: rgba(255,255,255,0.12); color: #fde68a; white-space: nowrap;
+    }
+    .plat-badge.hidden { display: none; }
+    .fab-dock { display: none; }
+    .fab-dock.hidden { display: none; }
+    .fab-btn {
+      width: 42px; height: 42px; border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.22);
+      background: rgba(20, 15, 38, 0.72);
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      color: #fff; font-size: 17px; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.38);
+      transition: transform 0.14s ease, background 0.15s ease;
+    }
+    .fab-btn:active { transform: scale(0.92); }
+    .mood-toast {
+      position: absolute; left: 10px; bottom: 12px; z-index: 22;
+      display: flex; align-items: center; gap: 5px;
+      padding: 6px 9px; border-radius: 999px;
+      background: rgba(20, 15, 38, 0.82); border: 1px solid rgba(253,230,138,0.32);
+      font-size: 11.5px; color: #fde68a; backdrop-filter: blur(12px);
+    }
+    .mood-toast.hidden { display: none; }
+    .mood-toast button {
+      border: none; background: rgba(255,255,255,0.1); color: #fff;
+      border-radius: 50%; width: 28px; height: 28px; cursor: pointer; font-size: 14px;
+    }
+    .status-pill {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 3px 8px; border-radius: 999px; font-size: 11px; font-weight: 700;
+      background: rgba(251, 146, 60, 0.22); border: 1px solid rgba(251, 146, 60, 0.45);
+      color: #fed7aa; white-space: nowrap;
+    }
+    .status-pill.offline { background: rgba(239, 68, 68, 0.26); border-color: rgba(248, 113, 113, 0.55); color: #fecaca; }
+    .status-pill.hidden { display: none; }
+    .sheet-handle {
+      display: none; width: 44px; height: 5px; border-radius: 999px;
+      background: rgba(255,255,255,0.32); margin: 0 auto 6px; cursor: pointer;
+    }
+    @media (max-width: 768px) and (orientation: portrait) {
+      .sheet-handle { display: block; }
+      .ctrl-panel.sheet-expanded .ctrl-pane { max-height: 66vh; }
+    }
+    .top-hud .file-lbl, .top-hud .url-input { display: none; }
+    @media (prefers-reduced-motion: reduce) {
+      .ctrl-panel:not(.hidden), .ctrl-pane:not(.hidden), .auth-heart, .auth-orb {
+        animation: none;
+      }
+      .ctrl-tab, .ctrl-sel, .q-btn, .btn-sm { transition: none; }
     }
     body.low-fx .top-hud,
     body.low-fx .ctrl-panel,
@@ -449,29 +756,89 @@
     <div class="stage-wrap">
       <canvas id="parkCanvas"></canvas>
 
-      <!-- Top Floating HUD -->
-      <div class="top-hud">
-        <div class="brand">
-          <a href="index.html" class="brand-icon" title="Về trang chủ" style="text-decoration:none">🏠</a>
-          <div>
-            <div class="brand-title">Chiều Đông & Giao Thừa 2D</div>
-            <div id="diffBadge" class="brand-sub">Bạn nam cao hơn Bạn nữ 9 cm</div>
-      </div>
-    </div>
+      <!-- Top Dynamic Island HUD (3 symmetric wings, 30px height) -->
+      <header id="topHud" class="top-hud collapsed">
+        <div class="hud-wing hud-wing-left">
+          <button id="btnHudAccount" type="button" class="hud-profile-pill" title="Hồ sơ / Tài khoản">
+            <span class="hud-avatar-ring" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22">
+                <defs><linearGradient id="sunAv" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#4c1d95"/><stop offset="65%" stop-color="#fb7185"/><stop offset="100%" stop-color="#fdba74"/></linearGradient></defs>
+                <rect width="24" height="24" fill="url(#sunAv)"/>
+                <path d="M4 11 C4 6.5, 20 6.5, 20 11 Z" fill="#1e293b"/>
+                <line x1="12" y1="11" x2="12" y2="18" stroke="#e2e8f0" stroke-width="1"/>
+                <circle cx="9.6" cy="14" r="2" fill="#ffe2d1"/><rect x="7.8" y="16" width="3.6" height="5" rx="1.2" fill="#fb7185"/>
+                <circle cx="14.4" cy="13.4" r="2.1" fill="#ffe0ce"/><rect x="12.5" y="15.5" width="3.8" height="5.5" rx="1.2" fill="#38bdf8"/>
+              </svg>
+            </span>
+            <span id="hudProfileName">dũng</span>
+          </button>
+          <div class="hud-group">
+            <button id="fabUmbrella" type="button" class="icon-btn active" title="Bật/Tắt Ô" aria-label="Bật/Tắt Ô">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M23 12a11.05 11.05 0 0 0-22 0zm-5 7a3 3 0 0 1-6 0v-7"/>
+              </svg>
+            </button>
+            <button id="fabHeart" type="button" class="icon-btn" title="Gửi nhịp tim" aria-label="Gửi nhịp tim">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+              </svg>
+            </button>
+            <button id="fabSnap" type="button" class="icon-btn" title="Chụp ảnh cảnh" aria-label="Chụp ảnh cảnh">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
+                <circle cx="12" cy="13" r="4"/>
+              </svg>
+            </button>
+          </div>
+        </div>
 
-        <div class="music-bar">
-          <label class="file-lbl">
-            📁 Nhạc
-            <input id="audioFile" type="file" accept="audio/*" class="hidden" />
-          </label>
-          <input id="audioUrl" type="text" class="url-input" placeholder="Dán link nhạc (Zing, Spotify, YT...)" />
-          <button id="btnPlayMusic" type="button" class="btn-sm btn-amber">▶ Phát</button>
-          <audio id="bgAudio" loop class="hidden"></audio>
-          <button id="btnAuth" type="button" class="btn-sm" title="Đăng nhập / Hồ sơ đôi" style="display:inline-flex;align-items:center;gap:5px">👤 Tài khoản</button>
-          <button id="btnRotate" type="button" class="btn-sm" title="Toàn màn hình & xoay ngang">⛶</button>
-          <button id="btnToggleHud" type="button" class="btn-sm btn-amber">☰ Menu</button>
-    </div>
-  </div>
+        <button id="btnIslandToggle" type="button" class="brand" title="Mở rộng / thu gọn thanh điều khiển">
+          <span id="moodDot" aria-hidden="true"></span>
+          <span id="hudCoupleTitle">Bạn nam &amp; Bạn nữ</span>
+        </button>
+
+        <div class="hud-wing hud-wing-right">
+          <button id="btnHudMusic" type="button" class="icon-btn" title="Phát / Dừng nhạc" aria-label="Phát / Dừng nhạc">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>
+            </svg>
+          </button>
+          <button id="btnHudLock" type="button" class="icon-btn" title="Khóa nhanh bằng PIN" aria-label="Khóa nhanh bằng PIN">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+            </svg>
+          </button>
+          <button id="btnToggleMenu" type="button" class="btn-menu-pill" title="Mở / Đóng Menu">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+            <span class="menu-lbl">Menu</span>
+          </button>
+        </div>
+      </header>
+      <div class="hidden" aria-hidden="true">
+        <div id="diffBadge"></div>
+        <span id="streakBadge"></span>
+        <span id="offlineBadge"></span>
+        <span id="viewOnlyBadge"></span>
+        <input id="audioUrl" type="text" />
+        <button id="btnPlayMusic" type="button"></button>
+        <audio id="bgAudio" loop></audio>
+        <button id="btnChillMode" type="button"></button>
+        <button id="btnAuth" type="button"></button>
+        <button id="btnRotate" type="button"></button>
+        <button id="btnToggleHud" type="button"></button>
+      </div>
+      <div id="dailyMoodCard" class="mood-toast hidden">
+        <span>Hôm nay bạn thấy sao?</span>
+        <button type="button" data-dmood="😊" title="Vui vẻ">😊</button>
+        <button type="button" data-dmood="😴" title="Buồn ngủ">😴</button>
+        <button type="button" data-dmood="🥺" title="Nhớ người ấy">🥺</button>
+        <button type="button" data-dmood="😤" title="Hơi mệt">😤</button>
+        <button id="btnCloseDailyMood" type="button" title="Đóng" style="font-size:11px">✕</button>
+      </div>
+      <div id="chillOverlay" class="chill-overlay hidden">
+        <div id="chillClock" class="chill-clock">00:00</div>
+        <div class="chill-hint">Chạm màn hình để thoát chế độ xem cảnh</div>
+      </div>
 </div>
 
     <!-- Demo Auth Modal -->
@@ -573,12 +940,17 @@
       </div>
     </div>
 
-    <!-- Bottom Horizontal Controls -->
-    <div id="controlPanel" class="ctrl-panel hidden">
+    <!-- Bottom Full-Width Controls Sheet -->
+    <div id="controlPanel" class="ctrl-panel menu-sheet hidden">
+      <div class="sheet-top-bar">
+        <span style="width:68px"></span>
+        <div id="sheetHandle" class="sheet-handle" style="display:block;margin:0" title="Chạm để mở rộng / thu gọn"></div>
+        <button id="btnExpandSheet" type="button" class="btn-sm" style="padding:2px 8px;font-size:11px;min-height:24px">↕ Mở rộng</button>
+      </div>
       <div class="ctrl-tabs">
         <button type="button" class="ctrl-tab active" data-ctab="scene">🌄 Cảnh</button>
-        <button type="button" class="ctrl-tab" data-ctab="style">👤 Tùy chỉnh</button>
-        <button type="button" class="ctrl-tab" data-ctab="extra">✨ Tiện ích</button>
+        <button type="button" class="ctrl-tab" data-ctab="style">👤 Nhân vật</button>
+        <button type="button" class="ctrl-tab" data-ctab="extra">🎵 Nhạc &amp; Tiện ích</button>
         <button type="button" class="ctrl-tab" data-ctab="chat">💬 Chat</button>
       </div>
       <div class="ctrl-pane" data-cpane="scene">
@@ -992,8 +1364,16 @@
           <b id="locketFrom" style="color:#fde68a">📸 Locket Đôi</b>
           <div id="locketCapText" style="color:#e2e8f0">Chưa có ảnh mới.</div>
           <div id="locketStatus" style="font-size:10.5px;color:#94a3b8"></div>
+          <div style="display:flex;gap:5px;margin-top:4px;flex-wrap:wrap">
+            <button id="btnLocketTimeline" type="button" class="btn-sm" style="font-size:10.5px;padding:3px 7px">🕒 Dòng thời gian</button>
+            <button id="btnShareViewOnly" type="button" class="btn-sm" style="font-size:10.5px;padding:3px 7px">👁️ Link chỉ xem</button>
+            <button id="btnUndoAction" type="button" class="btn-sm hidden" style="font-size:10.5px;padding:3px 7px">↩️ Hoàn tác</button>
+          </div>
         </div>
       </div>
+      <div id="locketTimelineBox" class="hidden" style="display:flex;gap:6px;overflow-x:auto;padding:4px 0"></div>
+      <div id="seasonalStickers" style="display:flex;gap:5px;align-items:center;flex-wrap:wrap;font-size:11px;color:#fde68a"></div>
+      <div id="unifiedCountdowns" style="font-size:11px;color:#cbd5e1;padding:4px 8px;border-radius:8px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.1)"></div>
       <details style="border:1px solid rgba(255,255,255,0.14);border-radius:12px;padding:6px 10px;background:rgba(255,255,255,0.04)">
         <summary style="cursor:pointer;font-size:12px;font-weight:700;color:#fde68a">🌟 Tính năng Độc quyền &amp; Kỷ niệm</summary>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px">
@@ -1019,6 +1399,7 @@
           <button id="btnNextYear" type="button" class="q-btn">💌 Thư năm sau</button>
           <button id="btnHeartGame" type="button" class="q-btn">🎮 Bắt tim 20s</button>
           <button id="btnCleanMode" type="button" class="q-btn">🎬 Chế độ quay clip</button>
+          <button id="btnRecordClip" type="button" class="q-btn" style="background:linear-gradient(135deg,#dc2626,#f59e0b);border-color:rgba(253,224,71,0.5)">🎥 Quay clip 6s</button>
           <button id="btnSyncSongNow" type="button" class="q-btn">🎵 Gửi nhạc phòng</button>
           <button id="btnTikTokHub" type="button" class="q-btn" style="background:#010101;border-color:rgba(255,255,255,0.28)">🎵 TikTok</button>
           <button id="btnFeedPet" type="button" class="q-btn" style="grid-column:span 2">🐾 Cho thú cưng ăn (+thân thiết)</button>
@@ -1029,14 +1410,21 @@
           <button id="btnWrapped" type="button" class="q-btn">📊 Wrapped đôi</button>
           <button id="btnRenameApp" type="button" class="q-btn">✏️ Đổi tên web</button>
         </div>
-        <div style="display:flex;align-items:center;gap:8px;margin-top:8px;font-size:11.5px;color:#cbd5e1">
+        <div style="display:flex;align-items:center;gap:8px;margin-top:8px;font-size:11.5px;color:#cbd5e1;flex-wrap:wrap">
           <span>🎧 Âm lượng nhạc:</span>
-          <input id="mixMusic" type="range" min="0" max="1" step="0.05" value="0.85" style="flex:1" />
+          <input id="mixMusic" type="range" min="0" max="1" step="0.05" value="0.85" style="flex:1;min-width:90px" />
+          <button id="btnToggleSfx" type="button" class="btn-sm">🔔 SFX: Bật</button>
+          <input id="mixSfx" type="range" min="0" max="1" step="0.05" value="0.35" style="width:72px" title="Âm lượng hiệu ứng SFX" />
         </div>
         <div id="uniqueStatus" style="margin-top:6px;font-size:11.5px;color:#e2e8f0;line-height:1.45"></div>
       </details>
       <div class="row-chat">
+        <label class="file-lbl" style="display:inline-flex;align-items:center;justify-content:center">
+          📁 File máy
+          <input id="audioFile" type="file" accept="audio/*" class="hidden" />
+        </label>
         <input id="tabMusicUrl" type="text" class="chat-in" placeholder="🔗 Dán link Zing MP3 / Spotify / SoundCloud / YouTube / .mp3..." />
+        <span id="musicPlatformBadge" class="plat-badge hidden"></span>
         <button id="btnTabPlayUrl" type="button" class="btn-sm btn-amber">▶ Mở</button>
       </div>
       <div class="row-chat">
@@ -1055,12 +1443,14 @@
       </div>
       <div class="ctrl-pane hidden" data-cpane="chat">
       <div class="row-chat">
-        <input id="roomCode" type="text" class="chat-in" maxlength="20" placeholder="🔑 Mã phòng (vd: 1234)" value="yeu" />
+        <input id="roomCode" type="text" class="chat-in" maxlength="20" placeholder="🔑 Mã phòng (6-8 ký tự)" value="" />
+        <input id="roomPass" type="password" class="chat-in" maxlength="24" placeholder="🔒 Mật khẩu phòng (tùy chọn)" style="max-width:145px" />
         <button id="btnCreateRoom" type="button" class="btn-sm btn-amber">➕ Tạo phòng</button>
         <button id="btnInviteRoom" type="button" class="btn-sm">🔗 Mời bạn</button>
         <button id="btnSyncRoom" type="button" class="btn-sm">🌐 Kết nối chat</button>
         <span id="roomStatus" style="font-size:10.5px;color:#fde68a;white-space:nowrap">Chưa nối</span>
       </div>
+      <div id="partnerLiveInfo" class="hidden" style="font-size:11px;color:#fde68a;padding:3px 8px;border-radius:8px;background:rgba(253,230,138,0.08);border:1px solid rgba(253,230,138,0.22)"></div>
       <div class="row-chat">
         <input id="inMemberName" type="text" class="chat-in" maxlength="24" placeholder="👤 Thêm tên người vào phòng..." />
         <button id="btnAddMember" type="button" class="btn-sm btn-amber">Thêm người</button>
@@ -1459,7 +1849,7 @@
           const s = Math.min(img.width, img.height);
           g.drawImage(img, (img.width - s) / 2, (img.height - s) / 2, s, s, 0, 0, 128, 128);
           const u = safeJsonParse(safeGet('demo_auth'), {});
-          u.avatar = c.toDataURL('image/jpeg', 0.82);
+          u.avatar = canvasToWebpOrJpeg(c, 0.78);
           safeSet('demo_auth', JSON.stringify(u));
           renderAuthUI();
         };
@@ -1602,10 +1992,11 @@
         if (obj && obj.date) {
           const openAt = new Date(`${obj.date}T00:00:00`).getTime();
           const leftD = Math.ceil((openAt - Date.now()) / 86400000);
+          const delBtnHtml = '<button id="btnDelCap" class="btn-sm" style="margin-left:6px">Xóa</button>';
           if (leftD > 0) {
-            extraBox.innerHTML = `⏳ <b>Thư đang khóa</b> — mở vào <b>${esc(obj.date)}</b> (còn <b>${leftD} ngày</b>). <button id="btnDelCap" class="btn-sm" style="margin-left:6px">Xóa</button>`;
+            extraBox.innerHTML = `⏳ <b>Thư đang khóa</b> — mở vào <b>${esc(obj.date)}</b> (còn <b>${leftD} ngày</b>). ${delBtnHtml}`;
           } else {
-            extraBox.innerHTML = `🎉 <b>Thư đã mở (${esc(obj.date)}):</b><br/>"${esc(obj.text)}" <button id="btnDelCap" class="btn-sm" style="margin-left:6px">Xóa</button>`;
+            extraBox.innerHTML = `🎉 <b>Thư đã mở (${esc(obj.date)}):</b><br/>"${esc(obj.text)}" ${delBtnHtml}`;
           }
           const dc = $('btnDelCap');
           if (dc) dc.onclick = () => { safeSet('time_capsule', ''); btnCapsule.click(); };
@@ -2762,15 +3153,43 @@
         btnUmbrella.textContent = state.useUmbrella ? '☂️ Ô: Bật' : '☂️ Ô: Tắt';
         btnUmbrella.style.background = state.useUmbrella ? 'rgba(56,189,248,0.25)' : 'rgba(255,255,255,0.08)';
         btnUmbrella.style.borderColor = state.useUmbrella ? 'rgba(56,189,248,0.5)' : 'rgba(255,255,255,0.16)';
+        const fabUmb = $('fabUmbrella');
+        if (fabUmb) fabUmb.classList.toggle('active', Boolean(state.useUmbrella));
       }
 
+      const debounce = (fn, ms = 200) => {
+        let t;
+        return (...args) => { clearTimeout(t); t = setTimeout(() => fn(...args), ms); };
+      };
+      const canvasToWebpOrJpeg = (c, q = 0.78) => {
+        try {
+          const u = c.toDataURL('image/webp', q);
+          if (u && u.startsWith('data:image/webp')) return u;
+        } catch (e) {}
+        return c.toDataURL('image/jpeg', q);
+      };
+      const reduceMotionMQ = (typeof window.matchMedia === 'function') ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+      let reduceMotion = Boolean(reduceMotionMQ && reduceMotionMQ.matches);
+      if (reduceMotionMQ && typeof reduceMotionMQ.addEventListener === 'function') {
+        reduceMotionMQ.addEventListener('change', (e) => {
+          reduceMotion = Boolean(e.matches);
+          if (typeof initParticles === 'function') initParticles(viewW || canvas.clientWidth || 800, viewH || canvas.clientHeight || 450);
+        });
+      }
       maleRange.oninput = (e) => { state.maleCm = +e.target.value; syncHeightUI(); };
       femaleRange.oninput = (e) => { state.femaleCm = +e.target.value; syncHeightUI(); };
-      maleNameInput.oninput = (e) => { state.maleName = e.target.value; syncHeightUI(); };
-      femaleNameInput.oninput = (e) => { state.femaleName = e.target.value; syncHeightUI(); };
+      const syncMaleNameDebounced = debounce((v) => { state.maleName = v; syncHeightUI(); }, 200);
+      const syncFemaleNameDebounced = debounce((v) => { state.femaleName = v; syncHeightUI(); }, 200);
+      maleNameInput.oninput = (e) => syncMaleNameDebounced(e.target.value);
+      femaleNameInput.oninput = (e) => syncFemaleNameDebounced(e.target.value);
       btnSlow.onclick = () => { state.speedMode = 'slow'; updateSpeedButtons(); };
       btnFast.onclick = () => { state.speedMode = 'fast'; updateSpeedButtons(); };
-      btnUmbrella.onclick = () => { state.useUmbrella = !state.useUmbrella; syncUmbrellaBtn(); };
+      btnUmbrella.onclick = () => {
+        state.useUmbrella = !state.useUmbrella;
+        syncUmbrellaBtn();
+        btnUmbrella.classList.toggle('btn-dot-on', Boolean(state.useUmbrella));
+        if (typeof playUiSfx === 'function') playUiSfx('umbrella');
+      };
       btnRomance.onclick = () => {
         state.romance = !state.romance;
         btnRomance.textContent = state.romance ? '✨ Tim' : '✨ Tắt';
@@ -2937,100 +3356,206 @@
       colHairF.oninput = (e) => { state.hairColF = e.target.value; };
       selAccF.onchange = (e) => { state.accF = e.target.value; };
 
-      const pushChatToFirebase = async (side, text) => {
-        if (!state.roomConnected) return;
-        const ts = Date.now();
-        const payload = side === 'F' ? { msgF: text, tsF: ts } : { msgM: text, tsM: ts };
+      const roomPassInput = $('roomPass'), partnerLiveInfo = $('partnerLiveInfo');
+      const genRandomRoomCode = (len = 7) => {
+        const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+        let s = '';
+        for (let i = 0; i < len; i++) s += chars[Math.floor(Math.random() * chars.length)];
+        return s;
+      };
+      if (roomCodeInput && !roomCodeInput.value.trim()) {
+        let defCode = safeGet('pro_my_room_code');
+        if (!defCode || defCode === 'yeu') { defCode = genRandomRoomCode(7); safeSet('pro_my_room_code', defCode); }
+        roomCodeInput.value = defCode;
+        state.roomId = defCode;
+      }
+      const getEffectiveRoomKey = async () => {
+        const base = ((roomCodeInput && roomCodeInput.value) || state.roomId || 'CHUNGDOI').trim();
+        const pw = ((roomPassInput && roomPassInput.value) || '').trim();
+        if (!pw) return base;
         try {
-          await fetch(`${state.fbBaseUrl}/rooms/${encodeURIComponent(state.roomId)}.json`, {
-            method: 'PATCH',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(payload)
+          const h = await hashPin(pw);
+          return `${base}_${String(h).slice(-10)}`;
+        } catch (e) { return `${base}_${pw.replace(/[^a-zA-Z0-9]/g, '').slice(0, 8)}`; }
+      };
+      let _fbAuthToken = '';
+      const ensureAnonAuthIfConfigured = async () => {
+        try {
+          if (_fbAuthToken) return _fbAuthToken;
+          const apiKey = window.FIREBASE_API_KEY || (window.FIREBASE_CONFIG && window.FIREBASE_CONFIG.apiKey);
+          if (!apiKey) return '';
+          const r = await fetch(`https://identitytoolkit.googleapis.com/v1/accounts:signUp?key=${encodeURIComponent(apiKey)}`, {
+            method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ returnSecureToken: true })
+          });
+          if (r.ok) { const j = await r.json(); _fbAuthToken = j.idToken || ''; }
+        } catch (e) {}
+        return _fbAuthToken;
+      };
+      const fbUrl = (path) => `${state.fbBaseUrl}${path}${_fbAuthToken ? `?auth=${encodeURIComponent(_fbAuthToken)}` : ''}`;
+
+      const pushRoomPatch = async (patch) => {
+        if (!state.roomConnected || !state.roomKey) return;
+        try {
+          await fetch(fbUrl(`/rooms/${encodeURIComponent(state.roomKey)}.json`), {
+            method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(patch)
           });
         } catch (e) {}
       };
 
-      let isFirstPoll = true;
-      const pollFirebaseRoom = async () => {
+      const pushChatToFirebase = async (side, text) => {
         if (!state.roomConnected) return;
+        const ts = Date.now();
+        await pushRoomPatch(side === 'F' ? { msgF: text, tsF: ts, typing: null } : { msgM: text, tsM: ts, typing: null });
+      };
+
+      const myClientTag = 'c_' + Math.random().toString(36).slice(2, 8);
+      const sendTypingSignal = debounce((whoName) => {
+        if (!state.roomConnected) return;
+        pushRoomPatch({ typing: { who: whoName, tag: myClientTag, ts: Date.now() } });
+      }, 320);
+      const syncMyMapPresence = () => {
+        if (!state.roomConnected) return;
+        const label = (selMap && selMap.options && selMap.selectedIndex >= 0) ? selMap.options[selMap.selectedIndex].text : state.mapMode;
+        pushRoomPatch({ presence: { who: state.femaleName || 'Người ấy', map: label, tag: myClientTag, ts: Date.now() } });
+      };
+
+      let isFirstPoll = true;
+      let _roomCacheData = {};
+      const applyRoomSnapshot = (data) => {
+        if (!data || typeof data !== 'object') { isFirstPoll = false; return; }
+        _roomCacheData = data;
+        const memEl = $('roomMembers');
+        if (memEl) {
+          const list = data.members ? Object.values(data.members).filter(Boolean) : [];
+          memEl.textContent = list.length ? `Trong phòng (${list.length}): ${list.join(', ')}` : 'Trong phòng: —';
+        }
+        if (partnerLiveInfo) {
+          const pieces = [];
+          if (data.typing && data.typing.tag !== myClientTag && Date.now() - (data.typing.ts || 0) < 4500) {
+            pieces.push(`✍️ ${data.typing.who || 'Người ấy'} đang gõ...`);
+          }
+          if (data.presence && data.presence.tag !== myClientTag && data.presence.map) {
+            pieces.push(`🗺️ Người ấy đang ở: ${data.presence.map}`);
+          }
+          partnerLiveInfo.textContent = pieces.join(' • ');
+          partnerLiveInfo.classList.toggle('hidden', pieces.length === 0);
+        }
+        if (isFirstPoll) {
+          isFirstPoll = false;
+          if (data.tsF) state.lastTsF = data.tsF;
+          if (data.tsM) state.lastTsM = data.tsM;
+          if (data.missTs) state.lastMissTs = data.missTs;
+          if (data.wishTs) state.lastWishTs = data.wishTs;
+          if (data.hbTs) state.lastHbTs = data.hbTs;
+          if (data.voice && data.voice.ts) state.lastVoiceTs = data.voice.ts;
+          if (data.locket && data.locket.ts) state.lastLocketTs = data.locket.ts;
+          if (data.song && data.song.ts) state.lastSongTs = data.song.ts;
+          return;
+        }
+        if (data.msgF && data.tsF && data.tsF > state.lastTsF) {
+          state.lastTsF = data.tsF; state.msgF = data.msgF; state.msgTimerF = 8.0; state._blushBoost = 2.8;
+        }
+        if (data.msgM && data.tsM && data.tsM > state.lastTsM) {
+          state.lastTsM = data.tsM; state.msgM = data.msgM; state.msgTimerM = 8.0; state._blushBoost = 2.8;
+        }
+        if (data.missTs && data.missTs > (state.lastMissTs || 0)) {
+          state.lastMissTs = data.missTs; state._blushBoost = 3.5; triggerMissYouBurst();
+        }
+        if (data.wishTs && data.wishTs > (state.lastWishTs || 0)) {
+          state.lastWishTs = data.wishTs; launchShootingStar(data.wishText || '');
+        }
+        if (data.voice && data.voice.ts && data.voice.ts > (state.lastVoiceTs || 0) && data.voice.data) {
+          state.lastVoiceTs = data.voice.ts;
+          const vw = $('voicePlayerWrap'), va = $('voiceAudio'), vl = $('voiceLabel');
+          if (vw && va) {
+            vw.classList.remove('hidden');
+            if (vl) vl.textContent = `🔊 ${data.voice.from || 'Tin nhắn thoại'}`;
+            va.src = data.voice.data;
+            va.play().catch(() => {});
+          }
+        }
+        if (data.locket && data.locket.ts && data.locket.ts > (state.lastLocketTs || 0) && data.locket.img) {
+          state.lastLocketTs = data.locket.ts;
+          if (typeof playTing === 'function') playTing();
+          safeSet('last_locket', JSON.stringify(data.locket));
+          if (typeof window._saveLocketToDB === 'function') window._saveLocketToDB(data.locket);
+          renderLocketObj(data.locket, `🕒 ${new Date(data.locket.ts).toLocaleTimeString('vi-VN')}`);
+        }
+        if (data.hbTs && data.hbTs > (state.lastHbTs || 0)) {
+          state.lastHbTs = data.hbTs; state.hbPulse = 3.2; state._blushBoost = 3.0;
+          if (navigator.vibrate) try { navigator.vibrate([60, 80, 60, 260, 60, 80, 60]); } catch (e) {}
+        }
+        if (data.song && data.song.ts && data.song.ts > (state.lastSongTs || 0) && data.song.url) {
+          state.lastSongTs = data.song.ts;
+          if (typeof playAnyMusicInput === 'function') playAnyMusicInput(data.song.url);
+        }
+      };
+
+      const pollFirebaseRoom = async () => {
+        if (!state.roomConnected || !state.roomKey) return;
         try {
-          const res = await fetch(`${state.fbBaseUrl}/rooms/${encodeURIComponent(state.roomId)}.json`);
+          const res = await fetch(fbUrl(`/rooms/${encodeURIComponent(state.roomKey)}.json`));
           if (!res.ok) return;
-          const data = await res.json();
-          if (!data) { isFirstPoll = false; return; }
-          const memEl = $('roomMembers');
-          if (memEl) {
-            const list = data.members ? Object.values(data.members).filter(Boolean) : [];
-            memEl.textContent = list.length ? `Trong phòng (${list.length}): ${list.join(', ')}` : 'Trong phòng: —';
-          }
-          if (isFirstPoll) {
-            isFirstPoll = false;
-            if (data.tsF) state.lastTsF = data.tsF;
-            if (data.tsM) state.lastTsM = data.tsM;
-            if (data.missTs) state.lastMissTs = data.missTs;
-            if (data.wishTs) state.lastWishTs = data.wishTs;
-            if (data.hbTs) state.lastHbTs = data.hbTs;
-            if (data.voice && data.voice.ts) state.lastVoiceTs = data.voice.ts;
-            if (data.locket && data.locket.ts) state.lastLocketTs = data.locket.ts;
-            if (data.song && data.song.ts) state.lastSongTs = data.song.ts;
-            return;
-          }
-          if (data.msgF && data.tsF && data.tsF > state.lastTsF) {
-            state.lastTsF = data.tsF;
-            state.msgF = data.msgF;
-            state.msgTimerF = 8.0;
-          }
-          if (data.msgM && data.tsM && data.tsM > state.lastTsM) {
-            state.lastTsM = data.tsM;
-            state.msgM = data.msgM;
-            state.msgTimerM = 8.0;
-          }
-          if (data.missTs && data.missTs > (state.lastMissTs || 0)) {
-            state.lastMissTs = data.missTs;
-            triggerMissYouBurst();
-          }
-          if (data.wishTs && data.wishTs > (state.lastWishTs || 0)) {
-            state.lastWishTs = data.wishTs;
-            launchShootingStar(data.wishText || '');
-          }
-          if (data.voice && data.voice.ts && data.voice.ts > (state.lastVoiceTs || 0) && data.voice.data) {
-            state.lastVoiceTs = data.voice.ts;
-            const vw = $('voicePlayerWrap'), va = $('voiceAudio'), vl = $('voiceLabel');
-            if (vw && va) {
-              vw.classList.remove('hidden');
-              if (vl) vl.textContent = `🔊 ${data.voice.from || 'Tin nhắn thoại'}`;
-              va.src = data.voice.data;
-              va.play().catch(() => {});
-            }
-          }
-          if (data.locket && data.locket.ts && data.locket.ts > (state.lastLocketTs || 0) && data.locket.img) {
-            state.lastLocketTs = data.locket.ts;
-            if (typeof playTing === 'function') playTing();
-            safeSet('last_locket', JSON.stringify(data.locket));
-            const lc = $('locketCard'), li = $('locketImg'), lf = $('locketFrom'), lct = $('locketCapText'), lst = $('locketStatus');
-            if (lc && li) {
-              lc.classList.remove('hidden');
-              li.src = data.locket.img;
-              if (lf) lf.textContent = `📸 ${data.locket.from || 'Locket Đôi'}`;
-              if (lct) lct.textContent = data.locket.cap || 'Vừa gửi khoảnh khắc mới!';
-              if (lst) lst.textContent = `🕒 ${new Date(data.locket.ts).toLocaleTimeString('vi-VN')}`;
-            }
-          }
-          if (data.hbTs && data.hbTs > (state.lastHbTs || 0)) {
-            state.lastHbTs = data.hbTs;
-            state.hbPulse = 3.2;
-            if (navigator.vibrate) try { navigator.vibrate([60, 80, 60, 260, 60, 80, 60]); } catch (e) {}
-          }
-          if (data.song && data.song.ts && data.song.ts > (state.lastSongTs || 0) && data.song.url) {
-            state.lastSongTs = data.song.ts;
-            if (typeof playAnyMusicInput === 'function') playAnyMusicInput(data.song.url);
-          }
+          applyRoomSnapshot(await res.json());
         } catch (e) {}
+      };
+
+      let roomEventSource = null;
+      const stopRoomRealtime = () => {
+        if (roomEventSource) { try { roomEventSource.close(); } catch (e) {} roomEventSource = null; }
+        if (roomPollTimer) { clearInterval(roomPollTimer); roomPollTimer = null; }
+        if (partnerLiveInfo) partnerLiveInfo.classList.add('hidden');
+      };
+      const startRoomRealtime = () => {
+        stopRoomRealtime();
+        // Prefer Firebase Realtime Streaming (SSE / onValue protocol) for instant zero-polling latency
+        if (typeof EventSource === 'function' && !isLocalFile()) {
+          try {
+            const es = new EventSource(fbUrl(`/rooms/${encodeURIComponent(state.roomKey)}.json`));
+            roomEventSource = es;
+            const mergeAtPath = (base, pathStr, val) => {
+              if (!pathStr || pathStr === '/') return (val && typeof val === 'object') ? { ...base, ...val } : (val || {});
+              const parts = pathStr.split('/').filter(Boolean);
+              const clone = { ...(base || {}) };
+              let cur = clone;
+              for (let i = 0; i < parts.length - 1; i++) {
+                cur[parts[i]] = { ...(cur[parts[i]] || {}) };
+                cur = cur[parts[i]];
+              }
+              const last = parts[parts.length - 1];
+              if (val === null) delete cur[last];
+              else cur[last] = val;
+              return clone;
+            };
+            es.addEventListener('put', (ev) => {
+              const p = safeJsonParse(ev.data, null);
+              if (!p) return;
+              _roomCacheData = p.path === '/' ? (p.data || {}) : mergeAtPath(_roomCacheData, p.path, p.data);
+              applyRoomSnapshot(_roomCacheData);
+            });
+            es.addEventListener('patch', (ev) => {
+              const p = safeJsonParse(ev.data, null);
+              if (!p || !p.data) return;
+              _roomCacheData = p.path === '/' ? { ..._roomCacheData, ...p.data } : mergeAtPath(_roomCacheData, p.path, { ...((_roomCacheData || {})[p.path.replace(/^\//, '')] || {}), ...p.data });
+              applyRoomSnapshot(_roomCacheData);
+            });
+            es.onerror = () => {
+              try { es.close(); } catch (e) {}
+              if (roomEventSource === es) {
+                roomEventSource = null;
+                if (state.roomConnected && !roomPollTimer) roomPollTimer = setInterval(pollFirebaseRoom, 2500);
+              }
+            };
+            return;
+          } catch (e) {}
+        }
+        pollFirebaseRoom();
+        roomPollTimer = setInterval(pollFirebaseRoom, 2000);
       };
 
       const btnInviteRoom = $('btnInviteRoom');
       if (btnInviteRoom) btnInviteRoom.onclick = () => {
-        const rid = (roomCodeInput && roomCodeInput.value.trim()) || state.roomId || 'yeu';
+        const rid = (roomCodeInput && roomCodeInput.value.trim()) || state.roomId || genRandomRoomCode(7);
         const url = `${location.origin}${location.pathname}?room=${encodeURIComponent(rid)}`;
         try { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).catch(() => {}); } catch (e) {}
         if (roomStatus) roomStatus.textContent = `Đã copy link phòng ${rid}`;
@@ -3041,14 +3566,12 @@
         const inM = $('inMemberName');
         const name = (inM && inM.value.trim()) || '';
         if (!name) return;
-        const rid = (roomCodeInput && roomCodeInput.value.trim()) || state.roomId || 'yeu';
-        state.roomId = rid;
+        const rKey = await getEffectiveRoomKey();
+        state.roomKey = rKey;
         const key = name.toLowerCase().replace(/[^a-z0-9]/g, '_').slice(0, 20) || ('u_' + Date.now());
         try {
-          await fetch(`${state.fbBaseUrl}/rooms/${encodeURIComponent(rid)}/members/${encodeURIComponent(key)}.json`, {
-            method: 'PUT',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(name)
+          await fetch(fbUrl(`/rooms/${encodeURIComponent(rKey)}/members/${encodeURIComponent(key)}.json`), {
+            method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(name)
           });
           if (inM) inM.value = '';
           if (roomStatus) roomStatus.textContent = `Đã thêm: ${name}`;
@@ -3061,14 +3584,13 @@
 
       const btnCreateRoom = $('btnCreateRoom');
       if (btnCreateRoom) btnCreateRoom.onclick = () => {
-        const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
-        let code = '';
-        for (let i = 0; i < 6; i++) code += chars[Math.floor(Math.random() * chars.length)];
+        const code = genRandomRoomCode(7);
         if (roomCodeInput) roomCodeInput.value = code;
+        safeSet('pro_my_room_code', code);
         try { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(code).catch(() => {}); } catch (e) {}
         if (state.roomConnected) {
           state.roomConnected = false;
-          clearInterval(roomPollTimer);
+          stopRoomRealtime();
         }
         roomStatus.textContent = `Đã tạo: ${code}`;
         if (btnSyncRoom && btnSyncRoom.onclick) btnSyncRoom.onclick();
@@ -3076,32 +3598,38 @@
 
       let roomPollTimer = null;
       btnSyncRoom.onclick = async () => {
-        const rid = (roomCodeInput.value || '').trim() || 'yeu';
+        const rid = (roomCodeInput.value || '').trim() || genRandomRoomCode(7);
+        roomCodeInput.value = rid;
+        safeSet('pro_my_room_code', rid);
         state.roomId = rid;
         if (state.roomConnected) {
           state.roomConnected = false;
-          clearInterval(roomPollTimer);
+          stopRoomRealtime();
           btnSyncRoom.textContent = '🌐 Kết nối chat';
           roomStatus.textContent = 'Đã ngắt';
           return;
         }
         roomStatus.textContent = 'Đang nối...';
         try {
+          await ensureAnonAuthIfConfigured();
+          const rKey = await getEffectiveRoomKey();
+          state.roomKey = rKey;
           let ok = false;
           for (const base of [
             'https://thudi-8e8d2-default-rtdb.firebaseio.com',
             'https://thudi-8e8d2-default-rtdb.asia-southeast1.firebasedatabase.app'
           ]) {
-            const r = await fetch(`${base}/rooms/${encodeURIComponent(rid)}.json`);
-            if (r.ok) { state.fbBaseUrl = base; ok = true; break; }
+            state.fbBaseUrl = base;
+            const r = await fetch(fbUrl(`/rooms/${encodeURIComponent(rKey)}.json`));
+            if (r.ok) { ok = true; break; }
           }
           if (ok) {
             state.roomConnected = true;
             isFirstPoll = true;
             btnSyncRoom.textContent = '🟢 Ngắt nối';
-            roomStatus.textContent = `Phòng: ${rid}`;
-            pollFirebaseRoom();
-            roomPollTimer = setInterval(pollFirebaseRoom, 1200);
+            roomStatus.textContent = `🟢 Live: ${rid}`;
+            startRoomRealtime();
+            syncMyMapPresence();
           } else {
             roomStatus.textContent = 'Lỗi quyền RTDB';
           }
@@ -3109,6 +3637,8 @@
           roomStatus.textContent = 'Lỗi mạng';
         }
       };
+      if (chatF) chatF.addEventListener('input', () => { if (chatF.value.trim()) sendTypingSignal(state.femaleName || 'Bạn nữ'); });
+      if (chatM) chatM.addEventListener('input', () => { if (chatM.value.trim()) sendTypingSignal(state.maleName || 'Bạn nam'); });
 
       try {
         const urlRoom = new URLSearchParams(location.search).get('room');
@@ -3216,6 +3746,8 @@
           const payload = { img: finalImg, cap, from, ts };
           state.lastLocketTs = ts;
           safeSet('last_locket', JSON.stringify(payload));
+          if (typeof window._saveLocketToDB === 'function') window._saveLocketToDB(payload);
+          if (typeof window._bumpStreak === 'function') window._bumpStreak();
           renderLocketObj(payload, state.roomConnected ? 'Đang gửi lên phòng...' : '✅ Đã lưu trên máy (chưa nối phòng)');
           if (inLocketCap) inLocketCap.value = '';
           inLocketFile.value = '';
@@ -3239,7 +3771,7 @@
           const g = c.getContext('2d');
           const s = Math.min(img.width, img.height);
           g.drawImage(img, (img.width - s) / 2, (img.height - s) / 2, s, s, 0, 0, 280, 280);
-          handleDataUrl(c.toDataURL('image/jpeg', 0.72));
+          handleDataUrl(canvasToWebpOrJpeg(c, 0.78));
         };
         img.onerror = () => {
           try { URL.revokeObjectURL(objUrl); } catch (er) {}
@@ -3430,10 +3962,79 @@
           im.src = saved.img;
         } else { drawDone(); }
       };
-      // 5. Chill Audio Mixer
-      if ($('mixMusic')) $('mixMusic').oninput = (e) => {
-        if (bgAudio) bgAudio.volume = Math.max(0, Math.min(1, Number(e.target.value)));
+      // 5. Chill Audio Mixer + Smooth Fade, Voice Ducking & Optional SFX
+      let _musicVol = 0.85;
+      let _bgFadeTimer = null;
+      let _sfxOn = safeGet('pro_sfx_on') !== '0';
+      let _sfxVol = Number(safeGet('pro_sfx_vol') || 0.35);
+      const fadeBgAudioTo = (target, ms = 300, onDone) => {
+        if (!bgAudio) { if (onDone) onDone(); return; }
+        if (_bgFadeTimer) { clearInterval(_bgFadeTimer); _bgFadeTimer = null; }
+        const start = typeof bgAudio.volume === 'number' ? bgAudio.volume : _musicVol;
+        const clamped = Math.max(0, Math.min(1, target));
+        const steps = 12, stepMs = Math.max(15, Math.round(ms / steps));
+        let i = 0;
+        _bgFadeTimer = setInterval(() => {
+          i++;
+          const t = i / steps;
+          try { bgAudio.volume = Math.max(0, Math.min(1, start + (clamped - start) * t)); } catch (e) {}
+          if (i >= steps) {
+            clearInterval(_bgFadeTimer); _bgFadeTimer = null;
+            if (onDone) onDone();
+          }
+        }, stepMs);
       };
+      const getSharedAudioCtx = () => {
+        if (!lofiCtx) lofiCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (lofiCtx.state === 'suspended') lofiCtx.resume().catch(() => {});
+        return lofiCtx;
+      };
+      const playUiSfx = (kind = 'click') => {
+        if (!_sfxOn || reduceMotion) return;
+        try {
+          const ac = getSharedAudioCtx();
+          const osc = ac.createOscillator(), gn = ac.createGain();
+          const t0 = ac.currentTime;
+          if (kind === 'umbrella') { osc.type = 'triangle'; osc.frequency.setValueAtTime(320, t0); osc.frequency.exponentialRampToValueAtTime(520, t0 + 0.08); }
+          else if (kind === 'firework') { osc.type = 'sine'; osc.frequency.setValueAtTime(640, t0); osc.frequency.exponentialRampToValueAtTime(180, t0 + 0.16); }
+          else { osc.type = 'sine'; osc.frequency.setValueAtTime(520, t0); osc.frequency.exponentialRampToValueAtTime(420, t0 + 0.05); }
+          gn.gain.setValueAtTime(Math.max(0.001, _sfxVol * 0.14), t0);
+          gn.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.16);
+          osc.connect(gn); gn.connect(ac.destination);
+          osc.start(t0); osc.stop(t0 + 0.17);
+        } catch (e) {}
+      };
+      if ($('mixMusic')) $('mixMusic').oninput = (e) => {
+        _musicVol = Math.max(0, Math.min(1, Number(e.target.value)));
+        if (bgAudio) fadeBgAudioTo(_musicVol, 120);
+      };
+      const btnToggleSfx = $('btnToggleSfx'), mixSfx = $('mixSfx');
+      if (btnToggleSfx) {
+        const syncSfxBtn = () => {
+          btnToggleSfx.textContent = _sfxOn ? '🔔 SFX: Bật' : '🔕 SFX: Tắt';
+          btnToggleSfx.classList.toggle('btn-dot-on', _sfxOn);
+        };
+        syncSfxBtn();
+        btnToggleSfx.onclick = () => {
+          _sfxOn = !_sfxOn;
+          safeSet('pro_sfx_on', _sfxOn ? '1' : '0');
+          syncSfxBtn();
+          if (_sfxOn) playUiSfx('click');
+        };
+      }
+      if (mixSfx) {
+        mixSfx.value = String(_sfxVol);
+        mixSfx.oninput = (e) => {
+          _sfxVol = Math.max(0, Math.min(1, Number(e.target.value)));
+          safeSet('pro_sfx_vol', String(_sfxVol));
+        };
+      }
+      const voiceAudioEl = $('voiceAudio');
+      if (voiceAudioEl && bgAudio) {
+        voiceAudioEl.addEventListener('play', () => { if (!bgAudio.paused) fadeBgAudioTo(_musicVol * 0.2, 220); });
+        voiceAudioEl.addEventListener('pause', () => fadeBgAudioTo(_musicVol, 280));
+        voiceAudioEl.addEventListener('ended', () => fadeBgAudioTo(_musicVol, 280));
+      }
       // 1. Letter for Last Day Before New Year (2027 Mascot 🐐 Delivery)
       if ($('btnNextYear')) $('btnNextYear').onclick = () => {
         const list = safeJsonParse(safeGet('pro_ny_letters'), []);
@@ -3557,11 +4158,9 @@
           if ($('btnShareApp')) $('btnShareApp').textContent = '✅ Đã copy link chia sẻ!';
         };
       };
-      let sfxCtx = null;
       const playTing = () => {
         try {
-          const ac = lofiCtx || sfxCtx || (sfxCtx = new (window.AudioContext || window.webkitAudioContext)());
-          if (ac.state === 'suspended') ac.resume().catch(() => {});
+          const ac = getSharedAudioCtx();
           const o = ac.createOscillator(), g = ac.createGain();
           o.type = 'sine'; o.frequency.setValueAtTime(880, ac.currentTime);
           o.frequency.exponentialRampToValueAtTime(1320, ac.currentTime + 0.12);
@@ -3660,12 +4259,20 @@
       const sendChat = () => {
         const tf = chatF.value.trim(), tm = chatM.value.trim();
         const hist = safeJsonParse(safeGet('pro_chat_log'), []);
-        if (tf) { state.msgF = tf; state.msgTimerF = 8.0; state.lastTsF = Date.now(); chatF.value = ''; state.chatPetalTimer = 3.5; hist.push(`${state.femaleName}: ${tf}`); pushChatToFirebase('F', tf); }
-        if (tm) { state.msgM = tm; state.msgTimerM = 8.0; state.lastTsM = Date.now(); chatM.value = ''; state.chatPetalTimer = 3.5; hist.push(`${state.maleName}: ${tm}`); pushChatToFirebase('M', tm); }
+        const isOff = typeof navigator !== 'undefined' && navigator.onLine === false;
+        const queueOffline = (who, text) => {
+          const q = safeJsonParse(safeGet('pro_offline_chat_q'), []);
+          const arr = Array.isArray(q) ? q : [];
+          arr.push({ who, text, ts: Date.now() });
+          safeSet('pro_offline_chat_q', JSON.stringify(arr.slice(-30)));
+        };
+        if (tf) { state.msgF = tf; state.msgTimerF = 8.0; state.lastTsF = Date.now(); chatF.value = ''; state.chatPetalTimer = 3.5; hist.push(`${state.femaleName}: ${tf}`); isOff ? queueOffline('F', tf) : pushChatToFirebase('F', tf); }
+        if (tm) { state.msgM = tm; state.msgTimerM = 8.0; state.lastTsM = Date.now(); chatM.value = ''; state.chatPetalTimer = 3.5; hist.push(`${state.maleName}: ${tm}`); isOff ? queueOffline('M', tm) : pushChatToFirebase('M', tm); }
         if (tf || tm) {
           safeSet('pro_chat_log', JSON.stringify(hist.slice(-25)));
           const hb = $('chatHistoryBox');
           if (hb) hb.innerHTML = hist.slice(-25).reverse().map(x => `<div>${esc(x)}</div>`).join('');
+          if (typeof window._bumpStreak === 'function') window._bumpStreak();
         }
       };
       btnSendChat.onclick = sendChat;
@@ -3715,8 +4322,7 @@
       }
       function toggleLofi(start) {
         if (start) {
-          if (!lofiCtx) lofiCtx = new (window.AudioContext || window.webkitAudioContext)();
-          if (lofiCtx.state === 'suspended') lofiCtx.resume();
+          getSharedAudioCtx();
           lofiPlaying = true;
           const tick = () => {
             if (!lofiPlaying) return;
@@ -3735,7 +4341,14 @@
         }
       }
 
-      const syncMusicBtn = () => { btnPlayMusic.textContent = (bgAudio.paused && !lofiPlaying) ? '▶ Phát' : '⏸ Dừng'; };
+      const syncMusicBtn = () => {
+        const embedActive = Boolean(embedWrap && !embedWrap.classList.contains('hidden'));
+        const isPlaying = Boolean((bgAudio && !bgAudio.paused) || lofiPlaying || embedActive);
+        btnPlayMusic.textContent = isPlaying ? '⏸ Dừng' : '▶ Phát';
+        btnPlayMusic.classList.toggle('btn-dot-on', isPlaying);
+        const hudMusic = $('btnHudMusic');
+        if (hudMusic) hudMusic.classList.toggle('btn-dot-on', isPlaying);
+      };
       let currentAudioBlobUrl = '';
       audioFile.onchange = (e) => {
         const f = e.target.files && e.target.files[0];
@@ -3766,14 +4379,34 @@
         }
       };
 
-      const tabMusicUrl = $('tabMusicUrl'), btnTabPlayUrl = $('btnTabPlayUrl');
+      const tabMusicUrl = $('tabMusicUrl'), btnTabPlayUrl = $('btnTabPlayUrl'), musicPlatformBadge = $('musicPlatformBadge');
+      const detectMusicPlatform = (raw) => {
+        const u = (raw || '').trim().toLowerCase();
+        if (!u) return '';
+        if (u.includes('spotify.com')) return '🟢 Spotify';
+        if (u.includes('youtube.com') || u.includes('youtu.be')) return '🔴 YouTube';
+        if (u.includes('soundcloud.com')) return '🟠 SoundCloud';
+        if (u.includes('tiktok.com')) return '🎵 TikTok';
+        if (u.includes('zingmp3.vn')) return '🟣 Zing MP3';
+        if (/\.mp3(\?|$)|\.m4a(\?|$)|\.ogg(\?|$)|\.wav(\?|$)/.test(u)) return '🎧 Audio';
+        return '';
+      };
+      const updatePlatformBadge = (raw) => {
+        if (!musicPlatformBadge) return;
+        const label = detectMusicPlatform(raw);
+        if (label) { musicPlatformBadge.textContent = label; musicPlatformBadge.classList.remove('hidden'); }
+        else { musicPlatformBadge.textContent = ''; musicPlatformBadge.classList.add('hidden'); }
+      };
       if (btnTabPlayUrl && tabMusicUrl) {
         const playFromTab = () => { unlockAudioForIOS(); playAnyMusicInput(tabMusicUrl.value); };
         btnTabPlayUrl.onclick = playFromTab;
+        tabMusicUrl.oninput = () => updatePlatformBadge(tabMusicUrl.value);
         tabMusicUrl.onkeydown = (e) => { if (e.key === 'Enter') playFromTab(); };
       }
+      audioUrl.oninput = () => updatePlatformBadge(audioUrl.value);
       audioUrl.onchange = () => {
         const u = audioUrl.value.trim();
+        updatePlatformBadge(u);
         if (u) { unlockAudioForIOS(); playAnyMusicInput(u); }
       };
       audioUrl.onkeydown = (e) => {
@@ -3784,25 +4417,34 @@
         if (embedWrap && !embedWrap.classList.contains('hidden')) {
           if (embedFrame) embedFrame.src = '';
           embedWrap.classList.add('hidden');
-          btnPlayMusic.textContent = '▶ Phát';
+          syncMusicBtn();
           return;
         }
         const u = (audioUrl && audioUrl.value.trim()) || (tabMusicUrl && tabMusicUrl.value.trim()) || '';
         if (u) {
-          if (!bgAudio.paused && lastPlayedDirectUrl === u) { bgAudio.pause(); syncMusicBtn(); return; }
+          if (!bgAudio.paused && lastPlayedDirectUrl === u) {
+            fadeBgAudioTo(0, 280, () => { bgAudio.pause(); try { bgAudio.volume = _musicVol; } catch (e) {} syncMusicBtn(); });
+            return;
+          }
           playAnyMusicInput(u);
           return;
         }
         if (bgAudio.src) {
           toggleLofi(false);
-          bgAudio.paused ? bgAudio.play().then(syncMusicBtn).catch(showTapToPlayHint) : (bgAudio.pause(), syncMusicBtn());
+          if (bgAudio.paused) {
+            try { bgAudio.volume = 0; } catch (e) {}
+            bgAudio.play().then(() => { fadeBgAudioTo(_musicVol, 300); syncMusicBtn(); }).catch(showTapToPlayHint);
+          } else {
+            fadeBgAudioTo(0, 280, () => { bgAudio.pause(); try { bgAudio.volume = _musicVol; } catch (e) {} syncMusicBtn(); });
+          }
         } else {
           toggleLofi(!lofiPlaying);
+          syncMusicBtn();
         }
       };
 
       function initParticles(w, h) {
-        const mult = perfTier === 0 ? 0.42 : (perfTier === 1 ? 0.72 : 1);
+        const mult = (perfTier === 0 ? 0.42 : (perfTier === 1 ? 0.72 : 1)) * (reduceMotion ? 0.35 : 1);
         state.stars = Array.from({ length: Math.max(16, Math.round(48 * mult)) }, () => ({ x: Math.random() * w, y: Math.random() * h * 0.52, r: 0.7 + Math.random() * 1.5, twinkle: Math.random() * 6.28 }));
         state.snowflakes = Array.from({ length: Math.max(26, Math.round(75 * mult)) }, () => ({ x: Math.random() * w, y: Math.random() * h, r: 1.3 + Math.random() * 2.5, vy: 18 + Math.random() * 24, vx: -8 - Math.random() * 12, drift: Math.random() * 6.28, alpha: 0.45 + Math.random() * 0.5 }));
         state.seasonParticles = Array.from({ length: 24 }, () => ({ x: Math.random() * w, y: Math.random() * h, r: 1.3 + Math.random() * 2.3, vy: 16 + Math.random() * 22, vx: -7 - Math.random() * 11, drift: Math.random() * 6.28 }));
@@ -3919,12 +4561,29 @@
         ctx.restore();
       }
 
+      // Pre-baked Glow Sprites (replaces per-frame createRadialGradient & shadowBlur on mobile)
+      const makeGlowSprite = (r, g, b, coreAlpha = 0.9) => {
+        const c = document.createElement('canvas'); c.width = 64; c.height = 64;
+        const gx = c.getContext('2d');
+        const grd = gx.createRadialGradient(32, 32, 2, 32, 32, 32);
+        grd.addColorStop(0, `rgba(${r},${g},${b},${coreAlpha})`);
+        grd.addColorStop(0.42, `rgba(${r},${g},${b},${(coreAlpha * 0.36).toFixed(3)})`);
+        grd.addColorStop(1, `rgba(${r},${g},${b},0)`);
+        gx.fillStyle = grd; gx.fillRect(0, 0, 64, 64);
+        return c;
+      };
+      const glowSprites = {
+        warm: makeGlowSprite(254, 240, 138, 0.72),
+        sun: makeGlowSprite(253, 186, 116, 0.85),
+        moon: makeGlowSprite(254, 249, 195, 0.55),
+        pink: makeGlowSprite(251, 113, 133, 0.7),
+        breath: makeGlowSprite(255, 255, 255, 0.42)
+      };
+
       function drawStreetLamp(x, groundY) {
         ctx.save();
         const topY = groundY - 162;
-        const g = ctx.createRadialGradient(x, topY + 12, 3, x, topY + 12, 72);
-        g.addColorStop(0, 'rgba(254,240,138,0.58)'); g.addColorStop(0.45, 'rgba(251,191,36,0.2)'); g.addColorStop(1, 'rgba(251,191,36,0)');
-        ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, topY + 12, 72, 0, Math.PI * 2); ctx.fill();
+        ctx.drawImage(glowSprites.warm, x - 72, topY + 12 - 72, 144, 144);
 
         ctx.fillStyle = '#241c2c'; ctx.beginPath(); ctx.roundRect(x - 7, groundY - 8, 14, 8, 3); ctx.fill();
         ctx.strokeStyle = '#241c2c'; ctx.lineWidth = 4.5;
@@ -4076,9 +4735,10 @@
           if (fw.life >= fw.maxLife) { state.fireworks.splice(i, 1); continue; }
           const t = fw.life / fw.maxLife, alpha = Math.max(0, 1 - t * t);
           if (t < 0.35) {
-            const fl = ctx.createRadialGradient(fw.cx, fw.cy, 2, fw.cx, fw.cy, 85);
-            fl.addColorStop(0, `rgba(255,245,220,${(1 - t / 0.35) * 0.25})`); fl.addColorStop(1, 'rgba(255,245,220,0)');
-            ctx.fillStyle = fl; ctx.beginPath(); ctx.arc(fw.cx, fw.cy, 85, 0, Math.PI * 2); ctx.fill();
+            ctx.save();
+            ctx.globalAlpha = (1 - t / 0.35) * 0.42;
+            ctx.drawImage(glowSprites.warm, fw.cx - 85, fw.cy - 85, 170, 170);
+            ctx.restore();
           }
           ctx.lineCap = 'round';
           for (const p of fw.particles) {
@@ -4206,9 +4866,15 @@
       function drawSpeechBubbles(w, info, dt) {
         if (state.msgTimerF > 0) state.msgTimerF = Math.max(0, state.msgTimerF - dt);
         if (state.msgTimerM > 0) state.msgTimerM = Math.max(0, state.msgTimerM - dt);
-        const drawOne = (text, timer, anchorX, anchorY, sideDir, accent) => {
+        if (state.msgF && state.msgF !== state._lastMsgF) { state._lastMsgF = state.msgF; state._msgPopF = 0; }
+        if (state.msgM && state.msgM !== state._lastMsgM) { state._lastMsgM = state.msgM; state._msgPopM = 0; }
+        state._msgPopF = Math.min(1, (state._msgPopF || 0) + dt * 5.2);
+        state._msgPopM = Math.min(1, (state._msgPopM || 0) + dt * 5.2);
+        const drawOne = (text, timer, anchorX, anchorY, sideDir, accent, popT) => {
           if (!text || timer <= 0) return;
           const alpha = timer < 1 ? timer : 1;
+          const ease = 1 - Math.pow(1 - (popT ?? 1), 3);
+          const sc = reduceMotion ? 1 : (0.85 + 0.15 * ease);
           ctx.save();
           ctx.globalAlpha = alpha;
           ctx.font = '600 12px system-ui, -apple-system, sans-serif';
@@ -4229,20 +4895,22 @@
           bx = Math.max(bw * 0.5 + 8, Math.min(w - bw * 0.5 - 8, bx));
           const by = Math.max(58 + bh * 0.5, anchorY - 36);
 
+          ctx.translate(bx, by);
+          ctx.scale(sc, sc);
           ctx.fillStyle = 'rgba(255, 255, 255, 0.94)';
-          ctx.beginPath(); ctx.roundRect(bx - bw * 0.5, by - bh * 0.5, bw, bh, 12); ctx.fill();
+          ctx.beginPath(); ctx.roundRect(-bw * 0.5, -bh * 0.5, bw, bh, 12); ctx.fill();
           ctx.strokeStyle = accent; ctx.lineWidth = 1.6; ctx.stroke();
 
           ctx.fillStyle = '#1e1b2e'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
           lines.forEach((ln, idx) => {
-            ctx.fillText(ln, bx, by - ((lines.length - 1) * lineH) * 0.5 + idx * lineH);
+            ctx.fillText(ln, 0, -((lines.length - 1) * lineH) * 0.5 + idx * lineH);
           });
           ctx.restore();
         };
         const fSide = (info.showFemale && info.showMale) ? (info.femaleX <= info.maleX ? -1 : 1) : -1;
         const mSide = (info.showFemale && info.showMale) ? -fSide : 1;
-        if (info.showFemale) drawOne(state.msgF, state.msgTimerF, info.femaleX, info.fHeadY, fSide, '#fb7185');
-        if (info.showMale) drawOne(state.msgM, state.msgTimerM, info.maleX, info.mHeadY, mSide, '#38bdf8');
+        if (info.showFemale) drawOne(state.msgF, state.msgTimerF, info.femaleX, info.fHeadY, fSide, '#fb7185', state._msgPopF);
+        if (info.showMale) drawOne(state.msgM, state.msgTimerM, info.maleX, info.mHeadY, mSide, '#38bdf8', state._msgPopM);
       }
 
       // Smart Umbrella-Avoiding Name Badges
@@ -4255,7 +4923,8 @@
 
         const buildPill = (rawName, cm, accent, sideDir, cx, headY, headR, shY) => {
           const nm = (rawName || '').trim();
-          const label = nm ? `${nm} • ${cm}` : `${cm} cm`;
+          const moodTag = state.moodIcon ? ` ${state.moodIcon}` : '';
+          const label = nm ? `${nm}${moodTag} • ${cm}` : `${cm} cm${moodTag}`;
           const boxW = Math.max(44, ctx.measureText(label).width + padX * 2);
           let lx = cx, ly = shY, ax = cx, ay = shY, leader = true;
 
@@ -4520,7 +5189,7 @@
         const swapped = Boolean(isBoth && state.swapSides);
         const fInDir = swapped ? -1 : 1; // direction from female toward male
 
-        const pxPerCm = Math.min(1.16, (groundY * 0.64) / 185);
+        const pxPerCm = Math.min(1.04, (Math.max(120, groundY - 70) * 0.68) / 180);
         const femaleH = state.femaleCm * pxPerCm, maleH = state.maleCm * pxPerCm;
         const centerX = w * 0.5;
         const gap = isKissing ? 16 : (isHugging ? 14 : (isLeaning ? 17 : 21));
@@ -4687,10 +5356,19 @@
         const pm = state.petMode;
         const show = (k) => pm === 'all' || pm === k || (pm === 'both' && (k === 'dog' || k === 'cat'));
         const isRear = state.mapMode === 'fireworks' || state.stance === 'sit';
-        const t = now * 0.005;
-        const bob = isStanding ? Math.sin(t * 0.8) * 1 : Math.abs(Math.sin(t * 1.4)) * 3;
-        const legSw = isStanding ? 0 : Math.sin(t * 1.4) * 4;
-        const tailWag = Math.sin(t * 3.2) * 0.45;
+        const petSpd = (!isStanding && state.pose === 'run') ? 1.85 : ((!isStanding && state.speedMode === 'fast') ? 1.3 : 1);
+        const t = now * 0.005 * petSpd;
+        const jumpTap = state._petJumpTimer > 0 ? Math.sin((state._petJumpTimer / 1.1) * Math.PI) * 16 : 0;
+        const approachK = state._petApproach > 0 ? Math.min(1, state._petApproach) * 0.36 : ((!isStanding && state.pose === 'run') ? 0.16 : 0);
+        const pullX = (baseX) => w * 0.5 + (baseX - w * 0.5) * (1 - approachK);
+        const bob = (isStanding ? Math.sin(t * 0.8) * 1 : Math.abs(Math.sin(t * 1.4)) * (3 * Math.min(1.45, petSpd))) + jumpTap;
+        const legSw = isStanding ? 0 : Math.sin(t * 1.4) * (4 * Math.min(1.55, petSpd));
+        const tailWag = Math.sin(t * 3.2) * 0.5;
+        if (state._petJumpTimer > 0) {
+          ctx.save(); ctx.fillStyle = '#fb7185';
+          drawHeartShape(pullX(w * 0.5 - 78), groundY - 44 - jumpTap, 6.2);
+          ctx.restore();
+        }
 
         if (isRear) {
           // Rear view: all pets sitting/standing side-by-side looking out at the fireworks/horizon like their owners!
@@ -4736,7 +5414,7 @@
 
         // 1. Shiba Dog
         if (show('dog')) {
-          const dx = w * 0.5 - 78, dy = groundY - bob;
+          const dx = pullX(w * 0.5 - 78), dy = groundY - bob;
           ctx.save();
           ctx.fillStyle = 'rgba(30,20,40,0.18)'; ctx.beginPath(); ctx.ellipse(dx, groundY + 2, 14, 3.2, 0, 0, Math.PI * 2); ctx.fill();
           ctx.strokeStyle = '#d97706'; ctx.lineWidth = 3.5; ctx.lineCap = 'round';
@@ -4751,7 +5429,7 @@
         }
         // 2. White-Orange Cat
         if (show('cat')) {
-          const cx = w * 0.5 + 80, cy = groundY - bob * 0.7;
+          const cx = pullX(w * 0.5 + 80), cy = groundY - bob * 0.7;
           ctx.save();
           ctx.fillStyle = 'rgba(30,20,40,0.18)'; ctx.beginPath(); ctx.ellipse(cx, groundY + 2, 11, 2.8, 0, 0, Math.PI * 2); ctx.fill();
           ctx.strokeStyle = '#fb923c'; ctx.lineWidth = 2.8; ctx.lineCap = 'round';
@@ -4767,8 +5445,8 @@
         }
         // 3. Hopping White Bunny
         if (show('bunny')) {
-          const hop = isStanding ? Math.abs(Math.sin(t * 0.7)) * 4 : Math.abs(Math.sin(t * 2.1)) * 9;
-          const bx = w * 0.5 - 128, by = groundY - hop;
+          const hop = (isStanding ? Math.abs(Math.sin(t * 0.7)) * 4 : Math.abs(Math.sin(t * 2.1)) * 9) + jumpTap * 0.6;
+          const bx = pullX(w * 0.5 - 128), by = groundY - hop;
           ctx.save();
           ctx.fillStyle = 'rgba(30,20,40,0.16)'; ctx.beginPath(); ctx.ellipse(bx, groundY + 2, 9, 2.5, 0, 0, Math.PI * 2); ctx.fill();
           ctx.fillStyle = '#ffffff';
@@ -4783,7 +5461,7 @@
         }
         // 4. Little Orange Fox
         if (show('fox')) {
-          const fx = w * 0.5 + 128, fy = groundY - bob * 0.9;
+          const fx = pullX(w * 0.5 + 128), fy = groundY - bob * 0.9;
           ctx.save();
           ctx.fillStyle = 'rgba(30,20,40,0.18)'; ctx.beginPath(); ctx.ellipse(fx, groundY + 2, 13, 3, 0, 0, Math.PI * 2); ctx.fill();
           ctx.fillStyle = '#ea580c'; ctx.beginPath(); ctx.ellipse(fx - 13, fy - 12 + Math.sin(tailWag) * 2, 8, 4.2, -0.35, 0, Math.PI * 2); ctx.fill();
@@ -4799,7 +5477,7 @@
         }
         // 5. Baby Panda
         if (show('panda')) {
-          const px = w * 0.5 - 174, py = groundY - bob * 0.6;
+          const px = pullX(w * 0.5 - 174), py = groundY - bob * 0.6;
           ctx.save();
           ctx.fillStyle = 'rgba(30,20,40,0.18)'; ctx.beginPath(); ctx.ellipse(px, groundY + 2, 13, 3.2, 0, 0, Math.PI * 2); ctx.fill();
           ctx.fillStyle = '#1e1b2e';
@@ -4842,7 +5520,7 @@
         const fDir = (isKissing || isHugging) ? fInDir : 1;
         const mDir = (isKissing || isHugging) ? -fInDir : 1;
 
-        const pxPerCm = Math.min(1.16, (groundY * 0.64) / 185);
+        const pxPerCm = Math.min(1.04, (Math.max(120, groundY - 70) * 0.68) / 180);
         const femaleH = state.femaleCm * pxPerCm, maleH = state.maleCm * pxPerCm;
         const centerX = w * 0.5;
         const gap = isKissing ? 16.5 : (isHugging ? 13.5 : (isLeaning ? 18 : 22));
@@ -4874,6 +5552,21 @@
         const fCoatTopY = fHeadY + fHeadR - 2, fCoatBotY = groundY - femaleH * (isSummerFit ? 0.34 : 0.23) - femaleBob;
         const mCoatTopY = mHeadY + mHeadR - 2, mCoatBotY = groundY - maleH * (isSummerFit ? 0.44 : 0.25) - maleBob;
 
+        // Natural eye blink (every 3-5s), sleepy eyes, rosier blush, and half-beat secondary motion inertia
+        state._blinkNext = (state._blinkNext === undefined ? 3.4 : state._blinkNext) - dt;
+        if (state._blinkNext <= 0) {
+          state._blinkDur = 0.14;
+          state._blinkNext = 3.0 + Math.random() * 2.2;
+        }
+        if (state._blinkDur > 0) state._blinkDur = Math.max(0, state._blinkDur - dt);
+        if (state._blushBoost > 0) state._blushBoost = Math.max(0, state._blushBoost - dt);
+        if (state._petJumpTimer > 0) state._petJumpTimer = Math.max(0, state._petJumpTimer - dt);
+        if (state._petApproach > 0) state._petApproach = Math.max(0, state._petApproach - dt * 0.45);
+        const eyesClosed = Boolean(isKissing || isHugging || state.sleepDim || state._blinkDur > 0);
+        const extraBlush = (state._blushBoost > 0 || state.burstTimer > 0 || state.msgTimerF > 0 || state.msgTimerM > 0);
+        const lagPhase = isStanding ? 0 : (phase - 0.58);
+        const hemLag = isStanding ? 0 : Math.sin(lagPhase) * 2.4 * strideAmp;
+
         if (showFemale) {
           ctx.save();
           const sw = Math.sin(phase) * 13 * strideAmp;
@@ -4881,7 +5574,7 @@
           if (state.hairF !== 'bun' && state.hairF !== 'ponytail' && state.hairF !== 'short') {
             ctx.fillStyle = bHairCol;
             const bx = fDir > 0 ? fHeadX - fHeadR - 3 : fHeadX - fHeadR * 0.35 + 3;
-            ctx.beginPath(); ctx.roundRect(bx, fHeadY - 2, fHeadR * 1.35, fHeadR * (state.hairF === 'long' || state.hairF === 'wavy' ? 2.1 : 1.55), 9); ctx.fill();
+            ctx.beginPath(); ctx.roundRect(bx - hemLag * 0.4, fHeadY - 2, fHeadR * 1.35, fHeadR * (state.hairF === 'long' || state.hairF === 'wavy' ? 2.1 : 1.55), 9); ctx.fill();
           }
           if (!isHugging && !isKissing) {
             const armSw = -Math.sin(phase) * 9 * strideAmp;
@@ -4912,8 +5605,8 @@
           const cg = ctx.createLinearGradient(femaleX, fCoatTopY, femaleX, fCoatBotY);
           cg.addColorStop(0, pal.fCoat1); cg.addColorStop(1, pal.fCoat2); ctx.fillStyle = cg;
           ctx.beginPath(); ctx.moveTo(femaleX - 11, fCoatTopY + 4); ctx.lineTo(femaleX + 11, fCoatTopY + 4);
-          ctx.lineTo(femaleX + (isSummerFit ? 24 : 20), fCoatBotY); ctx.quadraticCurveTo(femaleX, fCoatBotY + 5, femaleX - (isSummerFit ? 23 : 19), fCoatBotY); ctx.closePath(); ctx.fill();
-          if (!isSummerFit) { ctx.fillStyle = '#fff5f7'; ctx.beginPath(); ctx.roundRect(femaleX - 19.5, fCoatBotY - 3, 40, 5.2, 3); ctx.fill(); }
+          ctx.lineTo(femaleX + (isSummerFit ? 24 : 20) - hemLag, fCoatBotY); ctx.quadraticCurveTo(femaleX - hemLag * 0.6, fCoatBotY + 5, femaleX - (isSummerFit ? 23 : 19) - hemLag, fCoatBotY); ctx.closePath(); ctx.fill();
+          if (!isSummerFit) { ctx.fillStyle = '#fff5f7'; ctx.beginPath(); ctx.roundRect(femaleX - 19.5 - hemLag, fCoatBotY - 3, 40, 5.2, 3); ctx.fill(); }
 
           ctx.fillStyle = '#ffe2d1'; ctx.beginPath(); ctx.arc(fHeadX, fHeadY, fHeadR, 0, Math.PI * 2); ctx.fill();
           if (state.customFaceF) {
@@ -4921,8 +5614,9 @@
             ctx.drawImage(state.customFaceF, fHeadX - fHeadR, fHeadY - fHeadR, fHeadR * 2, fHeadR * 2);
             ctx.restore();
           } else {
-            ctx.fillStyle = 'rgba(244,114,133,0.5)'; ctx.beginPath(); ctx.ellipse(fHeadX + fDir * fHeadR * 0.44, fHeadY + 3.2, 3.8, 2.3, 0, 0, Math.PI * 2); ctx.fill();
-            if (isKissing || isHugging) {
+            ctx.fillStyle = extraBlush ? 'rgba(244,63,94,0.74)' : 'rgba(244,114,133,0.5)';
+            ctx.beginPath(); ctx.ellipse(fHeadX + fDir * fHeadR * 0.44, fHeadY + 3.2, extraBlush ? 4.5 : 3.8, extraBlush ? 2.7 : 2.3, 0, 0, Math.PI * 2); ctx.fill();
+            if (eyesClosed) {
               ctx.strokeStyle = '#2b1d28'; ctx.lineWidth = 1.6; ctx.beginPath(); ctx.arc(fHeadX + fDir * fHeadR * 0.44, fHeadY - 1, 2.5, 0.1 * Math.PI, 0.9 * Math.PI); ctx.stroke();
             } else if (state.animeStyle) {
               ctx.fillStyle = '#31102f'; ctx.beginPath(); ctx.ellipse(fHeadX + fDir * fHeadR * 0.44, fHeadY - 1.5, 2.7, 3.6, 0, 0, Math.PI * 2); ctx.fill();
@@ -4934,11 +5628,13 @@
             if (isKissing) {
               ctx.strokeStyle = '#be123c'; ctx.lineWidth = 1.4; ctx.lineCap = 'round';
               ctx.beginPath(); ctx.arc(fHeadX + fDir * fHeadR * 0.72, fHeadY + 3.6, 1.8, 0.2 * Math.PI, 0.85 * Math.PI); ctx.stroke();
+            } else if (state.sleepDim) {
+              ctx.fillStyle = '#a34857'; ctx.beginPath(); ctx.arc(fHeadX + fDir * fHeadR * 0.5, fHeadY + 4.2, 1.8, 0, Math.PI * 2); ctx.fill();
             } else {
               ctx.strokeStyle = '#a34857'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(fHeadX + fDir * fHeadR * 0.48, fHeadY + 4.2, 3.1, 0.15 * Math.PI, 0.78 * Math.PI); ctx.stroke();
             }
           }
-          const hs = Math.sin(phase) * 1.6;
+          const hs = Math.sin(lagPhase) * 2.2 * (isStanding ? 0.25 : 1);
           if (!state.customFaceF) drawFemaleHairSide(fHeadX, fHeadY, fHeadR, fDir, hs, bHairCol);
           drawAccessory(fHeadX, fHeadY, fHeadR, state.accF, fDir);
           if (state.customImgF) {
@@ -4962,7 +5658,11 @@
               ctx.fillStyle = '#9d174d'; ctx.beginPath(); ctx.arc(fx2, fy2 + 1, 4, 0, Math.PI * 2); ctx.fill();
             }
           }
-          if (!isSummerFit) { ctx.fillStyle = pal.fScarf; ctx.beginPath(); ctx.roundRect(femaleX - 11, fCoatTopY - 1, 22, 8, 4); ctx.fill(); }
+          if (!isSummerFit) {
+            ctx.fillStyle = pal.fScarf; ctx.beginPath(); ctx.roundRect(femaleX - 11, fCoatTopY - 1, 22, 8, 4); ctx.fill();
+            ctx.strokeStyle = pal.fScarf; ctx.lineWidth = 5; ctx.lineCap = 'round';
+            ctx.beginPath(); ctx.moveTo(femaleX - fDir * 7, fCoatTopY + 5); ctx.quadraticCurveTo(femaleX - fDir * 13 - hemLag, fCoatTopY + 13, femaleX - fDir * 10 - hemLag * 1.3, fCoatTopY + 20); ctx.stroke();
+          }
           ctx.restore();
         }
 
@@ -5023,7 +5723,7 @@
           const mg = ctx.createLinearGradient(maleX, mCoatTopY, maleX, mCoatBotY);
           mg.addColorStop(0, pal.mCoat1); mg.addColorStop(1, pal.mCoat2); ctx.fillStyle = mg;
           ctx.beginPath(); ctx.moveTo(maleX - 12, mCoatTopY + 4); ctx.lineTo(maleX + 12, mCoatTopY + 4);
-          ctx.lineTo(maleX + 18, mCoatBotY); ctx.lineTo(maleX - 17, mCoatBotY); ctx.closePath(); ctx.fill();
+          ctx.lineTo(maleX + 18 - hemLag * 0.85, mCoatBotY); ctx.lineTo(maleX - 17 - hemLag * 0.85, mCoatBotY); ctx.closePath(); ctx.fill();
 
           if (showFemale && (isKissing || isHugging)) {
             ctx.lineCap = 'round';
@@ -5053,8 +5753,9 @@
             ctx.drawImage(state.customFaceM, mFaceX - mHeadR, mHeadY - mHeadR, mHeadR * 2, mHeadR * 2);
             ctx.restore();
           } else {
-            ctx.fillStyle = 'rgba(244,114,133,0.4)'; ctx.beginPath(); ctx.ellipse(mFaceX + mDir * mHeadR * 0.44, mHeadY + 3.4, 3.4, 2, 0, 0, Math.PI * 2); ctx.fill();
-            if (isKissing || isHugging) {
+            ctx.fillStyle = extraBlush ? 'rgba(244,63,94,0.62)' : 'rgba(244,114,133,0.4)';
+            ctx.beginPath(); ctx.ellipse(mFaceX + mDir * mHeadR * 0.44, mHeadY + 3.4, extraBlush ? 4.1 : 3.4, extraBlush ? 2.4 : 2, 0, 0, Math.PI * 2); ctx.fill();
+            if (eyesClosed) {
               ctx.strokeStyle = '#1f1924'; ctx.lineWidth = 1.6; ctx.beginPath(); ctx.arc(mFaceX + mDir * mHeadR * 0.44, mHeadY - 1.2, 2.5, 0.1 * Math.PI, 0.9 * Math.PI); ctx.stroke();
             } else if (state.animeStyle) {
               ctx.fillStyle = '#1e1b4b'; ctx.beginPath(); ctx.ellipse(mFaceX + mDir * mHeadR * 0.46, mHeadY - 1.5, 2.5, 3.3, 0, 0, Math.PI * 2); ctx.fill();
@@ -5066,6 +5767,8 @@
             if (isKissing) {
               ctx.strokeStyle = '#9f1239'; ctx.lineWidth = 1.4; ctx.lineCap = 'round';
               ctx.beginPath(); ctx.arc(mFaceX + mDir * mHeadR * 0.72, mHeadY + 3.6, 1.8, 0.15 * Math.PI, 0.8 * Math.PI); ctx.stroke();
+            } else if (state.sleepDim) {
+              ctx.fillStyle = '#9c524b'; ctx.beginPath(); ctx.arc(mFaceX + mDir * mHeadR * 0.48, mHeadY + 4.4, 1.8, 0, Math.PI * 2); ctx.fill();
             } else {
               ctx.strokeStyle = '#9c524b'; ctx.lineWidth = 1.5; ctx.beginPath();
               ctx.arc(mFaceX + mDir * mHeadR * 0.48, mHeadY + 4.5, 3, 0.15 * Math.PI, 0.75 * Math.PI); ctx.stroke();
@@ -5079,14 +5782,20 @@
             ctx.drawImage(state.customImgM, mFaceX - sz * 0.5, mHeadY - sz * 0.72, sz, sz);
           }
 
-          if (!isSummerFit) { ctx.fillStyle = pal.mScarf; ctx.beginPath(); ctx.roundRect(maleX - 12, mCoatTopY - 1, 24, 8.5, 4); ctx.fill(); }
+          if (!isSummerFit) {
+            ctx.fillStyle = pal.mScarf; ctx.beginPath(); ctx.roundRect(maleX - 12, mCoatTopY - 1, 24, 8.5, 4); ctx.fill();
+            ctx.strokeStyle = pal.mScarfTail || pal.mScarf; ctx.lineWidth = 5.5; ctx.lineCap = 'round';
+            ctx.beginPath(); ctx.moveTo(maleX - mDir * 8, mCoatTopY + 5); ctx.quadraticCurveTo(maleX - mDir * 15 - hemLag, mCoatTopY + 14, maleX - mDir * 12 - hemLag * 1.4, mCoatTopY + 22); ctx.stroke();
+          }
           ctx.restore();
         }
 
         if (isKissing || isHugging) {
           const s = 7.5 * (1 + Math.sin(performance.now() * 0.006) * 0.14);
-          ctx.save(); ctx.fillStyle = '#fb7185'; if (perfTier > 1) { ctx.shadowColor = '#f43f5e'; ctx.shadowBlur = 10; }
-          drawHeartShape(centerX, Math.min(fHeadY - fHeadR, mHeadY - mHeadR) - 16, s); ctx.restore();
+          const hy = Math.min(fHeadY - fHeadR, mHeadY - mHeadR) - 16;
+          ctx.drawImage(glowSprites.pink, centerX - 20, hy - 20, 40, 40);
+          ctx.save(); ctx.fillStyle = '#fb7185';
+          drawHeartShape(centerX, hy, s); ctx.restore();
         }
 
         const umbX = isBoth ? centerX : (showMale ? maleX + 15 : femaleX + 15);
@@ -5094,7 +5803,31 @@
         const topCrown = Math.min(showFemale ? fHeadY - fHeadR : 9999, showMale ? mHeadY - mHeadR : 9999);
         const umbTopY = topCrown - 42, umbR = 84, umbCY = umbTopY + 25;
         const umbActive = Boolean(state.useUmbrella && (showMale || showFemale));
-        if (umbActive) drawUmbrellaCanopy(umbX, umbCY, umbR, isKissing || isHugging ? topCrown - 4 : umbHandY + 4, umbTopY, !isKissing && !isHugging);
+        if (umbActive) {
+          drawUmbrellaCanopy(umbX, umbCY, umbR, isKissing || isHugging ? topCrown - 4 : umbHandY + 4, umbTopY, !isKissing && !isHugging);
+          // Micro rain splashes bouncing off umbrella dome
+          if (state.weather === 'rain' || state.weather === 'snow_rain') {
+            state._umbSplashes = state._umbSplashes || [];
+            if (state._umbSplashes.length < 14 && Math.random() < 0.65) {
+              const ang = Math.PI + 0.18 + Math.random() * (Math.PI - 0.36);
+              state._umbSplashes.push({
+                x: umbX + Math.cos(ang) * (umbR - 2),
+                y: umbCY + Math.sin(ang) * (umbR - 2),
+                vx: Math.cos(ang) * (16 + Math.random() * 18),
+                vy: -22 - Math.random() * 18,
+                life: 0
+              });
+            }
+            ctx.save(); ctx.fillStyle = 'rgba(186,230,253,0.82)';
+            for (let i = state._umbSplashes.length - 1; i >= 0; i--) {
+              const sp = state._umbSplashes[i];
+              sp.life += dt; sp.x += sp.vx * dt; sp.y += sp.vy * dt; sp.vy += 110 * dt;
+              if (sp.life > 0.28) { state._umbSplashes.splice(i, 1); continue; }
+              ctx.beginPath(); ctx.arc(sp.x, sp.y, 1.3, 0, Math.PI * 2); ctx.fill();
+            }
+            ctx.restore();
+          }
+        }
         if (umbActive && !isBoth) {
           ctx.save(); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
           if (showFemale) {
@@ -5141,9 +5874,23 @@
           const b = state.breaths[i]; b.life += dt;
           if (b.life >= b.maxLife) { state.breaths.splice(i, 1); continue; }
           const t = b.life / b.maxLife; b.x += b.vx * dt * (1 - t * 0.5); b.y += b.vy * dt;
-          const rad = b.r + t * 9, g = ctx.createRadialGradient(b.x, b.y, 0.5, b.x, b.y, rad);
-          g.addColorStop(0, `rgba(255,255,255,${(1 - t) * 0.38})`); g.addColorStop(1, 'rgba(255,255,255,0)');
-          ctx.fillStyle = g; ctx.beginPath(); ctx.arc(b.x, b.y, rad, 0, Math.PI * 2); ctx.fill();
+          const rad = b.r + t * 9;
+          ctx.save();
+          ctx.globalAlpha = (1 - t) * 0.85;
+          ctx.drawImage(glowSprites.breath, b.x - rad, b.y - rad, rad * 2, rad * 2);
+          ctx.restore();
+        }
+        if (state._wardrobeSparkles && state._wardrobeSparkles.length) {
+          ctx.save();
+          for (let i = state._wardrobeSparkles.length - 1; i >= 0; i--) {
+            const sp = state._wardrobeSparkles[i];
+            sp.life += dt; sp.x += sp.vx * dt; sp.y += sp.vy * dt;
+            if (sp.life >= sp.maxLife) { state._wardrobeSparkles.splice(i, 1); continue; }
+            ctx.globalAlpha = 1 - sp.life / sp.maxLife;
+            ctx.fillStyle = sp.col;
+            ctx.beginPath(); ctx.arc(sp.x, sp.y, sp.r, 0, Math.PI * 2); ctx.fill();
+          }
+          ctx.restore();
         }
 
         drawSmartNameBadges(w, canvas.clientHeight, groundY, { showFemale, showMale, femaleX, maleX, fHeadY, fHeadR, mHeadY, mHeadR, fShoulderY: femaleShoulderY, mShoulderY: maleShoulderY, umbActive, umbX, umbCY, umbR });
@@ -5153,8 +5900,77 @@
       // Main Animation Loop
       setInterval(() => { if (state.kmWalked) safeSet('pro_km', state.kmWalked.toFixed(3)); }, 10000);
       let slowFrameCount = 0;
+      let rafId = null;
+      let renderActive = true;
+      let _lastDrawTs = 0;
+      const _skyCacheCanvas = document.createElement('canvas');
+      const _prevSkyCanvas = document.createElement('canvas');
+      let _skyCacheKey = '';
+      let _skyBlendT = 1;
+
       function render(now) {
-        if (document.hidden) { state.lastTime = now; requestAnimationFrame(render); return; }
+        if (document.hidden || !renderActive) { rafId = null; return; }
+        // Throttle background FPS (~30fps) when blurred Menu/Modal is open on low/mid-tier mobile devices
+        const modalOpen = (controlPanel && !controlPanel.classList.contains('hidden')) ||
+          ($('proHub') && !$('proHub').classList.contains('hidden')) ||
+          ($('authModal') && !$('authModal').classList.contains('hidden'));
+        if (perfTier <= 1 && modalOpen && !state._isRecordingClip && (now - _lastDrawTs < 31)) {
+          // Dynamic Island interactions, Esc/canvas collapse & HUD name sync
+      const topHudIsland = $('topHud'), btnIslandToggle = $('btnIslandToggle');
+      const setIslandExpanded = (expand) => {
+        if (!topHudIsland) return;
+        topHudIsland.classList.toggle('expanded', Boolean(expand));
+        topHudIsland.classList.toggle('collapsed', !expand);
+      };
+      if (btnIslandToggle) {
+        btnIslandToggle.onclick = (e) => {
+          e.stopPropagation();
+          setIslandExpanded(!topHudIsland.classList.contains('expanded'));
+        };
+      }
+      if ($('btnHudAccount')) $('btnHudAccount').onclick = () => { if (btnAuth && btnAuth.onclick) btnAuth.onclick(); };
+      if ($('btnHudMusic')) $('btnHudMusic').onclick = () => { if (btnPlayMusic && btnPlayMusic.onclick) btnPlayMusic.onclick(); };
+      if ($('fabSnap')) $('fabSnap').onclick = () => {
+        const a = document.createElement('a'); a.download = 'chungdoi-snapshot.png'; a.href = canvas.toDataURL('image/png'); a.click();
+        if (typeof playUiSfx === 'function') playUiSfx('click');
+      };
+      if ($('btnToggleMenu')) {
+        $('btnToggleMenu').onclick = () => {
+          if (btnToggleHud && btnToggleHud.onclick) btnToggleHud.onclick();
+          const isOpen = controlPanel && !controlPanel.classList.contains('hidden');
+          const lbl = $('btnToggleMenu').querySelector('.menu-lbl');
+          if (lbl) lbl.textContent = isOpen ? 'Đóng' : 'Menu';
+        };
+      }
+      if (canvas) {
+        canvas.addEventListener('pointerdown', () => {
+          if (topHudIsland && topHudIsland.classList.contains('expanded')) setIslandExpanded(false);
+        });
+      }
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && topHudIsland && topHudIsland.classList.contains('expanded')) {
+          setIslandExpanded(false);
+        }
+      });
+      const syncIslandNames = () => {
+        const titleEl = $('hudCoupleTitle');
+        if (titleEl) titleEl.textContent = `${state.maleName || 'Bạn nam'} & ${state.femaleName || 'Bạn nữ'}`;
+        const profEl = $('hudProfileName');
+        if (profEl) {
+          const u = safeJsonParse(safeGet('demo_auth'), null);
+          const nm = (u && u.name && u.name.trim()) ? u.name.trim() : (state.maleName || 'dũng');
+          profEl.textContent = nm;
+        }
+      };
+      syncIslandNames();
+      if (maleNameInput) maleNameInput.addEventListener('input', debounce(syncIslandNames, 200));
+      if (femaleNameInput) femaleNameInput.addEventListener('input', debounce(syncIslandNames, 200));
+      if ($('btnSaveProf')) $('btnSaveProf').addEventListener('click', () => setTimeout(syncIslandNames, 50));
+
+      rafId = requestAnimationFrame(render);
+          return;
+        }
+        _lastDrawTs = now;
         const rawDt = (now - state.lastTime) / 1000;
         const dt = Math.min(0.033, Math.max(0.001, rawDt)); state.lastTime = now;
         if (perfMode === 'auto' && perfTier > 0 && rawDt > 0.036 && rawDt < 0.25) {
@@ -5164,45 +5980,84 @@
           slowFrameCount--;
         }
         const w = viewW || canvas.clientWidth, h = viewH || canvas.clientHeight;
-        if (!w || !h) { requestAnimationFrame(render); return; }
+        if (!w || !h) { rafId = requestAnimationFrame(render); return; }
 
-        const groundY = h * 0.85;
+        const sheetOpen = Boolean(controlPanel && !controlPanel.classList.contains('hidden'));
+        const sheetH = sheetOpen ? Math.min((controlPanel.getBoundingClientRect && controlPanel.getBoundingClientRect().height) || 0, h * 0.60) : 0;
+        const availH = Math.max(220, h - sheetH);
+        const groundY = availH * 0.86;
         const isFW = state.mapMode === 'fireworks';
         const isStanding = isFW || state.stance === 'sit' || (state.charMode === 'both' && (state.pose === 'kiss' || state.pose === 'hug'));
+        const moveSpd = isStanding ? 0 : (state.pose === 'run' ? 110 : ((state.speedMode === 'fast' || state.pose === 'skip') ? 68 : 32));
         if (!isStanding) {
           const isFastAct = state.speedMode === 'fast' || state.pose === 'run' || state.pose === 'skip';
           state.walkPhase += dt * (state.pose === 'run' ? 10.5 : (state.pose === 'skip' ? 8.2 : (isFastAct ? 7.2 : 3.7)));
-          state.worldOffset = (state.worldOffset + dt * (state.pose === 'run' ? 110 : (isFastAct ? 68 : 32))) % 720;
+          state.worldOffset = (state.worldOffset + dt * moveSpd) % 720;
           state.kmWalked = (state.kmWalked || 0) + dt * (state.pose === 'run' ? 0.075 : (isFastAct ? 0.045 : 0.02));
         }
         ctx.clearRect(0, 0, w, h);
 
-        const sky = ctx.createLinearGradient(0, 0, 0, groundY);
-        if (isFW || state.isNightLive || state.mapMode === 'cafe' || state.mapMode === 'hoian' || state.mapMode === 'ny' || state.mapMode === 'seoul' || state.mapMode === 'meteor' || state.mapMode === 'planets' || state.mapMode === 'aurora_map') { sky.addColorStop(0, '#040714'); sky.addColorStop(0.48, '#101536'); sky.addColorStop(1, '#2b1b4d'); }
-        else if (state.mapMode === 'tokyo') { sky.addColorStop(0, '#2563eb'); sky.addColorStop(0.5, '#93c5fd'); sky.addColorStop(1, '#fbcfe8'); }
-        else if (state.mapMode === 'paris') { sky.addColorStop(0, '#311042'); sky.addColorStop(0.48, '#be185d'); sky.addColorStop(1, '#fdba74'); }
-        else if (state.mapMode === 'beach') { sky.addColorStop(0, '#4c1d95'); sky.addColorStop(0.42, '#db2777'); sky.addColorStop(0.75, '#fb923c'); sky.addColorStop(1, '#fef08a'); }
-        else if (state.mapMode === 'sakura') { sky.addColorStop(0, '#60a5fa'); sky.addColorStop(0.55, '#fbcfe8'); sky.addColorStop(1, '#fff1f2'); }
-        else if (state.mapMode === 'dalat') { sky.addColorStop(0, '#1e3a8a'); sky.addColorStop(0.45, '#f472b6'); sky.addColorStop(1, '#fef3c7'); }
-        else if (state.mapMode === 'ferris') { sky.addColorStop(0, '#1e1b4b'); sky.addColorStop(0.5, '#6d28d9'); sky.addColorStop(1, '#f472b6'); }
-        else if (state.mapMode === 'pixel') { sky.addColorStop(0, '#1d1135'); sky.addColorStop(0.5, '#5643fd'); sky.addColorStop(1, '#f9a8d4'); }
-        else if (state.mapMode === 'tet') { sky.addColorStop(0, '#31183e'); sky.addColorStop(0.4, '#7c2d52'); sky.addColorStop(0.75, '#d96b52'); sky.addColorStop(1, '#fde09b'); }
-        else if (state.seasonMode === 'spring') { sky.addColorStop(0, '#3b5998'); sky.addColorStop(0.45, '#7fa8d8'); sky.addColorStop(1, '#f8e1e7'); }
-        else if (state.seasonMode === 'summer') { sky.addColorStop(0, '#0ea5e9'); sky.addColorStop(0.5, '#38bdf8'); sky.addColorStop(1, '#fef3c7'); }
-        else if (state.seasonMode === 'autumn') { sky.addColorStop(0, '#4c1d3d'); sky.addColorStop(0.4, '#b45309'); sky.addColorStop(1, '#fde68a'); }
-        else { sky.addColorStop(0, '#25193e'); sky.addColorStop(0.3, '#552c5b'); sky.addColorStop(0.6, '#b0556c'); sky.addColorStop(1, '#fbd1a7'); }
-        ctx.fillStyle = sky; ctx.fillRect(0, 0, w, h);
+        // Offscreen Sky & Celestial Cache + ~0.6s Smooth Sky Crossfade
+        const isNightSky = isFW || state.isNightLive || state.mapMode === 'cafe' || state.mapMode === 'hoian' || state.mapMode === 'ny' || state.mapMode === 'seoul' || state.mapMode === 'meteor' || state.mapMode === 'planets' || state.mapMode === 'aurora_map';
+        const curSkyKey = `${w}x${h}|${state.mapMode}|${state.seasonMode}|${isNightSky?1:0}|${state.splitSkyOn?1:0}|${state.weather === 'rain' || state.weather === 'snow_rain' ? 'wet' : 'dry'}`;
+        if (curSkyKey !== _skyCacheKey) {
+          if (_skyCacheKey && _skyCacheCanvas.width > 0 && _skyCacheCanvas.height > 0) {
+            _prevSkyCanvas.width = w; _prevSkyCanvas.height = h;
+            _prevSkyCanvas.getContext('2d').drawImage(_skyCacheCanvas, 0, 0, w, h);
+            _skyBlendT = 0;
+          }
+          _skyCacheKey = curSkyKey;
+          _skyCacheCanvas.width = w; _skyCacheCanvas.height = h;
+          const sctx = _skyCacheCanvas.getContext('2d');
+          const sky = sctx.createLinearGradient(0, 0, 0, groundY);
+          if (isNightSky) { sky.addColorStop(0, '#040714'); sky.addColorStop(0.48, '#101536'); sky.addColorStop(1, '#2b1b4d'); }
+          else if (state.mapMode === 'tokyo') { sky.addColorStop(0, '#2563eb'); sky.addColorStop(0.5, '#93c5fd'); sky.addColorStop(1, '#fbcfe8'); }
+          else if (state.mapMode === 'paris') { sky.addColorStop(0, '#311042'); sky.addColorStop(0.48, '#be185d'); sky.addColorStop(1, '#fdba74'); }
+          else if (state.mapMode === 'beach') { sky.addColorStop(0, '#4c1d95'); sky.addColorStop(0.42, '#db2777'); sky.addColorStop(0.75, '#fb923c'); sky.addColorStop(1, '#fef08a'); }
+          else if (state.mapMode === 'sakura') { sky.addColorStop(0, '#60a5fa'); sky.addColorStop(0.55, '#fbcfe8'); sky.addColorStop(1, '#fff1f2'); }
+          else if (state.mapMode === 'dalat') { sky.addColorStop(0, '#1e3a8a'); sky.addColorStop(0.45, '#f472b6'); sky.addColorStop(1, '#fef3c7'); }
+          else if (state.mapMode === 'ferris') { sky.addColorStop(0, '#1e1b4b'); sky.addColorStop(0.5, '#6d28d9'); sky.addColorStop(1, '#f472b6'); }
+          else if (state.mapMode === 'pixel') { sky.addColorStop(0, '#1d1135'); sky.addColorStop(0.5, '#5643fd'); sky.addColorStop(1, '#f9a8d4'); }
+          else if (state.mapMode === 'tet') { sky.addColorStop(0, '#31183e'); sky.addColorStop(0.4, '#7c2d52'); sky.addColorStop(0.75, '#d96b52'); sky.addColorStop(1, '#fde09b'); }
+          else if (state.seasonMode === 'spring') { sky.addColorStop(0, '#3b5998'); sky.addColorStop(0.45, '#7fa8d8'); sky.addColorStop(1, '#f8e1e7'); }
+          else if (state.seasonMode === 'summer') { sky.addColorStop(0, '#0ea5e9'); sky.addColorStop(0.5, '#38bdf8'); sky.addColorStop(1, '#fef3c7'); }
+          else if (state.seasonMode === 'autumn') { sky.addColorStop(0, '#4c1d3d'); sky.addColorStop(0.4, '#b45309'); sky.addColorStop(1, '#fde68a'); }
+          else { sky.addColorStop(0, '#25193e'); sky.addColorStop(0.3, '#552c5b'); sky.addColorStop(0.6, '#b0556c'); sky.addColorStop(1, '#fbd1a7'); }
+          sctx.fillStyle = sky; sctx.fillRect(0, 0, w, h);
+          if (state.splitSkyOn) {
+            const rSky = sctx.createLinearGradient(0, 0, 0, groundY);
+            rSky.addColorStop(0, '#070b1c'); rSky.addColorStop(0.55, '#1e1b4b'); rSky.addColorStop(1, '#3b2454');
+            sctx.fillStyle = rSky; sctx.fillRect(w * 0.5, 0, w * 0.5, groundY);
+            sctx.strokeStyle = 'rgba(255,255,255,0.28)'; sctx.lineWidth = 1.5;
+            sctx.beginPath(); sctx.moveTo(w * 0.5, 0); sctx.lineTo(w * 0.5, groundY); sctx.stroke();
+          }
+          if (isNightSky) {
+            const mx = w * 0.84, my = h * 0.22;
+            sctx.drawImage(glowSprites.moon, mx - 48, my - 48, 96, 96);
+            sctx.fillStyle = '#fef9c3'; sctx.beginPath(); sctx.arc(mx, my, 15, 0, Math.PI * 2); sctx.fill();
+            sctx.fillStyle = '#111635'; sctx.beginPath(); sctx.arc(mx + 6, my - 4, 13.5, 0, Math.PI * 2); sctx.fill();
+          } else {
+            const sx = w * 0.74, sy = h * 0.62;
+            sctx.drawImage(glowSprites.sun, sx - 115, sy - 115, 230, 230);
+            if (state.weather !== 'rain' && state.weather !== 'snow_rain') {
+              const sunX = w * 0.82, sunY = h * 0.2;
+              sctx.drawImage(glowSprites.warm, sunX - 46, sunY - 46, 92, 92);
+              sctx.fillStyle = '#fef08a'; sctx.beginPath(); sctx.arc(sunX, sunY, 15, 0, Math.PI * 2); sctx.fill();
+            }
+          }
+        }
+        ctx.drawImage(_skyCacheCanvas, 0, 0);
+        if (_skyBlendT < 1 && _prevSkyCanvas.width > 0) {
+          _skyBlendT = Math.min(1, _skyBlendT + dt / 0.6);
+          ctx.save();
+          ctx.globalAlpha = 1 - _skyBlendT;
+          ctx.drawImage(_prevSkyCanvas, 0, 0, w, h);
+          ctx.restore();
+        }
         if (state.locketBgImg) {
           ctx.save(); ctx.globalAlpha = 0.28;
           ctx.drawImage(state.locketBgImg, 0, 0, w, groundY);
           ctx.restore();
-        }
-        if (state.splitSkyOn) {
-          const rSky = ctx.createLinearGradient(0, 0, 0, groundY);
-          rSky.addColorStop(0, '#070b1c'); rSky.addColorStop(0.55, '#1e1b4b'); rSky.addColorStop(1, '#3b2454');
-          ctx.fillStyle = rSky; ctx.fillRect(w * 0.5, 0, w * 0.5, groundY);
-          ctx.strokeStyle = 'rgba(255,255,255,0.28)'; ctx.lineWidth = 1.5;
-          ctx.beginPath(); ctx.moveTo(w * 0.5, 0); ctx.lineTo(w * 0.5, groundY); ctx.stroke();
         }
         if (state.hbPulse > 0) {
           state.hbPulse = Math.max(0, state.hbPulse - dt);
@@ -5213,34 +6068,15 @@
           ctx.beginPath(); ctx.arc(w * 0.5, groundY - 58, pr, 0, Math.PI * 2); ctx.stroke();
           ctx.restore();
         }
-
-        const isNightSky = isFW || state.isNightLive || state.mapMode === 'cafe' || state.mapMode === 'hoian' || state.mapMode === 'ny' || state.mapMode === 'seoul' || state.mapMode === 'meteor' || state.mapMode === 'planets' || state.mapMode === 'aurora_map';
-        if (isNightSky) {
-          const mx = w * 0.84, my = h * 0.22;
-          const mg = ctx.createRadialGradient(mx, my, 8, mx, my, 46);
-          mg.addColorStop(0, 'rgba(254,249,195,0.45)'); mg.addColorStop(1, 'rgba(254,249,195,0)');
-          ctx.fillStyle = mg; ctx.beginPath(); ctx.arc(mx, my, 46, 0, Math.PI * 2); ctx.fill();
-          ctx.fillStyle = '#fef9c3'; ctx.beginPath(); ctx.arc(mx, my, 15, 0, Math.PI * 2); ctx.fill();
-          ctx.fillStyle = '#111635'; ctx.beginPath(); ctx.arc(mx + 6, my - 4, 13.5, 0, Math.PI * 2); ctx.fill();
-        } else {
-          const sx = w * 0.74, sy = h * 0.62, sg = ctx.createRadialGradient(sx, sy, 6, sx, sy, 115);
-          sg.addColorStop(0, 'rgba(255,243,196,0.85)'); sg.addColorStop(0.35, 'rgba(253,186,116,0.35)'); sg.addColorStop(1, 'rgba(253,186,116,0)');
-          ctx.fillStyle = sg; ctx.beginPath(); ctx.arc(sx, sy, 115, 0, Math.PI * 2); ctx.fill();
-          if (state.weather !== 'rain' && state.weather !== 'snow_rain') {
-            const sunX = w * 0.82, sunY = h * 0.2;
-            const sunG = ctx.createRadialGradient(sunX, sunY, 4, sunX, sunY, 44);
-            sunG.addColorStop(0, 'rgba(254,240,138,0.95)'); sunG.addColorStop(0.45, 'rgba(253,224,71,0.38)'); sunG.addColorStop(1, 'rgba(253,224,71,0)');
-            ctx.fillStyle = sunG; ctx.beginPath(); ctx.arc(sunX, sunY, 44, 0, Math.PI * 2); ctx.fill();
-            ctx.fillStyle = '#fef08a'; ctx.beginPath(); ctx.arc(sunX, sunY, 15, 0, Math.PI * 2); ctx.fill();
-            ctx.fillStyle = 'rgba(255,255,255,0.72)';
-            for (const [cx0, cy0, sc] of [[0.18, 0.18, 1], [0.46, 0.14, 0.85], [0.68, 0.25, 0.72]]) {
-              const cx = ((w * cx0 + now * 0.012 * sc) % (w + 120)) - 60, cy = h * cy0;
-              ctx.beginPath();
-              ctx.arc(cx, cy, 16 * sc, 0, Math.PI * 2);
-              ctx.arc(cx + 14 * sc, cy - 6 * sc, 14 * sc, 0, Math.PI * 2);
-              ctx.arc(cx + 28 * sc, cy, 13 * sc, 0, Math.PI * 2);
-              ctx.fill();
-            }
+        if (!isNightSky && state.weather !== 'rain' && state.weather !== 'snow_rain') {
+          ctx.fillStyle = 'rgba(255,255,255,0.72)';
+          for (const [cx0, cy0, sc] of [[0.18, 0.18, 1], [0.46, 0.14, 0.85], [0.68, 0.25, 0.72]]) {
+            const cx = ((w * cx0 + now * 0.012 * sc) % (w + 120)) - 60, cy = h * cy0;
+            ctx.beginPath();
+            ctx.arc(cx, cy, 16 * sc, 0, Math.PI * 2);
+            ctx.arc(cx + 14 * sc, cy - 6 * sc, 14 * sc, 0, Math.PI * 2);
+            ctx.arc(cx + 28 * sc, cy, 13 * sc, 0, Math.PI * 2);
+            ctx.fill();
           }
         }
 
@@ -5334,16 +6170,14 @@
           }
           ctx.restore();
         }
-        // 29. Fireflies Following Pointer / Touch
+        if (!isFW && state.fireworks && state.fireworks.length) updateAndDrawFireworks(w, h, groundY, dt);
+        // 29. Fireflies Following Pointer / Touch (using pre-baked glow sprite)
         if (state.fireflyOn && state.ptrX >= 0) {
-          ctx.save();
           for (let i = 0; i < 6; i++) {
             const fx = state.ptrX + Math.sin(now * 0.004 + i * 1.3) * 24;
             const fy = state.ptrY + Math.cos(now * 0.003 + i * 1.7) * 18;
-            ctx.fillStyle = 'rgba(254,240,138,0.85)';
-            ctx.beginPath(); ctx.arc(fx, fy, 2.5, 0, Math.PI * 2); ctx.fill();
+            ctx.drawImage(glowSprites.warm, fx - 10, fy - 10, 20, 20);
           }
-          ctx.restore();
         }
 
         // Render synced Shooting Star Wishes
@@ -6080,16 +6914,104 @@
           for (const ht of state.hearts) {
             ht.y -= ht.vy * dt; ht.phase += dt * 2.2;
             if (ht.y < h * 0.15) { ht.y = groundY - 25; ht.x = w * 0.38 + Math.random() * w * 0.24; }
-            if (perfTier > 0) {
-              ctx.fillStyle = `rgba(251,113,133,${(ht.alpha * 0.22).toFixed(3)})`;
-              ctx.beginPath(); ctx.arc(ht.x + Math.sin(ht.phase) * 8, ht.y, 9, 0, Math.PI * 2); ctx.fill();
-            }
+            if (perfTier > 0) ctx.drawImage(glowSprites.pink, ht.x + Math.sin(ht.phase) * 8 - 11, ht.y - 11, 22, 22);
             ctx.fillStyle = `rgba(251,113,133,${ht.alpha})`;
             drawHeartShape(ht.x + Math.sin(ht.phase) * 10, ht.y, ht.size);
           }
         }
-        requestAnimationFrame(render);
+
+        // Atmosphere Upgrade: Fading footprints on snow/sand, wet reflections, warm flickering windows/smoke & foreground parallax
+        const hasPrints = !isStanding && (state.weather === 'snow' || state.weather === 'snow_rain' || state.seasonMode === 'winter' || state.mapMode === 'beach');
+        state._footprints = state._footprints || [];
+        if (hasPrints) {
+          state._fpTimer = (state._fpTimer || 0) + dt;
+          if (state._fpTimer > 0.32) {
+            state._fpTimer = 0;
+            state._footprints.push({ x: w * 0.5 - 10, y: groundY + 3 + (state._footprints.length % 2) * 3, life: 0 });
+            if (state._footprints.length > 18) state._footprints.shift();
+          }
+        }
+        if (state._footprints.length) {
+          ctx.save();
+          const isSand = state.mapMode === 'beach';
+          for (let i = state._footprints.length - 1; i >= 0; i--) {
+            const fp = state._footprints[i];
+            fp.life += dt; fp.x -= moveSpd * dt;
+            if (fp.life > 2.2 || fp.x < -20) { state._footprints.splice(i, 1); continue; }
+            ctx.fillStyle = isSand ? `rgba(146,64,14,${(1 - fp.life / 2.2) * 0.26})` : `rgba(148,163,184,${(1 - fp.life / 2.2) * 0.32})`;
+            ctx.beginPath(); ctx.ellipse(fp.x, fp.y, 4.2, 1.8, 0, 0, Math.PI * 2); ctx.fill();
+          }
+          ctx.restore();
+        }
+        if (state.mapMode === 'hoian' || state.mapMode === 'beach' || state.weather === 'rain' || state.weather === 'snow_rain') {
+          ctx.save();
+          ctx.globalAlpha = 0.16;
+          const refCol = state.mapMode === 'hoian' ? '#fb923c' : '#bae6fd';
+          ctx.fillStyle = refCol;
+          for (let rx = 0; rx < 5; rx++) {
+            const bx = ((rx * 165 - state.worldOffset * 0.9) % (w + 120) + (w + 120)) % (w + 120) - 60;
+            const sw = 18 + Math.sin(now * 0.004 + rx) * 6;
+            ctx.beginPath(); ctx.ellipse(bx, groundY + 11 + (rx % 2) * 6, sw, 2.4, 0, 0, Math.PI * 2); ctx.fill();
+          }
+          ctx.fillStyle = 'rgba(30,27,75,0.28)';
+          ctx.beginPath(); ctx.ellipse(w * 0.5, groundY + 14, 28, 7, 0, 0, Math.PI * 2); ctx.fill();
+          ctx.restore();
+        }
+        if (state.mapMode === 'tet' || state.mapMode === 'town' || state.mapMode === 'cafe') {
+          ctx.save();
+          for (let s = 0; s < 4; s++) {
+            const sx = ((s * 240 - state.worldOffset + 88) % (w + 160) + (w + 160)) % (w + 160) - 80;
+            const flick = 0.18 + 0.12 * Math.sin(now * 0.007 + s * 2.1);
+            ctx.globalAlpha = flick;
+            ctx.drawImage(glowSprites.warm, sx - 26, groundY - 82, 52, 52);
+            const rise = (now * 0.022 + s * 25) % 44;
+            ctx.globalAlpha = Math.max(0, (1 - rise / 44) * 0.25);
+            ctx.strokeStyle = '#e2e8f0'; ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(sx + 12, groundY - 106 - rise);
+            ctx.quadraticCurveTo(sx + 18 + Math.sin(now * 0.003 + s) * 5, groundY - 116 - rise, sx + 13, groundY - 126 - rise);
+            ctx.stroke();
+          }
+          ctx.restore();
+        }
+        // Subtle blurred foreground parallax silhouette at bottom edge
+        if (!reduceMotion) {
+          ctx.save();
+          ctx.fillStyle = 'rgba(10, 8, 22, 0.34)';
+          const fgShift = (state.worldOffset * 1.45) % 180;
+          for (let fx = -180; fx < w + 180; fx += 180) {
+            const px = fx - fgShift;
+            ctx.beginPath();
+            ctx.ellipse(px + 42, h + 4, 54, 14, 0, Math.PI, 0, false);
+            ctx.ellipse(px + 126, h + 5, 38, 11, 0, Math.PI, 0, false);
+            ctx.fill();
+          }
+          ctx.restore();
+        }
+        if (state._isRecordingClip) {
+          ctx.save();
+          const tag = `${state.femaleName} ❤️ ${state.maleName} • ${(loveBadge && loveBadge.textContent) || 'Chung Đôi 2D'}`;
+          ctx.font = '700 13px system-ui, sans-serif';
+          const tw = ctx.measureText(tag).width + 24;
+          ctx.fillStyle = 'rgba(15, 11, 28, 0.68)';
+          ctx.beginPath(); ctx.roundRect(w * 0.5 - tw * 0.5, 14, tw, 28, 999); ctx.fill();
+          ctx.fillStyle = '#fde68a'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+          ctx.fillText(tag, w * 0.5, 28);
+          ctx.restore();
+        }
+
+        rafId = requestAnimationFrame(render);
       }
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) {
+          renderActive = false;
+          if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
+        } else if (!renderActive) {
+          renderActive = true;
+          state.lastTime = performance.now();
+          rafId = requestAnimationFrame(render);
+        }
+      });
 
       // Boot
       updateSpeedButtons(); syncHeightUI(); syncUmbrellaBtn(); resizeCanvas();
@@ -6105,11 +7027,10 @@
         });
       }
 
-      let rainNoiseCtx = null, rainNoiseNode = null, asmrOn = false;
+      let rainNoiseNode = null, asmrOn = false;
       const toggleRainASMR = () => {
         if (!asmrOn) {
-          rainNoiseCtx = rainNoiseCtx || new (window.AudioContext || window.webkitAudioContext)();
-          if (rainNoiseCtx.state === 'suspended') rainNoiseCtx.resume();
+          const rainNoiseCtx = getSharedAudioCtx();
           const bufSize = rainNoiseCtx.sampleRate * 4;
           const buf = rainNoiseCtx.createBuffer(1, bufSize, rainNoiseCtx.sampleRate);
           const data = buf.getChannelData(0);
@@ -6182,17 +7103,23 @@
           proBody.innerHTML = `<b>4. Đã gửi cái ôm & hôn gió! 💞</b><br/>Màn hình vừa bùng mưa tim (đồng bộ 2 máy khi nối Firebase).`;
         },
         story: () => {
-          const c2 = document.createElement('canvas'); c2.width = 540; c2.height = 960;
+          const srcW = Math.max(1, canvas.clientWidth || canvas.width || 16);
+          const srcH = Math.max(1, canvas.clientHeight || canvas.height || 9);
+          const ratio = srcW / srcH;
+          const outW = ratio >= 1 ? 1080 : Math.round(1080 * ratio);
+          const outH = ratio >= 1 ? Math.round(1080 / ratio) : 1080;
+          const c2 = document.createElement('canvas'); c2.width = outW; c2.height = outH;
           const g = c2.getContext('2d');
-          const bg = g.createLinearGradient(0, 0, 0, 960); bg.addColorStop(0, '#1e1338'); bg.addColorStop(1, '#b85d6f');
-          g.fillStyle = bg; g.fillRect(0, 0, 540, 960);
-          g.fillStyle = '#fff'; g.textAlign = 'center'; g.font = 'bold 28px system-ui';
-          g.fillText(`${state.femaleName} ❤️ ${state.maleName}`, 270, 120);
-          g.font = '20px system-ui'; g.fillStyle = '#fde68a';
-          g.fillText(loveBadge ? loveBadge.textContent : 'Chiều Đông & Giao Thừa 2D', 270, 160);
-          try { g.drawImage(canvas, 20, 260, 500, 281); } catch (e) {}
-          const a = document.createElement('a'); a.download = 'story-ky-niem.png'; a.href = c2.toDataURL('image/png'); a.click();
-          proBody.innerHTML = `<b>5. Đã tải Thiệp Story 9:16!</b>`;
+          const bg = g.createLinearGradient(0, 0, 0, outH); bg.addColorStop(0, '#1e1338'); bg.addColorStop(1, '#b85d6f');
+          g.fillStyle = bg; g.fillRect(0, 0, outW, outH);
+          try { g.drawImage(canvas, 0, 0, outW, outH); } catch (e) {}
+          g.fillStyle = 'rgba(0,0,0,0.38)'; g.fillRect(0, 0, outW, Math.max(72, Math.round(outH * 0.14)));
+          g.fillStyle = '#fff'; g.textAlign = 'center'; g.font = `bold ${Math.round(Math.min(outW, outH) * 0.055)}px system-ui`;
+          g.fillText(`${state.femaleName} ❤️ ${state.maleName}`, outW * 0.5, Math.round(outH * 0.065));
+          g.font = `${Math.round(Math.min(outW, outH) * 0.036)}px system-ui`; g.fillStyle = '#fde68a';
+          g.fillText(loveBadge ? loveBadge.textContent : 'Chiều Đông & Giao Thừa 2D', outW * 0.5, Math.round(outH * 0.112));
+          const a = document.createElement('a'); a.download = `chungdoi-${outW}x${outH}.png`; a.href = c2.toDataURL('image/png'); a.click();
+          proBody.innerHTML = `<b>5. Đã tải ảnh nền đúng tỉ lệ (${outW}×${outH})!</b>`;
         },
         quiz: () => {
           const baseList = [
@@ -6246,13 +7173,23 @@
           proBody.innerHTML = `<b>9. ASMR Tiếng mưa rơi:</b> ${on ? '🟢 Đang bật' : '⚪ Đã tắt'} (bấm lại nút để đổi).`;
         },
         holiday: () => {
-          const nowD = new Date(), mm = nowD.getMonth() + 1, dd = nowD.getDate();
+          const nowD = new Date(), yyyy = nowD.getFullYear(), mm = nowD.getMonth() + 1, dd = nowD.getDate();
+          const key = `${yyyy}-${String(mm).padStart(2,'0')}-${String(dd).padStart(2,'0')}`;
+          const lunarTet = { '2025-01-29':1,'2026-02-17':1,'2027-02-06':1,'2028-01-26':1,'2029-02-13':1,'2030-02-03':1,'2031-01-23':1,'2032-02-11':1 };
+          const lunarMidAutumn = { '2025-10-06':1,'2026-09-25':1,'2027-09-15':1,'2028-10-03':1,'2029-09-22':1,'2030-09-12':1,'2031-10-01':1,'2032-09-19':1 };
           let msg = 'Hôm nay là ngày bình thường — bạn có thể tự chọn Phố Tết hoặc Giao thừa!';
-          if (mm === 2 && dd === 14) { state.romance = true; msg = '💘 Chúc mừng Valentine 14/2! Đã bật chế độ Lãng mạn.'; }
+          if (lunarTet[key]) {
+            state.mapMode = 'tet'; if (selMap) selMap.value = 'tet';
+            msg = '🧧 Chúc Mừng Năm Mới (Mùng 1 Tết Âm lịch)! Đã tự động bật Phố Tết.';
+          } else if (lunarMidAutumn[key]) {
+            const w = canvas.clientWidth || 640, h = canvas.clientHeight || 360;
+            for (let i = 0; i < 8; i++) state.lanterns.push({ x: w * 0.12 + Math.random() * w * 0.76, y: h * 0.72 + Math.random() * 40, vy: 20 + Math.random() * 16, ph: Math.random() * 6.28 });
+            msg = '🌕 Rằm Trung thu (15/8 Âm lịch)! Đã thả đèn trời ước nguyện.';
+          } else if (mm === 2 && dd === 14) { state.romance = true; msg = '💘 Chúc mừng Valentine 14/2! Đã bật chế độ Lãng mạn.'; }
           else if ((mm === 3 && dd === 8) || (mm === 10 && dd === 20)) { state.seasonMode = 'spring'; state.isNightLive = false; msg = '🌸 Chúc mừng ngày Phụ nữ! Đã bật cảnh Hoa Xuân.'; }
           else if (mm === 12 && dd === 25) { state.outfit = 'xmas'; if (selOutfit) selOutfit.value = 'xmas'; msg = '🎄 Giáng sinh an lành! Đã đổi đồ Noel.'; }
-          else if (mm === 1 && dd === 1) { state.mapMode = 'fireworks'; if (selMap) selMap.value = 'fireworks'; msg = '🎆 Chúc mừng Năm Mới! Đã bật Pháo hoa.'; }
-          proBody.innerHTML = `<b>10. Kiểm tra ngày lễ (${dd}/${mm}):</b><br/>${msg}`;
+          else if (mm === 1 && dd === 1) { state.mapMode = 'fireworks'; if (selMap) selMap.value = 'fireworks'; msg = '🎆 Chúc mừng Năm Mới Dương lịch! Đã bật Pháo hoa.'; }
+          proBody.innerHTML = `<b>10. Kiểm tra ngày lễ &amp; Âm lịch (${dd}/${mm}/${yyyy}):</b><br/>${msg}`;
         },
         theme: () => {
           proBody.innerHTML = `<b>11. Đổi nhanh màu cảnh:</b><div style="display:flex;gap:5px;margin-top:5px">${[['spring','Xuân'],['summer','Hạ'],['autumn','Thu'],['winter','Đông']].map(([k,l])=>`<button class="btn-sm" data-th="${k}">${l}</button>`).join('')}</div>`;
@@ -6361,8 +7298,7 @@
           const keys = [['C',261.6],['D',293.7],['E',329.6],['F',349.2],['G',392.0],['A',440.0],['B',493.9]];
           proBody.innerHTML = `<b>25. Đàn Piano mini</b><div style="display:grid;grid-template-columns:repeat(7,1fr);gap:3px;margin-top:5px">${keys.map(([k,f])=>`<button class="btn-sm" data-pk="${f}" style="padding:10px 0">${k}</button>`).join('')}</div>`;
           proBody.querySelectorAll('[data-pk]').forEach(b => b.onclick = () => {
-            if (!lofiCtx) lofiCtx = new (window.AudioContext || window.webkitAudioContext)();
-            if (lofiCtx.state === 'suspended') lofiCtx.resume();
+            getSharedAudioCtx();
             playSoftTone(+b.dataset.pk, 0.9, 0.08);
           });
         },
@@ -6393,10 +7329,23 @@
         },
         spin: () => {
           const rawOpts = safeJsonParse(safeGet('pro_spin_opts'), ["Đi ăn lẩu","Uống trà sữa","Xem phim","Dạo phố đêm","Cà phê trò chuyện"]);
-          const opts = Array.isArray(rawOpts) && rawOpts.length ? rawOpts : ["Đi ăn lẩu","Uống trà sữa","Xem phim","Dạo phố đêm","Cà phê trò chuyện"];
-          proBody.innerHTML = `<b>31. Vòng quay hẹn hò</b><div style="display:flex;gap:5px;margin:6px 0"><input id="spIn" class="chat-in" placeholder="Thêm lựa chọn..." /><button id="btnSpAdd" class="btn-sm">+</button></div><button id="btnSpGo" class="btn-sm btn-amber" style="width:100%;padding:8px">🎡 Quay ngay!</button><div id="spOut" style="margin-top:8px;font-size:14px;font-weight:700;color:#fef08a"></div>`;
-          $('btnSpAdd').onclick = () => { const v = $('spIn').value.trim(); if (!v) return; opts.push(v); safeSet('pro_spin_opts', JSON.stringify(opts.slice(-20))); $('spIn').value = ''; $('spOut').textContent = `Đã thêm: ${v}`; };
-          $('btnSpGo').onclick = () => { $('spOut').textContent = `👉 Hôm nay chọn: ${opts[Math.floor(Math.random() * opts.length)]}!`; };
+          const opts = (Array.isArray(rawOpts) && rawOpts.length ? rawOpts : ["Đi ăn lẩu","Uống trà sữa","Xem phim","Dạo phố đêm","Cà phê trò chuyện"])
+            .map(o => typeof o === 'string' ? { t: o, map: '' } : { t: String((o && o.t) || ''), map: String((o && o.map) || '') })
+            .filter(o => o.t);
+          proBody.innerHTML = `<b>31. Vòng quay hẹn hò (+ Google Maps)</b><div style="display:grid;gap:4px;margin:6px 0"><div style="display:flex;gap:5px"><input id="spIn" class="chat-in" placeholder="Thêm địa điểm / món ăn..." /><button id="btnSpAdd" class="btn-sm">+</button></div><input id="spMapIn" class="chat-in" placeholder="🔗 Link Google Maps (tùy chọn)..." /></div><button id="btnSpGo" class="btn-sm btn-amber" style="width:100%;padding:8px">🎡 Quay ngay!</button><div id="spOut" style="margin-top:8px;font-size:13.5px;font-weight:700;color:#fef08a"></div>`;
+          $('btnSpAdd').onclick = () => {
+            const v = $('spIn').value.trim(), mp = ($('spMapIn').value || '').trim();
+            if (!v) return;
+            opts.push({ t: v, map: mp });
+            safeSet('pro_spin_opts', JSON.stringify(opts.slice(-20)));
+            $('spIn').value = ''; $('spMapIn').value = '';
+            $('spOut').textContent = `Đã thêm: ${v}${mp ? ' (có Maps)' : ''}`;
+          };
+          $('btnSpGo').onclick = () => {
+            const pick = opts[Math.floor(Math.random() * opts.length)];
+            const mapHref = (pick.map && /^https?:\/\//i.test(pick.map)) ? pick.map : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(pick.t)}`;
+            $('spOut').innerHTML = `👉 Hôm nay chọn: ${esc(pick.t)}! <a href="${esc(mapHref)}" target="_blank" rel="noopener noreferrer" class="btn-sm" style="display:inline-block;margin-left:6px;text-decoration:none">📍 Mở Maps</a>`;
+          };
         },
         tod: () => {
           const truths = ['Điều gì làm bạn rung động đầu tiên ở đối phương?', 'Lần gần nhất bạn thấy nhớ đối phương là khi nào?', 'Có thói quen nhỏ nào của người ấy mà bạn thích nhất?'];
@@ -6483,34 +7432,501 @@
           state.ptrX = e.clientX - r.left; state.ptrY = e.clientY - r.top;
         };
         canvas.onpointerleave = () => { state.ptrX = -1; state.ptrY = -1; };
-        // 10. Tap Couple Interaction (Cute quote + heart burst)
+        // 10. Direct Canvas Touch Interactions (Sky -> Fireworks/Lantern, Pets -> Jump+Heart+Approach, Bench -> Sit, Couple -> Quote+Blush)
+        const spawnWardrobeSparkles = () => {
+          const w0 = canvas.clientWidth || 640, gY = (canvas.clientHeight || 360) * 0.85;
+          state._wardrobeSparkles = state._wardrobeSparkles || [];
+          const cols = ['#fde047', '#fb7185', '#38bdf8', '#f9a8d4'];
+          for (let i = 0; i < 14; i++) {
+            const a = (Math.PI * 2 * i) / 14;
+            state._wardrobeSparkles.push({
+              x: w0 * 0.5 + (Math.random() - 0.5) * 44,
+              y: gY - 56 + (Math.random() - 0.5) * 48,
+              vx: Math.cos(a) * (24 + Math.random() * 26),
+              vy: Math.sin(a) * (22 + Math.random() * 24) - 10,
+              r: 2 + Math.random() * 1.8,
+              col: cols[i % cols.length],
+              life: 0, maxLife: 0.65
+            });
+          }
+        };
+        [selOutfit, $('selHairM'), $('colHairM'), $('selHairF'), $('colHairF'), $('selAccM'), $('selAccF')].forEach((el) => {
+          if (el) el.addEventListener('change', spawnWardrobeSparkles);
+        });
+        if (selMap) selMap.addEventListener('change', () => { if (typeof syncMyMapPresence === 'function') syncMyMapPresence(); });
+
         canvas.onclick = (e) => {
           const r = canvas.getBoundingClientRect();
-          const cx = e.clientX - r.left;
-          if (Math.abs(cx - r.width * 0.5) < 95) {
+          const cx = e.clientX - r.left, cy = e.clientY - r.top;
+          const gY = r.height * 0.85;
+          // 1) Tap Sky -> Shoot firework burst or release sky lantern at exact touch point
+          if (cy < gY - 135) {
+            const isNight = state.mapMode === 'fireworks' || state.isNightLive || state.mapMode === 'hoian' || state.mapMode === 'cafe' || state.mapMode === 'tet';
+            if (isNight || state.mapMode === 'fireworks') {
+              spawnFireworkBurst(cx, cy);
+              playUiSfx('firework');
+            } else {
+              state.lanterns.push({ x: cx, y: cy, vy: 24 + Math.random() * 14, ph: Math.random() * 6.28 });
+              playUiSfx('click');
+            }
+            return;
+          }
+          // 2) Tap Couple in center -> Cute quote + heart burst + blush
+          if (Math.abs(cx - r.width * 0.5) < 62) {
             const qs = ['Yêu bạn nhiều lắm! 💕', 'Đi dạo cùng nhau thích ghê ✨', 'Nắm tay chặt nha! 🤝', 'Ở cạnh bạn là vui nhất 🥰'];
             state.msgF = qs[Math.floor(Math.random() * qs.length)];
             state.msgTimerF = 4.5;
-            state.poseFade = 0.5;
+            state._blushBoost = 3.0;
             if (typeof triggerMissYouBurst === 'function') triggerMissYouBurst();
+            return;
+          }
+          // 3) Tap Pets near ground -> Jump, heart & run closer to couple
+          if (state.petMode !== 'none' && cy >= gY - 52 && Math.abs(cx - r.width * 0.5) >= 62 && Math.abs(cx - r.width * 0.5) <= 195) {
+            state._petJumpTimer = 1.1;
+            state._petApproach = 1.6;
+            playUiSfx('click');
+            return;
+          }
+          // 4) Tap Park Bench zone -> Toggle sit/stand on bench
+          if ((state.mapMode === 'park' || state.mapMode === 'sakura') && cy >= gY - 58) {
+            state.stance = state.stance === 'sit' ? 'stand' : 'sit';
+            if (selStance) selStance.value = state.stance;
+            playUiSfx('click');
           }
         };
+
+        // Short 6s Video Clip Recorder from Canvas (canvas.captureStream(30) + MediaRecorder)
+        const btnRecordClip = $('btnRecordClip');
+        let _activeRecorder = null;
+        if (btnRecordClip) {
+          btnRecordClip.onclick = () => {
+            if (_activeRecorder && _activeRecorder.state === 'recording') {
+              _activeRecorder.stop();
+              return;
+            }
+            if (!canvas.captureStream || typeof MediaRecorder === 'undefined') {
+              if (uniqueStatus) uniqueStatus.textContent = '⚠️ Trình duyệt này chưa hỗ trợ quay video trực tiếp từ Canvas.';
+              return;
+            }
+            try {
+              const stream = canvas.captureStream(30);
+              const mime = ['video/mp4', 'video/webm;codecs=vp9', 'video/webm'].find(m => MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(m)) || '';
+              const rec = mime ? new MediaRecorder(stream, { mimeType: mime }) : new MediaRecorder(stream);
+              _activeRecorder = rec;
+              const chunks = [];
+              state._isRecordingClip = true;
+              let secLeft = 6;
+              btnRecordClip.textContent = `⏹ Đang quay (${secLeft}s)`;
+              const tick = setInterval(() => {
+                secLeft--;
+                if (secLeft > 0 && _activeRecorder === rec && rec.state === 'recording') {
+                  btnRecordClip.textContent = `⏹ Đang quay (${secLeft}s)`;
+                }
+              }, 1000);
+              rec.ondataavailable = (ev) => { if (ev.data && ev.data.size > 0) chunks.push(ev.data); };
+              rec.onstop = () => {
+                clearInterval(tick);
+                state._isRecordingClip = false;
+                _activeRecorder = null;
+                btnRecordClip.textContent = '🎥 Quay clip 6s';
+                if (!chunks.length) return;
+                const ext = (rec.mimeType || '').includes('mp4') ? 'mp4' : 'webm';
+                const blob = new Blob(chunks, { type: rec.mimeType || 'video/webm' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.download = `chungdoi-clip.${ext}`;
+                a.href = url;
+                a.click();
+                setTimeout(() => { try { URL.revokeObjectURL(url); } catch (e) {} }, 2500);
+                if (uniqueStatus) uniqueStatus.textContent = `🎬 Đã xuất video ngắn (chungdoi-clip.${ext}) sẵn sàng đăng Story/TikTok!`;
+              };
+              rec.start();
+              setTimeout(() => { if (rec.state === 'recording') rec.stop(); }, 6000);
+            } catch (err) {
+              state._isRecordingClip = false;
+              btnRecordClip.textContent = '🎥 Quay clip 6s';
+              if (uniqueStatus) uniqueStatus.textContent = '❌ Không thể khởi tạo quay clip trên thiết bị này.';
+            }
+          };
+        }
       }
       if (proHub) {
         const proSearch = $('proSearch');
-        if (proSearch) proSearch.oninput = () => {
+        if (proSearch) proSearch.oninput = debounce(() => {
           const q = proSearch.value.trim().toLowerCase();
           proHub.querySelectorAll('[data-pro]').forEach(b => {
             b.style.display = (!q || b.textContent.toLowerCase().includes(q)) ? '' : 'none';
           });
-        };
+        }, 200);
         proHub.querySelectorAll('[data-pro]').forEach(b => b.onclick = () => {
           const fn = proActions[b.dataset.pro];
-          if (fn) fn();
+          if (fn) { playUiSfx('click'); fn(); }
         });
       }
 
-      requestAnimationFrame(render);
+      // Screensaver / Chill Mode (hide all HUD + minimal digital clock)
+      const btnChillMode = $('btnChillMode'), chillOverlay = $('chillOverlay'), chillClock = $('chillClock');
+      const topHudEl = document.querySelector('.top-hud');
+      let _chillClockTimer = null;
+      const updateChillClock = () => {
+        if (!chillClock) return;
+        const d = new Date();
+        chillClock.textContent = `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+      };
+      const setChillMode = (on) => {
+        if (!chillOverlay) return;
+        chillOverlay.classList.toggle('hidden', !on);
+        if (topHudEl) topHudEl.classList.toggle('hidden', on);
+        if (on) {
+          if (controlPanel) controlPanel.classList.add('hidden');
+          updateChillClock();
+          if (_chillClockTimer) clearInterval(_chillClockTimer);
+          _chillClockTimer = setInterval(updateChillClock, 10000);
+        } else if (_chillClockTimer) {
+          clearInterval(_chillClockTimer); _chillClockTimer = null;
+        }
+      };
+      if (btnChillMode) btnChillMode.onclick = () => { playUiSfx('click'); setChillMode(true); };
+      if (chillOverlay) chillOverlay.onclick = () => { playUiSfx('click'); setChillMode(false); };
+
+      // Desktop Drag & Drop image directly onto Canvas -> set as custom background
+      const stageWrapEl = document.querySelector('.stage-wrap');
+      if (stageWrapEl) {
+        stageWrapEl.addEventListener('dragover', (e) => {
+          e.preventDefault();
+          stageWrapEl.classList.add('drag-hover');
+        });
+        stageWrapEl.addEventListener('dragleave', () => stageWrapEl.classList.remove('drag-hover'));
+        stageWrapEl.addEventListener('drop', (e) => {
+          e.preventDefault();
+          stageWrapEl.classList.remove('drag-hover');
+          const file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+          if (!file || !file.type || !file.type.startsWith('image/')) return;
+          const objUrl = URL.createObjectURL(file);
+          const im = new Image();
+          im.onload = () => {
+            try { URL.revokeObjectURL(objUrl); } catch (er) {}
+            state.customBgImg = im;
+            state.msgF = 'Đã đặt ảnh nền mới! 🖼️'; state.msgTimerF = 3.5;
+            if (uniqueStatus) uniqueStatus.textContent = '🖼️ Đã đặt ảnh kéo-thả làm nền cảnh!';
+          };
+          im.onerror = () => { try { URL.revokeObjectURL(objUrl); } catch (er) {} };
+          im.src = objUrl;
+        });
+      }
+
+      // === PHASE 2 UPGRADES: IndexedDB Locket Timeline, Streak, Daily Mood, Auto-Save/Undo, FAB, Offline Queue & View-Only ===
+      const openLocketDB = () => new Promise((resolve) => {
+        try {
+          if (typeof indexedDB === 'undefined') return resolve(null);
+          const req = indexedDB.open('chungdoi_db', 1);
+          req.onupgradeneeded = () => {
+            const db = req.result;
+            if (!db.objectStoreNames.contains('locket_timeline')) db.createObjectStore('locket_timeline', { keyPath: 'ts' });
+          };
+          req.onsuccess = () => resolve(req.result);
+          req.onerror = () => resolve(null);
+        } catch (e) { resolve(null); }
+      });
+      window._saveLocketToDB = async (item) => {
+        if (!item || !item.img) return;
+        const db = await openLocketDB();
+        if (!db) return;
+        try {
+          const tx = db.transaction('locket_timeline', 'readwrite');
+          tx.objectStore('locket_timeline').put({ ts: item.ts || Date.now(), img: item.img, cap: item.cap || '', from: item.from || 'Locket Đôi' });
+        } catch (e) {}
+      };
+      const loadLocketTimeline = async () => {
+        const db = await openLocketDB();
+        if (!db) return [];
+        return new Promise((resolve) => {
+          try {
+            const tx = db.transaction('locket_timeline', 'readonly');
+            const req = tx.objectStore('locket_timeline').getAll();
+            req.onsuccess = () => resolve((req.result || []).sort((a, b) => b.ts - a.ts).slice(0, 24));
+            req.onerror = () => resolve([]);
+          } catch (e) { resolve([]); }
+        });
+      };
+      const btnLocketTimeline = $('btnLocketTimeline'), locketTimelineBox = $('locketTimelineBox');
+      if (btnLocketTimeline && locketTimelineBox) {
+        btnLocketTimeline.onclick = async () => {
+          const hidden = locketTimelineBox.classList.toggle('hidden');
+          if (hidden) return;
+          const items = await loadLocketTimeline();
+          locketTimelineBox.innerHTML = '';
+          if (!items.length) {
+            locketTimelineBox.textContent = 'Chưa có ảnh trong dòng thời gian (gửi Locket để lưu tự động).';
+            return;
+          }
+          items.forEach((it) => {
+            const card = document.createElement('div');
+            card.style.cssText = 'flex:0 0 68px;cursor:pointer;text-align:center;font-size:10px;color:#cbd5e1';
+            const im = document.createElement('img');
+            im.src = it.img; im.alt = it.cap || 'Locket';
+            im.style.cssText = 'width:64px;height:64px;object-fit:cover;border-radius:10px;border:1px solid rgba(253,230,138,0.4);display:block';
+            const dtEl = document.createElement('div');
+            dtEl.textContent = new Date(it.ts).toLocaleDateString('vi-VN', { day: '2-digit', month: '2-digit' });
+            card.appendChild(im); card.appendChild(dtEl);
+            card.onclick = () => renderLocketObj(it, `🕒 ${new Date(it.ts).toLocaleString('vi-VN')}`);
+            locketTimelineBox.appendChild(card);
+          });
+        };
+      }
+      // Migrate existing last_locket into IndexedDB once
+      if (savedL && savedL.img) window._saveLocketToDB(savedL);
+
+      // Streak (chuỗi ngày giữ lửa)
+      const streakBadge = $('streakBadge');
+      window._bumpStreak = () => {
+        const today = new Date().toISOString().slice(0, 10);
+        const cur = safeJsonParse(safeGet('pro_streak'), { count: 0, lastDate: '' }) || { count: 0, lastDate: '' };
+        if (cur.lastDate !== today) {
+          const yest = new Date(Date.now() - 86400000).toISOString().slice(0, 10);
+          cur.count = (cur.lastDate === yest) ? (cur.count || 0) + 1 : 1;
+          cur.lastDate = today;
+          safeSet('pro_streak', JSON.stringify(cur));
+        }
+        if (streakBadge) streakBadge.textContent = `🔥 ${cur.count || 1} ngày`;
+      };
+      window._bumpStreak();
+
+      // Daily Quick Mood Card (1-tap mood icon next to name)
+      const dailyMoodCard = $('dailyMoodCard'), btnCloseDailyMood = $('btnCloseDailyMood');
+      const todayKey = new Date().toISOString().slice(0, 10);
+      const savedMood = safeJsonParse(safeGet('pro_daily_mood'), null);
+      if (savedMood && savedMood.date === todayKey && savedMood.icon) {
+        state.moodIcon = savedMood.icon;
+      } else if (dailyMoodCard) {
+        dailyMoodCard.classList.remove('hidden');
+      }
+      if (dailyMoodCard) {
+        dailyMoodCard.querySelectorAll('[data-dmood]').forEach((b) => {
+          b.onclick = () => {
+            state.moodIcon = b.dataset.dmood;
+            safeSet('pro_daily_mood', JSON.stringify({ date: todayKey, icon: state.moodIcon }));
+            dailyMoodCard.classList.add('hidden');
+            playUiSfx('click');
+          };
+        });
+      }
+      if (btnCloseDailyMood && dailyMoodCard) btnCloseDailyMood.onclick = () => dailyMoodCard.classList.add('hidden');
+
+      // Auto-save look & Undo stack
+      const btnUndoAction = $('btnUndoAction');
+      let _lastUndo = null;
+      window._pushUndo = (label, restoreFn) => {
+        _lastUndo = { label, restoreFn };
+        if (btnUndoAction) { btnUndoAction.textContent = `↩️ Hoàn tác (${label})`; btnUndoAction.classList.remove('hidden'); }
+      };
+      if (btnUndoAction) {
+        btnUndoAction.onclick = () => {
+          if (!_lastUndo) return;
+          const fn = _lastUndo.restoreFn;
+          _lastUndo = null;
+          btnUndoAction.classList.add('hidden');
+          try { fn(); } catch (e) {}
+        };
+      }
+      const saveAutoLook = debounce(() => {
+        safeSet('pro_autosave_look', JSON.stringify({
+          mapMode: state.mapMode, outfit: state.outfit,
+          hairM: state.hairM, hairColM: state.hairColM,
+          hairF: state.hairF, hairColF: state.hairColF,
+          accM: state.accM, accF: state.accF
+        }));
+      }, 250);
+      const savedAutoLook = safeJsonParse(safeGet('pro_autosave_look'), null);
+      if (savedAutoLook && typeof savedAutoLook === 'object') {
+        if (savedAutoLook.mapMode && selMap) { state.mapMode = savedAutoLook.mapMode; selMap.value = savedAutoLook.mapMode; }
+        if (typeof window._applyLookToUI === 'function') window._applyLookToUI(savedAutoLook);
+        if (savedAutoLook.accM) state.accM = savedAutoLook.accM;
+        if (savedAutoLook.accF) state.accF = savedAutoLook.accF;
+      }
+      [selMap, selOutfit, $('selHairM'), $('colHairM'), $('selHairF'), $('colHairF'), $('selAccM'), $('selAccF')].forEach((el) => {
+        if (el) el.addEventListener('change', () => { saveAutoLook(); updateSeasonalStickers(); });
+      });
+
+      // Seasonal Sticker Suggestions
+      const seasonalStickersEl = $('seasonalStickers');
+      const updateSeasonalStickers = () => {
+        if (!seasonalStickersEl) return;
+        let list = ['💕', '✨', '🌸', '☕'];
+        if (state.mapMode === 'tet' || state.mapMode === 'fireworks') list = ['🧧', '🏮', '🎆', '🌸'];
+        else if (state.mapMode === 'beach' || state.seasonMode === 'summer') list = ['🏖️', '🍉', '🌊', '☀️'];
+        else if (state.outfit === 'xmas' || state.seasonMode === 'winter') list = ['🎄', '⛄', '❄️', '🎁'];
+        else if (state.seasonMode === 'autumn') list = ['🍂', '☕', '🧣', '🧡'];
+        seasonalStickersEl.innerHTML = `<span>Gợi ý mùa:</span>` + list.map(e => `<button type="button" class="btn-sm" data-sstk="${e}" style="padding:3px 7px">${e}</button>`).join('');
+        seasonalStickersEl.querySelectorAll('[data-sstk]').forEach((b) => {
+          b.onclick = () => {
+            const w = canvas.clientWidth || 640, h = canvas.clientHeight || 360;
+            for (let i = 0; i < 6; i++) state.stickers.push({ e: b.dataset.sstk, x: w * 0.2 + Math.random() * w * 0.6, y: h * 0.78, vy: 50 + Math.random() * 40, life: 0 });
+            playUiSfx('click');
+          };
+        });
+      };
+      updateSeasonalStickers();
+
+      // Unified Countdown Summary
+      const unifiedCountdownsEl = $('unifiedCountdowns');
+      const renderUnifiedCountdowns = () => {
+        if (!unifiedCountdownsEl) return;
+        const parts = [];
+        const dStr = safeGet('love_start_date');
+        if (dStr) {
+          const days = Math.max(0, Math.floor((Date.now() - new Date(dStr + 'T00:00:00').getTime()) / 86400000));
+          parts.push(`💕 ${days} ngày yêu`);
+        }
+        const ev = safeJsonParse(safeGet('pro_ev'), null);
+        if (ev && ev.d) {
+          const diff = Math.ceil((new Date(ev.d + 'T00:00:00') - new Date()) / 86400000);
+          parts.push(`📅 ${esc(ev.n || 'Sự kiện')}: ${diff >= 0 ? `còn ${diff} ngày` : `qua ${Math.abs(diff)} ngày`}`);
+        }
+        const nyDays = Math.max(0, Math.ceil((new Date(new Date().getFullYear() + 1, 0, 1) - Date.now()) / 86400000));
+        parts.push(`🎆 Giao thừa: còn ${nyDays} ngày`);
+        unifiedCountdownsEl.innerHTML = parts.join(' • ');
+      };
+      renderUnifiedCountdowns();
+
+      // Dynamic Island quick buttons + Bottom Sheet 2-level expand/collapse + Top HUD quick lock
+      const fabUmbrella = $('fabUmbrella'), fabHeart = $('fabHeart'), btnExpandSheet = $('btnExpandSheet');
+      if (fabUmbrella) fabUmbrella.onclick = () => { if (btnUmbrella && btnUmbrella.onclick) btnUmbrella.onclick(); };
+      if (fabHeart) fabHeart.onclick = () => { if ($('btnHeartbeat') && $('btnHeartbeat').onclick) $('btnHeartbeat').onclick(); else triggerMissYouBurst(); };
+      const syncMenuToggleLabel = () => {
+        const isOpen = Boolean(controlPanel && !controlPanel.classList.contains('hidden'));
+        const btnMenu = $('btnToggleMenu');
+        if (btnMenu) {
+          const lbl = btnMenu.querySelector('.menu-lbl');
+          if (lbl) lbl.textContent = isOpen ? 'Đóng' : 'Menu';
+        }
+      };
+      const toggleSheetExpanded = () => {
+        if (!controlPanel) return;
+        const exp = !controlPanel.classList.contains('expanded');
+        controlPanel.classList.toggle('expanded', exp);
+        controlPanel.classList.toggle('sheet-expanded', exp);
+        if (btnExpandSheet) btnExpandSheet.textContent = exp ? '↕ Thu gọn' : '↕ Mở rộng';
+      };
+      if (btnToggleHud) {
+        const origToggle = btnToggleHud.onclick;
+        btnToggleHud.onclick = () => { if (origToggle) origToggle(); syncMenuToggleLabel(); renderUnifiedCountdowns(); };
+      }
+      const sheetHandle = $('sheetHandle');
+      if (sheetHandle) sheetHandle.onclick = toggleSheetExpanded;
+      if (btnExpandSheet) btnExpandSheet.onclick = toggleSheetExpanded;
+      if ($('btnHudLock')) $('btnHudLock').onclick = () => { if ($('btnLockNow') && $('btnLockNow').onclick) $('btnLockNow').onclick(); };
+
+      // Offline Badge + Offline Chat Queue flush
+      const offlineBadge = $('offlineBadge');
+      const syncOnlineUI = () => {
+        const isOff = typeof navigator !== 'undefined' && navigator.onLine === false;
+        if (offlineBadge) offlineBadge.classList.toggle('hidden', !isOff);
+        if (!isOff && state.roomConnected) {
+          const q = safeJsonParse(safeGet('pro_offline_chat_q'), []);
+          if (Array.isArray(q) && q.length) {
+            q.forEach((m) => pushChatToFirebase(m.who, m.text));
+            safeSet('pro_offline_chat_q', '');
+          }
+        }
+      };
+      window.addEventListener('online', syncOnlineUI);
+      window.addEventListener('offline', syncOnlineUI);
+      syncOnlineUI();
+
+      // View-Only Share Link (?view=1)
+      const btnShareViewOnly = $('btnShareViewOnly');
+      if (btnShareViewOnly) {
+        btnShareViewOnly.onclick = async () => {
+          const u = new URL(location.href);
+          u.searchParams.set('view', '1');
+          u.searchParams.set('map', state.mapMode || 'winter_street');
+          u.searchParams.set('outfit', state.outfit || 'winter');
+          try { await navigator.clipboard.writeText(u.toString()); } catch (e) {}
+          if (uniqueStatus) uniqueStatus.textContent = `👁️ Đã sao chép link chỉ xem: ${u.toString()}`;
+        };
+      }
+      try {
+        const sp = new URLSearchParams(location.search || '');
+        if (sp.get('view') === '1') {
+          if (sp.get('map') && selMap) { state.mapMode = sp.get('map'); selMap.value = state.mapMode; }
+          if (sp.get('outfit') && selOutfit) { state.outfit = sp.get('outfit'); selOutfit.value = state.outfit; }
+          ['btnToggleHud', 'btnToggleMenu', 'btnAuth', 'btnHudAccount', 'btnHudLock', 'dailyMoodCard'].forEach((id) => {
+            const el = $(id); if (el) el.classList.add('hidden');
+          });
+          if (controlPanel) controlPanel.classList.add('hidden');
+          if ($('viewOnlyBadge')) $('viewOnlyBadge').classList.remove('hidden');
+        }
+      } catch (e) {}
+
+      // Dynamic Island interactions, Esc/canvas collapse & HUD name/avatar sync
+      const topHudIsland = $('topHud'), btnIslandToggle = $('btnIslandToggle');
+      const setIslandExpanded = (expand) => {
+        if (!topHudIsland) return;
+        topHudIsland.classList.toggle('expanded', Boolean(expand));
+        topHudIsland.classList.toggle('collapsed', !expand);
+      };
+      if (btnIslandToggle) {
+        btnIslandToggle.onclick = (e) => {
+          e.stopPropagation();
+          setIslandExpanded(!topHudIsland.classList.contains('expanded'));
+        };
+      }
+      if ($('btnHudAccount')) $('btnHudAccount').onclick = () => { if (btnAuth && btnAuth.onclick) btnAuth.onclick(); };
+      if ($('btnHudMusic')) $('btnHudMusic').onclick = () => { if (btnPlayMusic && btnPlayMusic.onclick) btnPlayMusic.onclick(); };
+      if ($('fabSnap')) $('fabSnap').onclick = () => {
+        const a = document.createElement('a'); a.download = 'chungdoi-snapshot.png'; a.href = canvas.toDataURL('image/png'); a.click();
+        if (typeof playUiSfx === 'function') playUiSfx('click');
+      };
+      if ($('btnToggleMenu')) {
+        $('btnToggleMenu').onclick = () => {
+          if (btnToggleHud && btnToggleHud.onclick) btnToggleHud.onclick();
+          syncMenuToggleLabel();
+        };
+      }
+      if (canvas) {
+        canvas.addEventListener('pointerdown', () => {
+          if (topHudIsland && topHudIsland.classList.contains('expanded')) setIslandExpanded(false);
+        });
+      }
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && topHudIsland && topHudIsland.classList.contains('expanded')) {
+          setIslandExpanded(false);
+        }
+      });
+      const syncIslandNames = () => {
+        const titleEl = $('hudCoupleTitle');
+        if (titleEl) titleEl.textContent = `${state.maleName || 'Bạn nam'} & ${state.femaleName || 'Bạn nữ'}`;
+        const profEl = $('hudProfileName');
+        const u = safeJsonParse(safeGet('demo_auth'), null);
+        if (profEl) {
+          const nm = (u && u.name && u.name.trim()) ? u.name.trim() : (state.maleName || 'dũng');
+          profEl.textContent = nm;
+        }
+        const avRing = document.querySelector('#btnHudAccount .hud-avatar-ring');
+        if (avRing && u && u.avatar && /^(data:image\/|https?:\/\/)/i.test(u.avatar)) {
+          let avImg = avRing.querySelector('img');
+          if (!avImg) {
+            avImg = document.createElement('img');
+            avImg.alt = '';
+            avImg.style.cssText = 'width:100%;height:100%;object-fit:cover;display:block';
+            avRing.innerHTML = '';
+            avRing.appendChild(avImg);
+          }
+          avImg.src = u.avatar;
+        }
+      };
+      syncIslandNames();
+      syncUmbrellaBtn();
+      syncMusicBtn();
+      if (maleNameInput) maleNameInput.addEventListener('input', debounce(syncIslandNames, 200));
+      if (femaleNameInput) femaleNameInput.addEventListener('input', debounce(syncIslandNames, 200));
+      ['btnSaveProf', 'btnAuthLogin', 'btnClearAvatar'].forEach((id) => {
+        if ($(id)) $(id).addEventListener('click', () => setTimeout(syncIslandNames, 60));
+      });
+      if ($('inAuthAvatar')) $('inAuthAvatar').addEventListener('change', () => setTimeout(syncIslandNames, 180));
+
+      rafId = requestAnimationFrame(render);
       // 11 Upgrades: PWA SW, saved names/heights, chat log, quick signals, stickers, Wrapped, rename, keyboard shortcuts
       try { if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('/sw.js').catch(() => {}); } catch (e) {}
       try {
@@ -6521,6 +7937,7 @@
           if (np.mC) { state.maleCm = np.mC; if (maleRange) maleRange.value = np.mC; }
           if (np.fC) { state.femaleCm = np.fC; if (femaleRange) femaleRange.value = np.fC; }
           syncHeightUI();
+          syncIslandNames();
         }
         const savedTitle = safeGet('pro_app_title');
         const bt = document.querySelector('.brand-title');
