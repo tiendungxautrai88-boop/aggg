@@ -3,9 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0c0818" />
+  <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="theme-color" content="#0c0818" />
+  <meta name="apple-mobile-web-app-title" content="Chung Đôi 2D" />
+  <meta name="application-name" content="Chung Đôi 2D" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23161026'/%3E%3Cpath d='M12 30C12 17 52 17 52 30Z' fill='%23fb7185'/%3E%3Cline x1='32' y1='30' x2='32' y2='50' stroke='%23fde68a' stroke-width='3' stroke-linecap='round'/%3E%3Ccircle cx='25' cy='41' r='5' fill='%23fda4af'/%3E%3Ccircle cx='39' cy='40' r='5.2' fill='%2338bdf8'/%3E%3C/svg%3E" />
   <title>Chiều Đông & Giao Thừa 2D - Hoạt Ảnh Cặp Đôi</title>
   <style>
     :root {
@@ -690,8 +696,35 @@
       background: rgba(255,255,255,0.12); color: #fde68a; white-space: nowrap;
     }
     .plat-badge.hidden { display: none; }
-    .fab-dock { display: none; }
-    .fab-dock.hidden { display: none; }
+    .status-corner {
+      position: absolute;
+      top: max(54px, calc(env(safe-area-inset-top, 10px) + 46px));
+      left: max(10px, env(safe-area-inset-left, 10px));
+      z-index: 18;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 5px;
+      max-width: min(320px, calc(100vw - 24px));
+      pointer-events: none;
+    }
+    .status-corner .diff-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      color: #fde68a;
+      background: rgba(14, 11, 26, 0.54);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
+    }
     .fab-btn {
       width: 42px; height: 42px; border-radius: 50%;
       border: 1px solid rgba(255,255,255,0.22);
@@ -736,7 +769,17 @@
       .ctrl-panel:not(.hidden), .ctrl-pane:not(.hidden), .auth-heart, .auth-orb {
         animation: none;
       }
-      .ctrl-tab, .ctrl-sel, .q-btn, .btn-sm { transition: none; }
+      .ctrl-tab, .ctrl-sel, .q-btn, .btn-sm, .hud-wing, .icon-btn, .hud-profile-pill { transition: none; }
+      .top-hud {
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        background: rgba(14, 11, 26, 0.86);
+      }
+      .menu-sheet, .ctrl-panel.menu-sheet {
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        background: rgba(12, 10, 22, 0.94);
+      }
     }
     body.low-fx .top-hud,
     body.low-fx .ctrl-panel,
@@ -814,11 +857,13 @@
           </button>
         </div>
       </header>
+      <div class="status-corner" aria-live="polite">
+        <span id="offlineBadge" class="status-pill offline hidden">📡 Đang offline — lưu trên máy</span>
+        <span id="viewOnlyBadge" class="status-pill hidden">👁️ Chỉ xem</span>
+      </div>
       <div class="hidden" aria-hidden="true">
-        <div id="diffBadge"></div>
         <span id="streakBadge"></span>
-        <span id="offlineBadge"></span>
-        <span id="viewOnlyBadge"></span>
+        <span id="diffBadge"></span>
         <input id="audioUrl" type="text" />
         <button id="btnPlayMusic" type="button"></button>
         <audio id="bgAudio" loop></audio>
@@ -1018,6 +1063,10 @@
             <option value="snow">❄️ Tuyết</option>
             <option value="snow_rain">🌨️ Mưa tuyết</option>
           </select>
+    </div>
+        <div>
+          <span class="sel-lbl">Thời tiết thật (GPS)</span>
+          <button id="btnLiveGpsWeather" type="button" class="q-btn" style="width:100%" aria-pressed="false" title="Đồng bộ mưa/nắng & ngày/đêm theo vị trí thật (Open-Meteo)">📍 GPS: Tắt</button>
     </div>
         <div>
           <span class="sel-lbl">Trang phục</span>
@@ -1932,11 +1981,14 @@
           if (state.roomConnected) {
             const ts = Date.now();
             state.lastWishTs = ts;
-            fetch(`${state.fbBaseUrl}/rooms/${encodeURIComponent(state.roomId)}.json`, {
+            fetch(fbUrl(`/rooms/${encodeURIComponent(state.roomKey || state.roomId)}.json`), {
               method: 'PATCH',
               headers: { 'Content-Type': 'application/json' },
               body: JSON.stringify({ wishText: tx, wishTs: ts })
-            }).catch(() => {});
+            }).catch((err) => {
+              console.warn('[Firebase wish]', err);
+              if (ws) ws.textContent = '⚠️ Chưa gửi được điều ước, thử lại nhé!';
+            });
           }
         };
         if (sw) sw.onclick = fire;
@@ -1976,11 +2028,14 @@
         if (state.roomConnected) {
           const ts = Date.now();
           state.lastMissTs = ts;
-          fetch(`${state.fbBaseUrl}/rooms/${encodeURIComponent(state.roomId)}.json`, {
+          fetch(fbUrl(`/rooms/${encodeURIComponent(state.roomKey || state.roomId)}.json`), {
             method: 'PATCH',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ missTs: ts })
-          }).catch(() => {});
+          }).catch((err) => {
+            console.warn('[Firebase missYou]', err);
+            if (roomStatus) roomStatus.textContent = '⚠️ Chưa gửi được, thử lại nhé';
+          });
         }
       };
 
@@ -3396,10 +3451,14 @@
       const pushRoomPatch = async (patch) => {
         if (!state.roomConnected || !state.roomKey) return;
         try {
-          await fetch(fbUrl(`/rooms/${encodeURIComponent(state.roomKey)}.json`), {
+          const r = await fetch(fbUrl(`/rooms/${encodeURIComponent(state.roomKey)}.json`), {
             method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(patch)
           });
-        } catch (e) {}
+          if (!r.ok && roomStatus) roomStatus.textContent = '⚠️ Lỗi đồng bộ phòng, thử lại nhé';
+        } catch (e) {
+          console.warn('[Firebase pushRoomPatch]', e);
+          if (roomStatus) roomStatus.textContent = '⚠️ Mất kết nối phòng, thử lại nhé';
+        }
       };
 
       const pushChatToFirebase = async (side, text) => {
@@ -3681,7 +3740,7 @@
               }
               if (state.roomConnected) {
                 try {
-                  await fetch(`${state.fbBaseUrl}/rooms/${encodeURIComponent(state.roomId)}/voice.json`, {
+                  await fetch(fbUrl(`/rooms/${encodeURIComponent(state.roomKey || state.roomId)}/voice.json`), {
                     method: 'PUT',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({ data: dataUrl, ts, from: state.femaleName || 'Tin nhắn thoại' })
@@ -3753,7 +3812,7 @@
           inLocketFile.value = '';
           if (state.roomConnected) {
             try {
-              const r = await fetch(`${state.fbBaseUrl}/rooms/${encodeURIComponent(state.roomId)}/locket.json`, {
+              const r = await fetch(fbUrl(`/rooms/${encodeURIComponent(state.roomKey || state.roomId)}/locket.json`), {
                 method: 'PUT', headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify(payload)
               });
@@ -3793,7 +3852,7 @@
         if (state.roomConnected) {
           const ts = Date.now();
           state.lastHbTs = ts;
-          fetch(`${state.fbBaseUrl}/rooms/${encodeURIComponent(state.roomId)}.json`, {
+          fetch(fbUrl(`/rooms/${encodeURIComponent(state.roomKey || state.roomId)}.json`), {
             method: 'PATCH', headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ hbTs: ts })
           }).catch(() => {});
@@ -4114,7 +4173,7 @@
         if (!state.roomConnected) { if (uniqueStatus) uniqueStatus.textContent = 'Hãy kết nối mã phòng ở Tab Chat trước!'; return; }
         const ts = Date.now(); state.lastSongTs = ts;
         try {
-          await fetch(`${state.fbBaseUrl}/rooms/${encodeURIComponent(state.roomId)}/song.json`, {
+          await fetch(fbUrl(`/rooms/${encodeURIComponent(state.roomKey || state.roomId)}/song.json`), {
             method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ url, ts })
           });
           if (uniqueStatus) uniqueStatus.textContent = '🎵 Đã gửi bài nhạc sang máy người ấy!';
@@ -4199,7 +4258,7 @@
         if (!state.roomConnected) { if (uniqueStatus) uniqueStatus.textContent = 'Hãy kết nối mã phòng ở Tab Chat để dùng Playlist chung!'; return; }
         if (uniqueStatus) uniqueStatus.textContent = '🎶 Đang tải Playlist phòng...';
         try {
-          const r = await fetch(`${state.fbBaseUrl}/rooms/${encodeURIComponent(state.roomId)}/playlist.json`);
+          const r = await fetch(fbUrl(`/rooms/${encodeURIComponent(state.roomKey || state.roomId)}/playlist.json`));
           const list = (r.ok ? await r.json() : null) || [];
           const arr = Array.isArray(list) ? list : Object.values(list);
           const curUrl = (audioUrl && audioUrl.value.trim()) || (tabMusicUrl && tabMusicUrl.value.trim()) || '';
@@ -4207,7 +4266,7 @@
           if ($('btnAddPl')) $('btnAddPl').onclick = async () => {
             if (!curUrl) return;
             arr.unshift(curUrl);
-            await fetch(`${state.fbBaseUrl}/rooms/${encodeURIComponent(state.roomId)}/playlist.json`, {
+            await fetch(fbUrl(`/rooms/${encodeURIComponent(state.roomKey || state.roomId)}/playlist.json`), {
               method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(arr.slice(0, 15))
             });
             $('btnRoomPlaylist').onclick();
@@ -5897,8 +5956,8 @@
         drawSpeechBubbles(w, { showFemale, showMale, femaleX, maleX, fHeadY, mHeadY }, dt);
       }
 
-      // Main Animation Loop
-      setInterval(() => { if (state.kmWalked) safeSet('pro_km', state.kmWalked.toFixed(3)); }, 10000);
+      // Main Animation Loop & Pause-Aware Background Timer
+      let _kmTimer = setInterval(() => { if (!document.hidden && state.kmWalked) safeSet('pro_km', state.kmWalked.toFixed(3)); }, 10000);
       let slowFrameCount = 0;
       let rafId = null;
       let renderActive = true;
@@ -5915,59 +5974,7 @@
           ($('proHub') && !$('proHub').classList.contains('hidden')) ||
           ($('authModal') && !$('authModal').classList.contains('hidden'));
         if (perfTier <= 1 && modalOpen && !state._isRecordingClip && (now - _lastDrawTs < 31)) {
-          // Dynamic Island interactions, Esc/canvas collapse & HUD name sync
-      const topHudIsland = $('topHud'), btnIslandToggle = $('btnIslandToggle');
-      const setIslandExpanded = (expand) => {
-        if (!topHudIsland) return;
-        topHudIsland.classList.toggle('expanded', Boolean(expand));
-        topHudIsland.classList.toggle('collapsed', !expand);
-      };
-      if (btnIslandToggle) {
-        btnIslandToggle.onclick = (e) => {
-          e.stopPropagation();
-          setIslandExpanded(!topHudIsland.classList.contains('expanded'));
-        };
-      }
-      if ($('btnHudAccount')) $('btnHudAccount').onclick = () => { if (btnAuth && btnAuth.onclick) btnAuth.onclick(); };
-      if ($('btnHudMusic')) $('btnHudMusic').onclick = () => { if (btnPlayMusic && btnPlayMusic.onclick) btnPlayMusic.onclick(); };
-      if ($('fabSnap')) $('fabSnap').onclick = () => {
-        const a = document.createElement('a'); a.download = 'chungdoi-snapshot.png'; a.href = canvas.toDataURL('image/png'); a.click();
-        if (typeof playUiSfx === 'function') playUiSfx('click');
-      };
-      if ($('btnToggleMenu')) {
-        $('btnToggleMenu').onclick = () => {
-          if (btnToggleHud && btnToggleHud.onclick) btnToggleHud.onclick();
-          const isOpen = controlPanel && !controlPanel.classList.contains('hidden');
-          const lbl = $('btnToggleMenu').querySelector('.menu-lbl');
-          if (lbl) lbl.textContent = isOpen ? 'Đóng' : 'Menu';
-        };
-      }
-      if (canvas) {
-        canvas.addEventListener('pointerdown', () => {
-          if (topHudIsland && topHudIsland.classList.contains('expanded')) setIslandExpanded(false);
-        });
-      }
-      window.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && topHudIsland && topHudIsland.classList.contains('expanded')) {
-          setIslandExpanded(false);
-        }
-      });
-      const syncIslandNames = () => {
-        const titleEl = $('hudCoupleTitle');
-        if (titleEl) titleEl.textContent = `${state.maleName || 'Bạn nam'} & ${state.femaleName || 'Bạn nữ'}`;
-        const profEl = $('hudProfileName');
-        if (profEl) {
-          const u = safeJsonParse(safeGet('demo_auth'), null);
-          const nm = (u && u.name && u.name.trim()) ? u.name.trim() : (state.maleName || 'dũng');
-          profEl.textContent = nm;
-        }
-      };
-      syncIslandNames();
-      if (maleNameInput) maleNameInput.addEventListener('input', debounce(syncIslandNames, 200));
-      if (femaleNameInput) femaleNameInput.addEventListener('input', debounce(syncIslandNames, 200));
-      if ($('btnSaveProf')) $('btnSaveProf').addEventListener('click', () => setTimeout(syncIslandNames, 50));
-
-      rafId = requestAnimationFrame(render);
+          rafId = requestAnimationFrame(render);
           return;
         }
         _lastDrawTs = now;
@@ -7006,10 +7013,18 @@
         if (document.hidden) {
           renderActive = false;
           if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
+          if (roomPollTimer) { clearInterval(roomPollTimer); roomPollTimer = null; }
+          if (_kmTimer) { clearInterval(_kmTimer); _kmTimer = null; }
         } else if (!renderActive) {
           renderActive = true;
           state.lastTime = performance.now();
-          rafId = requestAnimationFrame(render);
+          if (!rafId) rafId = requestAnimationFrame(render);
+          if (!_kmTimer) _kmTimer = setInterval(() => { if (!document.hidden && state.kmWalked) safeSet('pro_km', state.kmWalked.toFixed(3)); }, 10000);
+          if (state.roomConnected && !roomEventSource && !roomPollTimer) {
+            pollFirebaseRoom();
+            roomPollTimer = setInterval(pollFirebaseRoom, 2000);
+          }
+          if (typeof updateLoveDays === 'function') updateLoveDays(false);
         }
       });
 
@@ -7458,7 +7473,10 @@
         canvas.onclick = (e) => {
           const r = canvas.getBoundingClientRect();
           const cx = e.clientX - r.left, cy = e.clientY - r.top;
-          const gY = r.height * 0.85;
+          const sheetOpen = Boolean(controlPanel && !controlPanel.classList.contains('hidden'));
+          const sheetH = sheetOpen ? Math.min((controlPanel.getBoundingClientRect && controlPanel.getBoundingClientRect().height) || 0, r.height * 0.60) : 0;
+          const availH = Math.max(220, r.height - sheetH);
+          const gY = availH * 0.86;
           // 1) Tap Sky -> Shoot firework burst or release sky lantern at exact touch point
           if (cy < gY - 135) {
             const isNight = state.mapMode === 'fireworks' || state.isNightLive || state.mapMode === 'hoian' || state.mapMode === 'cafe' || state.mapMode === 'tet';
@@ -7874,10 +7892,194 @@
       }
       if ($('btnHudAccount')) $('btnHudAccount').onclick = () => { if (btnAuth && btnAuth.onclick) btnAuth.onclick(); };
       if ($('btnHudMusic')) $('btnHudMusic').onclick = () => { if (btnPlayMusic && btnPlayMusic.onclick) btnPlayMusic.onclick(); };
-      if ($('fabSnap')) $('fabSnap').onclick = () => {
-        const a = document.createElement('a'); a.download = 'chungdoi-snapshot.png'; a.href = canvas.toDataURL('image/png'); a.click();
+      if ($('fabSnap')) $('fabSnap').onclick = async () => {
         if (typeof playUiSfx === 'function') playUiSfx('click');
+        const srcW = Math.max(320, canvas.width || canvas.clientWidth || 960);
+        const srcH = Math.max(240, canvas.height || canvas.clientHeight || 540);
+        const scale = Math.min(1, 1440 / Math.max(srcW, srcH));
+        const photoW = Math.round(srcW * scale);
+        const photoH = Math.round(srcH * scale);
+        const pad = Math.max(18, Math.round(Math.min(photoW, photoH) * 0.036));
+        const botH = Math.max(78, Math.round(photoH * 0.145));
+        const outW = photoW + pad * 2;
+        const outH = photoH + pad + botH;
+
+        const c2 = document.createElement('canvas');
+        c2.width = outW;
+        c2.height = outH;
+        const g = c2.getContext('2d');
+        // Warm Polaroid paper frame
+        g.fillStyle = '#fcfaf5';
+        g.fillRect(0, 0, outW, outH);
+        try { g.drawImage(canvas, pad, pad, photoW, photoH); } catch (e) {}
+        g.strokeStyle = 'rgba(15, 23, 42, 0.12)';
+        g.lineWidth = Math.max(1, Math.round(pad * 0.08));
+        g.strokeRect(pad, pad, photoW, photoH);
+
+        // Couple names + love days + capture date
+        const fName = (state.femaleName && state.femaleName.trim()) || 'Bạn nữ';
+        const mName = (state.maleName && state.maleName.trim()) || 'Bạn nam';
+        const dStr = safeGet('love_start_date');
+        let loveTxt = '';
+        if (dStr) {
+          const t0 = new Date(dStr + 'T00:00:00').getTime();
+          if (!isNaN(t0)) loveTxt = `${Math.max(0, Math.floor((Date.now() - t0) / 86400000))} ngày bên nhau`;
+        } else if (loveBadge && loveBadge.textContent && loveBadge.textContent.trim()) {
+          loveTxt = loveBadge.textContent.trim();
+        }
+        const nowD = new Date();
+        const dateTxt = `${String(nowD.getDate()).padStart(2, '0')}/${String(nowD.getMonth() + 1).padStart(2, '0')}/${nowD.getFullYear()}`;
+        const subLine = loveTxt ? `${loveTxt}  •  ${dateTxt}` : dateTxt;
+
+        const titleSize = Math.max(18, Math.min(32, Math.round(botH * 0.31)));
+        const subSize = Math.max(13, Math.min(21, Math.round(botH * 0.20)));
+        const textCenterY = pad + photoH + botH * 0.5;
+        g.textAlign = 'center';
+        g.textBaseline = 'middle';
+        g.fillStyle = '#1e1b2e';
+        g.font = `700 ${titleSize}px system-ui, -apple-system, "Segoe UI", sans-serif`;
+        g.fillText(`${fName} ❤️ ${mName}`, outW * 0.5, textCenterY - botH * 0.14);
+        g.fillStyle = '#64748b';
+        g.font = `600 ${subSize}px system-ui, -apple-system, "Segoe UI", sans-serif`;
+        g.fillText(subLine, outW * 0.5, textCenterY + botH * 0.20);
+
+        const triggerDownload = (blob) => {
+          if (blob) {
+            const objUrl = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.download = 'chungdoi-polaroid.png';
+            a.href = objUrl;
+            a.click();
+            setTimeout(() => { try { URL.revokeObjectURL(objUrl); } catch (er) {} }, 2000);
+          } else {
+            const a = document.createElement('a');
+            a.download = 'chungdoi-polaroid.png';
+            a.href = c2.toDataURL('image/png');
+            a.click();
+          }
+        };
+
+        const blob = await new Promise((resolve) => c2.toBlob ? c2.toBlob(resolve, 'image/png') : resolve(null));
+        if (blob && typeof File === 'function' && navigator.share && navigator.canShare) {
+          try {
+            const file = new File([blob], 'chungdoi-polaroid.png', { type: 'image/png' });
+            if (navigator.canShare({ files: [file] })) {
+              await navigator.share({
+                files: [file],
+                title: `${fName} ❤️ ${mName}`,
+                text: `${fName} ❤️ ${mName} • ${subLine}`
+              });
+              return;
+            }
+          } catch (err) {
+            if (err && err.name === 'AbortError') return;
+          }
+        }
+        triggerDownload(blob);
       };
+
+      // Opt-in Live Weather & Day/Night Sync via Geolocation + Open-Meteo (OFF by default, no API key)
+      const btnLiveGpsWeather = $('btnLiveGpsWeather');
+      let _liveGpsOn = false;
+      let _liveGpsTimer = null;
+      let _lastCoords = null;
+      const notifyWeatherSync = (msg) => {
+        state.msgF = msg;
+        state.msgTimerF = 3.8;
+        if (uniqueStatus) uniqueStatus.textContent = msg;
+      };
+      const setLiveGpsBtnUI = (on, label) => {
+        if (!btnLiveGpsWeather) return;
+        btnLiveGpsWeather.setAttribute('aria-pressed', on ? 'true' : 'false');
+        btnLiveGpsWeather.classList.toggle('active', Boolean(on));
+        btnLiveGpsWeather.classList.toggle('btn-dot-on', Boolean(on));
+        btnLiveGpsWeather.textContent = label || (on ? '📍 GPS: Bật' : '📍 GPS: Tắt');
+      };
+      const fetchOpenMeteoAt = async (lat, lon) => {
+        if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+          notifyWeatherSync('📡 Đang offline — giữ nguyên thời tiết đang chọn');
+          return false;
+        }
+        try {
+          const url = `https://api.open-meteo.com/v1/forecast?latitude=${encodeURIComponent(lat.toFixed(4))}&longitude=${encodeURIComponent(lon.toFixed(4))}&current=temperature_2m,is_day,weather_code&timezone=auto`;
+          const res = await fetch(url);
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          const data = await res.json();
+          const cur = data && data.current;
+          if (!cur) throw new Error('Empty weather payload');
+          const code = Number(cur.weather_code ?? 0);
+          const isDay = Number(cur.is_day ?? 1) === 1;
+          const temp = Math.round(Number(cur.temperature_2m ?? 24));
+          let nextW = 'clear';
+          if ((code >= 71 && code <= 77) || (code >= 85 && code <= 86)) nextW = 'snow';
+          else if (code >= 66 && code <= 67) nextW = 'snow_rain';
+          else if ((code >= 51 && code <= 65) || (code >= 80 && code <= 82) || code >= 95) nextW = 'rain';
+          state.weather = nextW;
+          if (selWeather) selWeather.value = nextW;
+          state.isNightLive = !isDay;
+          state.useUmbrella = (nextW === 'rain' || nextW === 'snow_rain');
+          syncUmbrellaBtn();
+          setLiveGpsBtnUI(true, `📍 ${temp}°C • ${isDay ? 'Ngày' : 'Đêm'}`);
+          notifyWeatherSync(`📍 Đã đồng bộ thời tiết thật: ${temp}°C (${isDay ? 'Ban ngày' : 'Ban đêm'})`);
+          return true;
+        } catch (err) {
+          console.warn('[Live GPS Weather]', err);
+          notifyWeatherSync('⚠️ Không tải được thời tiết — giữ nguyên lựa chọn hiện tại');
+          return false;
+        }
+      };
+      const stopLiveGpsWeather = (silent) => {
+        _liveGpsOn = false;
+        if (_liveGpsTimer) { clearInterval(_liveGpsTimer); _liveGpsTimer = null; }
+        setLiveGpsBtnUI(false);
+        if (!silent) notifyWeatherSync('📍 Đã tắt đồng bộ thời tiết GPS');
+      };
+      if (btnLiveGpsWeather) {
+        btnLiveGpsWeather.onclick = () => {
+          if (typeof playUiSfx === 'function') playUiSfx('click');
+          if (_liveGpsOn) {
+            stopLiveGpsWeather(false);
+            return;
+          }
+          if (typeof navigator === 'undefined' || navigator.onLine === false) {
+            stopLiveGpsWeather(true);
+            notifyWeatherSync('📡 Đang offline — giữ nguyên thời tiết đang chọn');
+            return;
+          }
+          if (!navigator.geolocation || typeof navigator.geolocation.getCurrentPosition !== 'function') {
+            stopLiveGpsWeather(true);
+            notifyWeatherSync('📍 Thiết bị không hỗ trợ định vị — giữ nguyên thời tiết hiện tại');
+            return;
+          }
+          setLiveGpsBtnUI(false, '📍 Đang định vị...');
+          navigator.geolocation.getCurrentPosition(
+            async (pos) => {
+              _lastCoords = { lat: pos.coords.latitude, lon: pos.coords.longitude };
+              _liveGpsOn = true;
+              const ok = await fetchOpenMeteoAt(_lastCoords.lat, _lastCoords.lon);
+              if (!ok) {
+                stopLiveGpsWeather(true);
+                return;
+              }
+              if (_liveGpsTimer) clearInterval(_liveGpsTimer);
+              _liveGpsTimer = setInterval(() => {
+                if (!document.hidden && _liveGpsOn && _lastCoords) fetchOpenMeteoAt(_lastCoords.lat, _lastCoords.lon);
+              }, 900000);
+            },
+            (err) => {
+              console.warn('[Geolocation denied/error]', err && err.message);
+              stopLiveGpsWeather(true);
+              notifyWeatherSync('📍 Chưa cấp quyền vị trí — giữ nguyên thời tiết đang chọn');
+            },
+            { enableHighAccuracy: false, timeout: 8000, maximumAge: 300000 }
+          );
+        };
+      }
+      if (selWeather) {
+        selWeather.addEventListener('change', () => {
+          if (_liveGpsOn) stopLiveGpsWeather(true);
+        });
+      }
       if ($('btnToggleMenu')) {
         $('btnToggleMenu').onclick = () => {
           if (btnToggleHud && btnToggleHud.onclick) btnToggleHud.onclick();
@@ -7940,8 +8142,11 @@
           syncIslandNames();
         }
         const savedTitle = safeGet('pro_app_title');
-        const bt = document.querySelector('.brand-title');
-        if (savedTitle && bt) bt.textContent = savedTitle;
+        const bt = $('hudCoupleTitle') || document.querySelector('.brand-title');
+        if (savedTitle) {
+          if (bt) bt.textContent = savedTitle;
+          document.title = savedTitle;
+        }
         const hist0 = safeJsonParse(safeGet('pro_chat_log'), []);
         const hb0 = $('chatHistoryBox');
         if (hb0 && Array.isArray(hist0) && hist0.length) hb0.innerHTML = hist0.slice(-25).reverse().map(x => `<div>${esc(x)}</div>`).join('');
@@ -7984,9 +8189,10 @@
       };
       if ($('btnRenameApp')) $('btnRenameApp').onclick = () => {
         const nm = (inLocketCap && inLocketCap.value.trim()) || '';
-        const bt = document.querySelector('.brand-title');
+        const bt = $('hudCoupleTitle') || document.querySelector('.brand-title');
         if (!nm) { if (uniqueStatus) uniqueStatus.textContent = 'Gõ tên web mới vào ô Chú thích Locket rồi bấm "✏️ Đổi tên web"!'; return; }
         if (bt) bt.textContent = nm;
+        document.title = nm;
         safeSet('pro_app_title', nm);
         if (inLocketCap) inLocketCap.value = '';
         if (uniqueStatus) uniqueStatus.textContent = `✏️ Đã đổi tên web thành: "${nm}"`;
