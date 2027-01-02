@@ -209,9 +209,18 @@
     #moodDot {
       width: 9px; height: 9px;
       border-radius: 999px;
-      background: #4ade80;
-      box-shadow: 0 0 8px rgba(74, 222, 128, 0.72);
+      background: #94a3b8;
+      box-shadow: 0 0 6px rgba(148, 163, 184, 0.45);
       flex-shrink: 0;
+      transition: background 0.25s ease, box-shadow 0.25s ease;
+    }
+    .top-hud.partner-online {
+      border-color: rgba(134, 239, 172, 0.48);
+      box-shadow: 0 0 0 1.5px rgba(74, 222, 128, 0.36), 0 10px 30px rgba(0, 0, 0, 0.36);
+    }
+    .top-hud.partner-online #moodDot {
+      background: #4ade80;
+      box-shadow: 0 0 10px rgba(74, 222, 128, 0.9);
     }
     #hudCoupleTitle {
       font-size: 12px; font-weight: 700; color: #fff;
@@ -403,7 +412,7 @@
       box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
     }
 
-    .quick-btns { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+    .quick-btns { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 6px; width: 100%; }
     .q-btn {
       padding: 6px 6px;
       border-radius: 9px;
@@ -963,10 +972,12 @@
             </select>
           </div>
           <button id="btnSaveProf" type="button" class="btn-sm" style="padding:8px">💾 Lưu tên &amp; giới tính</button>
-          <div style="display:flex;gap:6px">
-            <input id="authPin" type="password" maxlength="4" class="chat-in" style="padding:8px 10px;font-size:13px" placeholder="PIN 4 số (vd: 1234)" />
-            <button id="btnSavePin" type="button" class="btn-sm btn-amber">Lưu PIN</button>
+          <div style="display:flex;gap:6px;flex-wrap:wrap">
+            <input id="authPin" type="password" inputmode="numeric" maxlength="4" class="chat-in" style="flex:1;min-width:120px;padding:8px 10px;font-size:13px" placeholder="PIN 4 số mới..." />
+            <button id="btnSavePin" type="button" class="btn-sm btn-amber">🔒 Lưu PIN</button>
+            <button id="btnDisablePin" type="button" class="btn-sm" title="Tắt khóa PIN 4 số">🔓 Tắt PIN</button>
           </div>
+          <button id="btnEnrollBio" type="button" class="btn-sm hidden" style="padding:8px;background:rgba(56,189,248,0.16);border-color:rgba(56,189,248,0.45);color:#bae6fd">🫆 Bật mở nhanh Vân tay / FaceID</button>
           <div style="border-top:1px solid rgba(255,255,255,0.1);padding-top:8px;display:flex;flex-direction:column;gap:6px">
             <div style="font-size:12px;color:#fde68a;font-weight:700">☁️ Đăng ký &amp; Sao lưu tin nhắn / dữ liệu</div>
             <input id="backupKey" type="text" maxlength="40" class="chat-in" style="padding:8px 10px;font-size:12.5px" placeholder="Mã sao lưu / Email..." />
@@ -1324,6 +1335,7 @@
         <button id="btnSnap" type="button" class="q-btn">📸 Chụp ảnh</button>
         <button id="btnMissYou" type="button" class="q-btn" style="background:linear-gradient(135deg,#f43f5e,#ec4899);border-color:rgba(251,113,133,0.5)">💌 Nhớ bạn</button>
         <button id="btnSkyName" type="button" class="q-btn" style="background:linear-gradient(135deg,#f59e0b,#ec4899);border-color:rgba(251,191,36,0.5)">🎆 Pháo hoa Tên</button>
+        <a href="so-dang-ky-ket-hon.html" target="_blank" rel="noopener" class="q-btn" style="grid-column:span 2;text-decoration:none;text-align:center;background:linear-gradient(135deg,#4b1d2e,#8b1e2b);border-color:rgba(214,178,110,0.55);color:#f7e6bf">💍 Sổ Đăng Ký Kết Hôn</a>
       </div>
       <details style="border:1px solid rgba(255,255,255,0.14);border-radius:12px;padding:6px 10px;background:rgba(255,255,255,0.04)">
         <summary style="cursor:pointer;font-size:12px;font-weight:700;color:#cbd5e1">🎛️ Tiện ích mở rộng</summary>
@@ -1423,6 +1435,43 @@
       <div id="locketTimelineBox" class="hidden" style="display:flex;gap:6px;overflow-x:auto;padding:4px 0"></div>
       <div id="seasonalStickers" style="display:flex;gap:5px;align-items:center;flex-wrap:wrap;font-size:11px;color:#fde68a"></div>
       <div id="unifiedCountdowns" style="font-size:11px;color:#cbd5e1;padding:4px 8px;border-radius:8px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.1)"></div>
+      <details id="memoriesBox" style="border:1px solid rgba(255,255,255,0.14);border-radius:12px;padding:6px 10px;background:rgba(255,255,255,0.04)">
+        <summary style="cursor:pointer;font-size:12px;font-weight:700;color:#fde68a">📸 Kỷ niệm (Album Polaroid / Locket)</summary>
+        <div id="memConfirmBox" class="hidden" style="margin-top:6px;padding:6px 8px;border-radius:8px;background:rgba(225,29,72,0.18);border:1px solid rgba(251,113,133,0.45);font-size:11.5px;display:flex;align-items:center;justify-content:space-between;gap:6px">
+          <span>Xóa kỷ niệm này?</span>
+          <div style="display:flex;gap:5px">
+            <button id="btnMemDelYes" type="button" class="btn-sm" style="background:#e11d48">Xóa</button>
+            <button id="btnMemDelNo" type="button" class="btn-sm">Hủy</button>
+          </div>
+        </div>
+        <div id="memoriesGrid" style="display:flex;gap:8px;overflow-x:auto;padding:8px 0 4px;max-height:210px"></div>
+      </details>
+      <details id="annualCountdownBox" style="border:1px solid rgba(255,255,255,0.14);border-radius:12px;padding:6px 10px;background:rgba(255,255,255,0.04)">
+        <summary style="cursor:pointer;font-size:12px;font-weight:700;color:#fde68a">🎂 Đếm ngược sinh nhật / kỷ niệm</summary>
+        <div style="display:grid;grid-template-columns:1fr 96px auto;gap:5px;margin-top:8px">
+          <input id="annName" type="text" class="chat-in" maxlength="32" placeholder="Tên sự kiện (vd: Sinh nhật)..." />
+          <input id="annDayMonth" type="text" class="chat-in" maxlength="5" placeholder="DD/MM" />
+          <button id="btnAnnAdd" type="button" class="btn-sm btn-amber">+</button>
+        </div>
+        <div id="annList" style="margin-top:6px;display:flex;flex-direction:column;gap:4px;font-size:11.5px"></div>
+        <button id="btnStopAnnFx" type="button" class="btn-sm hidden" style="margin-top:6px;width:100%">🔕 Tắt hiệu ứng chúc mừng</button>
+      </details>
+      <details id="quickBackupBox" style="border:1px solid rgba(255,255,255,0.14);border-radius:12px;padding:6px 10px;background:rgba(255,255,255,0.04)">
+        <summary style="cursor:pointer;font-size:12px;font-weight:700;color:#fde68a">💾 Sao lưu &amp; Khôi phục 1 chạm (.json)</summary>
+        <div id="backupReminder" class="hidden" style="margin-top:6px;font-size:11px;color:#fcd34d">⏰ Đã hơn 30 ngày chưa sao lưu dữ liệu trên máy.</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px">
+          <button id="btnQuickExportJson" type="button" class="btn-sm btn-amber" style="padding:8px">📤 Sao lưu dữ liệu (.json)</button>
+          <label class="btn-sm" style="padding:8px;text-align:center;cursor:pointer">📥 Khôi phục từ file .json<input id="inQuickImportJson" type="file" accept=".json,application/json" class="hidden" /></label>
+        </div>
+        <div id="quickRestorePreview" class="hidden" style="margin-top:6px;padding:7px 9px;border-radius:8px;background:rgba(56,189,248,0.14);border:1px solid rgba(56,189,248,0.35);font-size:11.5px">
+          <div id="quickRestoreText"></div>
+          <div style="display:flex;gap:6px;margin-top:5px">
+            <button id="btnQuickRestoreConfirm" type="button" class="btn-sm btn-amber">✅ Nhập đè</button>
+            <button id="btnQuickRestoreCancel" type="button" class="btn-sm">Hủy</button>
+          </div>
+        </div>
+        <div id="quickBackupStatus" style="margin-top:5px;font-size:11px;color:#cbd5e1"></div>
+      </details>
       <details style="border:1px solid rgba(255,255,255,0.14);border-radius:12px;padding:6px 10px;background:rgba(255,255,255,0.04)">
         <summary style="cursor:pointer;font-size:12px;font-weight:700;color:#fde68a">🌟 Tính năng Độc quyền &amp; Kỷ niệm</summary>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px">
@@ -1515,6 +1564,31 @@
         <span id="voiceLabel">🔊 Tin nhắn thoại</span>
         <audio id="voiceAudio" controls style="height:28px;flex:1;min-width:140px"></audio>
       </div>
+      <div style="display:flex;gap:5px;flex-wrap:wrap;align-items:center" id="quickReactionRow">
+        <span style="font-size:11px;color:#fde68a">Phản ứng nhanh:</span>
+        <button type="button" class="btn-sm" data-react="❤️">❤️</button>
+        <button type="button" class="btn-sm" data-react="🥰">🥰</button>
+        <button type="button" class="btn-sm" data-react="🥺">🥺</button>
+        <button type="button" class="btn-sm" data-react="✨">✨</button>
+        <button type="button" class="btn-sm" data-react="🎵">🎵</button>
+      </div>
+      <details id="dailySmallThingBox" style="border:1px solid rgba(255,255,255,0.14);border-radius:12px;padding:6px 10px;background:rgba(255,255,255,0.04)">
+        <summary style="cursor:pointer;font-size:12px;font-weight:700;color:#fde68a">💌 Điều nhỏ hôm nay &amp; Tâm trạng chung</summary>
+        <div id="dailySmallQ" style="margin-top:6px;font-size:12px;font-weight:700;color:#fef08a;line-height:1.45"></div>
+        <div style="display:flex;gap:5px;margin-top:6px">
+          <input id="inDailySmallAns" type="text" class="chat-in" maxlength="120" placeholder="Viết câu trả lời / lời nhắn ngắn..." />
+          <button id="btnSaveDailySmall" type="button" class="btn-sm btn-amber">Gửi</button>
+        </div>
+        <div id="dailySmallFeed" style="margin-top:5px;font-size:11px;color:#cbd5e1;line-height:1.4"></div>
+        <div style="display:flex;gap:4px;flex-wrap:wrap;margin-top:6px" id="sharedMoodRow">
+          <button type="button" class="btn-sm" data-smood="vui">😊 Vui</button>
+          <button type="button" class="btn-sm" data-smood="binhyen">🌿 Bình yên</button>
+          <button type="button" class="btn-sm" data-smood="nho">🥺 Nhớ bạn</button>
+          <button type="button" class="btn-sm" data-smood="buonngu">😴 Buồn ngủ</button>
+          <button type="button" class="btn-sm" data-smood="met">😮‍💨 Hơi mệt</button>
+        </div>
+        <div id="sharedMoodStatus" style="margin-top:4px;font-size:11px;color:#fde68a"></div>
+      </details>
       <div style="display:flex;gap:5px;flex-wrap:wrap">
         <button type="button" class="btn-sm" data-qsig="☕ Ăn chưa nè?">☕ Ăn chưa?</button>
         <button type="button" class="btn-sm" data-qsig="🥺 Nhớ bạn rồi">🥺 Nhớ rồi</button>
@@ -1663,13 +1737,96 @@
         const clean = String(rawPin || '').trim();
         const hashed = clean ? await hashPin(clean) : '';
         safeSet('couple_pin', hashed);
+        safeSet('couple_pin_enabled', hashed ? '1' : '0');
+        if (!hashed) safeSet('couple_webauthn_id', '');
         const u = safeJsonParse(safeGet('demo_auth'), null);
         if (u && typeof u === 'object') {
           u.pin = hashed;
           safeSet('demo_auth', JSON.stringify(u));
         }
+        if (typeof window._syncBioEnrollBtn === 'function') window._syncBioEnrollBtn();
         return hashed;
       };
+      let _bioPlatformAvailable = false;
+      const detectBiometricSupport = async () => {
+        try {
+          if (!window.isSecureContext || location.protocol === 'file:') return false;
+          if (!window.PublicKeyCredential || !navigator.credentials || typeof PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable !== 'function') return false;
+          return Boolean(await PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable());
+        } catch (e) { return false; }
+      };
+      const b64FromBuf = (buf) => {
+        const bytes = new Uint8Array(buf);
+        let bin = '';
+        for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+        return btoa(bin);
+      };
+      const bufFromB64 = (b64) => {
+        const bin = atob(b64);
+        const out = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+        return out.buffer;
+      };
+      const enrollBiometricQuickUnlock = async () => {
+        if (!_bioPlatformAvailable || !getUnifiedPin()) return false;
+        try {
+          const challenge = new Uint8Array(32);
+          crypto.getRandomValues(challenge);
+          const userId = new Uint8Array(16);
+          crypto.getRandomValues(userId);
+          const u = safeJsonParse(safeGet('demo_auth'), {}) || {};
+          const uname = (u.name || 'Chung Đôi 2D').slice(0, 32);
+          const cred = await navigator.credentials.create({
+            publicKey: {
+              challenge,
+              rp: { name: 'Chung Đôi 2D' },
+              user: { id: userId, name: uname, displayName: uname },
+              pubKeyCredParams: [{ type: 'public-key', alg: -7 }, { type: 'public-key', alg: -257 }],
+              authenticatorSelection: { authenticatorAttachment: 'platform', userVerification: 'required', residentKey: 'discouraged' },
+              timeout: 30000
+            }
+          });
+          if (cred && cred.rawId) {
+            safeSet('couple_webauthn_id', b64FromBuf(cred.rawId));
+            if (typeof window._syncBioEnrollBtn === 'function') window._syncBioEnrollBtn();
+            return true;
+          }
+        } catch (e) {}
+        return false;
+      };
+      const verifyBiometricQuickUnlock = async () => {
+        const savedId = safeGet('couple_webauthn_id');
+        if (!_bioPlatformAvailable || !savedId) return false;
+        try {
+          const challenge = new Uint8Array(32);
+          crypto.getRandomValues(challenge);
+          const assertion = await navigator.credentials.get({
+            publicKey: {
+              challenge,
+              allowCredentials: [{ type: 'public-key', id: bufFromB64(savedId) }],
+              userVerification: 'required',
+              timeout: 30000
+            }
+          });
+          return Boolean(assertion);
+        } catch (e) { return false; }
+      };
+      window._syncBioEnrollBtn = () => {
+        const b = $('btnEnrollBio');
+        if (!b) return;
+        const hasPin = Boolean(getUnifiedPin());
+        if (!_bioPlatformAvailable || !hasPin) {
+          b.classList.add('hidden');
+          return;
+        }
+        b.classList.remove('hidden');
+        const enrolled = Boolean(safeGet('couple_webauthn_id'));
+        b.textContent = enrolled ? '🫆 Đã bật Vân tay / FaceID (Bấm để tắt)' : '🫆 Bật mở nhanh Vân tay / FaceID';
+      };
+      detectBiometricSupport().then((ok) => {
+        _bioPlatformAvailable = ok;
+        window._syncBioEnrollBtn();
+      });
       const isAuthed = () => {
         const u = safeJsonParse(safeGet('demo_auth'), null);
         return Boolean(u && u.name && calcAgeFromYear(u.birthYear) >= 18);
@@ -1772,20 +1929,24 @@
         const pin = rawPin ? await hashPin(rawPin) : '';
         safeSet('demo_auth', JSON.stringify({ name, gender, birthYear: Number(birthYear), loveDate, pin, backupId }));
         safeSet('couple_pin', pin);
+        safeSet('couple_pin_enabled', pin ? '1' : '0');
         if (backupId && $('backupKey')) $('backupKey').value = backupId;
         applyLoveDate(loveDate);
         $('authMsg').textContent = ''; renderAuthUI();
         if (authModal) authModal.classList.add('hidden');
       };
       const BACKUP_KEYS = [
-        'demo_auth','couple_pin','love_start_date','pro_moods','pro_dq','pro_dq_idx','pro_bucket','pro_qz_custom','pro_qz_idx',
+        'demo_auth','couple_pin','couple_pin_enabled','love_start_date','pro_moods','pro_dq','pro_dq_idx','pro_bucket','pro_qz_custom','pro_qz_idx',
         'pro_dates','pro_jar','pro_ev','pro_presets','couple_expenses','couple_checklist','next_date_iso','open_me_later',
         'time_capsule','pro_chat_log','pro_couple_names','pro_saved_songs','pro_ny_letters','pro_pet_love','pro_km',
-        'pro_default_look','pro_map_songs','pro_cinema','pro_app_title','pro_spin_opts','pro_star_score','pro_hg_best','anime_style','last_locket'
+        'pro_default_look','pro_autosave_look','pro_map_songs','pro_cinema','pro_app_title','pro_spin_opts','pro_star_score','pro_hg_best',
+        'anime_style','last_locket','pro_memories','pro_annual_events','pro_daily_note','pro_daily_notes_pinned',
+        'pro_shared_mood','pro_shared_mood_hist','pro_daily_mood','pro_streak','pro_my_room_code','pro_sfx_on','pro_sfx_vol','lastBackupTs'
       ];
       const collectBackupDataAsync = async () => {
         const store = {};
         BACKUP_KEYS.forEach(k => { const v = safeGet(k); if (v) store[k] = v; });
+        delete store.couple_webauthn_id;
         if (store.demo_auth) {
           const u = safeJsonParse(store.demo_auth, null);
           if (u && u.pin && !isHashedPin(u.pin)) {
@@ -1801,26 +1962,48 @@
         return { v: 2, savedAt: new Date().toISOString(), roomId: state.roomId, msgF: state.msgF, msgM: state.msgM, store };
       };
       const restoreBackupData = (payload) => {
-        if (!payload || !payload.store) return false;
-        if (payload.store.pro_mood && !payload.store.pro_moods) payload.store.pro_moods = payload.store.pro_mood;
-        Object.entries(payload.store).forEach(([k, v]) => { if (k !== 'pro_mood') safeSet(k, v); });
+        if (!payload || typeof payload !== 'object' || Array.isArray(payload)) return false;
+        const srcStore = (payload.store && typeof payload.store === 'object') ? { ...payload.store } : {};
+        ['pro_memories', 'pro_annual_events', 'pro_autosave_look', 'pro_daily_note', 'pro_shared_mood'].forEach((lk) => {
+          if (srcStore[lk] === undefined && payload[lk]) srcStore[lk] = typeof payload[lk] === 'string' ? payload[lk] : JSON.stringify(payload[lk]);
+        });
+        if (!Object.keys(srcStore).length) return false;
+        if (srcStore.pro_mood && !srcStore.pro_moods) srcStore.pro_moods = srcStore.pro_mood;
+        Object.entries(srcStore).forEach(([k, v]) => {
+          if (k !== 'pro_mood' && k !== 'couple_webauthn_id' && typeof v === 'string') safeSet(k, v);
+        });
         const u = safeJsonParse(safeGet('demo_auth'), null);
-        const syncedPin = (u && u.pin) || safeGet('couple_pin') || '';
-        if (syncedPin) {
+        let syncedPin = (u && u.pin) || safeGet('couple_pin') || '';
+        if (syncedPin && !isHashedPin(syncedPin)) {
+          hashPin(syncedPin).then((hp) => {
+            safeSet('couple_pin', hp);
+            safeSet('couple_pin_enabled', '1');
+            const u2 = safeJsonParse(safeGet('demo_auth'), null);
+            if (u2) { u2.pin = hp; safeSet('demo_auth', JSON.stringify(u2)); }
+          });
+        } else {
           safeSet('couple_pin', syncedPin);
-          if (u && !u.pin) { u.pin = syncedPin; safeSet('demo_auth', JSON.stringify(u)); }
+          safeSet('couple_pin_enabled', syncedPin ? '1' : '0');
+          if (u && u.pin !== syncedPin) { u.pin = syncedPin; safeSet('demo_auth', JSON.stringify(u)); }
         }
         if (payload.msgF) state.msgF = payload.msgF;
         if (payload.msgM) state.msgM = payload.msgM;
-        if (payload.store.love_start_date !== undefined) applyLoveDate(payload.store.love_start_date);
+        if (srcStore.love_start_date !== undefined) applyLoveDate(srcStore.love_start_date);
         else if (u && u.loveDate) applyLoveDate(u.loveDate);
-        if (payload.store.anime_style !== undefined) {
-          state.animeStyle = payload.store.anime_style === '1';
+        if (srcStore.anime_style !== undefined) {
+          state.animeStyle = srcStore.anime_style === '1';
           if ($('btnAnimeStyle')) $('btnAnimeStyle').textContent = state.animeStyle ? '✨ Phong cách: Anime' : '🌸 Phong cách: Thường';
         }
-        const savedLook = safeJsonParse(safeGet('pro_default_look'), null);
+        const savedLook = safeJsonParse(safeGet('pro_default_look'), null) || safeJsonParse(safeGet('pro_autosave_look'), null);
         if (savedLook && typeof window._applyLookToUI === 'function') window._applyLookToUI(savedLook);
+        if (typeof window._renderMemories === 'function') window._renderMemories();
+        if (typeof window._renderAnnualEvents === 'function') window._renderAnnualEvents();
+        const dn = safeJsonParse(safeGet('pro_daily_note'), null);
+        if (dn && typeof window._renderDailyNoteData === 'function') window._renderDailyNoteData(dn);
+        const sm = safeJsonParse(safeGet('pro_shared_mood'), null);
+        if (sm && typeof window._applySharedMood === 'function') window._applySharedMood(sm);
         renderAuthUI();
+        if (typeof window._syncBioEnrollBtn === 'function') window._syncBioEnrollBtn();
         return true;
       };
       if ($('btnCloudBackup')) $('btnCloudBackup').onclick = async () => {
@@ -1855,7 +2038,8 @@
         const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
         const objUrl = URL.createObjectURL(blob);
         const a = document.createElement('a'); a.href = objUrl;
-        a.download = `chungdoi-backup-${new Date().toISOString().slice(0, 10)}.json`; a.click();
+        a.download = `sao-luu-${new Date().toISOString().slice(0, 10)}.json`; a.click();
+        safeSet('lastBackupTs', String(Date.now()));
         setTimeout(() => { try { URL.revokeObjectURL(objUrl); } catch (e) {} }, 1000);
         if ($('backupStatus')) $('backupStatus').textContent = '💾 Đã tải file sao lưu .json!';
       };
@@ -1878,14 +2062,36 @@
       };
       if ($('btnSavePin')) $('btnSavePin').onclick = async () => {
         const raw = ($('authPin').value || '').trim();
-        if (raw && !/^\d{4}$/.test(raw)) {
-          if ($('backupStatus')) $('backupStatus').textContent = '⚠️ Mã PIN phải đúng 4 chữ số (để trống nếu muốn tắt PIN).';
+        if (!/^\d{4}$/.test(raw)) {
+          if ($('backupStatus')) $('backupStatus').textContent = '⚠️ Nhập đúng 4 chữ số (0–9) để đặt/đổi PIN, hoặc bấm "🔓 Tắt PIN".';
           return;
         }
         await setUnifiedPin(raw);
         $('authPin').value = '';
-        if ($('backupStatus')) $('backupStatus').textContent = raw ? '🔒 Đã lưu mã khóa PIN 4 số!' : '🔓 Đã xóa mã khóa PIN.';
+        if ($('backupStatus')) $('backupStatus').textContent = '🔒 Đã lưu mã khóa PIN 4 số (mã hóa SHA-256)!';
         renderAuthUI();
+      };
+      if ($('btnDisablePin')) $('btnDisablePin').onclick = async () => {
+        if (!getUnifiedPin()) {
+          if ($('backupStatus')) $('backupStatus').textContent = '🔓 Hiện tại chưa bật khóa PIN.';
+          return;
+        }
+        await setUnifiedPin('');
+        if ($('authPin')) $('authPin').value = '';
+        if ($('backupStatus')) $('backupStatus').textContent = '🔓 Đã tắt mã khóa PIN 4 số.';
+        renderAuthUI();
+      };
+      if ($('btnEnrollBio')) $('btnEnrollBio').onclick = async () => {
+        if (safeGet('couple_webauthn_id')) {
+          safeSet('couple_webauthn_id', '');
+          window._syncBioEnrollBtn();
+          if ($('backupStatus')) $('backupStatus').textContent = '🔓 Đã tắt mở nhanh Vân tay / FaceID.';
+          return;
+        }
+        const ok = await enrollBiometricQuickUnlock();
+        if ($('backupStatus')) $('backupStatus').textContent = ok
+          ? '🫆 Đã bật mở nhanh bằng Vân tay / FaceID trên thiết bị này!'
+          : '⚠️ Chưa hoàn tất xác thực sinh trắc học (bạn vẫn mở được bằng PIN 4 số).';
       };
       if ($('inAuthAvatar')) $('inAuthAvatar').onchange = (e) => {
         const f = e.target.files && e.target.files[0]; if (!f) return;
@@ -1978,10 +2184,10 @@
           launchShootingStar(tx);
           if (iw) iw.value = '';
           const ws = $('wishSt'); if (ws) ws.textContent = `🌠 Đã thả sao băng: "${tx}"`;
-          if (state.roomConnected) {
+          if (state.roomConnected && state.roomKey) {
             const ts = Date.now();
             state.lastWishTs = ts;
-            fetch(fbUrl(`/rooms/${encodeURIComponent(state.roomKey || state.roomId)}.json`), {
+            fetch(fbUrl(`/rooms/${encodeURIComponent(state.roomKey)}.json`), {
               method: 'PATCH',
               headers: { 'Content-Type': 'application/json' },
               body: JSON.stringify({ wishText: tx, wishTs: ts })
@@ -2025,10 +2231,10 @@
       };
       if (btnMissYou) btnMissYou.onclick = () => {
         triggerMissYouBurst();
-        if (state.roomConnected) {
+        if (state.roomConnected && state.roomKey) {
           const ts = Date.now();
           state.lastMissTs = ts;
-          fetch(fbUrl(`/rooms/${encodeURIComponent(state.roomKey || state.roomId)}.json`), {
+          fetch(fbUrl(`/rooms/${encodeURIComponent(state.roomKey)}.json`), {
             method: 'PATCH',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ missTs: ts })
@@ -2617,32 +2823,177 @@
         };
       })();
 
-      // 3d. Chế độ "Chỉ 2 đứa mình" (Khóa PIN 4 số thống nhất)
+      // 3d. Chế độ "Chỉ 2 đứa mình" (Khóa PIN 4 số SHA-256 + Bàn phím số kính mờ + Vân tay / FaceID tùy chọn)
       (function initCoupleLock() {
         const btnPinLock = $('btnPinLock');
-        const showLockScreen = (storedPin) => {
-          if (!storedPin || $('coupleLockOverlay')) return;
+        const isViewOnlyUrl = () => {
+          try { return new URLSearchParams(location.search || '').get('view') === '1'; } catch (e) { return false; }
+        };
+        const showPinSetupModal = (mode) => {
+          if ($('couplePinSetupModal')) $('couplePinSetupModal').remove();
+          const curPin = getUnifiedPin();
           const ov = document.createElement('div');
-          ov.id = 'coupleLockOverlay';
-          ov.style.cssText = 'position:fixed;inset:0;z-index:20000;background:linear-gradient(160deg,#090d16,#1e1b4b);display:flex;align-items:center;justify-content:center;padding:20px;color:#fff';
+          ov.id = 'couplePinSetupModal';
+          ov.style.cssText = 'position:fixed;inset:0;z-index:20001;background:rgba(7,9,20,0.68);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);display:flex;align-items:center;justify-content:center;padding:18px;color:#fff';
+          const isTurnOff = mode === 'disable' && Boolean(curPin);
           ov.innerHTML = `
-            <div style="width:min(320px,92vw);background:rgba(255,255,255,0.08);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,0.16);border-radius:22px;padding:24px 20px;text-align:center;display:flex;flex-direction:column;gap:12px">
-              <div style="font-size:36px">🔐</div>
-              <b style="font-size:17px">Chỉ 2 đứa mình</b>
-              <div style="font-size:12px;color:#cbd5e1">Nhập mã PIN 4 số để mở khóa màn hình</div>
-              <input id="pinUnlockIn" type="password" inputmode="numeric" maxlength="4" placeholder="••••" style="text-align:center;font-size:22px;letter-spacing:0.35em;padding:10px;border-radius:12px;border:1px solid rgba(255,255,255,0.22);background:rgba(0,0,0,0.35);color:#fff;outline:none" />
-              <div id="pinErr" style="font-size:12px;color:#fda4af;min-height:16px"></div>
-              <button id="pinUnlockBtn" type="button" style="padding:11px;border-radius:999px;border:none;background:linear-gradient(135deg,#f43f5e,#ec4899);color:#fff;font-weight:700;cursor:pointer">Mở khóa</button>
+            <div style="width:min(330px,92vw);background:rgba(22,20,42,0.88);border:1px solid rgba(255,255,255,0.18);border-radius:22px;padding:20px 18px;text-align:center;display:flex;flex-direction:column;gap:10px;box-shadow:0 20px 50px rgba(0,0,0,0.55)">
+              <b style="font-size:16px">${isTurnOff ? '🔓 Tắt khóa PIN 4 số' : '🔒 Đặt mã khóa PIN 4 số'}</b>
+              <div style="font-size:12px;color:#cbd5e1">${isTurnOff ? 'Nhập mã PIN hiện tại để tắt khóa màn hình' : 'Nhập 4 chữ số (ví dụ ngày kỷ niệm DDMM)'}</div>
+              <input id="pinSetupDigitsIn" type="password" inputmode="numeric" maxlength="4" placeholder="••••" style="text-align:center;font-size:22px;letter-spacing:0.35em;padding:10px;border-radius:12px;border:1px solid rgba(255,255,255,0.22);background:rgba(0,0,0,0.36);color:#fff;outline:none" />
+              <div id="pinSetupMsg" style="font-size:12px;color:#fda4af;min-height:16px"></div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+                <button id="btnPinSetupCancel" type="button" class="btn-sm" style="padding:10px;border-radius:999px">Hủy</button>
+                <button id="btnPinSetupOk" type="button" class="btn-sm btn-amber" style="padding:10px;border-radius:999px;font-weight:700">${isTurnOff ? 'Tắt khóa' : 'Lưu & Khóa'}</button>
+              </div>
             </div>`;
           document.body.appendChild(ov);
-          const tryUnlock = async () => {
-            const val = $('pinUnlockIn').value.trim();
-            if (await verifyPinValue(val, storedPin)) ov.remove();
-            else $('pinErr').textContent = 'Sai mã PIN 4 số rồi, thử lại nhé!';
+          const inp = $('pinSetupDigitsIn'), msg = $('pinSetupMsg');
+          $('btnPinSetupCancel').onclick = () => ov.remove();
+          const submit = async () => {
+            const val = (inp && inp.value.trim()) || '';
+            if (isTurnOff) {
+              if (!(await verifyPinValue(val, curPin))) {
+                if (msg) msg.textContent = 'Mã PIN hiện tại chưa đúng!';
+                return;
+              }
+              await setUnifiedPin('');
+              renderAuthUI();
+              ov.remove();
+              if (extraBox) { extraBox.classList.remove('hidden'); extraBox.innerHTML = '🔓 Đã tắt khóa PIN 2 đứa mình.'; }
+              if (uniqueStatus) uniqueStatus.textContent = '🔓 Đã tắt khóa PIN 4 số.';
+            } else {
+              if (!/^\d{4}$/.test(val)) {
+                if (msg) msg.textContent = 'Vui lòng nhập đúng 4 chữ số (0–9).';
+                return;
+              }
+              await setUnifiedPin(val);
+              renderAuthUI();
+              ov.remove();
+              if (mode === 'lockNow' && typeof window.openCoupleLockScreen === 'function') {
+                window.openCoupleLockScreen();
+              } else if (extraBox) {
+                extraBox.classList.remove('hidden');
+                extraBox.innerHTML = '🔒 Đã đặt khóa PIN 4 số (mã hóa SHA-256)!';
+              }
+            }
           };
-          $('pinUnlockBtn').onclick = tryUnlock;
-          $('pinUnlockIn').onkeydown = (e) => { if (e.key === 'Enter') tryUnlock(); };
-          setTimeout(() => { if ($('pinUnlockIn')) $('pinUnlockIn').focus(); }, 30);
+          $('btnPinSetupOk').onclick = submit;
+          if (inp) {
+            inp.onkeydown = (e) => {
+              if (e.key === 'Enter') submit();
+              else if (e.key === 'Escape') ov.remove();
+            };
+            setTimeout(() => inp.focus(), 30);
+          }
+        };
+        window.openPinSetupModal = showPinSetupModal;
+
+        const showLockScreen = (storedPin) => {
+          if (!storedPin || $('coupleLockOverlay') || isViewOnlyUrl()) return;
+          const ov = document.createElement('div');
+          ov.id = 'coupleLockOverlay';
+          ov.style.cssText = 'position:fixed;inset:0;z-index:20000;background:radial-gradient(circle at 50% 18%,rgba(244,63,94,0.20),rgba(9,11,24,0.84) 68%);backdrop-filter:blur(22px) saturate(135%);-webkit-backdrop-filter:blur(22px) saturate(135%);display:flex;align-items:center;justify-content:center;padding:16px;color:#fff;user-select:none';
+          const canShowBio = Boolean(_bioPlatformAvailable);
+          const hasBioCred = Boolean(safeGet('couple_webauthn_id'));
+          ov.innerHTML = `
+            <div style="width:min(336px,94vw);background:rgba(20,18,38,0.74);border:1px solid rgba(255,255,255,0.18);border-radius:26px;padding:22px 18px 18px;text-align:center;display:flex;flex-direction:column;gap:11px;box-shadow:0 24px 60px rgba(0,0,0,0.55)">
+              <div style="font-size:30px;line-height:1">🔐</div>
+              <b style="font-size:16.5px;letter-spacing:0.01em">Phòng kỷ niệm riêng tư</b>
+              <div style="font-size:12px;color:#cbd5e1">Chạm bàn phím số để mở khóa không gian chung đôi</div>
+              <div id="pinDotsRow" aria-label="Tiến độ nhập PIN" style="display:flex;justify-content:center;gap:14px;padding:6px 0 2px">
+                <span data-pdot="0" style="width:13px;height:13px;border-radius:999px;border:1.5px solid rgba(255,255,255,0.55);background:transparent;transition:all .14s ease"></span>
+                <span data-pdot="1" style="width:13px;height:13px;border-radius:999px;border:1.5px solid rgba(255,255,255,0.55);background:transparent;transition:all .14s ease"></span>
+                <span data-pdot="2" style="width:13px;height:13px;border-radius:999px;border:1.5px solid rgba(255,255,255,0.55);background:transparent;transition:all .14s ease"></span>
+                <span data-pdot="3" style="width:13px;height:13px;border-radius:999px;border:1.5px solid rgba(255,255,255,0.55);background:transparent;transition:all .14s ease"></span>
+              </div>
+              <input id="pinUnlockIn" type="password" inputmode="none" readonly maxlength="4" aria-label="Mã PIN 4 số" class="hidden" />
+              <div id="pinErr" style="font-size:12px;color:#fda4af;min-height:17px"></div>
+              <div id="pinKeypadGrid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:2px">
+                ${['1','2','3','4','5','6','7','8','9'].map(d => `<button type="button" data-pindig="${d}" style="min-height:52px;border-radius:15px;border:1px solid rgba(255,255,255,0.14);background:rgba(255,255,255,0.08);color:#fff;font-size:20px;font-weight:600;cursor:pointer;touch-action:manipulation">${d}</button>`).join('')}
+                <button id="btnLockBioQuick" type="button" class="${canShowBio ? '' : 'hidden'}" title="Mở nhanh bằng Vân tay / FaceID" style="min-height:52px;border-radius:15px;border:1px solid rgba(56,189,248,0.38);background:rgba(56,189,248,0.14);color:#bae6fd;font-size:12px;font-weight:700;cursor:pointer;touch-action:manipulation">${hasBioCred ? '🫆 Mở' : '🫆 Bật'}</button>
+                <span class="${canShowBio ? 'hidden' : ''}"></span>
+                <button type="button" data-pindig="0" style="min-height:52px;border-radius:15px;border:1px solid rgba(255,255,255,0.14);background:rgba(255,255,255,0.08);color:#fff;font-size:20px;font-weight:600;cursor:pointer;touch-action:manipulation">0</button>
+                <button id="btnPinBackspace" type="button" aria-label="Xóa 1 số" style="min-height:52px;border-radius:15px;border:1px solid rgba(255,255,255,0.14);background:rgba(255,255,255,0.06);color:#fecdd3;font-size:18px;font-weight:600;cursor:pointer;touch-action:manipulation">⌫</button>
+              </div>
+              <button id="pinUnlockBtn" type="button" style="margin-top:4px;padding:11px;border-radius:999px;border:none;background:linear-gradient(135deg,#f43f5e,#ec4899);color:#fff;font-size:13.5px;font-weight:700;cursor:pointer">Mở khóa</button>
+            </div>`;
+          document.body.appendChild(ov);
+
+          let buf = '';
+          let checking = false;
+          const dots = ov.querySelectorAll('[data-pdot]');
+          const errEl = $('pinErr');
+          const syncDots = () => {
+            if ($('pinUnlockIn')) $('pinUnlockIn').value = buf;
+            dots.forEach((d, idx) => {
+              const filled = idx < buf.length;
+              d.style.background = filled ? '#fb7185' : 'transparent';
+              d.style.borderColor = filled ? '#fda4af' : 'rgba(255,255,255,0.55)';
+              d.style.transform = filled ? 'scale(1.12)' : 'scale(1)';
+            });
+          };
+          const closeOverlay = () => {
+            window.removeEventListener('keydown', onKey);
+            ov.remove();
+          };
+          const tryUnlock = async () => {
+            if (checking || buf.length < 4) {
+              if (buf.length < 4 && errEl) errEl.textContent = 'Nhập đủ 4 chữ số nhé!';
+              return;
+            }
+            checking = true;
+            const ok = await verifyPinValue(buf, storedPin);
+            checking = false;
+            if (ok) {
+              if (navigator.vibrate) try { navigator.vibrate(14); } catch (e) {}
+              const wantEnroll = ov.dataset.pendingBioEnroll === '1';
+              closeOverlay();
+              if (wantEnroll) await enrollBiometricQuickUnlock();
+            } else {
+              buf = '';
+              syncDots();
+              if (errEl) errEl.textContent = 'Sai mã PIN 4 số rồi, thử lại nhé!';
+              if (navigator.vibrate) try { navigator.vibrate([35, 40, 35]); } catch (e) {}
+            }
+          };
+          const pushDigit = (d) => {
+            if (checking || buf.length >= 4) return;
+            if (errEl) errEl.textContent = '';
+            buf += d;
+            syncDots();
+            if (buf.length === 4) setTimeout(tryUnlock, 70);
+          };
+          const popDigit = () => {
+            if (checking || !buf.length) return;
+            buf = buf.slice(0, -1);
+            if (errEl) errEl.textContent = '';
+            syncDots();
+          };
+          ov.querySelectorAll('[data-pindig]').forEach((b) => {
+            b.onclick = () => pushDigit(b.dataset.pindig);
+          });
+          if ($('btnPinBackspace')) $('btnPinBackspace').onclick = popDigit;
+          if ($('pinUnlockBtn')) $('pinUnlockBtn').onclick = tryUnlock;
+          if ($('btnLockBioQuick')) $('btnLockBioQuick').onclick = async () => {
+            if (!_bioPlatformAvailable) return;
+            if (safeGet('couple_webauthn_id')) {
+              if (errEl) errEl.textContent = 'Đang xác thực Vân tay / FaceID...';
+              const ok = await verifyBiometricQuickUnlock();
+              if (ok) closeOverlay();
+              else if (errEl) errEl.textContent = 'Chưa khớp sinh trắc học — bạn nhập PIN 4 số nhé.';
+            } else {
+              ov.dataset.pendingBioEnroll = '1';
+              if (errEl) errEl.textContent = 'Nhập đúng PIN 4 số 1 lần để gắn Vân tay / FaceID!';
+            }
+          };
+          const onKey = (e) => {
+            if (!$('coupleLockOverlay')) { window.removeEventListener('keydown', onKey); return; }
+            if (/^\d$/.test(e.key)) { e.preventDefault(); pushDigit(e.key); }
+            else if (e.key === 'Backspace') { e.preventDefault(); popDigit(); }
+            else if (e.key === 'Enter') { e.preventDefault(); tryUnlock(); }
+          };
+          window.addEventListener('keydown', onKey);
         };
         window.openCoupleLockScreen = () => {
           const cur = getUnifiedPin();
@@ -2650,41 +3001,22 @@
           showLockScreen(cur);
           return true;
         };
-        // Migrate any legacy plain-text PIN into unified hashed PIN
+        // Migrate any legacy plain-text PIN into unified SHA-256 hashed PIN & show lock on load if enabled
         (async () => {
           const u = safeJsonParse(safeGet('demo_auth'), null);
           const legacyPin = (u && u.pin) || safeGet('couple_pin') || '';
           if (legacyPin) {
             const finalPin = isHashedPin(legacyPin) ? legacyPin : await setUnifiedPin(legacyPin);
-            if (isHashedPin(legacyPin)) {
-              safeSet('couple_pin', finalPin);
-              if (u && u.pin !== finalPin) { u.pin = finalPin; safeSet('demo_auth', JSON.stringify(u)); }
-            }
+            safeSet('couple_pin', finalPin);
+            safeSet('couple_pin_enabled', '1');
+            if (u && u.pin !== finalPin) { u.pin = finalPin; safeSet('demo_auth', JSON.stringify(u)); }
             showLockScreen(finalPin);
+          } else {
+            safeSet('couple_pin_enabled', '0');
           }
         })();
-        if (btnPinLock) btnPinLock.onclick = async () => {
-          const cur = getUnifiedPin();
-          if (cur) {
-            const check = prompt('Nhập mã PIN 4 số hiện tại để tắt khóa:');
-            if (check === null) return;
-            if (!(await verifyPinValue(check.trim(), cur))) {
-              if (extraBox) { extraBox.classList.remove('hidden'); extraBox.innerHTML = '⚠️ Mã PIN không đúng, chưa tắt khóa.'; }
-              return;
-            }
-            await setUnifiedPin('');
-            renderAuthUI();
-            if (extraBox) { extraBox.classList.remove('hidden'); extraBox.innerHTML = '🔓 Đã tắt khóa PIN 2 đứa mình.'; }
-          } else {
-            const p = prompt('Nhập mã PIN 4 số (ví dụ ngày quen DDMM):', '1402');
-            if (p && /^\d{4}$/.test(p.trim())) {
-              await setUnifiedPin(p.trim());
-              renderAuthUI();
-              if (extraBox) { extraBox.classList.remove('hidden'); extraBox.innerHTML = '🔒 Đã đặt khóa PIN 4 số (đồng bộ cả Hồ sơ & Khóa màn hình)!'; }
-            } else if (p !== null && extraBox) {
-              extraBox.classList.remove('hidden'); extraBox.innerHTML = '⚠️ Mã PIN cần gồm đúng 4 chữ số.';
-            }
-          }
+        if (btnPinLock) btnPinLock.onclick = () => {
+          showPinSetupModal(getUnifiedPin() ? 'disable' : 'set');
         };
       })();
 
@@ -3360,17 +3692,12 @@
       selCity.onchange = (e) => { syncCityWeather(e.target.value); };
       const btnGeoWeather = $('btnGeoWeather'), geoWeatherStatus = $('geoWeatherStatus');
       if (btnGeoWeather) btnGeoWeather.onclick = () => {
-        if (!navigator.geolocation) {
-          if (geoWeatherStatus) geoWeatherStatus.textContent = 'Trình duyệt không hỗ trợ vị trí.';
-          return;
-        }
-        if (geoWeatherStatus) geoWeatherStatus.textContent = 'Đang xin quyền vị trí...';
-        navigator.geolocation.getCurrentPosition(async (pos) => {
-          const lat = pos.coords.latitude, lon = pos.coords.longitude;
+        const applyGeoWeather = async (lat, lon, label) => {
           if (geoWeatherStatus) geoWeatherStatus.textContent = 'Đang tải thời tiết...';
           try {
-            const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,weather_code,is_day&timezone=auto`;
+            const url = `https://api.open-meteo.com/v1/forecast?latitude=${encodeURIComponent(Number(lat).toFixed(4))}&longitude=${encodeURIComponent(Number(lon).toFixed(4))}&current=temperature_2m,weather_code,is_day&timezone=auto`;
             const res = await fetch(url);
+            if (!res.ok) throw new Error('HTTP ' + res.status);
             const data = await res.json();
             const cur = data.current || {};
             const temp = Math.round(cur.temperature_2m ?? 22);
@@ -3394,15 +3721,39 @@
               state.outfit = seasonOutfit;
               if (selOutfit) selOutfit.value = seasonOutfit;
             }
-            state.liveInfo = `Vị trí của bạn ${temp}°C`;
+            state.liveInfo = `${label || 'Vị trí của bạn'} ${temp}°C`;
             syncHeightUI();
-            if (geoWeatherStatus) geoWeatherStatus.textContent = `✅ Đã đồng bộ: ${temp}°C`;
+            if (geoWeatherStatus) geoWeatherStatus.textContent = `✅ Đã đồng bộ (${label || 'GPS'}): ${temp}°C`;
           } catch (err) {
-            if (geoWeatherStatus) geoWeatherStatus.textContent = 'Không tải được thời tiết.';
+            if (geoWeatherStatus) geoWeatherStatus.textContent = 'Không tải được thời tiết — hãy chọn thành phố bên trên.';
           }
-        }, () => {
-          if (geoWeatherStatus) geoWeatherStatus.textContent = 'Bạn chưa cho phép vị trí.';
-        }, { timeout: 8000 });
+        };
+        const fallbackIpGeo = async () => {
+          if (geoWeatherStatus) geoWeatherStatus.textContent = 'Đang dò vị trí gần đúng (IP)...';
+          for (const ep of ['https://get.geojs.io/v1/ip/geo.json', 'https://ipwho.is/']) {
+            try {
+              const r = await fetch(ep);
+              if (!r.ok) continue;
+              const j = await r.json();
+              const lat = Number(j.latitude), lon = Number(j.longitude);
+              if (isFinite(lat) && isFinite(lon) && (lat !== 0 || lon !== 0)) {
+                await applyGeoWeather(lat, lon, j.city || j.region || 'IP');
+                return;
+              }
+            } catch (e) {}
+          }
+          if (geoWeatherStatus) geoWeatherStatus.textContent = 'Không lấy được vị trí — hãy chọn thành phố bên trên.';
+        };
+        if (!navigator.geolocation || location.protocol === 'file:') {
+          fallbackIpGeo();
+          return;
+        }
+        if (geoWeatherStatus) geoWeatherStatus.textContent = 'Đang xin quyền vị trí...';
+        navigator.geolocation.getCurrentPosition(
+          (pos) => applyGeoWeather(pos.coords.latitude, pos.coords.longitude, 'GPS'),
+          () => fallbackIpGeo(),
+          { timeout: 5000, maximumAge: 300000 }
+        );
       };
       selHairM.onchange = (e) => { state.hairM = e.target.value; };
       colHairM.oninput = (e) => { state.hairColM = e.target.value; };
@@ -3499,6 +3850,25 @@
           partnerLiveInfo.textContent = pieces.join(' • ');
           partnerLiveInfo.classList.toggle('hidden', pieces.length === 0);
         }
+        // Live Presence check (within 35s)
+        const topHudElRef = $('topHud'), islandBtnRef = $('btnIslandToggle');
+        let partnerOnlineNow = false;
+        if (data.presence && typeof data.presence === 'object') {
+          const nowMs = Date.now();
+          if (data.presence.tag && data.presence.tag !== myClientTag && (nowMs - (data.presence.lastSeen || data.presence.ts || 0) <= 35000)) {
+            partnerOnlineNow = true;
+          } else {
+            for (const k of Object.keys(data.presence)) {
+              const p = data.presence[k];
+              if (p && typeof p === 'object' && k !== myClientTag && p.tag !== myClientTag && (nowMs - (p.lastSeen || p.ts || 0) <= 35000)) {
+                partnerOnlineNow = true; break;
+              }
+            }
+          }
+        }
+        if (topHudElRef) topHudElRef.classList.toggle('partner-online', partnerOnlineNow);
+        if (islandBtnRef) islandBtnRef.title = partnerOnlineNow ? 'Đang cùng online' : 'Mở rộng / thu gọn thanh điều khiển';
+
         if (isFirstPoll) {
           isFirstPoll = false;
           if (data.tsF) state.lastTsF = data.tsF;
@@ -3506,11 +3876,23 @@
           if (data.missTs) state.lastMissTs = data.missTs;
           if (data.wishTs) state.lastWishTs = data.wishTs;
           if (data.hbTs) state.lastHbTs = data.hbTs;
+          if (data.reaction && data.reaction.ts) state.lastReactionTs = data.reaction.ts;
           if (data.voice && data.voice.ts) state.lastVoiceTs = data.voice.ts;
           if (data.locket && data.locket.ts) state.lastLocketTs = data.locket.ts;
           if (data.song && data.song.ts) state.lastSongTs = data.song.ts;
+          if (data.dailyNote && typeof window._renderDailyNoteData === 'function') window._renderDailyNoteData(data.dailyNote);
+          if (data.moodSync && typeof window._applySharedMood === 'function') window._applySharedMood(data.moodSync);
           return;
         }
+        if (data.reaction && data.reaction.ts && data.reaction.ts > (state.lastReactionTs || 0) && data.reaction.tag !== myClientTag) {
+          state.lastReactionTs = data.reaction.ts;
+          const em = data.reaction.emoji || '❤️';
+          const cw = canvas.clientWidth || 640, ch = canvas.clientHeight || 360;
+          for (let i = 0; i < 7; i++) state.stickers.push({ e: em, x: cw * 0.25 + Math.random() * cw * 0.5, y: ch * 0.72, vy: 52 + Math.random() * 38, life: 0 });
+          if (navigator.vibrate) try { navigator.vibrate(12); } catch (e) {}
+        }
+        if (data.dailyNote && typeof window._renderDailyNoteData === 'function') window._renderDailyNoteData(data.dailyNote);
+        if (data.moodSync && typeof window._applySharedMood === 'function') window._applySharedMood(data.moodSync);
         if (data.msgF && data.tsF && data.tsF > state.lastTsF) {
           state.lastTsF = data.tsF; state.msgF = data.msgF; state.msgTimerF = 8.0; state._blushBoost = 2.8;
         }
@@ -3738,9 +4120,9 @@
                 if (vl) vl.textContent = '🔊 Bạn vừa gửi';
                 va.src = dataUrl;
               }
-              if (state.roomConnected) {
+              if (state.roomConnected && state.roomKey) {
                 try {
-                  await fetch(fbUrl(`/rooms/${encodeURIComponent(state.roomKey || state.roomId)}/voice.json`), {
+                  await fetch(fbUrl(`/rooms/${encodeURIComponent(state.roomKey)}/voice.json`), {
                     method: 'PUT',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({ data: dataUrl, ts, from: state.femaleName || 'Tin nhắn thoại' })
@@ -3810,9 +4192,9 @@
           renderLocketObj(payload, state.roomConnected ? 'Đang gửi lên phòng...' : '✅ Đã lưu trên máy (chưa nối phòng)');
           if (inLocketCap) inLocketCap.value = '';
           inLocketFile.value = '';
-          if (state.roomConnected) {
+          if (state.roomConnected && state.roomKey) {
             try {
-              const r = await fetch(fbUrl(`/rooms/${encodeURIComponent(state.roomKey || state.roomId)}/locket.json`), {
+              const r = await fetch(fbUrl(`/rooms/${encodeURIComponent(state.roomKey)}/locket.json`), {
                 method: 'PUT', headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify(payload)
               });
@@ -3849,10 +4231,10 @@
         state.hbPulse = 3.2;
         if (navigator.vibrate) try { navigator.vibrate([60, 80, 60, 260, 60, 80, 60]); } catch (e) {}
         if (uniqueStatus) uniqueStatus.textContent = '💓 Đã phát nhịp tim & rung nhẹ!' + (state.roomConnected ? ' (Đã đồng bộ sang máy kia)' : '');
-        if (state.roomConnected) {
+        if (state.roomConnected && state.roomKey) {
           const ts = Date.now();
           state.lastHbTs = ts;
-          fetch(fbUrl(`/rooms/${encodeURIComponent(state.roomKey || state.roomId)}.json`), {
+          fetch(fbUrl(`/rooms/${encodeURIComponent(state.roomKey)}.json`), {
             method: 'PATCH', headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ hbTs: ts })
           }).catch(() => {});
@@ -3947,16 +4329,9 @@
           if (btnToggleHud) btnToggleHud.textContent = '☰ Menu';
           return;
         }
-        const p = prompt('Bạn chưa đặt mã PIN 4 số. Nhập mã PIN 4 số để khóa màn hình ngay (VD: 1402):', '');
-        if (p && /^\d{4}$/.test(p.trim())) {
-          await setUnifiedPin(p.trim());
-          renderAuthUI();
-          if (controlPanel) controlPanel.classList.add('hidden');
-          if (btnToggleHud) btnToggleHud.textContent = '☰ Menu';
-          if (typeof window.openCoupleLockScreen === 'function') window.openCoupleLockScreen();
-        } else if (p !== null && uniqueStatus) {
-          uniqueStatus.textContent = '⚠️ Hãy đặt mã PIN đúng 4 chữ số (ở Hồ sơ hoặc nút Khóa đôi) trước khi khóa màn hình.';
-        }
+        if (controlPanel) controlPanel.classList.add('hidden');
+        if (btnToggleHud) btnToggleHud.textContent = '☰ Menu';
+        if (typeof window.openPinSetupModal === 'function') window.openPinSetupModal('lockNow');
       };
       // 1. Love ID Card
       if ($('btnLoveId')) $('btnLoveId').onclick = () => {
@@ -4170,10 +4545,10 @@
       if ($('btnSyncSongNow')) $('btnSyncSongNow').onclick = async () => {
         const url = (audioUrl && audioUrl.value.trim()) || (tabMusicUrl && tabMusicUrl.value.trim()) || '';
         if (!url) { if (uniqueStatus) uniqueStatus.textContent = 'Hãy dán link nhạc trước rồi bấm Gửi nhạc phòng!'; return; }
-        if (!state.roomConnected) { if (uniqueStatus) uniqueStatus.textContent = 'Hãy kết nối mã phòng ở Tab Chat trước!'; return; }
+        if (!state.roomConnected || !state.roomKey) { if (uniqueStatus) uniqueStatus.textContent = 'Hãy kết nối mã phòng ở Tab Chat trước!'; return; }
         const ts = Date.now(); state.lastSongTs = ts;
         try {
-          await fetch(fbUrl(`/rooms/${encodeURIComponent(state.roomKey || state.roomId)}/song.json`), {
+          await fetch(fbUrl(`/rooms/${encodeURIComponent(state.roomKey)}/song.json`), {
             method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ url, ts })
           });
           if (uniqueStatus) uniqueStatus.textContent = '🎵 Đã gửi bài nhạc sang máy người ấy!';
@@ -4255,10 +4630,10 @@
       };
       // 9. Shared Room Playlist
       if ($('btnRoomPlaylist')) $('btnRoomPlaylist').onclick = async () => {
-        if (!state.roomConnected) { if (uniqueStatus) uniqueStatus.textContent = 'Hãy kết nối mã phòng ở Tab Chat để dùng Playlist chung!'; return; }
+        if (!state.roomConnected || !state.roomKey) { if (uniqueStatus) uniqueStatus.textContent = 'Hãy kết nối mã phòng ở Tab Chat để dùng Playlist chung!'; return; }
         if (uniqueStatus) uniqueStatus.textContent = '🎶 Đang tải Playlist phòng...';
         try {
-          const r = await fetch(fbUrl(`/rooms/${encodeURIComponent(state.roomKey || state.roomId)}/playlist.json`));
+          const r = await fetch(fbUrl(`/rooms/${encodeURIComponent(state.roomKey)}/playlist.json`));
           const list = (r.ok ? await r.json() : null) || [];
           const arr = Array.isArray(list) ? list : Object.values(list);
           const curUrl = (audioUrl && audioUrl.value.trim()) || (tabMusicUrl && tabMusicUrl.value.trim()) || '';
@@ -4266,7 +4641,7 @@
           if ($('btnAddPl')) $('btnAddPl').onclick = async () => {
             if (!curUrl) return;
             arr.unshift(curUrl);
-            await fetch(fbUrl(`/rooms/${encodeURIComponent(state.roomKey || state.roomId)}/playlist.json`), {
+            await fetch(fbUrl(`/rooms/${encodeURIComponent(state.roomKey)}/playlist.json`), {
               method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(arr.slice(0, 15))
             });
             $('btnRoomPlaylist').onclick();
@@ -4759,16 +5134,18 @@
 
       // Fireworks & Spectators
       function spawnFireworkBurst(cx, cy) {
+        if (state.fireworks.length >= (perfTier === 0 ? 4 : 8)) return;
+        const safeY = Math.min(cy, (canvas.clientHeight || 360) * 0.34);
         const cols = ['#fb7185', '#facc15', '#38bdf8', '#c084fc', '#fb923c', '#4ade80'];
         const col = cols[Math.floor(Math.random() * cols.length)];
         const col2 = cols[Math.floor(Math.random() * cols.length)];
-        const count = 36 + Math.floor(Math.random() * 14);
+        const count = perfTier === 0 ? 18 : (perfTier === 1 ? 26 : 34);
         const particles = Array.from({ length: count }, (_, i) => {
           const a = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.12;
-          const sp = 48 + Math.random() * 86;
-          return { x: cx, y: cy, px: cx, py: cy, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, r: 1.8 + Math.random() * 1.5, c: i % 3 === 0 ? col2 : col };
+          const sp = 42 + Math.random() * 72;
+          return { x: cx, y: safeY, px: cx, py: safeY, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, r: 1.7 + Math.random() * 1.4, c: i % 3 === 0 ? col2 : col };
         });
-        state.fireworks.push({ cx, cy, particles, col, life: 0, maxLife: 1.45 + Math.random() * 0.45 });
+        state.fireworks.push({ cx, cy: safeY, particles, col, life: 0, maxLife: 1.35 + Math.random() * 0.4 });
       }
 
       function updateAndDrawFireworks(w, h, groundY, dt) {
@@ -5972,7 +6349,8 @@
         // Throttle background FPS (~30fps) when blurred Menu/Modal is open on low/mid-tier mobile devices
         const modalOpen = (controlPanel && !controlPanel.classList.contains('hidden')) ||
           ($('proHub') && !$('proHub').classList.contains('hidden')) ||
-          ($('authModal') && !$('authModal').classList.contains('hidden'));
+          ($('authModal') && !$('authModal').classList.contains('hidden')) ||
+          Boolean($('coupleLockOverlay'));
         if (perfTier <= 1 && modalOpen && !state._isRecordingClip && (now - _lastDrawTs < 31)) {
           rafId = requestAnimationFrame(render);
           return;
@@ -6995,6 +7373,30 @@
           }
           ctx.restore();
         }
+        if (state._annCelebrationActive && !state._annFxDismissed && !reduceMotion) {
+          ctx.save();
+          const skyMaxY = groundY * 0.36;
+          const sparkN = perfTier === 0 ? 5 : 9;
+          for (let si = 0; si < sparkN; si++) {
+            const sx = w * (0.14 + si * (0.72 / Math.max(1, sparkN - 1))) + Math.sin(tS * 1.3 + si * 1.7) * 14;
+            const sy = 56 + ((tS * 14 + si * 23) % Math.max(40, skyMaxY - 56));
+            const pulse = 0.32 + 0.45 * Math.abs(Math.sin(tS * 2.6 + si * 1.9));
+            ctx.fillStyle = si % 2 === 0 ? `rgba(253, 224, 71, ${pulse})` : `rgba(251, 113, 133, ${pulse})`;
+            ctx.beginPath();
+            ctx.arc(sx, sy, 1.9 + (si % 2) * 0.7, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          ctx.restore();
+        }
+        if (state._sharedMoodTint && perfTier > 0) {
+          ctx.save();
+          const mg = ctx.createLinearGradient(0, 0, 0, Math.min(130, groundY * 0.34));
+          mg.addColorStop(0, state._sharedMoodTint);
+          mg.addColorStop(1, 'rgba(0,0,0,0)');
+          ctx.fillStyle = mg;
+          ctx.fillRect(0, 0, w, Math.min(130, groundY * 0.34));
+          ctx.restore();
+        }
         if (state._isRecordingClip) {
           ctx.save();
           const tag = `${state.femaleName} ❤️ ${state.maleName} • ${(loveBadge && loveBadge.textContent) || 'Chung Đôi 2D'}`;
@@ -7009,17 +7411,211 @@
 
         rafId = requestAnimationFrame(render);
       }
+      // Live Presence Heartbeat (15s, pauses when document.hidden) + Synced Reactions + Daily Small Thing & Shared Mood
+      let _presenceTimer = null;
+      const sendPresenceBeat = async () => {
+        if (document.hidden || !state.roomConnected || !state.roomKey) return;
+        const dev = /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent || '') ? 'mobile' : 'desktop';
+        try {
+          await fetch(fbUrl(`/rooms/${encodeURIComponent(state.roomKey)}/presence/${encodeURIComponent(myClientTag)}.json`), {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ lastSeen: Date.now(), device: dev, tag: myClientTag })
+          });
+        } catch (e) {
+          console.warn('[Presence heartbeat]', e);
+        }
+      };
+      const startPresenceTimer = () => {
+        if (_presenceTimer) return;
+        sendPresenceBeat();
+        _presenceTimer = setInterval(sendPresenceBeat, 15000);
+      };
+      const stopPresenceTimer = () => {
+        if (_presenceTimer) { clearInterval(_presenceTimer); _presenceTimer = null; }
+      };
+      startPresenceTimer();
+
+      const pushReaction = async (emoji) => {
+        const cw = canvas.clientWidth || 640, ch = canvas.clientHeight || 360;
+        for (let i = 0; i < 6; i++) state.stickers.push({ e: emoji, x: cw * 0.25 + Math.random() * cw * 0.5, y: ch * 0.72, vy: 52 + Math.random() * 38, life: 0 });
+        if (!state.roomConnected || !state.roomKey) return;
+        const ts = Date.now();
+        state.lastReactionTs = ts;
+        try {
+          const r = await fetch(fbUrl(`/rooms/${encodeURIComponent(state.roomKey)}/reaction.json`), {
+            method: 'PUT', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ emoji, tag: myClientTag, ts })
+          });
+          if (!r.ok && roomStatus) roomStatus.textContent = '⚠️ Chưa gửi được phản ứng, thử lại nhé';
+        } catch (e) {
+          console.warn('[Reaction sync]', e);
+          if (roomStatus) roomStatus.textContent = '⚠️ Mất mạng, chưa gửi được phản ứng';
+        }
+      };
+      document.querySelectorAll('#quickReactionRow [data-react]').forEach((b) => {
+        b.onclick = () => { if (typeof playUiSfx === 'function') playUiSfx('click'); pushReaction(b.dataset.react); };
+      });
+
+      const DAILY_30_QS = [
+        'Hôm nay có chuyện gì nhỏ làm bạn mỉm cười?', 'Món bạn thèm ăn nhất lúc này là gì?',
+        'Một bài hát bạn muốn nghe cùng nhau tối nay?', 'Điều bạn biết ơn nhất trong tuần này?',
+        'Nếu được đi dạo ngay bây giờ, bạn chọn nơi nào?', 'Kỷ niệm nào của tụi mình bạn nhớ nhất?',
+        'Hôm nay năng lượng của bạn được mấy điểm trên 10?', 'Một thói quen nhỏ của người ấy bạn thấy dễ thương?',
+        'Cuối tuần này bạn muốn làm gì cùng nhau?', 'Bạn đang mong chờ điều gì nhất tháng tới?',
+        'Một câu chúc ngắn bạn muốn gửi người ấy hôm nay?', 'Màu sắc mô tả tâm trạng hôm nay của bạn?',
+        'Lần gần nhất bạn cười thật to là khi nào?', 'Nếu đi du lịch 2 ngày, bạn chọn biển hay núi?',
+        'Món nước bạn muốn được mời hôm nay?', 'Một bộ phim bạn muốn xem chung?',
+        'Điều gì giúp bạn thư giãn nhanh nhất sau ngày dài?', 'Bạn thích buổi sáng sớm hay đêm khuya hơn?',
+        'Một lời khen thật lòng dành cho người ấy?', 'Hôm nay bạn đã uống đủ nước chưa?',
+        'Một địa điểm hẹn hò mơ ước của bạn?', 'Nếu được tặng 1 món quà nhỏ bất ngờ, bạn thích gì?',
+        'Điều bạn tự hào nhất về bản thân gần đây?', 'Một kế hoạch nhỏ tụi mình nên làm trong tháng này?',
+        'Hôm nay trời chỗ bạn thế nào?', 'Bạn muốn được ôm bao lâu ngay lúc này?',
+        'Một kỷ niệm vui hồi mới quen nhau?', 'Hôm nay bạn ngủ có ngon không?',
+        'Một điều mới bạn muốn hai đứa cùng thử?', 'Lời chúc ngủ ngon sớm dành cho người ấy!'
+      ];
+      const dayOfYear = Math.floor((Date.now() - new Date(new Date().getFullYear(), 0, 0).getTime()) / 86400000);
+      const dailySmallQ = $('dailySmallQ'), inDailySmallAns = $('inDailySmallAns'), btnSaveDailySmall = $('btnSaveDailySmall'), dailySmallFeed = $('dailySmallFeed');
+      if (dailySmallQ) dailySmallQ.textContent = `💭 ${DAILY_30_QS[dayOfYear % DAILY_30_QS.length]}`;
+      const getPinnedDailyNotes = () => {
+        const arr = safeJsonParse(safeGet('pro_daily_notes_pinned'), []);
+        return Array.isArray(arr) ? arr : [];
+      };
+      window._renderDailyNoteData = (dn) => {
+        if (!dailySmallFeed) return;
+        const cur = (dn && typeof dn === 'object') ? dn : safeJsonParse(safeGet('pro_daily_note'), null);
+        const pinned = getPinnedDailyNotes();
+        dailySmallFeed.innerHTML = '';
+        if (cur && cur.from && cur.text) {
+          const row = document.createElement('div');
+          row.style.cssText = 'display:flex;justify-content:space-between;align-items:center;gap:6px';
+          const sp = document.createElement('span');
+          sp.innerHTML = `💬 <b>${esc(cur.from)}:</b> ${esc(cur.text)}`;
+          const pinBtn = document.createElement('button');
+          pinBtn.type = 'button';
+          pinBtn.className = 'btn-sm';
+          pinBtn.style.cssText = 'padding:1px 6px;font-size:10px;flex-shrink:0';
+          pinBtn.textContent = '📌 Ghim';
+          pinBtn.onclick = () => {
+            const list = getPinnedDailyNotes();
+            const qText = DAILY_30_QS[dayOfYear % DAILY_30_QS.length];
+            if (!list.some(x => x.ts === cur.ts && x.text === cur.text)) {
+              list.unshift({ from: cur.from, text: cur.text, q: qText, date: new Date(cur.ts || Date.now()).toLocaleDateString('vi-VN'), ts: cur.ts || Date.now() });
+              safeSet('pro_daily_notes_pinned', JSON.stringify(list.slice(0, 30)));
+              window._renderDailyNoteData(cur);
+            }
+          };
+          row.appendChild(sp);
+          row.appendChild(pinBtn);
+          dailySmallFeed.appendChild(row);
+        }
+        if (pinned.length) {
+          const pWrap = document.createElement('div');
+          pWrap.style.cssText = 'margin-top:4px;padding-top:4px;border-top:1px dashed rgba(255,255,255,0.12);font-size:10.5px;color:#cbd5e1;display:flex;flex-direction:column;gap:2px';
+          pinned.slice(0, 3).forEach((item, idx) => {
+            const pr = document.createElement('div');
+            pr.style.cssText = 'display:flex;justify-content:space-between;gap:4px';
+            const txt = document.createElement('span');
+            txt.textContent = `📌 ${item.date || ''}: ${item.from} — "${item.text}"`;
+            const unp = document.createElement('button');
+            unp.type = 'button';
+            unp.textContent = '✕';
+            unp.style.cssText = 'background:none;border:none;color:#94a3b8;cursor:pointer;font-size:10px;padding:0 3px';
+            unp.onclick = () => {
+              const list = getPinnedDailyNotes();
+              list.splice(idx, 1);
+              safeSet('pro_daily_notes_pinned', JSON.stringify(list));
+              window._renderDailyNoteData(cur);
+            };
+            pr.appendChild(txt);
+            pr.appendChild(unp);
+            pWrap.appendChild(pr);
+          });
+          dailySmallFeed.appendChild(pWrap);
+        }
+      };
+      const localDailyNote = safeJsonParse(safeGet('pro_daily_note'), null);
+      window._renderDailyNoteData(localDailyNote);
+      if (btnSaveDailySmall && inDailySmallAns) {
+        btnSaveDailySmall.onclick = async () => {
+          const text = inDailySmallAns.value.trim();
+          if (!text) return;
+          const u = safeJsonParse(safeGet('demo_auth'), null);
+          const from = (u && u.name) || state.femaleName || 'Bạn';
+          const payload = { from, text, ts: Date.now() };
+          safeSet('pro_daily_note', JSON.stringify(payload));
+          window._renderDailyNoteData(payload);
+          inDailySmallAns.value = '';
+          if (state.roomConnected && state.roomKey) {
+            try {
+              const r = await fetch(fbUrl(`/rooms/${encodeURIComponent(state.roomKey)}/dailyNote.json`), {
+                method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload)
+              });
+              if (!r.ok && dailySmallFeed) dailySmallFeed.innerHTML += '<br/>⚠️ Chưa đồng bộ lên phòng, đã lưu trên máy.';
+            } catch (e) {
+              console.warn('[dailyNote sync]', e);
+              if (dailySmallFeed) dailySmallFeed.innerHTML += '<br/>⚠️ Đang offline — đã lưu trên máy.';
+            }
+          }
+        };
+      }
+
+      const MOOD_HALO = {
+        vui: { label: '😊 Vui', glow: 'rgba(250, 204, 21, 0.34)', sky: 'rgba(250, 204, 21, 0.08)' },
+        binhyen: { label: '🌿 Bình yên', glow: 'rgba(52, 211, 153, 0.32)', sky: 'rgba(52, 211, 153, 0.08)' },
+        nho: { label: '🥺 Nhớ bạn', glow: 'rgba(251, 113, 133, 0.38)', sky: 'rgba(251, 113, 133, 0.09)' },
+        buonngu: { label: '😴 Buồn ngủ', glow: 'rgba(129, 140, 248, 0.34)', sky: 'rgba(129, 140, 248, 0.08)' },
+        met: { label: '😮‍💨 Hơi mệt', glow: 'rgba(148, 163, 184, 0.30)', sky: 'rgba(148, 163, 184, 0.07)' }
+      };
+      const sharedMoodStatus = $('sharedMoodStatus');
+      window._applySharedMood = (ms) => {
+        if (!ms || !ms.mood || !MOOD_HALO[ms.mood]) return;
+        const cfg = MOOD_HALO[ms.mood];
+        state._sharedMoodTint = cfg.sky;
+        const hud = $('topHud');
+        if (hud) hud.style.boxShadow = `0 0 22px ${cfg.glow}, 0 10px 30px rgba(0, 0, 0, 0.36)`;
+        if (sharedMoodStatus) sharedMoodStatus.textContent = `${ms.from || 'Cả hai'}: ${cfg.label}`;
+      };
+      const savedSharedMood = safeJsonParse(safeGet('pro_shared_mood'), null);
+      if (savedSharedMood) window._applySharedMood(savedSharedMood);
+      document.querySelectorAll('#sharedMoodRow [data-smood]').forEach((b) => {
+        b.onclick = async () => {
+          const mood = b.dataset.smood;
+          const u = safeJsonParse(safeGet('demo_auth'), null);
+          const payload = { mood, from: (u && u.name) || state.femaleName || 'Bạn', ts: Date.now() };
+          safeSet('pro_shared_mood', JSON.stringify(payload));
+          const hist = safeJsonParse(safeGet('pro_shared_mood_hist'), []);
+          const nextHist = Array.isArray(hist) ? hist : [];
+          nextHist.unshift(payload);
+          safeSet('pro_shared_mood_hist', JSON.stringify(nextHist.slice(0, 30)));
+          window._applySharedMood(payload);
+          if (state.roomConnected && state.roomKey) {
+            try {
+              const r = await fetch(fbUrl(`/rooms/${encodeURIComponent(state.roomKey)}/moodSync.json`), {
+                method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload)
+              });
+              if (!r.ok && sharedMoodStatus) sharedMoodStatus.textContent += ' (chưa đồng bộ)';
+            } catch (e) {
+              console.warn('[moodSync]', e);
+              if (sharedMoodStatus) sharedMoodStatus.textContent += ' (lưu cục bộ)';
+            }
+          }
+        };
+      });
+
       document.addEventListener('visibilitychange', () => {
         if (document.hidden) {
           renderActive = false;
           if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
           if (roomPollTimer) { clearInterval(roomPollTimer); roomPollTimer = null; }
           if (_kmTimer) { clearInterval(_kmTimer); _kmTimer = null; }
+          stopPresenceTimer();
         } else if (!renderActive) {
           renderActive = true;
           state.lastTime = performance.now();
           if (!rafId) rafId = requestAnimationFrame(render);
           if (!_kmTimer) _kmTimer = setInterval(() => { if (!document.hidden && state.kmWalked) safeSet('pro_km', state.kmWalked.toFixed(3)); }, 10000);
+          startPresenceTimer();
           if (state.roomConnected && !roomEventSource && !roomPollTimer) {
             pollFirebaseRoom();
             roomPollTimer = setInterval(pollFirebaseRoom, 2000);
@@ -7938,10 +8534,11 @@
         g.textBaseline = 'middle';
         g.fillStyle = '#1e1b2e';
         g.font = `700 ${titleSize}px system-ui, -apple-system, "Segoe UI", sans-serif`;
-        g.fillText(`${fName} ❤️ ${mName}`, outW * 0.5, textCenterY - botH * 0.14);
+        g.fillText(`${fName.trim()} ❤️ ${mName.trim()}`, Math.round(outW * 0.5), Math.round(textCenterY - botH * 0.14));
+        g.textAlign = 'center';
         g.fillStyle = '#64748b';
         g.font = `600 ${subSize}px system-ui, -apple-system, "Segoe UI", sans-serif`;
-        g.fillText(subLine, outW * 0.5, textCenterY + botH * 0.20);
+        g.fillText(subLine, Math.round(outW * 0.5), Math.round(textCenterY + botH * 0.20));
 
         const triggerDownload = (blob) => {
           if (blob) {
@@ -7958,6 +8555,9 @@
             a.click();
           }
         };
+        if (typeof window._addMemoryItem === 'function') {
+          window._addMemoryItem({ img: canvasToWebpOrJpeg(c2, 0.72), date: dateTxt, note: `${fName} ❤️ ${mName}`, pinned: true });
+        }
 
         const blob = await new Promise((resolve) => c2.toBlob ? c2.toBlob(resolve, 'image/png') : resolve(null));
         if (blob && typeof File === 'function' && navigator.share && navigator.canShare) {
@@ -8170,6 +8770,197 @@
         if ($(id)) $(id).addEventListener('click', () => setTimeout(syncIslandNames, 60));
       });
       if ($('inAuthAvatar')) $('inAuthAvatar').addEventListener('change', () => setTimeout(syncIslandNames, 180));
+
+      // 1. Memory Timeline (Polaroid / Locket Album)
+      const memoriesGrid = $('memoriesGrid'), memConfirmBox = $('memConfirmBox');
+      let _pendingDelMemIdx = -1;
+      const getMemories = () => {
+        const arr = safeJsonParse(safeGet('pro_memories'), []);
+        return Array.isArray(arr) ? arr : [];
+      };
+      const renderMemories = () => {
+        if (!memoriesGrid) return;
+        const list = getMemories();
+        memoriesGrid.innerHTML = '';
+        if (!list.length) {
+          memoriesGrid.innerHTML = '<span style="font-size:11px;color:#94a3b8">Chưa có ảnh kỷ niệm. Hãy chụp Polaroid ở thanh trên!</span>';
+          return;
+        }
+        list.forEach((m, idx) => {
+          const card = document.createElement('div');
+          card.style.cssText = 'flex:0 0 132px;background:#fcfaf5;color:#1e1b2e;border-radius:8px;padding:5px 5px 7px;display:flex;flex-direction:column;gap:4px;font-size:10.5px';
+          const im = document.createElement('img');
+          im.src = m.img || ''; im.alt = m.note || 'Kỷ niệm';
+          im.style.cssText = 'width:122px;height:90px;object-fit:cover;border-radius:4px;background:#e2e8f0';
+          const dt = document.createElement('div');
+          dt.style.cssText = 'font-size:9.5px;color:#64748b;display:flex;justify-content:space-between';
+          dt.textContent = m.date || '';
+          const noteIn = document.createElement('input');
+          noteIn.type = 'text'; noteIn.value = m.note || ''; noteIn.placeholder = 'Ghi chú...';
+          noteIn.style.cssText = 'width:100%;font-size:10.5px;padding:2px 4px;border:1px solid #cbd5e1;border-radius:4px;background:#fff;color:#1e1b2e';
+          noteIn.onchange = () => { const arr = getMemories(); if (arr[idx]) { arr[idx].note = noteIn.value.trim(); safeSet('pro_memories', JSON.stringify(arr)); } };
+          const acts = document.createElement('div');
+          acts.style.cssText = 'display:flex;justify-content:space-between;gap:4px';
+          const pinB = document.createElement('button');
+          pinB.type = 'button'; pinB.textContent = m.pinned ? '📌 Bỏ ghim' : '📌 Ghim';
+          pinB.style.cssText = 'border:none;background:#e2e8f0;border-radius:4px;padding:2px 5px;font-size:10px;cursor:pointer';
+          pinB.onclick = () => { const arr = getMemories(); if (arr[idx]) { arr[idx].pinned = !arr[idx].pinned; safeSet('pro_memories', JSON.stringify(arr)); renderMemories(); } };
+          const delB = document.createElement('button');
+          delB.type = 'button'; delB.textContent = '🗑️';
+          delB.style.cssText = 'border:none;background:#fee2e2;color:#b91c1c;border-radius:4px;padding:2px 6px;font-size:10px;cursor:pointer';
+          delB.onclick = () => { _pendingDelMemIdx = idx; if (memConfirmBox) memConfirmBox.classList.remove('hidden'); };
+          acts.appendChild(pinB); acts.appendChild(delB);
+          card.appendChild(im); card.appendChild(dt); card.appendChild(noteIn); card.appendChild(acts);
+          memoriesGrid.appendChild(card);
+        });
+      };
+      if ($('btnMemDelYes')) $('btnMemDelYes').onclick = () => {
+        if (_pendingDelMemIdx >= 0) {
+          const arr = getMemories(); arr.splice(_pendingDelMemIdx, 1);
+          safeSet('pro_memories', JSON.stringify(arr));
+        }
+        _pendingDelMemIdx = -1;
+        if (memConfirmBox) memConfirmBox.classList.add('hidden');
+        renderMemories();
+      };
+      if ($('btnMemDelNo')) $('btnMemDelNo').onclick = () => { _pendingDelMemIdx = -1; if (memConfirmBox) memConfirmBox.classList.add('hidden'); };
+      window._addMemoryItem = (item) => {
+        if (!item || !item.img) return;
+        const arr = getMemories();
+        arr.unshift({ img: item.img, date: item.date || '', note: item.note || '', pinned: Boolean(item.pinned), ts: Date.now() });
+        safeSet('pro_memories', JSON.stringify(arr.slice(0, 24)));
+        renderMemories();
+      };
+      window._renderMemories = renderMemories;
+      renderMemories();
+
+      // 2. Annual Recurring Birthday / Anniversary Countdown
+      const annListEl = $('annList'), btnStopAnnFx = $('btnStopAnnFx');
+      const getAnnualEvents = () => {
+        const arr = safeJsonParse(safeGet('pro_annual_events'), []);
+        return Array.isArray(arr) ? arr : [];
+      };
+      const daysUntilDayMonth = (dm) => {
+        const m = /^(\d{1,2})\/(\d{1,2})$/.exec((dm || '').trim());
+        if (!m) return null;
+        const d = +m[1], mo = +m[2];
+        if (d < 1 || d > 31 || mo < 1 || mo > 12) return null;
+        const now = new Date();
+        const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+        let next = new Date(now.getFullYear(), mo - 1, d);
+        if (next < today) next = new Date(now.getFullYear() + 1, mo - 1, d);
+        return Math.round((next - today) / 86400000);
+      };
+      const renderAnnualEvents = () => {
+        if (!annListEl) return;
+        const arr = getAnnualEvents();
+        annListEl.innerHTML = '';
+        let hasToday = false;
+        arr.forEach((ev, idx) => {
+          const left = daysUntilDayMonth(ev.dm);
+          if (left === null) return;
+          if (left === 0) hasToday = true;
+          const row = document.createElement('div');
+          row.style.cssText = 'display:flex;justify-content:space-between;align-items:center;gap:6px;padding:4px 7px;border-radius:7px;background:rgba(255,255,255,0.05)';
+          const badge = left === 0 ? '🎉 Hôm nay!' : (left === 3 || left === 7 ? `🔔 Còn ${left} ngày` : `Còn ${left} ngày`);
+          const span = document.createElement('span');
+          span.textContent = `${ev.name} (${ev.dm}) — ${badge}`;
+          const del = document.createElement('button');
+          del.type = 'button'; del.textContent = '✕'; del.className = 'btn-sm';
+          del.onclick = () => { const a = getAnnualEvents(); a.splice(idx, 1); safeSet('pro_annual_events', JSON.stringify(a)); renderAnnualEvents(); };
+          row.appendChild(span); row.appendChild(del);
+          annListEl.appendChild(row);
+        });
+        state._annCelebrationActive = hasToday && !state._annFxDismissed;
+        if (state._annCelebrationActive) {
+          const cw = canvas.clientWidth || 640, ch = canvas.clientHeight || 360;
+          if (typeof spawnFireworkBurst === 'function') {
+            spawnFireworkBurst(cw * 0.34, ch * 0.22);
+            if (perfTier > 0) spawnFireworkBurst(cw * 0.66, ch * 0.20);
+          }
+          if (btnStopAnnFx) btnStopAnnFx.classList.remove('hidden');
+        } else if (btnStopAnnFx) {
+          btnStopAnnFx.classList.add('hidden');
+        }
+      };
+      if ($('btnAnnAdd')) $('btnAnnAdd').onclick = () => {
+        const name = ($('annName') && $('annName').value.trim()) || '';
+        const dm = ($('annDayMonth') && $('annDayMonth').value.trim()) || '';
+        if (!name || daysUntilDayMonth(dm) === null) return;
+        const arr = getAnnualEvents(); arr.push({ name, dm });
+        safeSet('pro_annual_events', JSON.stringify(arr.slice(0, 20)));
+        if ($('annName')) $('annName').value = '';
+        if ($('annDayMonth')) $('annDayMonth').value = '';
+        state._annFxDismissed = false;
+        renderAnnualEvents();
+      };
+      if (btnStopAnnFx) btnStopAnnFx.onclick = () => {
+        state._annFxDismissed = true;
+        state._annCelebrationActive = false;
+        state.burstTimer = 0;
+        btnStopAnnFx.classList.add('hidden');
+      };
+      window._renderAnnualEvents = renderAnnualEvents;
+      renderAnnualEvents();
+
+      // 3. 1-Tap JSON Backup & Restore + >30 Days Reminder
+      const backupReminder = $('backupReminder'), quickRestorePreview = $('quickRestorePreview'), quickRestoreText = $('quickRestoreText'), quickBackupStatus = $('quickBackupStatus');
+      const refreshBackupReminder = () => {
+        if (!backupReminder) return;
+        const ts = Number(safeGet('lastBackupTs') || 0);
+        const over30 = !ts || (Date.now() - ts > 30 * 86400000);
+        backupReminder.classList.toggle('hidden', !over30);
+      };
+      refreshBackupReminder();
+      if ($('btnQuickExportJson')) $('btnQuickExportJson').onclick = async () => {
+        safeSet('lastBackupTs', String(Date.now()));
+        const data = await collectBackupDataAsync();
+        const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+        const objUrl = URL.createObjectURL(blob);
+        const a = document.createElement('a'); a.href = objUrl;
+        a.download = `sao-luu-${new Date().toISOString().slice(0, 10)}.json`; a.click();
+        refreshBackupReminder();
+        setTimeout(() => { try { URL.revokeObjectURL(objUrl); } catch (e) {} }, 1000);
+        if (quickBackupStatus) quickBackupStatus.textContent = '✅ Đã xuất toàn bộ kỷ niệm, ghi chú & cài đặt (.json)!';
+      };
+      let _pendingRestoreObj = null;
+      if ($('inQuickImportJson')) $('inQuickImportJson').onchange = (e) => {
+        const file = e.target.files && e.target.files[0]; if (!file) return;
+        const rd = new FileReader();
+        rd.onload = () => {
+          const parsed = safeJsonParse(rd.result, null);
+          if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+            if (quickBackupStatus) quickBackupStatus.textContent = '❌ File .json không hợp lệ — giữ nguyên dữ liệu cũ.';
+            return;
+          }
+          const stObj = (parsed.store && typeof parsed.store === 'object') ? parsed.store : parsed;
+          const mems = safeJsonParse(stObj.pro_memories || parsed.pro_memories, []);
+          const anns = safeJsonParse(stObj.pro_annual_events || parsed.pro_annual_events, []);
+          const pins = safeJsonParse(stObj.pro_daily_notes_pinned, []);
+          const keyCount = Object.keys(stObj).length;
+          if (!keyCount) {
+            if (quickBackupStatus) quickBackupStatus.textContent = '❌ File .json trống — giữ nguyên dữ liệu cũ.';
+            return;
+          }
+          _pendingRestoreObj = parsed;
+          if (quickRestoreText) quickRestoreText.textContent = `Tìm thấy ${keyCount} mục lưu trữ, ${Array.isArray(mems) ? mems.length : 0} ảnh kỷ niệm, ${Array.isArray(anns) ? anns.length : 0} ngày đếm ngược, ${Array.isArray(pins) ? pins.length : 0} câu trả lời đã ghim. Khôi phục?`;
+          if (quickRestorePreview) quickRestorePreview.classList.remove('hidden');
+        };
+        rd.readAsText(file);
+        e.target.value = '';
+      };
+      if ($('btnQuickRestoreConfirm')) $('btnQuickRestoreConfirm').onclick = () => {
+        if (!_pendingRestoreObj) return;
+        const ok = restoreBackupData(_pendingRestoreObj);
+        _pendingRestoreObj = null;
+        if (quickRestorePreview) quickRestorePreview.classList.add('hidden');
+        refreshBackupReminder();
+        if (quickBackupStatus) quickBackupStatus.textContent = ok ? '✅ Đã khôi phục toàn bộ dữ liệu thành công!' : '❌ Không thể khôi phục.';
+      };
+      if ($('btnQuickRestoreCancel')) $('btnQuickRestoreCancel').onclick = () => {
+        _pendingRestoreObj = null;
+        if (quickRestorePreview) quickRestorePreview.classList.add('hidden');
+      };
 
       rafId = requestAnimationFrame(render);
       // 11 Upgrades: PWA SW, saved names/heights, chat log, quick signals, stickers, Wrapped, rename, keyboard shortcuts
