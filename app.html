@@ -7995,13 +7995,23 @@
         btnLiveGpsWeather.classList.toggle('btn-dot-on', Boolean(on));
         btnLiveGpsWeather.textContent = label || (on ? '📍 GPS: Bật' : '📍 GPS: Tắt');
       };
-      const fetchOpenMeteoAt = async (lat, lon) => {
+      const fetchOpenMeteoAt = async (lat, lon, locName) => {
         if (typeof navigator !== 'undefined' && navigator.onLine === false) {
           notifyWeatherSync('📡 Đang offline — giữ nguyên thời tiết đang chọn');
           return false;
         }
+        const applyWeather = (temp, nextW, isDay, place) => {
+          state.weather = nextW;
+          if (selWeather) selWeather.value = nextW;
+          state.isNightLive = !isDay;
+          state.useUmbrella = (nextW === 'rain' || nextW === 'snow_rain');
+          syncUmbrellaBtn();
+          const pTxt = place ? `${place} • ` : '';
+          setLiveGpsBtnUI(true, `📍 ${temp}°C • ${isDay ? 'Ngày' : 'Đêm'}`);
+          notifyWeatherSync(`📍 ${pTxt}${temp}°C (${isDay ? 'Ban ngày' : 'Ban đêm'})`);
+        };
         try {
-          const url = `https://api.open-meteo.com/v1/forecast?latitude=${encodeURIComponent(lat.toFixed(4))}&longitude=${encodeURIComponent(lon.toFixed(4))}&current=temperature_2m,is_day,weather_code&timezone=auto`;
+          const url = `https://api.open-meteo.com/v1/forecast?latitude=${encodeURIComponent(Number(lat).toFixed(4))}&longitude=${encodeURIComponent(Number(lon).toFixed(4))}&current=temperature_2m,is_day,weather_code&timezone=auto`;
           const res = await fetch(url);
           if (!res.ok) throw new Error('HTTP ' + res.status);
           const data = await res.json();
@@ -8014,19 +8024,46 @@
           if ((code >= 71 && code <= 77) || (code >= 85 && code <= 86)) nextW = 'snow';
           else if (code >= 66 && code <= 67) nextW = 'snow_rain';
           else if ((code >= 51 && code <= 65) || (code >= 80 && code <= 82) || code >= 95) nextW = 'rain';
-          state.weather = nextW;
-          if (selWeather) selWeather.value = nextW;
-          state.isNightLive = !isDay;
-          state.useUmbrella = (nextW === 'rain' || nextW === 'snow_rain');
-          syncUmbrellaBtn();
-          setLiveGpsBtnUI(true, `📍 ${temp}°C • ${isDay ? 'Ngày' : 'Đêm'}`);
-          notifyWeatherSync(`📍 Đã đồng bộ thời tiết thật: ${temp}°C (${isDay ? 'Ban ngày' : 'Ban đêm'})`);
+          applyWeather(temp, nextW, isDay, locName);
           return true;
-        } catch (err) {
-          console.warn('[Live GPS Weather]', err);
-          notifyWeatherSync('⚠️ Không tải được thời tiết — giữ nguyên lựa chọn hiện tại');
-          return false;
+        } catch (err1) {
+          console.warn('[Open-Meteo fallback -> wttr.in]', err1);
+          try {
+            const r2 = await fetch(`https://wttr.in/${encodeURIComponent(Number(lat).toFixed(3))},${encodeURIComponent(Number(lon).toFixed(3))}?format=j1`);
+            if (!r2.ok) throw new Error('wttr HTTP ' + r2.status);
+            const d2 = await r2.json();
+            const cc = d2 && d2.current_condition && d2.current_condition[0];
+            if (!cc) throw new Error('Empty wttr payload');
+            const temp = Math.round(Number(cc.temp_C ?? 24));
+            const desc = String((cc.weatherDesc && cc.weatherDesc[0] && cc.weatherDesc[0].value) || '').toLowerCase();
+            const hr = new Date().getHours();
+            const isDay = hr >= 6 && hr < 18;
+            let nextW = 'clear';
+            if (desc.includes('snow') || desc.includes('sleet')) nextW = 'snow';
+            else if (desc.includes('rain') || desc.includes('drizzle') || desc.includes('shower') || desc.includes('thunder')) nextW = 'rain';
+            applyWeather(temp, nextW, isDay, locName);
+            return true;
+          } catch (err2) {
+            console.warn('[Live GPS Weather]', err2);
+            notifyWeatherSync('⚠️ Không tải được thời tiết — hãy chọn thành phố ở mục bên cạnh');
+            return false;
+          }
         }
+      };
+      const getApproxLocationByIP = async () => {
+        for (const ep of ['https://get.geojs.io/v1/ip/geo.json', 'https://ipwho.is/']) {
+          try {
+            const r = await fetch(ep);
+            if (!r.ok) continue;
+            const j = await r.json();
+            const lat = Number(j.latitude);
+            const lon = Number(j.longitude);
+            if (isFinite(lat) && isFinite(lon) && (lat !== 0 || lon !== 0)) {
+              return { lat, lon, name: j.city || j.region || '' };
+            }
+          } catch (e) {}
+        }
+        return null;
       };
       const stopLiveGpsWeather = (silent) => {
         _liveGpsOn = false;
@@ -8035,7 +8072,7 @@
         if (!silent) notifyWeatherSync('📍 Đã tắt đồng bộ thời tiết GPS');
       };
       if (btnLiveGpsWeather) {
-        btnLiveGpsWeather.onclick = () => {
+        btnLiveGpsWeather.onclick = async () => {
           if (typeof playUiSfx === 'function') playUiSfx('click');
           if (_liveGpsOn) {
             stopLiveGpsWeather(false);
@@ -8046,33 +8083,39 @@
             notifyWeatherSync('📡 Đang offline — giữ nguyên thời tiết đang chọn');
             return;
           }
-          if (!navigator.geolocation || typeof navigator.geolocation.getCurrentPosition !== 'function') {
-            stopLiveGpsWeather(true);
-            notifyWeatherSync('📍 Thiết bị không hỗ trợ định vị — giữ nguyên thời tiết hiện tại');
-            return;
-          }
-          setLiveGpsBtnUI(false, '📍 Đang định vị...');
-          navigator.geolocation.getCurrentPosition(
-            async (pos) => {
-              _lastCoords = { lat: pos.coords.latitude, lon: pos.coords.longitude };
-              _liveGpsOn = true;
-              const ok = await fetchOpenMeteoAt(_lastCoords.lat, _lastCoords.lon);
-              if (!ok) {
-                stopLiveGpsWeather(true);
-                return;
-              }
-              if (_liveGpsTimer) clearInterval(_liveGpsTimer);
-              _liveGpsTimer = setInterval(() => {
-                if (!document.hidden && _liveGpsOn && _lastCoords) fetchOpenMeteoAt(_lastCoords.lat, _lastCoords.lon);
-              }, 900000);
-            },
-            (err) => {
-              console.warn('[Geolocation denied/error]', err && err.message);
+          const runWithCoords = async (lat, lon, locName) => {
+            _lastCoords = { lat, lon, name: locName || '' };
+            _liveGpsOn = true;
+            const ok = await fetchOpenMeteoAt(lat, lon, locName);
+            if (!ok) {
               stopLiveGpsWeather(true);
-              notifyWeatherSync('📍 Chưa cấp quyền vị trí — giữ nguyên thời tiết đang chọn');
-            },
-            { enableHighAccuracy: false, timeout: 8000, maximumAge: 300000 }
-          );
+              return;
+            }
+            if (_liveGpsTimer) clearInterval(_liveGpsTimer);
+            _liveGpsTimer = setInterval(() => {
+              if (!document.hidden && _liveGpsOn && _lastCoords) fetchOpenMeteoAt(_lastCoords.lat, _lastCoords.lon, _lastCoords.name);
+            }, 900000);
+          };
+          const fallbackToIP = async () => {
+            setLiveGpsBtnUI(false, '📍 Đang dò vị trí...');
+            const ipLoc = await getApproxLocationByIP();
+            if (ipLoc) {
+              await runWithCoords(ipLoc.lat, ipLoc.lon, ipLoc.name);
+            } else {
+              stopLiveGpsWeather(true);
+              notifyWeatherSync('📍 Không lấy được vị trí — hãy chọn thành phố thủ công nhé');
+            }
+          };
+          setLiveGpsBtnUI(false, '📍 Đang định vị...');
+          if (navigator.geolocation && typeof navigator.geolocation.getCurrentPosition === 'function' && location.protocol !== 'file:') {
+            navigator.geolocation.getCurrentPosition(
+              (pos) => runWithCoords(pos.coords.latitude, pos.coords.longitude, ''),
+              () => fallbackToIP(),
+              { enableHighAccuracy: false, timeout: 5000, maximumAge: 300000 }
+            );
+          } else {
+            await fallbackToIP();
+          }
         };
       }
       if (selWeather) {
